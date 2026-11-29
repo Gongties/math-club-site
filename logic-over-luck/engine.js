@@ -158,7 +158,7 @@
           case "x2": g = face * 2; break; case "x3": g = face * 3; break;
           case "crowd": g = face + Math.min(4, R.cnt[x]); break;
           case "shield": g = face + 1; break;
-          case "flip": g = cursed ? 0 : 9 - x; break;
+          case "flip": g = cursed ? 0 : 7; break;   /* user 29 Nov: the roll counts 7 (was 9 - X; 9 tested too strong) */
           case "echo": g = face + (R.prev[i] == null ? 0 : R.prev[i]); break;
           case "interest": g = face + Math.floor(Math.max(0, acc0[i] - (c.start || 0)) / 8); break;   /* points earned in the game only */
           default: g = face;   /* steal2, spoiler (step 5), next6 (next round) */

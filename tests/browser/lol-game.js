@@ -21,7 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const host = await ctx.newPage(); watch(host, "host");
   await host.setViewportSize({ width: 1920, height: 1080 });
   await host.goto(BASE);
-  await host.evaluate(() => { localStorage.clear(); localStorage.setItem("lol-cfg", JSON.stringify({ room: "ทดสอบ", tBuild: 12, tPick: 6, tRr: 5, tRev: 3, tVote: 8, tBreak: 10, special: 1, votePct: 50, voteCount: 0, cap: 3, crowdX: 0 })); });
+  await host.evaluate(() => { localStorage.clear(); localStorage.setItem("lol-cfg", JSON.stringify({ room: "ทดสอบ", revAuto: 1, howto: 0, tBuild: 12, tPick: 6, tRr: 5, tRev: 3, tVote: 8, tBreak: 10, special: 1, votePct: 50, voteCount: 0, cap: 3, crowdX: 0 })); });
   await host.goto(BASE + "?test#host");
   await host.waitForFunction(() => window.H && H.code);
   const code = await host.evaluate(() => H.code);

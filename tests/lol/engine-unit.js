@@ -12,7 +12,8 @@ function run(players, rules, extra) { var inp = { round: 5, final: false, player
 /* ---- basic effects (no common rule). sq never fires on 3/5 -> face only ---- */
 eq("face only", run([pl("con", 3, "sq", "+7"), pl("std", 5, "sq", "+7")]).acc, [3, 5]);
 eq("+7 fires", run([pl("std", 4, "sq", "+7"), pl("std", 5, "sq", "+7")]).acc, [11, 5]);
-eq("flip 9-x", run([pl("risk", 0, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [9, 5]);
+eq("flip = 7", run([pl("risk", 0, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [7, 5]);
+eq("flip = 7 (high roll too)", run([pl("risk", 6, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [7, 5]);
 eq("echo", run([pl("std", 4, "even", "echo", 0, { prevX: 6 }), pl("std", 5, "deja", "+2")]).acc, [10, 5]);
 eq("echo round 1", run([pl("std", 4, "even", "echo"), pl("std", 5, "deja", "+2")]).acc, [4, 5]);
 eq("interest 1 per 8", run([pl("std", 4, "even", "interest", 23), pl("std", 5, "deja", "+2", -9)]).acc, [23 + 4 + 2, -9 + 5]);

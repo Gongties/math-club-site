@@ -279,6 +279,25 @@ body.ani .fx0.a-fx { animation-name: smoke; } body.ani .fx7.a-fx { animation-nam
 body.ani .a-show { animation-name: shw; animation-duration: .3s; }
 @keyframes shw { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 .a-win { opacity: 0; visibility: hidden; }
+/* how-to slides (user 29 Nov) */
+.how { flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center; }
+.how .ht { font-family: Prompt, sans-serif; font-weight: 700; font-size: 76px; color: #FFD84D; } .how .hs { font-size: 40px; color: #C9B8FF; } .how .hp { font-size: 36px; line-height: 1.6; max-width: 1500px; }
+.how .hcard { font-size: 40px; background: #2A2140; border: 4px solid #FFD84D; border-radius: 24px; padding: 24px 40px; }
+.how .hbox { width: 900px; background: #171E38; border-radius: 24px; padding: 16px 30px; } .hrw { display: flex; justify-content: space-between; font-size: 34px; padding: 8px 0; border-bottom: 2px dashed #2B3560; } .hrw .p { color: #5BD98F; } .hrw .big { font-family: Prompt, sans-serif; font-size: 52px; }
+.how .hev { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 1500px; } .how .hev .chip { font-size: 32px; padding: 8px 22px; }
+/* The 67 Event slides and fork (user 29 Nov) */
+.evsl { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 22px; padding: 10px 40px; }
+.evsh { display: flex; gap: 30px; align-items: center; } .evic { font-size: 130px; line-height: 1; }
+.evsh .pile { font-size: 28px; color: #FFD84D; font-weight: 700; } .evsh .en { font-family: Prompt, sans-serif; font-weight: 700; font-size: 68px; line-height: 1.1; } .evsh .et { font-size: 36px; color: #C9B8FF; } .evsh .ed { font-size: 30px; line-height: 1.4; max-width: 1450px; }
+.sbox { background: #171E38; border: 3px solid #2B3560; border-radius: 24px; padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; }
+.scap { font-size: 28px; color: #B4BEDA; }
+.srow { display: grid; grid-template-columns: 60px 200px 1fr 110px 520px; align-items: center; gap: 14px; font-size: 28px; background: #0E1326; border-radius: 16px; padding: 6px 14px; }
+.srow.sl { border: 3px solid #FFD84D; } .srow .sn { font-weight: 700; } .srow .sd { color: #C9D0E6; } .srow .sv { font-family: Prompt, sans-serif; font-size: 40px; text-align: right; } .srow .st { font-weight: 700; color: #FFD84D; }
+.fork { position: relative; flex: none; height: 700px; }
+.fork .road { position: absolute; inset: 0; width: 100%; height: 700px; }
+.fside { position: absolute; top: 0; width: 700px; } .fside.fl { left: 0; } .fside.fr { right: 0; } .fside .ecard { max-width: none; }
+.fklord { position: absolute; left: 596px; width: 600px; top: 380px; text-align: center; } .fklord .fq { font-family: Prompt, sans-serif; font-size: 40px; font-weight: 700; color: #FFD84D; }
+.a-win.hold { opacity: 1; visibility: visible; } body.ani .a-win.hold { animation-name: winin; animation-duration: .3s; } @keyframes winin { from { opacity: 0; } to { opacity: 1; } }
 body.ani .a-win { animation-name: win; animation-duration: var(--dur, 1s); animation-timing-function: linear; }
 @keyframes win { 0% { opacity: 0; visibility: visible; } 6% { opacity: 1; } 94% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 body:not(.ani) .rvov, body:not(.ani) .x2 { display: none; }
@@ -574,7 +593,7 @@ body.ani .a-wipe { animation-name: wipe; animation-duration: 4s; animation-timin
 @keyframes wipe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .rend { position: absolute; display: inline-flex; align-items: center; gap: 4px; } .rend b { font-family: Prompt, sans-serif; font-size: 24px; color: #FFD84D; }
 .vhs { display: flex; align-items: center; gap: 28px; }
-.reel { width: 70px; height: 70px; border-radius: 50%; border: 8px solid #C9D0E6; background: repeating-conic-gradient(#14213D 0 30deg, #5A6785 30deg 60deg); }
+.vhs .reel { width: 70px; height: 70px; border-radius: 50%; border: 8px solid #C9D0E6; background: repeating-conic-gradient(#14213D 0 30deg, #5A6785 30deg 60deg); }
 body.ani .endov.tape .reel { animation: reelspin .5s linear infinite reverse; }
 @keyframes reelspin { to { transform: rotate(360deg); } }
 .rew { font-family: Prompt, sans-serif; font-size: 54px; color: #fff; letter-spacing: 6px; text-shadow: 3px 0 #FF3D5A, -3px 0 #4DD8FF; }
@@ -602,6 +621,7 @@ body.ani .a-rstrip { animation-name: rstrip; animation-duration: 1.5s; animation
 .lstrip i { display: block; height: 64px; font-style: normal; font-size: 64px; line-height: 64px; text-align: center; }
 body.ani .a-lucky { animation-name: lreel; animation-duration: 1.3s; animation-timing-function: cubic-bezier(.2, .7, .3, 1.05); }
 @keyframes lreel { from { transform: none; } to { transform: translateY(var(--to)); } }
+.rrc { position: absolute; top: 10px; right: 10px; width: auto; min-height: 0; padding: 8px 12px; font-size: .95rem; background: #fff; color: #C0392B; border: 2px solid #C0392B; box-shadow: none; margin: 0; }
 .lucky .lnum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .vbar { height: 16px; border-radius: 8px; background: #171E38; margin-top: 8px; overflow: hidden; } .vbar i { display: block; height: 100%; background: #FFD84D; border-radius: 8px; transform-origin: 0 50%; }
 body.ani .a-barw { animation-name: barw; animation-duration: .8s; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
@@ -653,7 +673,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026112815"></script>
+<script src="/logic-over-luck/engine.js?v=2026112902"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -663,7 +683,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026112815;
+var LOL_V = 2026112902;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
@@ -874,7 +894,7 @@ var COND_T = {
 var EFF_T = {
   "+2": ["ได้รับ 2 คะแนน", "ได้ +2"],
   shield: ["ได้รับ 1 คะแนนและโล่", "ได้ +1 และกันผลร้ายรอบนี้ (ไม่กันเกิน 10 แตก)"],
-  flip: ["แต้มของลูกเต๋าจะเท่ากับ 9 − เลขที่ทอย", "แต้มหน้าเต๋าเป็น 9 − เลขที่ทอย"],
+  flip: ["คะแนนจากการทอยจะเปลี่ยนเป็น 7 คะแนน", "คะแนนจากการทอยเป็น 7 (โดนพากันลงเหวยังเป็น 0)"],
   "+3": ["ได้รับ 3 คะแนน", "ได้ +3"],
   crowd: ["ได้แต้มเท่าจำนวนคนที่ทอยเลขเดียวกับคุณ รวมตัวเอง (สูงสุด 4)", "ได้แต้มเท่าจำนวนคนที่ทอยเลขเดียวกับคุณ รวมตัวเอง (สูงสุด 4)"],
   interest: ["ได้ 1 คะแนน ทุก ๆ 8 คะแนนที่ทำได้ในเกมนี้ (ไม่นับคะแนนเริ่มต้น)", "ได้ 1 แต้มทุก 8 คะแนนที่ทำได้ระหว่างเกมจนถึงต้นรอบนี้ ไม่นับคะแนนเริ่มต้น (เลือกได้ก่อนเกมเท่านั้น)"],
@@ -1107,8 +1127,8 @@ function qrSvg(text) {
    ===================================================================== */
 var DEF_CFG = { room: "ห้องเรียน", tBuild: 60, tPick: 15, tRr: 10, tRev: 12, tVote: 20, tBreak: 180,
   special: 1, votePct: 50, voteCount: 0, cap: 3, crowdX: 0,
-  tEv: 20, tEvVote: 15, tCook: 30, tAura: 20, tGod: 10, tGuess: 10, tNpc: 10, tLocked: 30,
-  start: 15, anim: 1, sound: 1 };   /* anim: animations on the big screen and phones, sound: big screen only (step 8) */   /* starting score (rules 28 Nov, 0-30 by the user) */   /* The 67 Event time limits (rules section 12) */   /* voteCount 0 = use votePct; crowdX 0 = number of players / 5 rounded up */
+  tEv: 15, tEvVote: 15, tCook: 30, tAura: 20, tGod: 10, tGuess: 10, tNpc: 10, tLocked: 30,
+  start: 15, anim: 1, sound: 1, revAuto: 0, howto: 1 };   /* howto: the how-to slides before the game (lobby switch) */   /* revAuto: tests only (not in the settings), the reveal moves on by itself after tRev */   /* anim: animations on the big screen and phones, sound: big screen only (step 8) */   /* starting score (rules 28 Nov, 0-30 by the user) */   /* The 67 Event time limits (rules section 12) */   /* voteCount 0 = use votePct; crowdX 0 = number of players / 5 rounded up */
 var PVC = Date.now();   /* version numbers of secret data keep growing across a reload of the Host (phones drop anything older) */
 var H = null, KEYS = {}, LASTPRIV = {}, DIRTY = {}, HOSTKEY = null, HV = { kill: null, killT: 0, cfgOpen: false, endAsk: 0 };
 var TEST = /[?&]test\b/.test(location.search);
@@ -1301,6 +1321,7 @@ function advance() {
   else if (H.phase === "pick") endPick();
   else if (H.phase === "reroll") endReroll();
   else if (H.phase === "reveal") { if (H.ev && H.ev.stage === "pending") startEv(); else continueGame(); }
+  else if (H.phase === "evs") evChoose();
   else if (H.phase === "ev") endEv();
   else if (H.phase === "evd") evdNext();
   else if (H.phase === "aura") endAura();
@@ -1461,12 +1482,16 @@ function endReroll() {
     }
   }
   H.rv = revealPlan(res);
-  /* user 28 Nov 15:05: the reveal gets more time automatically for its animations (more rules with pictures = longer) */
-  setPhase("reveal", (Number(H.cfg.tRev) || 12) + (aniCfg() ? Math.ceil(H.rv.total / 1000) : 0));
+  /* user 29 Nov 10:52: the teacher steps through the reveal (dice -> each common rule -> scores -> next round), no clock */
+  H.rvStep = 0; H.rvAt = Date.now();
+  setPhase("reveal", Number(H.cfg.revAuto) ? Number(H.cfg.tRev) || 12 : 0);
 }
 
 /* ---------- The 67 Event ---------- */
-function startEv() { H.ev.stage = "choose"; setPhase("ev", H.ev.lords.length > 1 ? Number(H.cfg.tEvVote) || 15 : Number(H.cfg.tEv) || 20); botsDo(); }
+/* user 29 Nov 10:52: one slide per event with a made-up example (EV_SL_MS each), then the fork; the Sigma Lord picks only at the fork */
+var EV_SL_MS = 8000;
+function startEv() { H.ev.stage = "show"; setPhase("evs", 2 * EV_SL_MS / 1000); }
+function evChoose() { H.ev.stage = "choose"; setPhase("ev", H.ev.lords.length > 1 ? Number(H.cfg.tEvVote) || 15 : Number(H.cfg.tEv) || 15); botsDo(); }
 /* most votes wins; tied or nobody chose in time: random */
 function endEv() {
   var E = H.ev, cnt = {};
@@ -1628,7 +1653,7 @@ function publicState() {
     st.stat = H.room;
   }
   if (H.phase === "end") { st.places = H.places; if (H.endPlan) st.podAt = H.endPlan.podAt; }
-  if (H.phase === "reveal" && H.rv && H.rv.lordAt) st.lordAt = H.rv.lordAt;   /* the phone's "you are the Sigma Lord" card waits for the big screen */
+  if (H.phase === "reveal" && H.rv && H.rv.lordAt && rvFinal()) st.lordAt = (H.rvAt || 0) - (H.phaseAt || 0) + H.rv.lordAt - rvFx();   /* the phone's "you are the Sigma Lord" card waits for the big screen */
   st.cur = H.curRules || []; st.banned = H.banned || []; st.lucky = H.lucky; st.rules = H.rules || []; st.special = H.special; st.cx = crowdXNow();
   if ((H.phase === "vote" || H.phase === "voted") && H.vote) {
     var V = H.vote;
@@ -1637,9 +1662,10 @@ function publicState() {
   if (H.phase === "break") st.cnt.brk = H.players.filter(function (p) { return p.brkDone; }).length;
   /* The 67 Event (public: who the Sigma Lords are, the 2 events, the choice, Fanum payments, the cooked rule, revealed rules, the NPC die) */
   st.lords = lordsP().map(function (p) { return p.pid; });
+  if (H.phase === "lobby" && H.howto) st.howto = 1;
   if (H.ev && H.ev.stage !== "pending") {
     var E = H.ev;
-    st.ev = { round: E.round, opts: E.opts, pick: E.pick || null, how: E.how || null, nv: Object.keys(E.votes).length, tally: H.phase === "ev" ? null : E.tally || null };
+    st.ev = { round: E.round, opts: E.opts, pick: E.pick || null, how: E.how || null, nv: Object.keys(E.votes).length, tally: H.phase === "ev" || H.phase === "evs" ? null : E.tally || null };
     if (E.fanum) st.ev.fanum = E.fanum;
     if (E.cook) st.ev.cook = { opts: E.cook.opts, id: H.phase === "cook" ? null : E.cook.id, scope: H.phase === "cook" ? null : E.cook.scope, from: E.cook.from, to: E.cook.to, auto: !!E.cook.auto };
     if (E.brain) st.ev.brain = E.brain;
@@ -1689,7 +1715,12 @@ function sendState() {
 /* ---------- host controls ---------- */
 var CFG_BOOL = ["special", "anim", "sound"];   /* settings that are on/off switches */
 var HACT = {
-  start: function () { hostStart(); },
+  start: function () { if (Number(H.cfg.howto) !== 0 && H.players.length >= 2) { H.howto = { i: 0, go: 1 }; saveHost(); renderHost(); bcast(); } else hostStart(); },
+  howOpen: function () { H.howto = { i: 0, go: 0 }; saveHost(); renderHost(); bcast(); },
+  howGo: function (b) { if (!H.howto) return; H.howto.i = Math.max(0, Math.min(HOW.length - 1, H.howto.i + Number(b.getAttribute("data-v")))); if (H.howto.i === HOW.length - 1) H.cfg.howto = 0; saveHost(); renderHost(); bcast(); },
+  howEnd: function () { H.howto = null; saveHost(); renderHost(); bcast(); },
+  howStart: function () { H.howto = null; hostStart(); },
+  howSw: function () { H.cfg.howto = Number(H.cfg.howto) !== 0 ? 0 : 1; var c = hostCfg(); c.howto = H.cfg.howto; ls("lol-cfg", JSON.stringify(c)); saveHost(); renderHost(); },
   bots: function () { addBots(5); },
   sims: function () { simAdd(10); },
   kick: function (b) {
@@ -1726,9 +1757,13 @@ var HACT = {
   again: function () { H.phase = "lobby"; H.round = 0; H.places = null; H.deadline = 0; H.paused = 0; H.subOk = false; saveHost(); renderHost(); bcast(); },
   subOpen: function () { subOpen(); },
   cfgReset: function () { Object.keys(DEF_CFG).forEach(function (k) { var el = document.getElementById("cf_" + k); if (!el) return; if (CFG_BOOL.indexOf(k) >= 0) el.checked = !!DEF_CFG[k]; else el.value = DEF_CFG[k]; }); },
+  rvNext: function () {   /* the reveal, one step per click (Space or the right arrow too) */
+    if (H.phase !== "reveal" || !H.rv) return;
+    if ((H.rvStep || 0) >= H.rv.scenes.length + 1) { advance(); saveHost(); renderHost(); bcast(); return; }
+    H.rvStep = (H.rvStep || 0) + 1; H.rvAt = Date.now(); saveHost(); renderHost(); bcast();
+  },
   askip: function () {
     ANI.skipAt = Date.now(); sndClear();
-    if (H.phase === "reveal" && H.deadline && !H.paused) { H.deadline = Math.min(H.deadline, Date.now() + (Number(H.cfg.tRev) || 12) * 1000); saveHost(); bcast(); }   /* the extra animation time is not needed any more */
     renderHost();
   },   /* the teacher skips the animation now playing */
   snd: function () { H.cfg.sound = SND.on() ? 0 : 1; var c = hostCfg(); c.sound = H.cfg.sound; ls("lol-cfg", JSON.stringify(c)); if (H.cfg.sound) { SND.wake(); SND.play("chime"); } saveHost(); renderHost(); },
@@ -1740,14 +1775,14 @@ document.addEventListener("click", function (e) {
 });
 
 /* ---------- host screens ---------- */
-var PHASE_T = { lobby: "รอผู้เล่น", build: "สร้างกฎส่วนตัว", vote: "โหวตกฎส่วนรวม", voted: "ผลโหวต", break: "พักครึ่ง", pick: "เลือกลูกเต๋า", reroll: "ทอยแล้ว รอตัดสินใจทอยใหม่", reveal: "เปิดผล", end: "จบเกม",
+var PHASE_T = { evs: "The 67 Event", lobby: "รอผู้เล่น", build: "สร้างกฎส่วนตัว", vote: "โหวตกฎส่วนรวม", voted: "ผลโหวต", break: "พักครึ่ง", pick: "เลือกลูกเต๋า", reroll: "ทอยแล้ว รอตัดสินใจทอยใหม่", reveal: "เปิดผล", end: "จบเกม",
   ev: "The 67 Event", evd: "The 67 Event", aura: "Aura Farming", cook: "Let Him Cook", locked: "Locked In", npc: "NPC Mode", guess: "Delulu", god: "GOD MODE" };
 function joinUrl() { return location.origin + "/logic-over-luck/#join=" + H.code; }
 var QRC = { code: "", svg: "" };
 function lobbyQr() { if (QRC.code !== H.code) { QRC.code = H.code; QRC.svg = qrSvg(joinUrl()); } return QRC.svg; }
 function timerHtml() {
   if (H.paused) return '<div class="ring pz">หยุด</div>';
-  if (!H.deadline) return "";
+  if (!H.deadline || H.phase === "evs") return "";
   var left = H.deadline - Date.now(), s = secs(left);
   return '<div class="ring' + (s <= 5 ? " warn" : "") + '" id="hringw" style="--p:' + frac(left, H.dur) + '">' + ringSvg(true) + '<span id="hring">' + s + "</span></div>";
 }
@@ -1766,8 +1801,8 @@ function hdr(title, sub) {
 }
 function controls() {
   if (H.phase === "lobby" || H.phase === "end") return "";
-  var ask = Date.now() - HV.endAsk < 4000, br = H.ev && H.ev.brain;
-  return '<div class="ftr"><div style="display:flex;gap:14px"><button class="gb" data-h="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="gb" data-h="skip">⏭ จบเวลาเฟสนี้</button>' +
+  var ask = Date.now() - HV.endAsk < 4000, br = H.ev && H.ev.brain, rv = H.phase === "reveal" && !Number(H.cfg.revAuto);
+  return '<div class="ftr"><div style="display:flex;gap:14px">' + (rv ? '<button class="pb" data-h="rvNext">' + esc(rvNextT()) + "</button>" : '<button class="gb" data-h="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="gb" data-h="skip">⏭ จบเวลาเฟสนี้</button>') +
     (br && H.phase !== "evd" ? '<button class="gb" data-h="brain">' + (HV.brainHide ? "แสดงกฎที่เปิดเผย" : "ซ่อนกฎที่เปิดเผย") + "</button>" : "") +
     (Number(H.cfg.anim) !== 0 && !RM ? '<button class="gb" data-h="askip" title="ข้ามภาพเคลื่อนไหวที่กำลังเล่น ไปผลสุดท้ายทันที">⏩ ข้ามภาพ</button>' : "") +
     '<button class="gb" data-h="snd" aria-label="เปิดหรือปิดเสียง">' + (SND.on() ? "🔊 เสียง" : "🔇 ปิดเสียง") + "</button></div>" +
@@ -1776,7 +1811,13 @@ function controls() {
 function renderHost() {
   var el = document.getElementById("stage"); if (!el || !H) return;
   var h = "", ph = H.phase, n = H.players.length;
-  if (ph === "lobby") {
+  if (ph === "lobby" && H.howto) {
+    var hi = H.howto.i, last = hi === HOW.length - 1;
+    h = hdr("วิธีเล่น", "สไลด์ " + (hi + 1) + " / " + HOW.length) + '<div class="main how" data-t0="' + Date.now() + '">' + HOW[hi]() + "</div>" +
+      '<div class="ftr"><div style="display:flex;gap:14px;align-items:center"><button class="gb" data-h="howGo" data-v="-1"' + (hi ? "" : " disabled") + '>◀ ก่อนหน้า</button>' + (last ? "" : '<button class="gb" data-h="howGo" data-v="1">ถัดไป ▶</button>') +
+      '<button class="gb" data-h="howEnd">กลับล็อบบี้</button><span class="su">รหัสห้อง <b>' + esc(H.code) + "</b> เข้าแล้ว " + n + " คน</span></div>" +
+      (last && n >= 2 ? '<button class="pb" data-h="howStart">เริ่มเกม!</button>' : "") + "</div>";
+  } else if (ph === "lobby") {
     var cs = n > 30 ? "font-size:21px;padding:3px 6px 3px 14px" : n > 20 ? "font-size:24px" : "";
     var chips = H.players.map(function (p) { var k = HV.kill === p.pid, nw = !ANI.seen[p.pid]; ANI.seen[p.pid] = 1; return '<span class="chip' + (k ? " kill" : "") + (nw ? ' a-pop" data-t0="' + Date.now() : "") + '" style="' + cs + '">' + avP(p, n > 30 ? 30 : n > 20 ? 36 : 44) + (p.bot ? "🤖 " : "") + esc(p.name) + (p.sid ? ' <span style="color:#5BD98F" title="นับคะแนนชมรม">✓</span>' : "") + '<button class="kx" data-h="kick" data-p="' + esc(p.pid) + '" aria-label="ลบ ' + esc(p.name) + '">' + (k ? "ลบ?" : "✕") + "</button></span>"; }).join("");
     h = hdr("รอผู้เล่นเข้าห้อง", "สแกน QR หรือเปิดลิงก์แล้วใส่รหัสห้อง") +
@@ -1784,7 +1825,8 @@ function renderHost() {
       '<div class="card" style="display:flex;flex-direction:column;gap:20px;min-height:0"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="s2">ผู้เล่น ' + n + ' คน</div><div class="s1">เริ่มคนละ ' + esc(H.cfg.start) + " คะแนน, เวลาสร้างกฎ " + H.cfg.tBuild + " วินาที, เลือกเต๋า " + H.cfg.tPick + " วินาที</div></div>" +
       '<div class="chips" style="flex:1">' + (chips || '<span class="su">ยังไม่มีใครเข้าห้อง</span>') + "</div></div></div>" +
       '<div class="ftr"><div style="display:flex;gap:14px"><button class="gb" data-h="cfg">⚙ ตั้งค่า</button>' + (TEST ? '<button class="gb" data-h="bots">+ บอท 5 ตัว (ทดสอบ)</button><button class="gb" data-h="sims">+ มือถือจำลอง 10 เครื่อง</button>' : "") + '<button class="gb" data-h="newroom">สร้างห้องใหม่</button><a class="gb" href="/games/" style="display:inline-flex;align-items:center;text-decoration:none">← กลับเว็บชมรม</a></div>' +
-      '<button class="pb" data-h="start"' + (n < 2 ? " disabled" : "") + ">เริ่มเกม</button></div>";
+      '<div style="display:flex;gap:14px;align-items:center"><button class="gb" data-h="howOpen" style="white-space:nowrap">▶ วิธีเล่น</button><label class="gb" style="display:flex;gap:10px;align-items:center;cursor:pointer;white-space:nowrap" title="อธิบายวิธีเล่นก่อนเริ่มเกม"><input type="checkbox" data-h="howSw"' + (Number(H.cfg.howto) !== 0 ? " checked" : "") + '> อธิบายก่อนเริ่ม</label>' +
+      '<button class="pb" data-h="start"' + (n < 2 ? " disabled" : "") + ">เริ่มเกม</button></div></div>";
   } else if (ph === "build") {
     var done = H.players.filter(function (p) { return p.built; }).length;
     h = hdr("สร้างกฎส่วนตัว", "เลือกเงื่อนไข 1 ข้อ + ผล 1 ข้อ รวมไม่เกิน 5 เหรียญ บนมือถือ") +
@@ -1808,11 +1850,11 @@ function renderHost() {
       (H.delulu && ph === "pick" ? '<br><b style="color:#FFD84D">Delulu: เลือกเต๋าแล้ว ทุกคนยกเว้น Sigma Lord ต้องทายเลขที่จะทอยได้ ทายผิดเสีย 6 คะแนนสะสม</b>' : "") + "</div>" + brainPanel() + "</div>" + controls();
   } else if (ph === "guess" || ph === "god" || ph === "npc") {
     h = hdr("รอบที่ " + H.round + " / 12", PHASE_T[ph]) + evStepHtml(ph) + controls();
-  } else if (ph === "ev" || ph === "evd" || ph === "aura" || ph === "cook" || ph === "locked") {
+  } else if (ph === "evs" || ph === "ev" || ph === "evd" || ph === "aura" || ph === "cook" || ph === "locked") {
     h = hdr("The 67 Event", "Sigma Lord: " + lordNames()) + evHtml(ph) + controls();
   } else if (ph === "reveal") {
     var newLord = H.ev && H.ev.stage === "pending";
-    h = hdr("ผลรอบที่ " + H.round + " / 12" + (H.round === 12 ? " (คะแนน ×2)" : ""), newLord ? '<span class="lord">คะแนนสะสม 67 พอดี! ' + esc(lordNames()) + " คือ Sigma Lord</span>" : H.round < 12 ? "รอบถัดไปเริ่มเองเมื่อหมดเวลา" : "หมดเวลาแล้วไปหน้าสรุปผล") + revealHtml() + controls();
+    h = hdr("ผลรอบที่ " + H.round + " / 12" + (H.round === 12 ? " (คะแนน ×2)" : ""), newLord ? '<span class="lord">คะแนนสะสม 67 พอดี! ' + esc(lordNames()) + " คือ Sigma Lord</span>" : "ครูกดปุ่ม ถัดไป เพื่อดูผลทีละขั้น") + revealHtml() + controls();
   } else if (ph === "end") {
     h = hdr("จบเกม", "คะแนนสะสมเท่ากัน ตัดสินด้วยคะแนนรอบ 12, 11, ... ตามลำดับ") + endHtml() +
       '<div class="ftr"><div>' + (subCounted().length ? '<button class="gb" data-h="subOpen">' + (H.subOk ? "ส่งผลแล้ว ✓ (ส่งอีกครั้ง)" : "ส่งผลเข้าระบบคะแนนชมรม") + "</button>" : '<span class="su" style="font-size:24px">ไม่มีใครใส่เลขประจำตัว จึงไม่มีผลให้ส่งเข้าระบบคะแนนชมรม</span>') +
@@ -1830,13 +1872,15 @@ function sndAt(ms, k) { ANI.snd.push(setTimeout(function () { SND.play(k); }, Ma
 var SCN_SND = { curse: [[700, "bolt"]], prime: [[900, "ding"]], median: [[900, "ping"], [2150, "ding"]], outlier: [[550, "ping"], [1450, "ding"]], minority: [[700, "ding"]],
   norepeat: [[200, "buzz"]], bubble: [[300, "grow"]], underdog: [[300, "rocket"]], lucky: [[150, "slot"], [1550, "ding"]], bust: [[1250, "boom"]], hit: [[300, "whoosh"], [1350, "boom"]],
   crowded: [[400, "thud"], [700, "thud"]], delulu: [[600, "whoosh"], [1250, "smash"]], robin: [[600, "whoosh"], [1300, "ding"]] };
-function sndReveal(R, t0) {
-  var off = t0 - Date.now(), nf = Math.min(H.players.length, 12);
-  for (var i = 0; i < nf; i++) sndAt(off + i * Math.max(R.step, 2000 / nf), "flip");
-  R.scenes.forEach(function (sc) {
-    (SCN_SND[sc.id] || []).forEach(function (q) { if (!sc.empty) sndAt(off + sc.at + q[0], q[1]); });
-    if (sc.id === "bubble" && sc.burst) sndAt(off + sc.at + 1500, "pop");
-  });
+function sndReveal(R, t0) {   /* the sounds of the step now shown (user 29 Nov: the teacher steps through) */
+  var off = t0 - Date.now(), nf = Math.min(H.players.length, 12), k = H.rvStep || 0, sc = R.scenes[k - 1];
+  if (k === 0) { for (var i = 0; i < nf; i++) sndAt(off + i * Math.max(R.step, 2000 / nf), "flip"); return; }
+  if (sc) {
+    (SCN_SND[sc.id] || []).forEach(function (q) { if (!sc.empty) sndAt(off + q[0], q[1]); });
+    if (sc.id === "bubble" && sc.burst) sndAt(off + 1500, "pop");
+    return;
+  }
+  off -= rvFx();
   if (R.x2At >= 0) sndAt(off + R.x2At, "boom");
   sndAt(off + R.cntAt, "reveal"); sndAt(off + R.sortAt, "whoosh");
   if (R.lordAt) { sndAt(off + R.lordAt, "siren"); sndAt(off + R.lordAt + 500, "boom"); sndAt(off + R.lordAt + 1500, "sparkle"); sndAt(off + R.lordAt + 2300, "ding"); }
@@ -1851,17 +1895,18 @@ function hostAni(el) {
     aniIn(c.children.length && c.children.length <= 8 ? c.children : [c], t0, 90);
   }
   aniSync(el); aniBump(el); cntRun();
-  var key = ph + ":" + H.round + ":" + (H.vote ? H.vote.round : "");
+  var key = ph + ":" + H.round + ":" + (H.vote ? H.vote.round : "") + (ph === "reveal" ? ":" + (H.rvStep || 0) : "");
   if (ANI.sndKey !== key) {
-    var fresh = ANI.sndKey !== null && Date.now() - t0 < 2000;   /* not on the first draw after opening the page */
+    var st0 = ph === "reveal" && H.rv ? H.rvAt || t0 : t0, fresh = ANI.sndKey !== null && Date.now() - st0 < 2000;   /* not on the first draw after opening the page */
     ANI.sndKey = key; sndClear();
-    if (fresh && ph === "reveal" && H.rv && aniOn()) sndReveal(H.rv, t0);
+    if (fresh && ph === "reveal" && H.rv && aniOn()) sndReveal(H.rv, st0);
     else if (fresh && ph === "end" && H.endPlan && aniOn()) sndEnd(H.endPlan, t0);
     else if (fresh) {
       if ((ph === "pick" || ph === "npc") && Date.now() - (H.roundAt || 0) < 2000) SND.play("round");
       else if (ph === "reroll") SND.play("roll");
       else if (ph === "reveal") SND.play("reveal");
-      else if (ph === "ev") SND.play("gong");
+      else if (ph === "evs") SND.play("gong");
+      else if (ph === "ev") SND.play("whoosh");
       else if (ph === "evd") SND.play({ fanum: "vacuum", brainrot: "tornado", aura: "sparkle", cook: "sizzle", god: "sparkle", locked: "chain", delulu: "sparkle", npc: "buzz" }[H.ev && H.ev.pick] || "chime");
       else if (ph === "locked") SND.play("chain");
       else if (ph === "god" || ph === "guess" || ph === "aura") SND.play("sparkle");
@@ -1953,11 +1998,58 @@ function evVis(ev) {
 }
 
 /* the event screens: choosing, the result, and the steps that follow (Aura Farming, Let Him Cook, Locked In) */
+/* ---------- how-to slides before the game (user 29 Nov), the teacher moves with the buttons or the arrow keys ---------- */
+function howDie(d) { return '<div class="d ' + DIE_CLS[d] + '"><div class="n">' + DIE_T[d] + '</div><div class="f">' + facesHtml(d) + "</div></div>"; }
+function howRow(l, v, c) { return '<div class="hrw a-pop"><span>' + l + '</span><b class="' + (c || "") + '">' + v + "</b></div>"; }
+var HOW = [
+  function () { return '<div class="ht">Logic over Luck</div><div class="hs">เกมลูกเต๋าที่ตรรกะชนะดวง</div><div class="hp">เล่น <b>12 รอบ</b> ทุกคนเริ่ม <b>' + esc(H.cfg.start) + ' คะแนน</b><br>หลังรอบ 12 ใครมี <b>คะแนนสะสม</b> มากที่สุดชนะ</div><div class="dref">' + LOL.DIE_IDS.map(howDie).join("") + "</div>"; },
+  function () { var c = "even", e = "+3"; return '<div class="ht">1. สร้างกฎส่วนตัว (ลับ)</div><div class="hp">ก่อนเริ่มเกม เลือก <b>เงื่อนไข 1 ข้อ + ผลลัพธ์ 1 ข้อ</b> รวมไม่เกิน <b>5 เหรียญ</b> ภายใน ' + H.cfg.tBuild + " วินาที<br>คนอื่นมองไม่เห็นกฎของคุณ</div>" +
+    '<div class="hcard a-pop">ถ้า <b>' + esc(condName(c)) + "</b> (" + LOL.COND[c] + " เหรียญ) → <b>" + esc(effName(e)) + "</b> (" + LOL.EFF[e] + " เหรียญ)<div class='su'>รวม " + (LOL.COND[c] + LOL.EFF[e]) + " เหรียญ ทุกรอบที่ทอยได้เลขคู่ ได้เพิ่ม 3 คะแนน</div></div><div class='hp'>พักครึ่งหลังรอบ 6 เปลี่ยนกฎได้ 1 ครั้ง</div>"; },
+  function () { return '<div class="ht">2. เลือกลูกเต๋าทุกรอบ</div><div class="hp">เลือก 1 ใน 4 ลูกบนมือถือภายใน ' + H.cfg.tPick + " วินาที (เปลี่ยนลูกได้ทุกรอบ)<br>แต่ละลูกมีหน้าไม่เหมือนกัน เลือกให้เข้ากับกฎของคุณ</div><div class='dref'>" + LOL.DIE_IDS.map(howDie).join("") + "</div>"; },
+  function () { return '<div class="ht">3. ทอย และทอยใหม่</div><div class="hp">มือถือแสดงผลทอยของคุณคนเดียว คนอื่นยังไม่เห็น<br>ทอยใหม่ได้ <b>1 ครั้งต่อเกม</b> (ครึ่งบนหลังรอบ 6 ได้เพิ่มอีก 1 ครั้ง) ใช้ได้รอบละครั้ง<br>ทอยใหม่แล้วต้องใช้ผลใหม่ ตัดสินใจภายใน ' + H.cfg.tRr + " วินาที</div>"; },
+  function () { return '<div class="ht">4. กฎส่วนรวม</div><div class="hp">รอบ 1 ระบบสุ่มกฎส่วนรวม 1 ข้อ<br>ก่อนรอบ 4 และ 10 ผู้เล่นครึ่งล่างโหวต ก่อนรอบ 7 อันดับ 1 เป็นคนเลือก<br>ใช้ <b>2 ข้อล่าสุด</b> พร้อมกัน' + (Number(H.cfg.special) ? "<br>รอบ 12 เพิ่ม <b>กฎพิเศษ</b> อีก 1 ข้อ และ" : "<br>รอบ 12") + " คะแนนรอบนั้น <b>×2</b></div>"; },
+  function () { return '<div class="ht">5. คิดคะแนนทุกรอบ</div><div class="hp">ตัวอย่าง: ทอยได้ 4 กฎส่วนตัว "' + esc(condName("even")) + " → " + esc(effName("+3")) + '" และกฎส่วนรวม ฟองสบู่</div><div class="hbox">' +
+    howRow("คะแนนจากการทอย", "+4") + howRow("คะแนนจากกฎส่วนตัว", "+3", "p") + howRow(esc(RULE_T.bubble), "+3", "p") + howRow("<b>สรุปคะแนนรอบนี้</b>", "+10", "big") + howRow("คะแนนสะสม", esc(H.cfg.start) + " → " + (Number(H.cfg.start) + 10)) + "</div><div class='hp'>จอใหญ่เปิดผลทีละขั้น มือถือแสดงรายละเอียดของคุณ</div>"; },
+  function () { return '<div class="ht">6. The 67 Event</div><div class="hp">ใครมีคะแนนสะสม <b>67 พอดี</b> เป็นคนแรก (ก่อนรอบ 12) ได้เป็น <b>Sigma Lord</b><br>แล้วเลือก 1 จาก 2 Event ที่สุ่มได้</div><div class="hev">' + Object.keys(EV_IC).map(function (id) { return '<span class="chip a-pop">' + EV_IC[id] + " " + esc(EV_T[id][0]) + "</span>"; }).join("") + "</div>"; },
+  function () { return '<div class="ht">พร้อมไหม?</div><div class="hp">สร้างกฎส่วนตัวบนมือถือได้เลยเมื่อครูกดเริ่มเกม</div>'; }
+];
+/* the event slides: a made-up example of what each event does (names and numbers are not from this game) */
+var SIM_AV = ["1-2-3-1-0", "2-5-1-2-3", "4-7-2-3-1", "0-9-4-0-5", "3-3-0-4-2"];
+var EV_IC = { fanum: "🧹", aura: "🔥", cook: "🍳", god: "👁️", locked: "⛓️", delulu: "🔮", brainrot: "🌀", npc: "🤖" };
+var EV_SIM = {   /* [who: 0-4 a friend, "L" the Sigma Lord, label, from, to (null = no number), tag] */
+  fanum: ["ตัวอย่าง: Sigma Lord มี 67 คะแนน คนที่เกิน 67 (สูงสุด 5 คน) จ่ายคนละ 2", [[0, "อันดับ 1", 82, 80, "−2"], [1, "อันดับ 2", 75, 73, "−2"], [2, "อันดับ 3", 70, 68, "−2"], ["L", "Sigma Lord", 67, 73, "+6 💰"], [3, "อันดับ 5", 60, 60, "ไม่เกิน 67 ไม่ต้องจ่าย"]]],
+  aura: ["ตัวอย่าง: โล่อยู่จนจบเกม และได้กฎส่วนตัวใหม่ราคา 6–7 เหรียญ", [["L", "โดนขโมย 2 คะแนน", 67, 67, "🛡 กันได้"], ["L", "โรบินฮู้ดต้องแบ่งคะแนน", 67, 67, "🛡 กันได้"], ["L", "พากันลงเหว คะแนนจากการทอยเป็น 0", null, null, "🛡 กันได้"], ["L", "กฎใหม่ (เลือก 1 จาก 2)", null, null, "ถ้า ทอยได้เลขคู่ → ได้รับ 7 คะแนน"]]],
+  cook: ["ตัวอย่าง: เลือกกฎ อย่าบินสูงในฝูงไก่ ให้มีผลกับทุกคนยกเว้น Sigma Lord", [[0, "คะแนนรอบนี้", 12, 0, "💥 เกิน 10 แตก"], [1, "คะแนนรอบนี้", 11, 0, "💥 เกิน 10 แตก"], [2, "คะแนนรอบนี้", 8, 8, "ไม่เกิน 10 รอด"], ["L", "คะแนนรอบนี้", 14, 14, "👑 ไม่โดนกฎนี้"]]],
+  god: ["ตัวอย่าง: เลือกรอบที่จะใช้ แล้วเลือกหน้าลูกเต๋าเอง (รอบ 12 ได้ ×2)", [["L", "รอบปกติ เต๋าเสี่ยงสูง ทอยได้", null, null, "0 😭"], ["L", "GOD MODE เต๋าเสี่ยงสูง เลือกหน้า", null, null, "7 🔥"], ["L", "ใช้ในรอบ 12 (×2)", 0, 14, "✨ +14"]]],
+  locked: ["ตัวอย่าง: ทุกคนต้องเปลี่ยนทั้งเงื่อนไขและผลลัพธ์ทันที", [[0, "ถ้า ทอยได้เลขคู่ → ได้รับ 3 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], [1, "ถ้า ทอยได้ตั้งแต่ 6 ขึ้นไป → แต้มหน้าลูกเต๋าคูณ 2", null, null, "🔒 ต้องเปลี่ยนใหม่"], [2, "ถ้า ทอยได้เลขคี่ → ได้รับ 5 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], ["L", "สร้างกฎใหม่", null, null, "👑 งบ 6 เหรียญ"]]],
+  delulu: ["ตัวอย่าง: รอบหน้าทุกคนยกเว้น Sigma Lord ต้องทายเลขของตัวเอง", [[0, "ทาย 3 ทอยได้ 3", 50, 50, "✓ รอด"], [1, "ทาย 5 ทอยได้ 2", 48, 42, "🔨 −6"], [2, "ไม่ได้ทาย", 45, 39, "🔨 −6"], ["L", "ไม่ต้องทาย", 67, 67, "😎 สบาย"]]],
+  brainrot: ["ตัวอย่าง: กฎส่วนตัวสลับกันทั้งห้อง แล้ว 3 อันดับแรกต้องเปิดกฎใหม่บนจอใหญ่", [[0, "ได้กฎของเพื่อน B", null, null, "🌀 สลับแล้ว"], [1, "ได้กฎของเพื่อน C", null, null, "🌀 สลับแล้ว"], [2, "ได้กฎของเพื่อน A", null, null, "🌀 สลับแล้ว"], ["L", "กฎของ Sigma Lord", null, null, "👑 ไม่โดนสลับ"]]],
+  npc: ["ตัวอย่าง: 2 รอบถัดไป Sigma Lord เลือกลูกเต๋าให้ทุกคน", [["L", "เลือกให้ทุกคนใช้", null, null, "🎲 เต๋าเสี่ยงสูง"], [0, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], [1, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], ["L", "ตัวเอง", null, null, "เลือกเต๋าได้อิสระ"]]]
+};
+function evSlide(id, k) {
+  var S = k * EV_SL_MS, sim = EV_SIM[id], lp = lordsP()[0];
+  var rows = sim[1].map(function (r, j) {
+    var L = r[0] === "L", av = L ? avSvg(lp ? avOfP(lp) : SIM_AV[4], 54, "", "lord") : avSvg(SIM_AV[r[0]], 54), d = S + 1600 + j * 700, nm = L ? "Sigma Lord" : "เพื่อน " + "ABCDE"[r[0]];
+    var val = r[2] == null ? "" : '<b class="sv"' + seqAttr(H.phaseAt, [[0, r[2]], [d + 600, r[3]]]) + ">" + num(r[3]) + "</b>";
+    return '<div class="srow a-pop' + (L ? " sl" : "") + '" style="--d:' + d + 'ms">' + av + '<span class="sn">' + nm + '</span><span class="sd">' + esc(r[1]) + "</span>" + val + '<span class="st a-pop" style="--d:' + (d + 600) + 'ms">' + esc(r[4]) + "</span></div>";
+  }).join("");
+  return '<div class="evsl a-win" style="--d:' + S + "ms;--dur:" + (EV_SL_MS + (k ? 600 : 0)) + 'ms"><div class="evsh"><div class="evic a-pop" style="--d:' + (S + 100) + 'ms">' + EV_IC[id] + "</div><div>" +
+    '<div class="pile">ทางที่ ' + (k + 1) + " / 2: " + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") + '</div><div class="en">' + esc(EV_T[id][0]) + ' <span class="et">' + esc(EV_T[id][1]) + '</span></div><div class="ed">' + esc(evDesc(id, H.cfg.tLocked)) + "</div></div></div>" +
+    '<div class="sbox"><div class="scap a-pop" style="--d:' + (S + 1000) + 'ms">' + esc(sim[0]) + "</div>" + rows + "</div></div>";
+}
+/* the fork: the 2 events at the ends of a road that splits left and right, the Sigma Lord at the crossing */
+function forkHtml(E) {
+  return '<div class="fork"><svg class="road a-show" style="--d:0ms" viewBox="0 0 1792 700" aria-hidden="true"><path d="M896 700 L896 440 L350 230 M896 440 L1442 230" fill="none" stroke="#2B3560" stroke-width="150" stroke-linejoin="round"/>' +
+    '<path d="M896 700 L896 440 L350 230 M896 440 L1442 230" fill="none" stroke="#FFD84D" stroke-width="8" stroke-dasharray="30 26"/></svg>' +
+    E.opts.map(function (id, k) { return '<div class="fside ' + (k ? "fr" : "fl") + '">' + ecard(id, "a-deal esm", "", 300 + k * 350) + "</div>"; }).join("") +
+    '<div class="fklord"><div class="a-pop" style="--d:900ms">' + lordAvs(110, "", 0) + '<div class="fq">เลือกทางไหนดี?</div></div></div></div>';
+}
 function evHtml(ph) {
   var E = H.ev, n = H.players.length, nl = E.lords.length, body = "";
-  if (ph === "ev") {
-    body = '<div class="lordb"><div class="lavs">' + lordAvs(90, "", 0) + "</div>คะแนนสะสม 67 พอดี! " + esc(lordNames()) + " ได้เป็น Sigma Lord</div>" +
-      '<div class="rcards">' + E.opts.map(function (id, k) { return ecard(id, "a-deal", "", 300 + k * 350); }).join("") + "</div>" +
+  if (ph === "evs") {
+    body = E.opts.map(function (id, k) { return evSlide(id, k); }).join("");
+  } else if (ph === "ev") {
+    body = forkHtml(E) +
       '<div class="su" style="text-align:center">' + (nl > 1 ? "Sigma Lord " + nl + " คนโหวตบนมือถือ (โหวตแล้ว " + Object.keys(E.votes).length + " คน) เสมอหรือไม่มีใครโหวต ระบบสุ่ม" : "Sigma Lord เลือก 1 Event บนมือถือ ไม่ทันเวลา ระบบสุ่ม") + "</div>";
   } else if (ph === "cook") {
     body = '<div class="lordb">Let Him Cook: Sigma Lord กำลังเลือกกฎส่วนรวม 1 ข้อ และเลือกว่าใครได้รับผล</div><div class="rcards">' + E.cook.opts.map(function (id) { return rcard(id); }).join("") + "</div>" +
@@ -2220,8 +2312,18 @@ function diceRowHtml(sc, S, per) {
 var RV_T = { delulu: "ทายผิดหรือไม่ทาย เสีย 6 คะแนนสะสม (โล่กันได้)", curse: "ทอยได้ฐานนิยม แต้มหน้าลูกเต๋าเป็น 0", prime: "จำนวนเฉพาะ +2 ไม่ใช่ −1", median: "ทอยได้มัธยฐาน +4", outlier: "ห่างจากค่าเฉลี่ยที่สุด +3", minority: "ใช้ลูกเต๋าที่คนใช้น้อยที่สุด +3",
   norepeat: "ทอยได้เลขเดิมจากรอบก่อน −2", bubble: "ใช้ลูกที่คนเลือกมากที่สุด +3 ถ้าไม่เกินครึ่งห้อง", underdog: "ครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่าน +2", lucky: "ทอยได้เลขนำโชค +4",
   bust: "คะแนนรอบนี้เกิน 10 กลายเป็น 0", hit: "การ์ดขโมยและตัดหน้า (ไม่บอกว่าใครใช้)", crowded: "ลูกเต๋าเบียดกัน คนที่ใช้เสียคะแนนสะสม", robin: "อันดับ 1 แบ่งให้ 3 อันดับสุดท้ายคนละ 1" };
+function scnName(id) { return id === "hit" ? "ขโมย / ตัดหน้า" : id === "delulu" ? "Delulu 🔮" : RULE_T[id]; }
+function rvNextT() {
+  var R = H.rv, k = H.rvStep || 0; if (!R) return "ถัดไป ▶";
+  if (k < R.scenes.length) return "ถัดไป ▶ " + scnName(R.scenes[k].id);
+  if (k === R.scenes.length) return "ถัดไป ▶ สรุปคะแนน";
+  return H.ev && H.ev.stage === "pending" ? "ไป The 67 Event ▶" : H.round >= 12 ? "ดูผลสุดท้าย ▶" : "รอบถัดไป ▶";
+}
+/* the reveal step now shown: 0 = dice, 1..m = scene m, m + 1 = scores; times of the scores step start at 0 (fx) */
+function rvFinal() { var R = H.rv; return !!R && (H.rvStep || 0) > R.scenes.length; }
+function rvFx() { var R = H.rv; return R.x2At >= 0 ? R.x2At : R.cntAt; }
 function sceneHtml(sc) {
-  var S = sc.at, body = "", note = "", chipsAt = 1300, nm = sc.id === "hit" ? "ขโมย / ตัดหน้า" : sc.id === "delulu" ? "Delulu 🔮" : RULE_T[sc.id];
+  var S = sc.at, body = "", note = "", chipsAt = 1300, nm = scnName(sc.id);
   if (sc.id === "curse") {
     var bolts = sc.mode.map(function (v) { return '<div class="bolt a-bolt" style="left:' + (xAt(v) - 45) + "px;--d:" + (S + 700) + 'ms"><svg viewBox="0 0 90 260" aria-hidden="true"><path d="M55 0 L20 120 L48 120 L28 260 L80 95 L50 95 L70 0Z" fill="#05060C" stroke="#E8E2FF" stroke-width="5"/></svg></div>'; }).join("");
     body = histHtml(sc, S, function (v) { return sc.mode.indexOf(v) >= 0 ? "hk" : ""; }, bolts + (sc.mode.length ? '<div class="flashw a-flsh" style="--d:' + (S + 750) + 'ms"></div>' : ""));
@@ -2314,39 +2416,46 @@ function rvOne(c, d) {
 }
 function revealHtml() {
   var P = H.players, n = P.length, R = H.rv || { step: 0, scenes: [], cntAt: 0, sortAt: 0, x2At: -1 }, t0 = H.phaseAt || 0;
+  /* user 29 Nov: the teacher steps through; before the scores step the counting and the new order wait (1e9 ms = never) */
+  var fin = !H.rv || rvFinal(), off = fin && H.rv ? rvFx() : 0, CNT = fin ? R.cntAt - off : 1e9, SRT = fin ? R.sortAt - off : 1e9, X2 = R.x2At >= 0 ? R.x2At - off : -1;
+  if (fin && H.rv) t0 = H.rvAt || t0;
   var order = P.map(function (p, i) { return i; }).sort(function (a, b) { return P[b].acc - P[a].acc || a - b; });
   var old = P.map(function (p, i) { return i; }).sort(function (a, b) { return P[b].acc0 - P[a].acc0 || a - b; }), oldPos = [];
   old.forEach(function (i, k) { oldPos[i] = k; });
   var rk = rankOf(P.map(function (p) { return p.acc; }));
-  /* the table fits the 700 px between the header and the buttons: 1 column up to 10 players, 2 up to 24, then 3 (no die name in 3 columns) */
-  var cols = n <= 10 ? 1 : n <= 24 ? 2 : 3, rows = Math.ceil(n / cols), rh = Math.max(30, Math.min(76, Math.floor(700 / rows) - 10)), fs = Math.max(19, Math.min(34, rh - 22));
-  var tpl = cols === 1 ? "56px 1fr 230px 90px 120px 120px" : cols === 2 ? "48px 1fr 170px 60px 90px 100px" : "44px 1fr 0px 48px 76px 84px";
-  var cw = (1792 - 24 * (cols - 1)) / cols;
-  var rowsH = order.map(function (i, k) {
-    var p = P[i], mv = p.rkBefore - rk[i], j = oldPos[i];
-    var dx = (Math.floor(j / rows) - Math.floor(k / rows)) * (cw + 24), dy = (j % rows - k % rows) * (rh + 10);
-    var fl = Math.round(p.idx * R.step), up = p.acc - p.acc0, xc = p.prevDie === "risk" && (p.prevX === 0 || p.prevX === 7) ? " x" + p.prevX : p.prevDie === "prime" && isPrime(p.prevX) ? " pf" : "";
-    return '<div class="rr a-move' + (up > 0 ? " fup" : up < 0 ? " fdn" : "") + (p.aura ? " aura" : "") + (rk[i] === 1 ? " lead" : "") + '" style="height:' + rh + "px;font-size:" + fs + "px;grid-template-columns:" + tpl + ";padding:0 " + (cols === 3 ? 10 : 16) + "px;--dx:" + dx + "px;--dy:" + dy + "px;--d:" + R.sortAt + "ms;--d2:" + (R.cntAt + 500) + 'ms">' +
-      '<span class="rk"' + seqAttr(t0, [[0, p.rkBefore], [R.sortAt, rk[i]]]) + ">" + rk[i] + '</span><span class="nm">' + avP(p, Math.round(fs * 1.2), "avr") + (p.bot ? "🤖 " : "") + (p.lord ? '<span class="lord">👑 </span>' : "") + esc(p.name) +
-      (mv > 0 ? ' <span class="mv up a-pop" style="--d:' + (R.sortAt + 600) + 'ms">▲' + mv + "</span>" : mv < 0 ? ' <span class="mv dn a-pop" style="--d:' + (R.sortAt + 600) + 'ms">▼' + (-mv) + "</span>" : "") +
+  /* user 29 Nov 00:23: the board shows the top 10 only, like Mathmory; the others see their rank on the phone.
+     Rows that drop out of the top 10 slide down out of the box, rows that come in slide up from below it. */
+  var TOPN = 10, top = order.slice(0, TOPN), drop = old.slice(0, TOPN).filter(function (i) { return top.indexOf(i) < 0; });
+  var cols = 1, rows = Math.min(n, TOPN), more = n - top.length, rh = Math.max(30, Math.min(76, Math.floor((more > 0 ? 650 : 700) / rows) - 10)), fs = Math.max(19, Math.min(34, rh - 22));
+  var tpl = "56px 1fr 230px 90px 120px 120px";
+  var shown = top.concat(drop), slot = function (i) { var k = shown.indexOf(i); return k < TOPN ? k : TOPN + (k - top.length); };
+  var rowsH = shown.map(function (i) {
+    var k = slot(i), p = P[i], mv = p.rkBefore - rk[i], j = Math.min(oldPos[i], TOPN + Math.max(0, drop.indexOf(i)));
+    var dx = 0, dy = (j - k) * (rh + 10);
+    var fl = Math.round(p.idx * R.step) - off, up = p.acc - p.acc0, xc = p.prevDie === "risk" && (p.prevX === 0 || p.prevX === 7) ? " x" + p.prevX : p.prevDie === "prime" && isPrime(p.prevX) ? " pf" : "";
+    return '<div class="rr a-move' + (up > 0 ? " fup" : up < 0 ? " fdn" : "") + (p.aura ? " aura" : "") + (rk[i] === 1 ? " lead" : "") + '" style="height:' + rh + "px;font-size:" + fs + "px;grid-template-columns:" + tpl + ";padding:0 " + (cols === 3 ? 10 : 16) + "px;--dx:" + dx + "px;--dy:" + dy + "px;--d:" + SRT + "ms;--d2:" + (CNT + 500) + 'ms">' +
+      '<span class="rk"' + seqAttr(t0, [[0, p.rkBefore], [SRT, rk[i]]]) + ">" + rk[i] + '</span><span class="nm">' + avP(p, Math.round(fs * 1.2), "avr") + (p.bot ? "🤖 " : "") + (p.lord ? '<span class="lord">👑 </span>' : "") + esc(p.name) +
+      (mv > 0 ? ' <span class="mv up a-pop" style="--d:' + (SRT + 600) + 'ms">▲' + mv + "</span>" : mv < 0 ? ' <span class="mv dn a-pop" style="--d:' + (SRT + 600) + 'ms">▼' + (-mv) + "</span>" : "") +
       '</span><span class="dn a-flip" style="--d:' + fl + 'ms"><i class="ddot ' + DIE_CLS[p.prevDie] + '"></i>' + DIE_T[p.prevDie].replace("เต๋า", "") +
       '</span><span class="x"><b class="a-flip' + xc + '" style="--d:' + fl + 'ms">' + p.prevX + '</b><i class="qb a-back" style="--dur:' + Math.max(1, fl) + 'ms">?</i></span>' +
-      '<span class="pt a-show' + (p.rp ? "" : " z") + '" style="--d:' + R.cntAt + 'ms"' + seqAttr(t0, [[0, 0], [R.cntAt, p.rp]]) + " data-sign>" + sign(p.rp) + "</span>" +
-      '<span class="ac' + (!H.evDone && H.round < 12 && p.acc >= 60 && p.acc <= 66 ? " hot\" style=\"--h:" + ((p.acc - 59) / 7).toFixed(2) : "") + '"' + seqAttr(t0, [[0, p.acc0], [R.cntAt + 500, p.acc]]) + ">" + num(p.acc) + "</span></div>";
+      '<span class="pt a-show' + (p.rp ? "" : " z") + '" style="--d:' + CNT + 'ms"' + seqAttr(t0, [[0, 0], [CNT, p.rp]]) + " data-sign>" + sign(p.rp) + "</span>" +
+      '<span class="ac' + (!H.evDone && H.round < 12 && p.acc >= 60 && p.acc <= 66 ? " hot\" style=\"--h:" + ((p.acc - 59) / 7).toFixed(2) : "") + '"' + seqAttr(t0, [[0, p.acc0], [CNT + 500, p.acc]]) + ">" + num(p.acc) + "</span></div>";
   }).join("");
   var s = H.room || {};
-  var ov = R.scenes.length ? '<div class="rvov a-win" style="--d:' + R.ovAt + "ms;--dur:" + (R.ovEnd - R.ovAt + 300) + 'ms">' + R.scenes.map(sceneHtml).join("") + "</div>" : "";
-  var x2 = R.x2At >= 0 ? '<div class="x2 a-stamp" style="--d:' + R.x2At + 'ms">×2</div>' : "";
-  if (R.lordAt) {   /* 7.1: glitch / freeze, siren lights, a burning golden 67, pixel sunglasses and a crown */
-    var A = R.lordAt;
+  var k = H.rvStep || 0, sc = H.rv && k >= 1 && k <= R.scenes.length ? R.scenes[k - 1] : null;   /* only the scene the teacher is on, it stays until the next click */
+  var ov = sc ? '<div class="rvov a-win hold" data-t0="' + (H.rvAt || 0) + '" style="--d:0ms">' + sceneHtml(Object.assign({}, sc, { at: 0 })).replace('class="scn a-win', 'class="scn a-win hold') + "</div>" : "";
+  var x2 = fin && X2 >= 0 ? '<div class="x2 a-stamp" style="--d:' + X2 + 'ms">×2</div>' : "";
+  if (fin && R.lordAt) {   /* 7.1: glitch / freeze, siren lights, a burning golden 67, pixel sunglasses and a crown */
+    var A = R.lordAt - off;
     x2 += '<div class="lordov a-win" style="--d:' + A + 'ms;--dur:4100ms"><div class="glz a-glz" style="--d:' + A + 'ms"></div><i class="sir sl a-sir" style="--d:' + A + 'ms"></i><i class="sir sr a-sir" style="--d:' + (A + 600) + 'ms"></i>' +
       '<div class="f67 a-pop" style="--d:' + (A + 500) + 'ms"><span>67</span></div><div class="lavs big">' + lordsP().map(function (p, k) { return '<span class="lav" style="--d:' + (A + 1500 + k * 120) + 'ms">' + avSvg(avOfP(p), 150, "", "lord", "a-gear") + "<b>" + esc(p.name) + "</b></span>"; }).join("") + "</div>" +
       '<div class="lordt a-pop" style="--d:' + (A + 2300) + 'ms">คือ Sigma Lord!</div></div>';
   }
-  return '<div class="main rvm" data-t0="' + t0 + '" style="flex-direction:column;gap:16px;position:relative"><div class="stats"><span>ค่าเฉลี่ย <b>' + (Math.round(s.mean * 100) / 100) + "</b></span><span>ฐานนิยม <b>" + (s.mode && s.mode.length ? s.mode.join(", ") : "ไม่มี") +
+  return '<div class="main rvm" data-t0="' + (fin && H.rv ? H.rvAt || 0 : H.phaseAt || 0) + '" style="flex-direction:column;gap:16px;position:relative"><div class="stats"><span>ค่าเฉลี่ย <b>' + (Math.round(s.mean * 100) / 100) + "</b></span><span>ฐานนิยม <b>" + (s.mode && s.mode.length ? s.mode.join(", ") : "ไม่มี") +
     "</b></span><span>มัธยฐาน <b>" + (s.median || []).join(" และ ") + "</b></span><span>" + (s.rr ? "<b>รอบนี้มีคนทอยใหม่</b>" : "รอบนี้ไม่มีใครทอยใหม่") + "</span>" +
     ((H.curRules || []).length ? "<span>กฎ <b>" + H.curRules.map(function (id) { return esc(RULE_T[id]); }).join(" + ") + "</b></span>" : "") + (H.lucky != null ? "<span>เลขนำโชค <b>" + H.lucky + "</b></span>" : "") + "</div>" +
-    '<div class="rv" style="grid-template-rows:repeat(' + rows + ', auto);grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + rowsH + "</div>" + ov + x2 + "</div>";
+    '<div class="rv" style="flex:none;overflow:hidden;height:' + (rows * (rh + 10) - 10) + 'px;grid-auto-flow:row;grid-template-rows:repeat(' + shown.length + ', auto);grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + rowsH + "</div>" +
+    (more > 0 ? '<div class="su" style="text-align:center;font-size:28px">และอีก ' + more + " คน ดูอันดับของตัวเองบนมือถือ</div>" : "") + ov + x2 + "</div>";
 }
 /* ---------- the end of the game (step 8, batch 5) ----------
    H.endPlan (worked out once in endGame): a race chart of the running totals round by round (11.4), then a VHS rewind
@@ -2843,6 +2952,12 @@ document.addEventListener("click", function (e) {
   if (PACT[b.dataset.p]) PACT[b.dataset.p](b);
 });
 document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && (e.target.id === "jc" || e.target.id === "jn")) PACT.join(); });
+document.addEventListener("keydown", function (e) {   /* the teacher: Space or the right arrow = the reveal's next step */
+  if (typeof H === "undefined" || !H) return;
+  if (H.phase === "lobby" && H.howto && !HV.cfgOpen && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { var b = document.createElement("i"); b.setAttribute("data-v", e.key === "ArrowRight" ? 1 : -1); HACT.howGo(b); return; }
+  if (!H || H.phase !== "reveal" || HV.cfgOpen || (e.target && /INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))) return;
+  if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); HACT.rvNext(); }
+});
 
 function renderPlayer(force) {
   var app = document.getElementById("app"); if (!app) return;
@@ -2903,7 +3018,7 @@ function optList(kind, table, prices, when) {
     var on = sel[kind] === k, off = cost > bud && !on;
     if (kind === "eff" && k === "interest" && when === "break" && pr.eff !== "interest") off = true;
     if (when === "locked" && (k === "interest" || (pr.lockOld && pr.lockOld[kind] === k))) off = true;   /* Locked In: both parts must change, no Compound Interest */
-    return '<button class="opt' + (on ? " on" : "") + '" data-p="' + kind + '" data-v="' + esc(k) + '"' + (off ? " disabled" : "") + '><span class="pr">' + prices[k] + '</span><span><span class="nm">' + esc(table[k][0]) + '</span><br><span class="ds">' + esc(table[k][1]) + "</span></span></button>";
+    return '<button class="opt' + (on ? " on" : "") + '" data-p="' + kind + '" data-v="' + esc(k) + '"' + (off ? " disabled" : "") + '><span class="pr">' + prices[k] + '</span><span><span class="nm">' + esc(table[k][0]) + '</span></span></button>';   /* user 29 Nov: names only, the names already explain the card */
   }).join("");
 }
 function myPub() { var st = P.st; if (!st) return null; return st.players.filter(function (p) { return p.pid === P.pid; })[0] || null; }
@@ -2935,6 +3050,8 @@ function uniqFaces(d) { return LOL.DICE[d].filter(function (v, i, a) { return a.
 /* phone screens of The 67 Event */
 function evPhone(st, pr, h) {
   var ph = st.phase, E = st.ev || {}, lord = isLord(), nl = (st.lords || []).length;
+  if (ph === "evs") return h + pTop(lord ? "คุณคือ Sigma Lord!" : "The 67 Event", lord ? "ดู 2 ทางเลือกบนจอใหญ่ เลือกได้เมื่อจอใหญ่ถึงทางแยก" : esc(lordNamesP()) + " ได้คะแนนสะสม 67 พอดี", true) +
+    '<div class="muted">จอใหญ่กำลังอธิบาย Event 2 แบบที่สุ่มได้</div>' + (E.opts || []).map(function (id) { return evcBtn(id); }).join("");
   if (ph === "ev") {
     if (!lord) return h + pTop("The 67 Event", esc(lordNamesP()) + " ได้คะแนนสะสม 67 พอดี", true) + '<div class="muted">Sigma Lord กำลังเลือก 1 Event</div>' + E.opts.map(function (id) { return evcBtn(id); }).join("");
     var mine = pr.myEv || (P.pend && P.pend.a === "ev" ? P.pend.ev : null);
@@ -3028,7 +3145,7 @@ function playerHtml() {
   if (ph === "lobby") {
     P.sel = { cond: null, eff: null };
     var sidT = pr && pr.sid ? '<div class="ok">✓ นับคะแนนชมรม' + (P.sidInfo && P.sidInfo.state === "ok" && P.sidInfo.text ? " " + esc(P.sidInfo.text) : "") + "</div>" : P.sid ? '<div class="muted">กำลังส่งเลขประจำตัว…</div>' : "";
-    return h + pTop("เข้าห้องแล้ว", "ห้อง " + esc(st.code) + " " + esc(st.room)) + '<div class="pc"><div style="font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:10px">' + avSvg(P.av, 44) + esc(me.name) + "</div>" + sidT + '<div class="muted">รอครูกดเริ่มเกม ระหว่างนี้ศึกษากฎส่วนรวมและกฎส่วนตัวไว้ก่อน เพราะเวลาสร้างกฎสั้น</div><div class="muted">ผู้เล่นในห้อง ' + st.n + " คน</div></div>" +
+    return h + pTop("เข้าห้องแล้ว", "ห้อง " + esc(st.code) + " " + esc(st.room)) + (st.howto ? '<div class="pc" style="background:#FFF6CC"><b>👀 ครูกำลังอธิบายวิธีเล่นบนจอใหญ่</b></div>' : "") + '<div class="pc"><div style="font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:10px">' + avSvg(P.av, 44) + esc(me.name) + "</div>" + sidT + '<div class="muted">รอครูกดเริ่มเกม ระหว่างนี้ศึกษากฎส่วนรวมและกฎส่วนตัวไว้ก่อน เพราะเวลาสร้างกฎสั้น</div><div class="muted">ผู้เล่นในห้อง ' + st.n + " คน</div></div>" +
       avBlock() + '<button class="btn alt" data-p="leave">ออกจากห้อง</button>';
   }
   h += statusBar();
@@ -3099,18 +3216,19 @@ function playerHtml() {
   if (ph === "reroll") {
     var canRr = pr.rrLeft && !pr.rrDone && !pr.rerolled && !pr.rrBlock;
     return h + pTop(rt, "ผลทอยของคุณ (คนอื่นยังไม่เห็น)", true) + ruleBox(pr) + rulesBoxP(st) +
-      '<div class="pc"><div class="muted" style="text-align:center">' + DIE_T[pr.die] + "</div>" + rollBox(st, pr) +
+      '<div class="pc" style="position:relative"><div class="muted" style="text-align:center">' + DIE_T[pr.die] + "</div>" +
+      (canRr ? '<button class="btn rrc" data-p="rr" data-v="1">🎲 ทอยใหม่</button>' : "") + rollBox(st, pr) +   /* user 29 Nov: re-roll in the box's top-right corner, away from "use this" */
       (pr.rerolled ? '<div class="ok" style="text-align:center">ทอยใหม่แล้ว ผลนี้คือผลจริงของรอบนี้</div>' : "") + "</div>" +
-      (canRr ? '<div class="muted">เหลือสิทธิ์ทอยใหม่ ' + (Number(pr.rrLeft) || 0) + ' ครั้ง (ใช้ได้รอบละครั้ง) ทอยใหม่แล้วต้องใช้ผลใหม่</div><div class="dice"><button class="btn" data-p="rr" data-v="1">ทอยใหม่</button><button class="btn alt" data-p="rr" data-v="0">ใช้ผลนี้</button></div>' + (P.pend && P.pend.a === "rr" ? '<div class="muted">กำลังส่ง…</div>' : "")
+      (canRr ? '<div class="muted">เหลือสิทธิ์ทอยใหม่ ' + (Number(pr.rrLeft) || 0) + ' ครั้ง (ใช้ได้รอบละครั้ง) ทอยใหม่แล้วต้องใช้ผลใหม่</div><button class="btn" data-p="rr" data-v="0">ใช้ผลนี้</button>' + (P.pend && P.pend.a === "rr" ? '<div class="muted">กำลังส่ง…</div>' : "")
         : '<div class="muted">' + (pr.rrBlock ? "รอบนี้ใช้ GOD MODE ทอยใหม่ไม่ได้" : pr.rrLeft ? "ใช้ผลนี้แล้ว" : "ใช้สิทธิ์ทอยใหม่ไปแล้ว") + " รอคนอื่นตัดสินใจ</div>") +
       (pr.guess != null || (st.delulu && !isLord()) ? '<div class="muted">Delulu: คุณทาย ' + (pr.guess != null ? pr.guess : "ไม่ได้ทาย") + "</div>" : "");
   }
   if (ph === "reveal") {
     var d = pr.det || {}, rv = st.rev || [], mi = me.idx, my = rv[mi] || {};
     if (isLord() && !st.ev && st.lordAt) h += '<div class="pc sigc a-pop" data-t0="' + P.phaseStart + '" style="--d:' + st.lordAt + 'ms">' + avSvg(me.av || P.av, 96, "", "lord") + "<div><b>👑 คุณคือ Sigma Lord!</b><br>คะแนนสะสม 67 พอดี รอเลือก The 67 Event</div></div>";   /* 7.2 */
-    return h + pTop("ผลรอบที่ " + st.round, st.round < 12 ? "รอบถัดไปเริ่มเอง" : "รอดูผลสุดท้าย", true) + ruleBox(pr) + rulesBoxP(st) +
-      '<div class="pc"><div style="display:flex;justify-content:space-between;align-items:center"><span>' + DIE_T[my.die] + " ทอยได้ <b style=\"font-size:1.6rem\">" + my.x + '</b></span><span style="font-family:Prompt,sans-serif;font-weight:700;font-size:1.8rem">' + sign(d.rp || 0) + "</span></div>" +
-      '<div class="steps" style="margin-top:8px">' + stepsHtml(d) + "</div>" +
+    return h + pTop("ผลรอบที่ " + st.round, st.round < 12 ? "รอครูกดไปรอบถัดไป" : "รอดูผลสุดท้าย", true) + ruleBox(pr) + rulesBoxP(st) +
+      '<div class="pc"><div class="steps">' + stepsHtml(d) + "</div>" +   /* user 29 Nov 10:52: roll, personal rule, common rules by name, then the total */
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>สรุปคะแนนรอบนี้</b><span style="font-family:Prompt,sans-serif;font-weight:700;font-size:1.8rem">' + sign((d.acc || 0) - (d.acc0 || 0)) + "</span></div>" +
       '<div style="margin-top:10px;font-weight:700">คะแนนสะสม ' + num(d.acc0) + " → " + num(d.acc) + " อันดับ " + me.rank + " จาก " + st.n + "</div></div>" +
       '<div class="muted">' + (st.stat && st.stat.rr ? "รอบนี้มีคนทอยใหม่" : "รอบนี้ไม่มีใครทอยใหม่") + "</div>";
   }
@@ -3146,8 +3264,8 @@ function stepsHtml(d) {
   var out = [];
   function row(label, v) { out.push("<div><span>" + label + "</span><b class=\"" + (v > 0 ? "p" : v < 0 ? "m" : "") + "\">" + (typeof v === "number" ? sign(v) : v) + "</b></div>"); }
   (d.steps || []).forEach(function (s) {
-    if (s.k === "face") row("แต้มหน้าลูกเต๋า" + (d.god ? " (GOD MODE)" : "") + (s.cursed ? " (โดนพากันลงเหว)" : ""), String(s.v));
-    else if (s.k === "personal") { if (s.fired) row("กฎส่วนตัวผ่าน: " + esc(effName(s.eff)), s.d); else row("เงื่อนไขของกฎส่วนตัวไม่ผ่าน", "–"); }
+    if (s.k === "face") row("คะแนนจากการทอย" + (d.god ? " (GOD MODE)" : "") + (s.cursed ? " (โดนพากันลงเหว)" : ""), s.v);
+    else if (s.k === "personal") row("คะแนนจากกฎส่วนตัว" + (s.fired ? "" : " (เงื่อนไขไม่ผ่าน)"), s.fired ? s.d : 0);
     else if (s.k === "next6") row("+6 จากรอบที่แล้ว", 6);
     else if (s.k === "common") row(esc(RULE_T[s.id] || s.id), s.d);
     else if (s.k === "floor") row("ติดลบ ปัดเป็น 0", s.d);

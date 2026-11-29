@@ -45,7 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(true, "เน็ตกลับมา: ต่อใหม่เองแล้วเข้าห้องได้");
 
   await host.bringToFront();
-  await host.evaluate(() => { addBots(3); H.cfg.tBuild = 4; H.cfg.tPick = 14; H.cfg.tRr = 3; H.cfg.tRev = 3; HACT.start(); H.evDone = true; });
+  await host.evaluate(() => { addBots(3); H.cfg.tBuild = 4; H.cfg.tPick = 14; H.cfg.tRr = 3; H.cfg.tRev = 3; H.cfg.revAuto = 1; H.cfg.howto = 0; HACT.start(); H.evDone = true; });
   /* 2) the phone loses the network in the middle of picking: its pick waits, then arrives after reconnecting */
   await host.waitForFunction(() => H.phase === "pick" && H.round === 1, null, { timeout: 30000 });
   await ph[0].bringToFront(); await ph[0].waitForSelector("[data-p=die]", { timeout: 10000 });

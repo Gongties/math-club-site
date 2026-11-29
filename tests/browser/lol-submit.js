@@ -33,7 +33,7 @@ const { execSync } = require('child_process');
   const log = await spy.evaluate(() => LOG);
   L.check(log.length > 0 && !log.some(m => /1000[12]/.test(m)), 'เลขประจำตัวไม่ปรากฏในข้อความที่ใครก็อ่านได้ (' + log.length + ' ข้อความ)');
   /* start, then end after round 1 with chosen totals: เอใหม่ and บี tied in every round = shared place */
-  await host.evaluate(() => { addBots(2); H.cfg.tBuild = 3; H.cfg.tPick = 2; H.cfg.tRr = 2; H.cfg.tRev = 2; HACT.start(); H.evDone = true; });
+  await host.evaluate(() => { addBots(2); H.cfg.tBuild = 3; H.cfg.tPick = 2; H.cfg.tRr = 2; H.cfg.tRev = 2; H.cfg.revAuto = 1; H.cfg.howto = 0; HACT.start(); H.evDone = true; });
   await host.waitForFunction(() => H.phase === 'reveal' && H.round === 1, null, { timeout: 30000 });
   await host.evaluate(() => { const v = [9, 20, 9, 30, 1]; H.players.forEach((p, i) => { p.acc = v[i]; p.hist = [v[i]]; }); HACT.end(); HACT.end(); });
   const pl = await host.evaluate(() => H.players.map(p => [p.name, p.acc, H.places[p.idx]]));

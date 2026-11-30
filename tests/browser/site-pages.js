@@ -31,6 +31,23 @@ const L = require('../lib'), fs = require('fs');
     L.check(await p.evaluate(() => document.querySelectorAll('#attTb tbody tr').length) === 8, w + ' ตารางการเข้าร่วม 8 แถว');
     const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bCsv')]); const f = '/tmp/att-' + w + '.csv'; await dl.saveAs(f);
     L.check(fs.readFileSync(f, 'utf8').startsWith('﻿เลขประจำตัว'), w + ' CSV มี BOM และหัวตาราง');
+    // ครูแก้ชื่อเล่น (supabase-admin-nick.sql) แล้วเปลี่ยนกลับ ไม่ให้กระทบการทดสอบอื่น
+    p.on('dialog', d => d.accept());
+    const cell = '#attTb td[data-nc="10005"]', lb = () => p.evaluate(() => sigmaRpc('get_leaderboard_weeks', {}).then(d => d.rows.map(r => r.nick)));
+    L.check(await p.evaluate(() => document.querySelectorAll('#attTb [data-nk]').length) === 7, w + ' ปุ่มแก้ชื่อเล่นมีเฉพาะคนที่มีเลขประจำตัว (7 คน)');
+    await p.click(cell + ' [data-nk]'); await p.fill(cell + ' input', 'ควย'); await p.click(cell + ' [data-nks]'); await L.sleep(300);
+    L.check(await p.evaluate(() => /ไม่ผ่านตัวกรอง/.test(document.getElementById('attMsg').textContent)), w + ' ชื่อหยาบถูกปฏิเสธ');
+    await p.fill(cell + ' input', 'อีใหม่'); await p.press(cell + ' input', 'Enter'); await L.sleep(800);
+    L.check(await p.evaluate(c => document.querySelector(c).textContent.startsWith('อีใหม่') && !document.querySelector(c + ' input'), cell), w + ' เปลี่ยนชื่อแล้วช่องแสดงชื่อใหม่');
+    L.check((await lb()).includes('อีใหม่'), w + ' กระดานอันดับใช้ชื่อใหม่');
+    await p.click(cell + ' [data-nk]'); await p.fill(cell + ' input', 'ชื่อที่ไม่บันทึก'); await p.press(cell + ' input', 'Escape');
+    L.check(await p.evaluate(c => document.querySelector(c).textContent.startsWith('อีใหม่'), cell), w + ' ยกเลิกแล้วชื่อไม่เปลี่ยน');
+    await p.click(cell + ' [data-nk]'); await p.click(cell + ' [data-nkc]'); await L.sleep(800);
+    L.check(await p.evaluate(c => document.querySelector(c).textContent.startsWith('—'), cell) && !(await lb()).includes('อีใหม่'), w + ' ล้างชื่อแล้วหายจากกระดาน');
+    await p.click(cell + ' [data-nk]'); await p.fill(cell + ' input', 'อี'); await p.click(cell + ' [data-nks]'); await L.sleep(800);
+    L.check((await lb()).includes('อี'), w + ' ตั้งชื่อกลับเป็น อี');
+    L.check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), w + ' หน้าแอดมินไม่ล้นจอ');
+    await p.click(cell + ' [data-nk]'); await p.screenshot({ path: '/tmp/admin-nick-' + w + '.png', fullPage: false }); await p.click(cell + ' [data-nkx]');
     await ctx.close();
   }
   const ctx = await L.ctx(b, 1920, 1080, { noStub: true }), h = await ctx.newPage(); h.on('pageerror', e => errs.push(e.message));

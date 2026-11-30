@@ -28,14 +28,14 @@
     </div>
     <div class="pbox" style="gap:14px;flex:none">
       <div class="pf" style="font-weight:800;font-size:24px">ตารางสรุปการเข้าร่วม</div>
-      <div class="muted" style="font-size:16px;line-height:1.5">นักเรียนทุกคนในรายชื่อ กับทุกสัปดาห์ที่มีการเช็กชื่อ แต่ละช่องบอกว่ามาไหม ได้อันดับที่เท่าไร และได้กี่คะแนน (ใช้ไฟล์ supabase-weekly.sql)</div>
+      <div class="muted" style="font-size:16px;line-height:1.5">นักเรียนทุกคนในรายชื่อ กับทุกสัปดาห์ที่มีการเช็กชื่อ แต่ละช่องบอกว่ามาไหม ได้อันดับที่เท่าไร และได้กี่คะแนน (ใช้ไฟล์ supabase-weekly.sql)<br>เปลี่ยนชื่อเล่นบนกระดานอันดับ: กด "แก้" ในช่องชื่อเล่น แล้วพิมพ์ชื่อใหม่ หรือกด "ล้างชื่อ" เพื่อไม่ให้แสดงบนกระดาน (ใช้ไฟล์ supabase-admin-nick.sql)</div>
       <div class="row"><button class="btn b-card" id="bAtt" type="button">แสดงตาราง</button><button class="btn b-gold" id="bCsv" type="button" disabled>ส่งออก CSV</button></div>
       <div class="fb f-ok" id="attMsg" hidden></div>
       <div id="attWrap" hidden style="overflow-x:auto;max-height:70vh;overflow-y:auto;border:2px solid var(--grid);border-radius:14px"><table id="attTb" style="border-collapse:collapse;font-size:15px;min-width:100%"></table></div>
     </div>
   </div>
 </div>
-<style>.fl{display:block;margin-bottom:6px;font-family:Prompt,'Noto Sans Thai',sans-serif;font-weight:700;font-size:17px;line-height:1.4}#tbody td{padding:8px 6px;border-top:1.5px solid var(--grid)}#attTb th,#attTb td{padding:6px 8px;border-bottom:1.5px solid var(--grid);text-align:left;white-space:nowrap;vertical-align:top}#attTb thead th{position:sticky;top:0;background:var(--card);color:var(--muted);font-size:13px;font-weight:700;z-index:1}#attTb .ab{color:var(--muted)}#attTb .wc{line-height:1.35;text-align:center}#attTb .wc small{display:block;color:var(--muted)}</style>
+<style>.fl{display:block;margin-bottom:6px;font-family:Prompt,'Noto Sans Thai',sans-serif;font-weight:700;font-size:17px;line-height:1.4}#tbody td{padding:8px 6px;border-top:1.5px solid var(--grid)}#attTb th,#attTb td{padding:6px 8px;border-bottom:1.5px solid var(--grid);text-align:left;white-space:nowrap;vertical-align:top}#attTb thead th{position:sticky;top:0;background:var(--card);color:var(--muted);font-size:13px;font-weight:700;z-index:1}#attTb .ab{color:var(--muted)}#attTb .wc{line-height:1.35;text-align:center}#attTb .wc small{display:block;color:var(--muted)}#attTb .nkb{width:auto;min-height:34px;padding:0 10px;margin-left:8px;font-size:14px;border-width:2px;vertical-align:middle}#attTb .nke{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}#attTb .nke .inp{flex:none;width:150px;min-height:38px;font-size:16px;padding:0 8px}#attTb .nke .nkb{margin-left:0}</style>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, PW="", ST=null, ROWS=[];
@@ -120,13 +120,54 @@
       var h='<thead><tr><th>ชื่อ-นามสกุล</th><th>ชั้น/ห้อง/เลขที่</th><th>ชื่อเล่น</th>'+W.map(function(w){return '<th class="wc">'+esc(wkName(w))+'</th>';}).join("")+'<th class="wc">มา (ครั้ง)</th><th class="wc">คะแนนรวม</th></tr></thead><tbody>';
       h+=R.map(function(r){
         var by=r.by||[];
-        return '<tr><td>'+esc(r.name)+(r.sid?"":' <small class="ab">(ไม่อยู่ในรายชื่อ)</small>')+'</td><td>ม.'+r.grade+'/'+r.room+'/'+r.number+'</td><td>'+esc(r.nick||"—")+'</td>'+
+        return '<tr><td>'+esc(r.name)+(r.sid?"":' <small class="ab">(ไม่อยู่ในรายชื่อ)</small>')+'</td><td>ม.'+r.grade+'/'+r.room+'/'+r.number+'</td><td'+(r.sid?' data-nc="'+esc(r.sid)+'"':'')+'>'+nkView(r)+'</td>'+
           W.map(function(w){ var c=attCell(by,w.week); return c?'<td class="wc">✓ '+(c.r?"อันดับ "+c.r:"ไม่มีอันดับ")+'<small>'+c.p+' คะแนน</small></td>':'<td class="wc ab">–</td>'; }).join("")+
           '<td class="wc">'+by.length+'</td><td class="wc"><b>'+(r.points||0)+'</b></td></tr>';
       }).join("")+'</tbody>';
       $("attTb").innerHTML=h; $("attWrap").hidden=false; $("bCsv").disabled=false;
       flash("attMsg","นักเรียน "+R.length+" คน "+W.length+" สัปดาห์");
     }).catch(function(){ $("bAtt").disabled=false; flash("attMsg","โหลดไม่สำเร็จ (ยังไม่ได้รัน supabase-weekly.sql ใน Supabase หรือเชื่อมต่อไม่ได้)",true); });
+  });
+  // แก้ชื่อเล่นบนกระดานอันดับ (supabase-admin-nick.sql) เฉพาะคนที่มีเลขประจำตัวในรายชื่อ
+  function attRow(sid){ var R=(ATT&&ATT.rows)||[]; for(var i=0;i<R.length;i++) if(R[i].sid===sid) return R[i]; return null; }
+  function nkView(r){ return esc(r.nick||"—")+(r.sid?'<button class="rb nkb" type="button" data-nk="'+esc(r.sid)+'" aria-label="แก้ชื่อเล่นของ '+esc(r.name)+'">แก้</button>':''); }
+  function nkCellOf(sid){ var t=$("attTb").querySelectorAll("td[data-nc]"); for(var i=0;i<t.length;i++) if(t[i].getAttribute("data-nc")===sid) return t[i]; return null; }
+  function nkEdit(sid){
+    var r=attRow(sid), td=nkCellOf(sid); if(!r||!td) return;
+    td.innerHTML='<div class="nke"><input class="inp" maxlength="20" value="'+esc(r.nick||"")+'" placeholder="ชื่อเล่นใหม่" aria-label="ชื่อเล่นใหม่ของ '+esc(r.name)+'">'+
+      '<button class="rb nkb" type="button" data-nks="'+esc(sid)+'">บันทึก</button><button class="rb nkb" type="button" data-nkc="'+esc(sid)+'">ล้างชื่อ</button><button class="rb nkb" type="button" data-nkx="'+esc(sid)+'">ยกเลิก</button></div>';
+    var inp=td.querySelector("input"); inp.focus(); inp.select();
+  }
+  function nkClose(sid){ var r=attRow(sid), td=nkCellOf(sid); if(r&&td) td.innerHTML=nkView(r); }
+  function nkSave(sid,nk){
+    var r=attRow(sid), td=nkCellOf(sid); if(!r||!td) return;
+    nk=String(nk||"").trim();
+    if(nk.length>20){ flash("attMsg","ชื่อเล่นยาวได้ไม่เกิน 20 ตัวอักษร",true); return; }
+    if(nk && typeof sigmaBadNick==="function" && sigmaBadNick(nk)){ flash("attMsg","ชื่อเล่นนี้ใช้ไม่ได้ (ไม่ผ่านตัวกรองคำหยาบ)",true); return; }
+    if(!nk && !confirm("ล้างชื่อเล่นของ "+r.name+" ใช่ไหม?\nคนนี้จะไม่แสดงบนกระดานอันดับ (คะแนนยังอยู่) จนกว่าจะใส่ชื่อเล่นใหม่ตอนเช็กชื่อหรือตอนเล่นเกม")) return;
+    var bs=td.querySelectorAll("button,input"); for(var i=0;i<bs.length;i++) bs[i].disabled=true;
+    sigmaRpc("admin_set_nick",{p_pass:PW,p_student:sid,p_nick:nk}).then(function(d){
+      var k=d&&d.r;
+      if(k==="ok"){ r.nick=d.nick||null; nkClose(sid); flash("attMsg", r.nick ? "เปลี่ยนชื่อเล่นของ "+r.name+" เป็น \""+r.nick+"\" แล้ว" : "ล้างชื่อเล่นของ "+r.name+" แล้ว ไม่แสดงบนกระดานอันดับ"); return; }
+      for(var j=0;j<bs.length;j++) bs[j].disabled=false;
+      if(k==="bad_nick") flash("attMsg","ชื่อเล่นนี้ใช้ไม่ได้ (ไม่ผ่านตัวกรองคำหยาบ)",true);
+      else if(k==="forbidden") flash("attMsg","รหัสผ่านไม่ถูกต้อง",true);
+      else if(k==="unknown_student") flash("attMsg","ไม่พบเลขประจำตัวนี้ในรายชื่อ",true);
+      else flash("attMsg","ข้อมูลไม่ถูกต้อง (ชื่อเล่นยาวได้ไม่เกิน 20 ตัวอักษร)",true);
+    }).catch(function(){ for(var j=0;j<bs.length;j++) bs[j].disabled=false; flash("attMsg","บันทึกไม่สำเร็จ (ยังไม่ได้รัน supabase-admin-nick.sql ใน Supabase หรือเชื่อมต่อไม่ได้)",true); });
+  }
+  $("attTb").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||b.disabled) return;
+    if(b.hasAttribute("data-nk")) nkEdit(b.getAttribute("data-nk"));
+    else if(b.hasAttribute("data-nks")){ var td=b.closest("td"); nkSave(b.getAttribute("data-nks"), td.querySelector("input").value); }
+    else if(b.hasAttribute("data-nkc")) nkSave(b.getAttribute("data-nkc"), "");
+    else if(b.hasAttribute("data-nkx")) nkClose(b.getAttribute("data-nkx"));
+  });
+  $("attTb").addEventListener("keydown",function(e){
+    var td=e.target.closest&&e.target.closest("td[data-nc]"); if(!td||e.target.tagName!=="INPUT") return;
+    var sid=td.getAttribute("data-nc");
+    if(e.key==="Enter"){ e.preventDefault(); nkSave(sid, e.target.value); }
+    else if(e.key==="Escape"){ e.preventDefault(); nkClose(sid); }
   });
   function csvCell(v){ v=v==null?"":String(v); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
   $("bCsv").addEventListener("click",function(){

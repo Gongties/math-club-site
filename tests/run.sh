@@ -15,10 +15,11 @@ su pgtest -c "$PGBIN/initdb -D $DATA -U postgres -A trust >/dev/null && $PGBIN/p
 for i in 1 2 3 4 5; do pg_isready -h /tmp -p "$PGPORT" >/dev/null 2>&1 && break; sleep 1; done
 pg_isready -h /tmp -p "$PGPORT" >/dev/null 2>&1 || { echo "ไม่ผ่าน เปิด Postgres ทดสอบไม่ได้ (พอร์ต $PGPORT ถูกใช้อยู่?)"; exit 1; }
 P="psql -h /tmp -p $PGPORT -U postgres -q -v ON_ERROR_STOP=1"
-for f in tests/sql/00-base.sql supabase-nick-ok-only.sql supabase-admin-delete.sql supabase-roster.sql supabase-admin-checkin.sql supabase-tied-ranks.sql supabase-game-results.sql tests/sql/01-admin-base.sql supabase-weekly.sql supabase-weekly.sql tests/sql/90-sample-data.sql tests/sql/95-checks.sql; do
+for f in tests/sql/00-base.sql supabase-nick-ok-only.sql supabase-admin-delete.sql supabase-roster.sql supabase-admin-checkin.sql supabase-tied-ranks.sql supabase-game-results.sql tests/sql/01-admin-base.sql supabase-weekly.sql supabase-weekly.sql supabase-admin-nick.sql supabase-admin-nick.sql tests/sql/90-sample-data.sql tests/sql/95-checks.sql; do
   $P -f "$f" >/dev/null 2>/tmp/sql-err.txt || { echo "ไม่ผ่าน SQL $f"; cat /tmp/sql-err.txt; FAIL=1; }
 done
 grep -q "SQL checks: ผ่านทั้งหมด" /tmp/sql-err.txt && echo "ผ่าน  SQL checks (คะแนนรายสัปดาห์ คะแนนของฉัน การส่งผล Calcu และรันไฟล์ซ้ำได้)"
+$P -f tests/sql/97-admin-nick.sql >/dev/null 2>/tmp/nick-err.txt; grep -q "admin-nick checks: ผ่านทั้งหมด" /tmp/nick-err.txt && echo "ผ่าน  SQL แก้ชื่อเล่นโดยครู (เปลี่ยนชื่อ ล้างชื่อ ตัวกรอง รหัสผิด คะแนนไม่เปลี่ยน)" || { echo "ไม่ผ่าน SQL แก้ชื่อเล่นโดยครู"; cat /tmp/nick-err.txt; FAIL=1; }
 $P -c "grant usage on schema public to anon; select admin_set('testpass', true, 5, 'game');" >/dev/null
 # 2) เว็บและตัวแทน Supabase
 note "เปิดเว็บในเครื่อง"

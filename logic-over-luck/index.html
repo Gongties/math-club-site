@@ -342,6 +342,232 @@ body.ani .a-out { animation-name: shat; animation-duration: .5s; }
   background: radial-gradient(ellipse at 50% 30%, rgba(160, 235, 255, .35), rgba(77, 216, 255, .12) 60%, rgba(77, 216, 255, 0) 75%); border: 2px solid rgba(120, 225, 255, .8); box-shadow: 0 0 18px rgba(77, 216, 255, .6); }
 body.ani .a-dome { animation-name: dome; animation-duration: .9s; }
 @keyframes dome { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.12); } 50% { transform: scale(.94); } 62% { transform: scale(1.05); box-shadow: 0 0 40px rgba(77, 216, 255, 1); } 100% { opacity: 1; transform: none; } }
+/* scene beats (user 2 Dec, plan: claude/logic-over-luck-reveal-redesign-plan.md): 1 the rule's name slams in big, 2 the setup,
+   3 the strike, a meme banner and the names in groups. The pause button stops every animation (body.apz). */
+.a-tslam, .a-hid, .a-bshk, .a-pwob, .a-brkl, .a-brkr, .a-fallv, .a-chute, .a-mslam, .a-gin { animation-delay: calc(var(--d, 0ms) - var(--el, 0ms)); animation-fill-mode: both; }
+body.apz *, body.apz *::before, body.apz *::after { animation-play-state: paused !important; }
+.shd { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; z-index: 3; }
+body.ani .a-tslam { animation-name: tslam; animation-duration: 1.8s; animation-timing-function: linear; }
+@keyframes tslam {
+  0% { opacity: 0; transform: translateY(var(--cy, 300px)) scale(3.6) rotate(-5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13% { opacity: 1; transform: translateY(var(--cy, 300px)) scale(1.9) rotate(1.5deg); }
+  18% { transform: translateY(var(--cy, 300px)) scale(2.06) rotate(-.6deg); }
+  23%, 76% { transform: translateY(var(--cy, 300px)) scale(2); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { opacity: 1; transform: none; }
+}
+.shd .sburst { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; pointer-events: none; border-radius: 50%; opacity: 0; visibility: hidden;
+  background: repeating-conic-gradient(rgba(255, 216, 77, .18) 0 7deg, rgba(255, 216, 77, 0) 7deg 18deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); mask: radial-gradient(circle, #000 20%, transparent 70%); }
+body.ani .shd .sburst.a-win { animation-name: sbst; animation-duration: var(--dur, 1.6s); }
+@keyframes sbst { 0% { opacity: 0; visibility: visible; transform: translateY(var(--cy, 300px)) scale(.3) rotate(0); } 20% { opacity: 1; } 75% { opacity: 1; visibility: visible; transform: translateY(var(--cy, 300px)) scale(1) rotate(40deg); } 100% { opacity: 0; visibility: hidden; transform: translateY(var(--cy, 300px)) scale(1.1) rotate(50deg); } }
+.sbd { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+body.ani .a-hid { animation-name: avhid; animation-duration: .2s; }
+@keyframes avhid { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+.a-hid { opacity: 0; visibility: hidden; }
+body.ani .a-bshk { animation-name: bshk; animation-duration: .45s; }
+@keyframes bshk { 0%, 100% { transform: none; } 15% { transform: translate(-9px, 5px) rotate(-.5deg); } 30% { transform: translate(9px, -6px) rotate(.5deg); } 45% { transform: translate(-6px, -4px); } 60% { transform: translate(6px, 4px); } 75% { transform: translate(-3px, 2px); } }
+body.ani .a-pwob { animation-name: pwob; animation-duration: .8s; }
+@keyframes pwob { 0%, 100% { transform: none; } 25% { transform: rotate(-1.6deg); } 55% { transform: rotate(1.6deg); } 80% { transform: rotate(-.7deg); } }
+/* the names in groups: got / hit / shield */
+.grps { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; }
+.grp { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
+.grp .glb { font-family: Prompt, sans-serif; font-weight: 700; font-size: 24px; padding: 4px 16px; border-radius: 10px; background: #2B3560; color: #EEF1FA; white-space: nowrap; }
+.grp.g-pl .glb { background: #1F5A3E; color: #B8F5CF; } .grp.g-mi .glb { background: #6A2128; color: #FFC9C4; } .grp.g-sh .glb { background: #13324A; color: #9BE8FF; }
+.grp .cx { font-size: 23px; padding: 3px 12px; } .grp .cx .avc { width: 30px; height: 30px; }
+.grp .cx.sh { margin: 0 12px; }   /* room for the shield dome (sticks out 10px) so it does not cover the label */
+.govf { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 99px; background: #14213D; border: 3px solid #4DD8FF; color: #9BE8FF; font-weight: 700; font-size: 22px; }
+/* the meme banner at the end of the strike */
+.meme { text-align: center; padding: 4px 30px 6px; border-radius: 20px; border: 3px solid #FFD84D; background: linear-gradient(90deg, #B3132B, #E03A1E, #F08A1A); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); max-width: 1500px; position: relative; z-index: 4; }
+.meme b { display: block; font-family: Prompt, sans-serif; font-weight: 700; font-size: 36px; line-height: 1.2; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+.meme span { display: block; font-size: 22px; color: #FFF3E6; }
+.meme.t-gold { background: linear-gradient(90deg, #E8A10C, #FFD43B, #F08A1A); border-color: #fff; } .meme.t-gold b { color: #1A1200; text-shadow: none; } .meme.t-gold span { color: #2A1E00; }
+.meme.t-green { background: linear-gradient(90deg, #11855A, #19A98A, #1CA3C4); border-color: #B8F5CF; }
+.meme.t-cyan { background: linear-gradient(90deg, #1468B8, #1AA3C9, #4B4FD6); border-color: #9BE8FF; }
+body.ani .a-mslam { animation-name: mslam; animation-duration: .55s; animation-timing-function: cubic-bezier(.2, 1, .35, 1); }
+@keyframes mslam { 0% { opacity: 0; visibility: visible; transform: scale(2.1) rotate(-4deg); } 60% { opacity: 1; transform: scale(.95) rotate(1.5deg); } 80% { transform: scale(1.04) rotate(-.5deg); } 100% { opacity: 1; visibility: visible; transform: none; } }
+body.ani .a-gin { animation-name: pop; animation-duration: .4s; }
+/* a character with a second face: the first face hides and the expression shows (avFace) */
+.avx { position: relative; display: inline-block; flex: none; vertical-align: middle; } .avx .avl { position: absolute; left: 0; top: 0; } .avx svg { display: block; }
+/* Cursed Mode: a wooden bridge over the abyss (user 2 Dec, idea from the user's friend) */
+.cbr { position: relative; width: 1600px; height: calc(350px - var(--off, 0px)); display: grid; grid-template-columns: repeat(8, 1fr); }
+.cbr .abyss { position: absolute; left: -20px; right: -20px; bottom: 0; height: 78px; border-top: 2px dashed rgba(255, 90, 95, .45); background: linear-gradient(to top, #000, rgba(5, 6, 12, .85) 60%, rgba(5, 6, 12, 0)); }
+.cbr .abyss span { position: absolute; right: 24px; bottom: 6px; font-size: 20px; letter-spacing: 2px; color: rgba(255, 138, 128, .75); }
+.ccol { position: relative; height: 350px; margin-top: calc(0px - var(--off, 0px)); }
+.ccol .cpill { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; white-space: nowrap; font-size: 22px; font-weight: 700; padding: 1px 12px; border-radius: 99px; background: #14213D; border: 2px solid #3A4570; color: #C9D0E6; }
+.ccol .cpill.md { background: #C2182B; border-color: #FFD84D; color: #fff; } .ccol .cpill.z { opacity: .45; }
+.ccol .cplk { position: absolute; left: 6px; right: 6px; top: 240px; height: 28px; display: flex; }
+.ccol .cp { flex: 1; height: 100%; background: linear-gradient(#C98A3A, #8A5520); border: 2px solid #E8B56A; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25); }
+.ccol .cp.l { border-radius: 8px 0 0 8px; transform-origin: 0 50%; } .ccol .cp.r { border-radius: 0 8px 8px 0; transform-origin: 100% 50%; }
+.ccol .cplk.brk .cp { opacity: 0; visibility: hidden; }
+body.ani .a-brkl, body.ani .a-brkr { animation-duration: 1.1s; animation-timing-function: ease-in; }
+body.ani .a-brkl { animation-name: brkl; } body.ani .a-brkr { animation-name: brkr; }
+@keyframes brkl { 0% { opacity: 1; visibility: visible; transform: none; } 8% { transform: rotate(-3deg); } 16% { transform: rotate(3deg); } 24% { transform: rotate(-4deg); } 32% { transform: rotate(4deg); } 37% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: translate(-16px, 190px) rotate(64deg); } }
+@keyframes brkr { 0% { opacity: 1; visibility: visible; transform: none; } 8% { transform: rotate(3deg); } 16% { transform: rotate(-3deg); } 24% { transform: rotate(4deg); } 32% { transform: rotate(-4deg); } 37% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: translate(16px, 190px) rotate(-64deg); } }
+.ccol .csign { position: absolute; left: 50%; top: 231px; width: 62px; height: 46px; margin-left: -31px; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-weight: 700; font-size: 32px;
+  border-radius: 12px; background: #14213D; border: 3px solid #748FFC; color: #fff; z-index: 2; }
+.ccol .csign.md { background: #C2182B; border-color: #FFD84D; }
+.cav { position: absolute; z-index: 3; }
+.cav.fl { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: .8; z-index: 1; }
+body.ani .a-fallv { animation-name: fallv; animation-duration: 1s; animation-timing-function: cubic-bezier(.45, .02, .85, .45); }
+@keyframes fallv { 0% { opacity: 1; transform: none; } 15% { opacity: 1; transform: translateY(-14px) rotate(-14deg); } 100% { opacity: .8; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); } }
+.cav.sh { transform: translateY(-30px); }
+.cav .chu { position: absolute; left: 50%; top: -46px; margin-left: -22px; font-size: 44px; line-height: 1; font-style: normal; }
+body.ani .a-chute { animation-name: chute; animation-duration: 1.3s; animation-timing-function: ease-out; }
+@keyframes chute { 0% { transform: translateY(10px) rotate(-5deg); } 50% { transform: translateY(-46px) rotate(5deg); } 100% { transform: translateY(-30px); } }
+.cav .avm { position: absolute; right: -8px; top: -6px; font-size: 20px; font-style: normal; }
+/* the other scenes (user 2 Dec: the friend's themes, with the rule fixes in claude/logic-over-luck-reveal-redesign-plan.md) */
+.a-boomo, .a-hook2, .a-met2, .a-brm, .a-bgr2, .a-btrem, .a-bpop, .a-coin, .a-tweed, .a-swl, .a-swr, .a-carp, .a-climb, .a-flap, .a-arw, .a-dance, .a-disco, .a-note, .a-mic, .a-env, .a-flashx, .a-zdrop, .a-ebnc { animation-delay: calc(var(--d, 0ms) - var(--el, 0ms)); animation-fill-mode: both; }
+/* numbers on a floor (Prime Surge, Outlier Bonus): the bridge's columns without the bridge */
+.cbr.flr { height: calc(300px - var(--off, 0px)); } .cbr.flr .ccol { height: 300px; }
+.ccol .cfl { position: absolute; left: 6px; right: 6px; top: 246px; height: 8px; border-radius: 4px; background: #2B3560; }
+.ccol .csign.pr { background: #6A3BD1; border-color: #E2D3FF; box-shadow: 0 0 24px rgba(180, 140, 255, .9); }
+.ccol .cpill.pl { background: #1F7A4C; border-color: #B8F5CF; color: #fff; } .ccol .cpill.mi { background: #8A1C24; border-color: #FFC9C4; color: #fff; } .ccol .cpill.gd { background: #FFD84D; border-color: #fff; color: #1A1200; }
+.cav .ctg { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-style: normal; font-weight: 700; font-size: 20px; padding: 0 8px; border-radius: 99px; white-space: nowrap; z-index: 2; }
+.cav .ctg.pl { background: #1F7A4C; color: #fff; } .cav .ctg.mi { background: #C2182B; color: #fff; }
+.cav .hph { position: absolute; left: 50%; top: -12px; margin-left: -20px; font-size: 40px; line-height: 1; font-style: normal; }
+.cav .dome { left: -8px; right: -8px; top: -10px; bottom: -6px; }
+.mline { position: absolute; top: -10px; bottom: 40px; width: 0; border-left: 4px dashed #FFD84D; z-index: 4; }
+.mline span { position: absolute; top: -34px; left: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 700; font-size: 22px; padding: 0 10px; border-radius: 8px; background: #FFD84D; color: #1A1200; }
+.otp { position: absolute; top: 266px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: #1A1200; background: repeating-linear-gradient(90deg, #FFD84D 0 18px, #F0B90B 18px 20px); border: 2px solid #14213D; z-index: 4; white-space: nowrap; }
+.otp.l { transform-origin: 100% 50%; border-radius: 8px 0 0 8px; } .otp.r { transform-origin: 0 50%; border-radius: 0 8px 8px 0; }
+.otp.win { background: repeating-linear-gradient(90deg, #5BD98F 0 18px, #2E9E6B 18px 20px); }
+body.ani .a-carp { animation-name: carp; animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .3, 1); }
+@keyframes carp { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+/* four dice lanes (Bubble, Minority Game, Crowded Dice) */
+.dln { position: relative; width: 1600px; height: 360px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.dlc { position: relative; height: 360px; }
+.dlc .dmini { position: absolute; left: 40px; right: 40px; bottom: 0; width: auto; height: 96px; border-radius: 18px; }
+.dlc .dmini .n { font-size: 24px; } .dlc .dmini .c { font-size: 28px; }
+.dlc .lvs { position: absolute; left: 14px; right: 14px; bottom: 104px; display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; gap: 4px; }
+.dlc.dim .lvs, .dlc.dim .dmini { opacity: .45; filter: grayscale(.8); }
+.dlc .ltape { position: absolute; left: 10px; right: 10px; bottom: 30px; transform: rotate(-6deg); padding: 4px 0; text-align: center; font-weight: 700; font-size: 22px; color: #14213D; background: repeating-linear-gradient(45deg, #FFD43B 0 22px, #14213D 22px 32px); border: 2px solid #14213D; z-index: 3; }
+.dlc .ltape b { background: #FFD43B; padding: 0 10px; }
+.dlc .lst { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%) rotate(-8deg); white-space: nowrap; z-index: 4; font-weight: 700; font-size: 26px; padding: 4px 16px; border-radius: 12px; border: 3px solid #fff; }
+.lstw { flex-basis: 100%; display: flex; justify-content: center; margin-bottom: 8px; } .lstw .lst { position: relative; left: auto; bottom: auto; transform: rotate(-6deg); }
+.dlc .lst.pl { background: #19A9C4; color: #06202A; } .dlc .lst.gr { background: #2B3560; color: #C9D0E6; border-color: #8A93B0; } .dlc .lst.mi { background: #C2182B; color: #fff; } .dlc .lst.ok { background: #1F7A4C; color: #fff; }
+.dlc .lglow { position: absolute; left: 30px; right: 30px; bottom: -6px; height: 108px; border-radius: 26px; box-shadow: 0 0 0 5px #4DD8FF, 0 0 60px 12px rgba(77, 216, 255, .55); pointer-events: none; }
+.flashl { position: absolute; inset: -40px -120px; background: #fff; z-index: 6; pointer-events: none; opacity: 0; visibility: hidden; }
+body.ani .a-flashx { animation-name: flashx; animation-duration: .4s; }
+@keyframes flashx { 0% { opacity: 0; visibility: visible; } 8% { opacity: .95; } 100% { opacity: 0; visibility: hidden; } }
+.tweed { position: absolute; bottom: 110px; left: 300px; font-size: 64px; line-height: 1; font-style: normal; z-index: 4; }
+body.ani .a-tweed { animation-name: tweed; animation-duration: 2s; animation-timing-function: linear; }
+@keyframes tweed { 0% { transform: translateX(-340px) rotate(0); opacity: 0; } 10% { opacity: 1; } 30% { transform: translateX(-200px) translateY(-24px) rotate(240deg); } 55% { transform: translateX(-90px) rotate(480deg); } 80% { transform: translateX(-20px) translateY(-14px) rotate(640deg); } 100% { transform: none; opacity: 1; } }
+/* the bubble */
+.bbl { position: absolute; left: 50%; bottom: 100px; border-radius: 50%; border: 3px solid rgba(190, 245, 255, .9); transform-origin: 50% 100%; margin-left: calc(var(--bd) / -2); width: var(--bd); height: var(--bd);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .5), rgba(34, 211, 238, .2) 55%, rgba(232, 121, 249, .3) 100%); box-shadow: 0 0 30px rgba(34, 211, 238, .5); }
+.bbl.bst { opacity: 0; visibility: hidden; }
+.bbl.gd { border-color: #FFD84D; box-shadow: 0 0 40px rgba(250, 204, 21, .8); background: none; }
+body.ani .a-bgr2 { animation-name: bgr2; animation-duration: 1.1s; animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes bgr2 { from { transform: scale(.35); opacity: .3; } to { transform: none; opacity: 1; } }
+body.ani .bbl.bst.a-bpop { animation-name: btrem, bpop; animation-duration: .4s, .35s; animation-iteration-count: 1, 1; animation-delay: calc(var(--d, 0ms) - var(--el, 0ms)), calc(var(--d, 0ms) + 400ms - var(--el, 0ms)); }
+@keyframes btrem { 0%, 100% { opacity: 1; visibility: visible; transform: none; } 25% { transform: translate(-5px, 2px) scale(.96, 1.05); } 50% { transform: translate(5px, -2px) scale(1.06, .94); } 75% { transform: translate(-3px, 1px); } }
+@keyframes bpop { 0% { opacity: 1; visibility: visible; transform: scale(1.1); } 100% { opacity: 0; visibility: hidden; transform: scale(1.9); } }
+.bbl-in { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; z-index: 2; }
+.needle { position: absolute; left: -10px; right: -10px; border-top: 4px dashed #FF4D6D; z-index: 1; }
+.needle span { position: absolute; left: 10px; top: -36px; font-weight: 700; font-size: 22px; padding: 0 10px; border-radius: 8px; background: #C2182B; color: #fff; white-space: nowrap; }
+.cnf { position: absolute; top: 0; font-size: 34px; line-height: 1; font-style: normal; opacity: 0; visibility: hidden; z-index: 5; }
+body.ani .a-coin { animation-name: coinf; animation-duration: 1.1s; animation-timing-function: ease-in; }
+@keyframes coinf { 0% { opacity: 0; visibility: visible; transform: translateY(-40px) rotate(0); } 15% { opacity: 1; } 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; transform: translateY(240px) rotate(540deg); } }
+.zd { transform: translateY(var(--zy, 60px)); }
+body.ani .a-zdrop { animation-name: zdrop; animation-duration: .6s; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes zdrop { from { transform: translateY(-20px) rotate(-18deg); } to { transform: translateY(var(--zy, 60px)); } }
+/* Crowded Dice: groups of x and the envelopes */
+.cgx { display: flex; flex-direction: column-reverse; gap: 6px; align-items: center; }
+.cgb { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 4px 8px; border-radius: 12px; border: 2px dashed #F783AC; background: rgba(120, 20, 60, .3); position: relative; }
+.cgb.rm { border-color: #5A6785; background: rgba(20, 30, 60, .5); }
+.cgb .cgl { position: absolute; right: -6px; top: -14px; font-size: 16px; font-weight: 700; padding: 0 6px; border-radius: 6px; background: #14213D; color: #C9D0E6; }
+.env { position: absolute; font-style: normal; font-weight: 700; font-size: 20px; white-space: nowrap; padding: 3px 10px; border-radius: 8px; color: #B3133B; border: 3px solid #E64980; background: linear-gradient(90deg, #FFD6E7, #fff, #FFD6E7); box-shadow: 0 6px 14px rgba(0, 0, 0, .4); z-index: 5; transform: rotate(-4deg); }
+body.ani .a-env { animation-name: env; animation-duration: .45s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+@keyframes env { 0% { opacity: 0; transform: translateY(-140px) rotate(-18deg) scale(1.6); } 65% { opacity: 1; transform: translateY(4px) rotate(4deg) scale(.95); } 100% { opacity: 1; transform: rotate(-4deg); } }
+.ebn { position: absolute; left: 0; top: -10px; font-size: 26px; font-style: normal; opacity: 0; visibility: hidden; z-index: 5; }
+body.ani .a-ebnc { animation-name: ebnc; animation-duration: .7s; }
+@keyframes ebnc { 0% { opacity: 0; visibility: visible; transform: translateY(-60px); } 3% { opacity: 1; } 30% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: translate(90px, -80px) rotate(300deg) scale(.5); } }
+/* Median Club: the broom */
+.mt .mta { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); }
+body.ani .a-swl { animation-name: swl; animation-duration: .5s; animation-timing-function: cubic-bezier(.55, .05, .85, .35); }
+body.ani .a-swr { animation-name: swr; animation-duration: .5s; animation-timing-function: cubic-bezier(.55, .05, .85, .35); }
+.a-swl, .a-swr { opacity: 0; visibility: hidden; }
+@keyframes swl { 0% { opacity: 1; visibility: visible; transform: none; } 20% { transform: translate(8px, -10px) rotate(8deg); } 100% { opacity: 0; visibility: hidden; transform: translate(-220px, -60px) rotate(-42deg) scale(.6); } }
+@keyframes swr { 0% { opacity: 1; visibility: visible; transform: none; } 20% { transform: translate(-8px, -10px) rotate(-8deg); } 100% { opacity: 0; visibility: hidden; transform: translate(220px, -60px) rotate(42deg) scale(.6); } }
+.marr.brm { color: inherit; text-shadow: none; font-size: 54px; top: 150px; }
+body.ani .a-brm { animation-name: mstep; }
+.mcarp { position: absolute; height: 18px; border-radius: 99px; background: linear-gradient(90deg, #8A1020, #E03131, #8A1020); border-top: 3px solid #FFD84D; border-bottom: 3px solid #FFD84D; box-shadow: 0 0 24px rgba(225, 29, 72, .8); }
+.mbow { position: absolute; display: flex; flex-direction: column; align-items: center; font-size: 40px; line-height: 1; }
+.mbow b { font-size: 26px; padding: 2px 12px; border-radius: 99px; background: #FFD84D; color: #1A1200; }
+/* Bust at 10: chickens */
+.chs { position: relative; width: 1500px; height: 340px; border-bottom: 4px solid rgba(91, 217, 143, .5); }
+.lsr { position: absolute; left: -20px; right: -20px; height: 6px; background: #FF2A55; box-shadow: 0 0 14px #FF2A55, 0 0 32px #FF2A55; z-index: 3; }
+.lsr span { position: absolute; left: 0; top: -40px; font-weight: 700; font-size: 22px; padding: 0 10px; border-radius: 8px; background: #C2182B; color: #fff; white-space: nowrap; border: 2px solid #FFD84D; }
+.chkn { position: absolute; bottom: 0; width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; z-index: 4; }
+body.ani .a-climb { animation-name: climb; animation-duration: 2.6s; }
+@keyframes climb { 0% { transform: none; animation-timing-function: cubic-bezier(.3, .7, .4, 1); } 40% { transform: translateY(var(--ch)); } 55% { transform: translateY(var(--ch)); animation-timing-function: ease-in; } 60% { transform: translateY(calc(var(--ch) - 18px)) rotate(-12deg); animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 85% { transform: none; } 92% { transform: translateY(-14px); } 100% { transform: none; } }
+.chkn .wg { position: absolute; top: 8px; font-size: 30px; font-style: normal; } .chkn .wg.l { left: -30px; transform-origin: 100% 50%; } .chkn .wg.r { right: -30px; transform-origin: 0 50%; }
+body.ani .a-flap { animation-name: flap; animation-duration: .18s; animation-iteration-count: 9; }
+@keyframes flap { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-34deg); } }
+.chkn .cmb { font-size: 24px; line-height: 1; margin-bottom: -8px; z-index: 2; }
+.chkn .chp { position: relative; margin-bottom: 4px; font-weight: 700; font-size: 22px; padding: 0 10px; border-radius: 99px; background: #14213D; border: 2px solid #4DD8FF; color: #9BE8FF; min-width: 70px; text-align: center; }
+.chkn .chp.z { display: block; background: #C2182B; border-color: #FFD84D; color: #fff; white-space: nowrap; }
+.chkn .fth { position: absolute; left: 50%; top: 30px; font-size: 28px; font-style: normal; opacity: 0; visibility: hidden; }
+body.ani .chkn .fth.a-fall { animation-name: fthr; animation-duration: 1s; }
+@keyframes fthr { 0% { opacity: 0; visibility: visible; transform: none; } 2% { opacity: 1; } 100% { opacity: 0; visibility: hidden; transform: translate(var(--fx), var(--fy)) rotate(320deg); } }
+.chkn .cnm { font-size: 18px; color: #C9D0E6; white-space: nowrap; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+/* Robin Hood */
+.rbn { position: relative; width: 1500px; height: 330px; display: grid; grid-template-columns: 460px 1fr 520px; align-items: center; }
+.rbn .rld { position: relative; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 30px; border-radius: 26px; background: rgba(250, 176, 5, .15); border: 3px solid #FAB005; }
+.rbn .rld .crn { font-size: 46px; line-height: 1; margin-bottom: -10px; } .rbn .rld .bag { position: absolute; right: -20px; bottom: 30px; font-size: 54px; }
+.rbn .rld .rlt { font-weight: 700; font-size: 22px; padding: 0 12px; border-radius: 99px; background: #FAB005; color: #1A1200; }
+.rbn .rld .rdl { font-family: Prompt, sans-serif; font-weight: 700; font-size: 34px; color: #FF8A80; min-height: 40px; } .rbn .rld .rdl.sh { color: #9BE8FF; font-size: 26px; }
+.rbn .rld .dome { border-radius: 30px; left: -10px; right: -10px; top: -10px; bottom: -10px; }
+.rbn .arch { justify-self: center; font-size: 110px; line-height: 1; }
+.rbn .rrs { display: flex; flex-direction: column; gap: 12px; }
+.rbn .rrcd { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-radius: 20px; background: #171E38; border: 2px solid #3A4570; font-size: 24px; }
+.rbn .rrcd .bw { font-size: 30px; } .rbn .rrcd b { margin-left: auto; font-size: 28px; color: #8A93B0; }
+.rbn .rrcd .ok { position: absolute; inset: -2px; border-radius: 20px; border: 3px solid #5BD98F; background: rgba(31, 122, 76, .35); display: flex; align-items: center; justify-content: flex-end; padding-right: 18px; font-weight: 700; font-size: 28px; color: #B8F5CF; }
+.rarw { position: absolute; left: -330px; top: 50%; margin-top: -24px; font-size: 44px; line-height: 1; font-style: normal; opacity: 0; visibility: hidden; z-index: 5; }
+body.ani .a-arw { animation-name: arw; animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+@keyframes arw { 0% { opacity: 0; visibility: visible; transform: none; } 3% { opacity: 1; } 95% { opacity: 1; visibility: visible; transform: translateX(310px); } 100% { opacity: 0; visibility: hidden; transform: translateX(310px); } }
+/* Never Gonna Give You Up: the 80s disco */
+.udg { position: relative; width: 1600px; height: 350px; border-radius: 26px; background: radial-gradient(circle at 50% 0%, rgba(217, 70, 239, .35), rgba(15, 23, 42, 0) 70%); }
+.udg .disco { position: absolute; left: 50%; top: -6px; margin-left: -36px; font-size: 72px; line-height: 1; }
+body.ani .a-disco { animation-name: disco; animation-duration: 1.6s; animation-iteration-count: 3; animation-timing-function: linear; }
+@keyframes disco { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.udg .mic { position: absolute; right: 120px; top: 30px; font-size: 64px; line-height: 1; transform-origin: 50% 100%; }
+.udg .mic.tl { transform: rotate(33deg); }
+body.ani .a-mic { animation-name: micT; animation-duration: .65s; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes micT { from { transform: none; } to { transform: rotate(33deg); } }
+.udg .ucnt { position: absolute; left: 30px; top: 20px; font-weight: 700; font-size: 24px; padding: 2px 14px; border-radius: 12px; background: rgba(217, 70, 239, .25); border: 2px solid #E879F9; color: #F5D0FE; }
+.udg .ucnt.on { left: 30px; background: #19A9C4; border-color: #fff; color: #06202A; }
+.udg .ugr { position: absolute; left: 40px; right: 40px; bottom: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.udc { position: relative; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 4px; border-radius: 18px; background: rgba(15, 23, 42, .85); border: 2px solid #475569; }
+.udc .unm { font-size: 18px; max-width: 124px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #C9D0E6; }
+.udc.no { opacity: .4; }
+.udc.yes { border-color: #22D3EE; background: rgba(112, 26, 117, .75); box-shadow: 0 0 24px rgba(34, 211, 238, .55); }
+.udc .p2 { position: absolute; right: -6px; top: -10px; font-weight: 700; font-size: 20px; padding: 0 8px; border-radius: 99px; color: #06202A; background: linear-gradient(90deg, #22D3EE, #E879F9); border: 2px solid #fff; }
+body.ani .a-dance { animation-name: dance; animation-duration: .44s; animation-iteration-count: 7; }
+@keyframes dance { 0%, 100% { transform: translateX(-7px) rotate(-6deg); } 25%, 75% { transform: scaleY(.93); } 50% { transform: translateX(7px) rotate(6deg); } }
+.mnote { position: absolute; font-size: 34px; font-weight: 700; font-style: normal; opacity: 0; visibility: hidden; z-index: 3; }
+body.ani .a-note { animation-name: notef; animation-duration: 1.3s; }
+@keyframes notef { 0% { opacity: 0; visibility: visible; transform: translateY(10px) scale(.75) rotate(-10deg); } 25% { opacity: 1; } 99% { visibility: visible; } 100% { opacity: 0; visibility: hidden; transform: translateY(-70px) scale(1.15) rotate(16deg); } }
+/* cards of people (No Repeat, Steal 2 / Spoiler, Lucky Number) */
+.pcs { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 18px; max-width: 1600px; }
+.pcd { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 12px 8px; min-width: 140px; border-radius: 20px; background: #171E38; border: 2px solid #3A4570; }
+.pcd .pnm { font-size: 20px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcd .pln { font-size: 20px; color: #C9D0E6; white-space: nowrap; } .pcd .pln b { font-size: 26px; color: #fff; }
+.pstw { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -50%) rotate(-12deg); z-index: 4; pointer-events: none; }
+.pstw.bt { top: auto; bottom: 0; transform: translate(-50%, 0) rotate(-8deg); }
+.pcd .pst { display: block; white-space: nowrap; font-family: Prompt, sans-serif; font-weight: 700; font-size: 30px; padding: 2px 14px; border-radius: 12px; border: 3px solid #fff; background: #C2182B; color: #fff; z-index: 4; }
+.pcd .pst.pl { background: #1F7A4C; } .pcd .pst.sh { background: #13324A; border-color: #4DD8FF; color: #9BE8FF; }
+.pcd .dome { border-radius: 22px; left: -8px; right: -8px; top: -10px; bottom: -6px; }
+/* the hit scene's hook and meteor (copies of hok / met that stay hidden until they start, the cards are on screen before) */
+body.ani .a-hook2 { animation-name: hok2; animation-duration: 1.1s; } body.ani .a-met2 { animation-name: met2; animation-duration: .55s; animation-timing-function: ease-in; }
+@keyframes hok2 { 0% { opacity: 0; visibility: visible; transform: translateY(-300px); } 2% { opacity: 1; } 40% { transform: translateY(0); } 55% { transform: translateY(0); } 99% { opacity: 1; visibility: visible; transform: translateY(-320px); } 100% { opacity: 0; visibility: hidden; } }
+@keyframes met2 { 0% { opacity: 0; visibility: visible; transform: translate(300px, -300px); } 3% { opacity: 1; } 95% { opacity: 1; visibility: visible; transform: none; } 100% { opacity: 0; visibility: hidden; } }
+.bigx { position: relative; width: 170px; height: 170px; border-radius: 50%; border: 12px solid #E03131; display: flex; align-items: center; justify-content: center; font-size: 96px; line-height: 1; background: rgba(224, 49, 49, .15); }
+.bigx::after { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 12px; margin-left: -6px; background: #E03131; transform: rotate(45deg); }
+.cbr.flr.tp { height: calc(334px - var(--off, 0px)); }
+.dlnt { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); z-index: 5; white-space: nowrap; font-weight: 700; font-size: 22px; padding: 2px 14px; border-radius: 10px; background: #14213D; border: 2px solid #F783AC; color: #FFD6E7; }
+.dlc .lvs.cgx { flex-wrap: nowrap; flex-direction: column-reverse; align-items: center; gap: 14px; }
+.udc .ugl { position: absolute; inset: -2px; border-radius: 18px; border: 2px solid #22D3EE; box-shadow: 0 0 24px rgba(34, 211, 238, .55); background: rgba(112, 26, 117, .45); pointer-events: none; font-style: normal; }
+.udc .udm { position: absolute; inset: -2px; border-radius: 18px; background: rgba(8, 11, 26, .62); z-index: 3; pointer-events: none; font-style: normal; }
 /* histogram */
 .hist { position: relative; width: 1248px; height: 290px; margin-bottom: 30px; }
 .hb { position: absolute; bottom: 0; width: 130px; height: 290px; }
@@ -562,11 +788,14 @@ body.ani .a-float { animation: float 2s ease-in-out infinite; animation-delay: 0
 .dgrp { position: absolute; left: 280px; right: 40px; bottom: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; transform-origin: 50% 100%; }
 body.ani .a-squish { animation-name: squish; animation-duration: .6s; }
 @keyframes squish { 0% { transform: none; } 25% { transform: scaleY(.55) scaleX(1.08); } 60% { transform: scaleY(1.08); } 100% { transform: none; } }
-.hmr { position: absolute; left: 560px; top: -80px; width: 260px; height: 260px; transform-origin: 8% 54%; transform: rotate(0); font-style: normal; }
+.hmr { position: absolute; left: 560px; top: -80px; width: 260px; height: 260px; transform-origin: 8% 54%; transform: rotate(0); font-style: normal; opacity: 0; visibility: hidden; }
 .hmr svg { width: 100%; height: 100%; }
-body.ani .a-smash { animation-name: smash; animation-duration: 1s; }
-@keyframes smash { 0% { opacity: 0; transform: rotate(-80deg); } 25% { opacity: 1; transform: rotate(-95deg); } 65% { transform: rotate(40deg); } 75% { transform: rotate(28deg); } 100% { opacity: 1; transform: rotate(0); } }
-.boomx { position: absolute; left: 640px; bottom: 30px; font-size: 120px; font-style: normal; }
+body.ani .a-smash { animation-name: smash; animation-duration: 1.4s; }
+@keyframes smash { 0% { opacity: 0; visibility: visible; transform: rotate(-80deg); } 18% { opacity: 1; transform: rotate(-95deg); } 46% { transform: rotate(40deg); } 54% { transform: rotate(28deg); } 75% { opacity: 1; transform: rotate(0); } 100% { opacity: 0; visibility: hidden; transform: rotate(0) translateY(-40px); } }
+/* the hammer and the 💥 leave after the hit, so they do not cover the names (end state: hidden) */
+.boomx { position: absolute; left: 640px; bottom: 30px; font-size: 120px; font-style: normal; opacity: 0; visibility: hidden; }
+body.ani .a-boomo { animation-name: boomo; animation-duration: 1.1s; }
+@keyframes boomo { 0% { opacity: 0; visibility: visible; transform: scale(.2); } 15% { opacity: 1; transform: scale(1.25); } 70% { opacity: 1; transform: none; } 100% { opacity: 0; visibility: hidden; transform: scale(1.1); } }
 /* NPC Mode: grey robot masks stamped on everyone except the Sigma Lord */
 .npcg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1500px; margin: 0 auto; }
 /* close to 67 (11.3): the running total heats up */
@@ -673,7 +902,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026112902"></script>
+<script src="/logic-over-luck/engine.js?v=2026120201"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -683,18 +912,19 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026112902;
+var LOL_V = 2026120201;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
    spent in that scene, so the CSS animation continues instead of restarting, and a scene that started long ago (page reloaded,
    teacher pressed "ข้ามภาพ") shows its end state at once. Nothing here sends a message. */
 var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-var ANI = { skipAt: 0, sndKey: null, bump: {}, seen: {} };
+var ANI = { skipAt: 0, sndKey: null, bump: {}, seen: {}, pauseAt: 0, sndMin: -Infinity };   /* pauseAt: the teacher paused the reveal picture (user 2 Dec) */
 function aniSet(on) { document.body.classList.toggle("ani", !!on && !RM); }
 function aniCfg() { return !!H && Number(H.cfg.anim) !== 0; }
 function aniOn() { return document.body.classList.contains("ani"); }
-function aniEl(t0) { t0 = Number(t0) || 0; return t0 <= ANI.skipAt ? 1e7 : Math.max(0, Date.now() - t0); }
+function aniNow() { return ANI.pauseAt || Date.now(); }
+function aniEl(t0) { t0 = Number(t0) || 0; return t0 <= ANI.skipAt ? 1e7 : Math.max(0, aniNow() - t0); }
 function aniSync(root) {
   var list = root.querySelectorAll("[data-t0]");
   for (var i = 0; i < list.length; i++) list[i].style.setProperty("--el", aniEl(list[i].getAttribute("data-t0")) + "ms");
@@ -738,9 +968,19 @@ function avRandom() { return AV_N.map(function (n) { return Math.floor(rnd() * n
 function avHash(seed) { var h = 7; String(seed || "").split("").forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return AV_N.map(function (n) { var v = h % n; h = Math.floor(h / n) + 13; return v; }).join("-"); }
 function avOfP(p) { return (p && avParse(p.av) && p.av) || avHash(p && p.pid); }
 var AVC = {};
-function avInner(s) {
-  if (AVC[s]) return AVC[s];
-  var a = avParse(s) || [0, 4, 0, 0, 0], c = AV_COL[a[1]], o = ' stroke="#14213D" stroke-width="4" stroke-linejoin="round"', k = "#14213D", t = AV_TOP[a[0]], g = "";
+/* a face for the reveal scenes (user 2 Dec): the eyes and the mouth change, the body, colour and extra stay, so you still know yourself */
+var AV_EX = {
+  shock: '<circle cx="38" cy="49" r="9" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="62" cy="49" r="9" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="38" cy="50" r="3.5" fill="#14213D"/><circle cx="62" cy="50" r="3.5" fill="#14213D"/>' +
+    '<ellipse cx="50" cy="72" rx="6" ry="8" fill="#5A0F18" stroke="#14213D" stroke-width="3"/><path d="M80 30 Q86 39 82 44 Q76 40 80 30 Z" fill="#4DABF7" stroke="#14213D" stroke-width="1.5"/>',
+  cool: '<path d="M20 43 H80 V48 H76 Q74 60 62 60 Q52 60 51 49 H49 Q48 60 38 60 Q26 60 24 48 H20 Z" fill="#05060C"/><rect x="29" y="47" width="7" height="3" rx="1.5" fill="#fff" opacity=".85"/><rect x="58" y="47" width="7" height="3" rx="1.5" fill="#fff" opacity=".85"/>' +
+    '<path d="M42 71 Q52 74 60 66" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round"/>',
+  dizzy: '<path d="M32 44 L44 56 M44 44 L32 56 M56 44 L68 56 M68 44 L56 56" stroke="#14213D" stroke-width="4" stroke-linecap="round"/><path d="M38 72 Q44 66 50 72 Q56 78 62 72" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round"/>',
+  happy: '<path d="M30 52 Q38 42 46 52 M54 52 Q62 42 70 52" fill="none" stroke="#14213D" stroke-width="4" stroke-linecap="round"/><path d="M38 65 Q50 84 62 65 Z" fill="#FF6B8A" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>'
+};
+function avInner(s, ex) {
+  var ck = ex ? s + "|" + ex : s;
+  if (AVC[ck]) return AVC[ck];
+  var a = avParse(s) || [0, 4, 0, 0, 0], c = AV_COL[a[1]], o = ' stroke="#14213D" stroke-width="4" stroke-linejoin="round"', k = "#14213D", t = AV_TOP[a[0]], g = "", g0;
   /* body */
   if (a[0] === 0) g += '<ellipse cx="50" cy="58" rx="38" ry="36" fill="' + c + '"' + o + "/>";
   else if (a[0] === 1) g += '<line x1="50" y1="22" x2="50" y2="9"' + o + '/><circle cx="50" cy="8" r="5" fill="#FF6B6B"' + o + '/><rect x="14" y="22" width="72" height="70" rx="16" fill="' + c + '"' + o + "/>";
@@ -751,6 +991,7 @@ function avInner(s) {
   /* cheeks */
   g += '<ellipse cx="28" cy="64" rx="7" ry="4.5" fill="#FF8FAB" opacity=".55"/><ellipse cx="72" cy="64" rx="7" ry="4.5" fill="#FF8FAB" opacity=".55"/>';
   /* eyes */
+  g0 = g;
   var E = [["38", "50"], ["62", "50"]];
   if (a[2] === 0) g += E.map(function (e) { return '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="5" fill="' + k + '"/>'; }).join("");
   else if (a[2] === 1) g += E.map(function (e) { return '<circle cx="' + e[0] + '" cy="50" r="10" fill="#fff" stroke="' + k + '" stroke-width="3"/><circle cx="' + (Number(e[0]) + 2) + '" cy="52" r="5" fill="' + k + '"/><circle cx="' + (Number(e[0]) + 4) + '" cy="49" r="1.8" fill="#fff"/>'; }).join("");
@@ -765,6 +1006,7 @@ function avInner(s) {
   else if (a[3] === 3) g += '<path d="M40 67 Q50 75 60 67" fill="none" stroke="' + k + '" stroke-width="3.5" stroke-linecap="round"/><path d="M46 71 Q46 80 51 80 Q56 80 55 71 Z" fill="#FF6B8A" stroke="' + k + '" stroke-width="2.5"/>';
   else if (a[3] === 4) g += '<line x1="42" y1="70" x2="58" y2="70" stroke="' + k + '" stroke-width="3.5" stroke-linecap="round"/>';
   else g += '<path d="M42 71 Q52 72 59 64" fill="none" stroke="' + k + '" stroke-width="3.5" stroke-linecap="round"/>';
+  if (ex && AV_EX[ex]) g = g0 + AV_EX[ex];
   /* extra */
   if (a[4] === 1) g += '<path d="M28 ' + (t + 8) + ' Q50 ' + (t - 14) + " 72 " + (t + 8) + ' Z" fill="#FF6B6B"' + o + '/><path d="M64 ' + (t + 6) + " L90 " + (t + 10) + " L66 " + (t + 12) + ' Z" fill="#FF6B6B"' + o + "/>";
   else if (a[4] === 2) g += '<path d="M14 54 Q14 ' + (t - 10) + " 50 " + (t - 10) + " Q86 " + (t - 10) + ' 86 54" fill="none" stroke="#14213D" stroke-width="6"/><rect x="6" y="46" width="14" height="22" rx="5" fill="#4DABF7"' + o + '/><rect x="80" y="46" width="14" height="22" rx="5" fill="#4DABF7"' + o + "/>";
@@ -773,7 +1015,7 @@ function avInner(s) {
   else if (a[4] === 5) g += '<ellipse cx="50" cy="' + (t - 7) + '" rx="22" ry="6" fill="none" stroke="#FFD43B" stroke-width="5"/>';
   else if (a[4] === 6) g += '<path d="M36 ' + (t + 6) + " L50 " + (t - 18) + " L64 " + (t + 6) + ' Z" fill="#B197FC"' + o + '/><circle cx="50" cy="' + (t - 18) + '" r="4.5" fill="#FFD43B"' + o + "/>";
   else if (a[4] === 7) g += '<circle cx="38" cy="50" r="12" fill="none" stroke="#14213D" stroke-width="3.5"/><circle cx="62" cy="50" r="12" fill="none" stroke="#14213D" stroke-width="3.5"/><line x1="50" y1="50" x2="50" y2="50" stroke="#14213D" stroke-width="3.5"/><path d="M48 49 Q50 46 52 49" fill="none" stroke="#14213D" stroke-width="3"/>';
-  return (AVC[s] = g);
+  return (AVC[ck] = g);
 }
 /* batch 4: what the 67 Event puts on a character. lord = pixel sunglasses + crown (Sigma Lord), npc = grey robot mask (NPC Mode).
    anim: the glasses and crown drop in / the mask stamps down (a class with its own --d) */
@@ -790,8 +1032,19 @@ function avDeco(s, deco, anim) {
   }
   return g;
 }
-function avSvg(s, px, cls, deco, anim) {
-  return '<svg class="av' + (cls ? " " + cls : "") + '" viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + avInner(s) + (deco ? avDeco(s, deco, anim) : "") + "</svg>";
+function avSvg(s, px, cls, deco, anim, ex) {
+  return '<svg class="av' + (cls ? " " + cls : "") + '" viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true">' + avInner(s, ex) + (deco ? avDeco(s, deco, anim) : "") + "</svg>";
+}
+/* a character whose face changes during a scene: faces = [[ms, expression], ...] in time order; the last face is the end state.
+   Each face shows at its time and (but the last) hides when the next one shows. */
+function avFace(s, px, faces, deco) {
+  if (!faces || !faces.length) return '<span class="avx">' + avSvg(s, px, "", deco) + "</span>";
+  var h = '<span class="avl a-hid" style="--d:' + faces[0][0] + 'ms">' + avSvg(s, px, "", deco) + "</span>";
+  faces.forEach(function (f, i) {
+    var nx = faces[i + 1], inner = '<span class="avl a-show" style="--d:' + f[0] + 'ms">' + avSvg(s, px, "", deco, "", f[1]) + "</span>";
+    h += nx ? '<span class="avl a-hid" style="--d:' + nx[0] + 'ms">' + inner + "</span>" : inner;
+  });
+  return '<span class="avx" style="width:' + px + "px;height:" + px + 'px">' + h + "</span>";
 }
 function avDecoOf(p) { return p && p.lord ? "lord" : H && H.npcDie && p && p.npcForced && ["pick", "reroll", "reveal", "guess", "god"].indexOf(H.phase) >= 0 ? "npc" : ""; }
 function avP(p, px, cls) { return avSvg(avOfP(p), px, cls, avDecoOf(p)); }
@@ -848,6 +1101,26 @@ var SND = {
       else if (k === "sizzle") SND.noise(1.6, 0.07, 0, 4000);
       else if (k === "rewind") { for (var rw = 0; rw < 14; rw++) SND.tone(1600 - rw * 80, 0.06, "square", 0.04, 0, rw * 0.08); SND.noise(1.1, 0.05, 0, 2500); }
       else if (k === "drum") { for (var dr = 0; dr < 6; dr++) SND.noise(0.05, 0.12, dr * 0.06, 300); SND.tone(110, 0.3, "sine", 0.15, 60, 0.36); }
+      /* user 2 Dec: the scene beats (ideas from the user's friend's lab) */
+      else if (k === "slam") { SND.noise(0.25, 0.22, 0, 150); SND.tone(170, 0.35, "sine", 0.2, 55); SND.tone(880, 0.12, "square", 0.04, 0, 0.02); }
+      else if (k === "popt") SND.tone(520 + Math.random() * 200, 0.08, "sine", 0.06, 760);
+      else if (k === "creak") { for (var cr = 0; cr < 4; cr++) SND.tone(140 + cr * 18, 0.09, "sawtooth", 0.09, 65, cr * 0.11); SND.noise(0.14, 0.28, 0.44, 1200); }
+      else if (k === "whistle") SND.tone(980, 0.8, "sine", 0.12, 175);
+      else if (k === "chute") { [523, 659, 784].forEach(function (f, j) { SND.tone(f, 0.35, "triangle", 0.1, 0, j * 0.08); }); }
+      else if (k === "cheer") { [523, 659, 784, 1047].forEach(function (f, j) { SND.tone(f, 0.55, "triangle", 0.08, 0, j * 0.05); }); }
+      else if (k === "coins") { [880, 1175, 1319, 1760, 1319, 1760, 2093].forEach(function (f, j) { SND.tone(f, 0.22, "sine", 0.08, 0, j * 0.075); }); }
+      else if (k === "flap") { for (var fl = 0; fl < 8; fl++) SND.noise(0.05, 0.08, fl * 0.12, 1800); }
+      else if (k === "bonk") { SND.tone(640, 0.2, "sawtooth", 0.16, 110); SND.tone(920, 0.18, "square", 0.06, 420, 0.06); }
+      else if (k === "clang") { [780, 1210, 1890, 2640].forEach(function (f, j) { SND.tone(f, 0.38, j % 2 ? "sine" : "triangle", 0.1 / (j + 1)); }); }
+      else if (k === "broom") { SND.noise(0.15, 0.14, 0, 900); SND.tone(340, 0.11, "sine", 0.14, 160, 0.03); }
+      else if (k === "tape") { for (var tp = 0; tp < 8; tp++) SND.tone(750 + tp * 95, 0.04, "square", 0.04, 0, tp * 0.055); }
+      else if (k === "zen") { [587, 880, 1175].forEach(function (f, j) { SND.tone(f, 0.65, "sine", 0.08, 0, j * 0.09); }); }
+      else if (k === "slap") { SND.noise(0.12, 0.22, 0, 1450); SND.tone(210, 0.15, "sine", 0.2, 68); }
+      else if (k === "shutter") { SND.noise(0.04, 0.22, 0, 2200); SND.noise(0.04, 0.2, 0.045, 1700); }
+      else if (k === "cricket") { for (var cg = 0; cg < 8; cg++) SND.tone(4300, 0.04, "sine", 0.05, 0, (cg >> 2) * 0.42 + (cg % 4) * 0.055); }
+      else if (k === "rick") { [[294, 0, .14], [330, .15, .14], [392, .3, .14], [330, .45, .14], [494, .62, .28], [494, .94, .26], [440, 1.24, .46]].forEach(function (n) { SND.tone(n[0], n[2], "sawtooth", 0.07, 0, n[1]); }); }
+      else if (k === "scratch") { SND.tone(920, 0.16, "sawtooth", 0.14, 160); SND.tone(640, 0.2, "sawtooth", 0.12, 95, 0.18); }
+      else if (k === "wah") { [392, 370, 349].forEach(function (f, j) { SND.tone(f, 0.3, "square", 0.05, 0, j * 0.3); }); SND.tone(330, 0.8, "square", 0.05, 260, 0.9); }
       else if (k === "fanfare") { [523, 659, 784, 1047].forEach(function (f, j) { SND.tone(f, j === 3 ? 0.8 : 0.18, "sawtooth", 0.06, 0, j * 0.15); }); SND.tone(784, 0.8, "triangle", 0.05, 0, 0.45); }
     } catch (e) {}
   }
@@ -1175,6 +1448,7 @@ function startHost() {
   HT = setInterval(function () {
     if (H.deadline && !H.paused && Date.now() >= H.deadline) advance();
     tickHost();
+    if (H.phase === "reveal") { var nb = document.querySelector('[data-h="rvNext"]'), nt = nb && rvNextT(); if (nb && nb.textContent !== nt) nb.textContent = nt; }   /* "ข้ามไปผล" turns into "สรุปกฎ ..." at the strike */
   }, 200);
   if (!HB) HB = setInterval(function () { bcast(); }, 5000);   /* the state again every 5 s even without changes (28 Nov: was 3 s, fewer Supabase messages) */
 }
@@ -1759,13 +2033,17 @@ var HACT = {
   cfgReset: function () { Object.keys(DEF_CFG).forEach(function (k) { var el = document.getElementById("cf_" + k); if (!el) return; if (CFG_BOOL.indexOf(k) >= 0) el.checked = !!DEF_CFG[k]; else el.value = DEF_CFG[k]; }); },
   rvNext: function () {   /* the reveal, one step per click (Space or the right arrow too) */
     if (H.phase !== "reveal" || !H.rv) return;
+    if (ANI.pauseAt) aniResume(true);
+    if (rvMid()) { HACT.askip(); return; }   /* beats 1-2: show this rule's result now */
     if ((H.rvStep || 0) >= H.rv.scenes.length + 1) { advance(); saveHost(); renderHost(); bcast(); return; }
     H.rvStep = (H.rvStep || 0) + 1; H.rvAt = Date.now(); saveHost(); renderHost(); bcast();
   },
   askip: function () {
+    if (ANI.pauseAt) aniResume(true);
     ANI.skipAt = Date.now(); sndClear();
     renderHost();
   },   /* the teacher skips the animation now playing */
+  apause: function () { if (ANI.pauseAt) aniResume(false); else aniPause(); },   /* user 2 Dec: pause the reveal picture (P key too) */
   snd: function () { H.cfg.sound = SND.on() ? 0 : 1; var c = hostCfg(); c.sound = H.cfg.sound; ls("lol-cfg", JSON.stringify(c)); if (H.cfg.sound) { SND.wake(); SND.play("chime"); } saveHost(); renderHost(); },
   newroom: function () { if (!confirm("สร้างห้องใหม่? ผู้เล่นทุกคนต้องเข้าห้องใหม่ด้วยรหัสใหม่")) return; H.players.forEach(function (p) { if (!p.bot) Net.send({ type: "reject", to: p.pid, msg: "ครูปิดห้องนี้แล้ว" }); }); newRoom(); }
 };
@@ -1802,7 +2080,9 @@ function hdr(title, sub) {
 function controls() {
   if (H.phase === "lobby" || H.phase === "end") return "";
   var ask = Date.now() - HV.endAsk < 4000, br = H.ev && H.ev.brain, rv = H.phase === "reveal" && !Number(H.cfg.revAuto);
-  return '<div class="ftr"><div style="display:flex;gap:14px">' + (rv ? '<button class="pb" data-h="rvNext">' + esc(rvNextT()) + "</button>" : '<button class="gb" data-h="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="gb" data-h="skip">⏭ จบเวลาเฟสนี้</button>') +
+  return '<div class="ftr"><div style="display:flex;gap:14px">' + (rv ? '<button class="pb" data-h="rvNext">' + esc(rvNextT()) + "</button>" +
+      (Number(H.cfg.anim) !== 0 && !RM ? '<button class="gb" data-h="apause" title="หยุดหรือเล่นภาพต่อ (ปุ่ม P)">' + (ANI.pauseAt ? "▶ เล่นต่อ" : "⏸ หยุดภาพ") + "</button>" : "") :
+      '<button class="gb" data-h="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="gb" data-h="skip">⏭ จบเวลาเฟสนี้</button>') +
     (br && H.phase !== "evd" ? '<button class="gb" data-h="brain">' + (HV.brainHide ? "แสดงกฎที่เปิดเผย" : "ซ่อนกฎที่เปิดเผย") + "</button>" : "") +
     (Number(H.cfg.anim) !== 0 && !RM ? '<button class="gb" data-h="askip" title="ข้ามภาพเคลื่อนไหวที่กำลังเล่น ไปผลสุดท้ายทันที">⏩ ข้ามภาพ</button>' : "") +
     '<button class="gb" data-h="snd" aria-label="เปิดหรือปิดเสียง">' + (SND.on() ? "🔊 เสียง" : "🔇 ปิดเสียง") + "</button></div>" +
@@ -1868,16 +2148,16 @@ function renderHost() {
 }
 /* the reveal's sounds, timed with its pictures (cancelled by "ข้ามภาพ" or the next screen) */
 function sndClear() { (ANI.snd || []).forEach(clearTimeout); ANI.snd = []; }
-function sndAt(ms, k) { ANI.snd.push(setTimeout(function () { SND.play(k); }, Math.max(0, ms))); }
-var SCN_SND = { curse: [[700, "bolt"]], prime: [[900, "ding"]], median: [[900, "ping"], [2150, "ding"]], outlier: [[550, "ping"], [1450, "ding"]], minority: [[700, "ding"]],
-  norepeat: [[200, "buzz"]], bubble: [[300, "grow"]], underdog: [[300, "rocket"]], lucky: [[150, "slot"], [1550, "ding"]], bust: [[1250, "boom"]], hit: [[300, "whoosh"], [1350, "boom"]],
-  crowded: [[400, "thud"], [700, "thud"]], delulu: [[600, "whoosh"], [1250, "smash"]], robin: [[600, "whoosh"], [1300, "ding"]] };
+function sndAt(ms, k) { if (ms < ANI.sndMin) return; ANI.snd.push(setTimeout(function () { SND.play(k); }, Math.max(0, ms))); }
 function sndReveal(R, t0) {   /* the sounds of the step now shown (user 29 Nov: the teacher steps through) */
   var off = t0 - Date.now(), nf = Math.min(H.players.length, 12), k = H.rvStep || 0, sc = R.scenes[k - 1];
   if (k === 0) { for (var i = 0; i < nf; i++) sndAt(off + i * Math.max(R.step, 2000 / nf), "flip"); return; }
-  if (sc) {
-    (SCN_SND[sc.id] || []).forEach(function (q) { if (!sc.empty) sndAt(off + q[0], q[1]); });
-    if (sc.id === "bubble" && sc.burst) sndAt(off + 1500, "pop");
+  if (sc) {   /* user 2 Dec: the name slams in, the scene's own sounds, the meme (a sad or a happy one) and the names */
+    var mAt = sc.empty ? 4000 : 4600, mm = RV_SCN[sc.id][1](sc);
+    sndAt(off, "slam");
+    scnSnd(sc).forEach(function (q) { sndAt(off + q[0], q[1]); });
+    if (mm) sndAt(off + mAt, mm[2] ? "cheer" : "wah");
+    if (sc.chips.length) sndAt(off + mAt + 600, "ding");
     return;
   }
   off -= rvFx();
@@ -1885,9 +2165,25 @@ function sndReveal(R, t0) {   /* the sounds of the step now shown (user 29 Nov: 
   sndAt(off + R.cntAt, "reveal"); sndAt(off + R.sortAt, "whoosh");
   if (R.lordAt) { sndAt(off + R.lordAt, "siren"); sndAt(off + R.lordAt + 500, "boom"); sndAt(off + R.lordAt + 1500, "sparkle"); sndAt(off + R.lordAt + 2300, "ding"); }
 }
+/* the teacher pauses the reveal picture (user 2 Dec): the CSS animations stop (body.apz), the clock of the scenes stops (aniNow),
+   the sounds are cancelled; on resume the scene's start moves later by the time paused, and the sounds still to come are set again.
+   Only on this screen; nothing is sent. */
+function aniPause() {
+  if (ANI.pauseAt || !H || H.phase !== "reveal") return;
+  ANI.pauseAt = Date.now(); sndClear(); document.body.classList.add("apz"); renderHost();
+}
+function aniResume(quiet) {
+  if (!ANI.pauseAt) return;
+  var gap = Date.now() - ANI.pauseAt, old = H.rvAt || 0;
+  ANI.pauseAt = 0; document.body.classList.remove("apz");
+  if (H.rvAt) { H.rvAt += gap; if (ANI.skipAt >= old) ANI.skipAt = Math.max(ANI.skipAt, H.rvAt); saveHost(); }
+  if (!quiet && H.phase === "reveal" && H.rv && aniOn()) { ANI.sndMin = 0; sndReveal(H.rv, H.rvAt); ANI.sndMin = -Infinity; }
+  renderHost();
+}
 /* after each redraw: the new screen's blocks slide in, running animations carry on, counters bounce, and a sound when the screen changes */
 function hostAni(el) {
   aniSet(Number(H.cfg.anim) !== 0);
+  if (ANI.pauseAt && H.phase !== "reveal") { ANI.pauseAt = 0; document.body.classList.remove("apz"); }   /* a paused picture never outlives the reveal */
   var ph = H.phase, t0 = H.phaseAt || 0;
   for (var i = 0; i < el.children.length; i++) {
     var c = el.children[i];
@@ -2132,10 +2428,15 @@ function breakHtml() {
    shields show when they bounce something, Steal 2 / Spoiler show who was hit but never who played the card, Bust shows the
    points before the bust. Never Gonna Give You Up shows the group only (who got +2 depends on secret rules). */
 var RV_ORDER = ["curse", "prime", "median", "outlier", "minority", "norepeat", "bubble", "underdog", "lucky", "bust", "hit", "delulu", "crowded", "robin"];
-var RV_SLOT = 156, RV_W = 1248;   /* histogram: values 0..7, 156 px each */
+/* scene beats (user 2 Dec): 0 the name slams in, RV_B2 the setup, RV_B3 the strike; the teacher's button skips to the end until RV_B3 */
+var RV_B2 = 1800, RV_B3 = 3300;
 function rvUsed() { var u = (H.curRules || []).slice(); if (H.cookNow && u.indexOf(H.cookNow.id) < 0) u.push(H.cookNow.id); return u; }
 function rvCommon(p, id) { var d = 0; ((p.det && p.det.steps) || []).forEach(function (s) { if (s.k === "common" && s.id === id) d = s.d; }); return d; }
 function rvChip(p, v, c, x) { return { n: p.name, v: v, c: c || "", x: x, av: avOfP(p) }; }
+/* data of a reveal scene: a player in a picture (name, character, status, roll) */
+function rvMe(p, s) { return { n: p.name, av: avOfP(p), s: s || "", x: p.x }; }
+function cols8() { return [[], [], [], [], [], [], [], []]; }
+function rvSort(C, ord) { var r = function (s) { var i = s ? ord.indexOf(s) : -1; return i < 0 ? 9 : i; }; C.forEach(function (L) { L.sort(function (a, b) { return r(a.s) - r(b.s); }); }); }   /* (an empty status is last: "w".indexOf("") is 0) */   /* the ones with a picture of their own first, so "+N" never hides them */
 function revealPlan(res) {
   var P = H.players, n = P.length, step = n > 1 ? Math.min(110, 2000 / (n - 1)) : 0, t = Math.round((n - 1) * step) + 700;
   var used = rvUsed(), scenes = [], X = P.map(function (p) { return p.x; }), hist = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -2145,62 +2446,86 @@ function revealPlan(res) {
   RV_ORDER.forEach(function (id) {
     if (id === "delulu" ? !H.delulu : id !== "hit" && used.indexOf(id) < 0) return;
     var sc = { id: id, chips: [], empty: false }, on = function (p) { return ruleOn(id, p); };
-    if (id === "curse") {
-      sc.mode = room.mode || [];
+    if (id === "curse") {   /* the bridge (user 2 Dec): who stands on which number, and who falls (f) or floats on a Shield (s) */
+      sc.mode = room.mode || []; sc.cols = [[], [], [], [], [], [], [], []];
       P.forEach(function (p) {
-        var f = p.det.steps[0];
-        if (f && f.cursed) sc.chips.push(rvChip(p, "0", "zero", p.x));
-        else if (on(p) && sc.mode.indexOf(p.x) >= 0 && p.det.sh) sc.chips.push(rvChip(p, "กันได้", "sh", p.x));
+        var f = p.det.steps[0], st = f && f.cursed ? "f" : on(p) && sc.mode.indexOf(p.x) >= 0 && p.det.sh ? "s" : "";
+        sc.cols[p.x].push({ n: p.name, av: avOfP(p), s: st });
+        if (st === "f") sc.chips.push(rvChip(p, p.x + " → 0", "mi"));
+        else if (st === "s") sc.chips.push(rvChip(p, "กันได้", "sh"));
       });
+      var rk = { s: 0, f: 1, "": 2 };   /* Shields first, so a parachute is never hidden under "+N" */
+      sc.cols.forEach(function (c) { c.sort(function (a, b) { return rk[a.s] - rk[b.s]; }); });
       sc.empty = !sc.mode.length;
-    } else if (id === "prime") {
-      P.forEach(function (p) { if (on(p) && !isPrime(p.x) && p.det.sh) sc.chips.push(rvChip(p, "กันได้", "sh")); });
+    } else if (id === "prime") {   /* user 2 Dec: everyone on the floor of their number, +2 on a prime, -1 elsewhere */
+      sc.cols = cols8();
+      P.forEach(function (p) {
+        var d = rvCommon(p, "prime"), s = d > 0 ? "p" : d < 0 ? "m" : on(p) && !isPrime(p.x) && p.det.sh ? "s" : "";
+        sc.cols[p.x].push(rvMe(p, s));
+        if (s === "p") sc.chips.push(rvChip(p, "+" + d, "pl")); else if (s === "m") sc.chips.push(rvChip(p, "−" + (-d), "mi")); else if (s === "s") sc.chips.push(rvChip(p, "กันได้", "sh"));
+      });
+      rvSort(sc.cols, "spm"); sc.act = sc.cols.map(function (L) { return L.some(function (o) { return o.s; }); });
+      sc.empty = !sc.chips.length;
     } else if (id === "median") {
       sc.mh = room.median || [];
-      /* user 28 Nov 17:45: the rolls in a row from low to high, arrows walk in from both ends to the middle, a frame round the median */
-      sc.row = P.map(function (p) { return [p.x, p.die]; }).sort(function (a, b) { return a[0] - b[0]; });
+      /* user 28 Nov 17:45: the rolls in a row from low to high; user 2 Dec: a broom sweeps them off the ends, with the characters on top */
+      sc.row = P.map(function (p) { return [p.x, p.die, avOfP(p)]; }).sort(function (a, b) { return a[0] - b[0]; });
       var nn = sc.row.length; sc.mval = nn % 2 ? sc.row[(nn - 1) / 2][0] : (sc.row[nn / 2 - 1][0] + sc.row[nn / 2][0]) / 2;
       P.forEach(function (p) { if (rvCommon(p, "median")) sc.chips.push(rvChip(p, "+4", "pl", p.x)); });
-    } else if (id === "outlier") {
-      sc.mean = room.mean;
-      P.forEach(function (p) { if (rvCommon(p, "outlier")) sc.chips.push(rvChip(p, "+3", "pl", p.x)); });
-      sc.empty = !sc.chips.length;
-    } else if (id === "minority" || id === "bubble" || id === "crowded") {
-      sc.dc = {}; LOL.DIE_IDS.forEach(function (d) { sc.dc[d] = dc[d] || 0; }); sc.allowed = allowed;
+    } else if (id === "outlier") {   /* user 2 Dec: the floor of numbers, the mean line, tapes to both ends */
+      sc.mean = room.mean; sc.cols = cols8();
+      var xs = P.map(function (p) { return p.x; }), dl, dr; sc.mn = Math.min.apply(null, xs); sc.mx = Math.max.apply(null, xs); sc.far = [];
+      dl = sc.mean - sc.mn; dr = sc.mx - sc.mean;
+      if (sc.mx > sc.mn) { if (dl >= dr - 1e-9) sc.far.push(sc.mn); if (dr >= dl - 1e-9) sc.far.push(sc.mx); }
+      P.forEach(function (p) { var d = rvCommon(p, "outlier"); sc.cols[p.x].push(rvMe(p, d ? "w" : "")); if (d) sc.chips.push(rvChip(p, "+" + d, "pl", p.x)); });
+      rvSort(sc.cols, "w");
+      sc.empty = !sc.far.length;
+    } else if (id === "minority" || id === "bubble" || id === "crowded") {   /* user 2 Dec: the players stand on their die's card */
+      sc.dc = {}; sc.lanes = {}; LOL.DIE_IDS.forEach(function (d) { sc.dc[d] = dc[d] || 0; sc.lanes[d] = []; }); sc.allowed = allowed; sc.n = n;
       if (id === "minority") {
         var mn = Math.min.apply(null, allowed.map(function (d) { return sc.dc[d]; }));
         sc.hl = allowed.filter(function (d) { return sc.dc[d] === mn; }); sc.zero = mn === 0;
-        P.forEach(function (p) { if (rvCommon(p, "minority")) sc.chips.push(rvChip(p, "+3", "pl")); });
-        sc.empty = !sc.chips.length && !sc.hl.length;
+        P.forEach(function (p) { var d = rvCommon(p, "minority"); sc.lanes[p.die].push(rvMe(p, d ? "w" : "")); if (d) sc.chips.push(rvChip(p, "+" + d, "pl")); });
       } else if (id === "bubble") {
         var hi = Math.max.apply(null, allowed.map(function (d) { return sc.dc[d]; }));
-        sc.hl = allowed.filter(function (d) { return sc.dc[d] === hi && hi > 0; }); sc.burst = hi > n / 2; sc.n = n;
+        sc.hl = allowed.filter(function (d) { return sc.dc[d] === hi && hi > 0; }); sc.burst = hi > n / 2;
         P.forEach(function (p) {
-          if (rvCommon(p, "bubble")) sc.chips.push(rvChip(p, "+3", "pl"));
-          else if (sc.burst && on(p) && sc.hl.indexOf(p.die) >= 0) sc.chips.push(rvChip(p, "+0", "burst"));
+          var d = rvCommon(p, "bubble"), b = !d && sc.burst && on(p) && sc.hl.indexOf(p.die) >= 0;
+          sc.lanes[p.die].push(rvMe(p, d ? "w" : b ? "b" : ""));
+          if (d) sc.chips.push(rvChip(p, "+" + d, "pl")); else if (b) sc.chips.push(rvChip(p, "+0", "burst"));
         });
       } else {
         sc.cx = crowdXNow();
         P.forEach(function (p) {
-          var k = Math.floor(sc.dc[p.die] / sc.cx);
-          if (p.det.crowded) sc.chips.push(rvChip(p, String(p.det.crowded).replace("-", "−"), "mi"));
-          else if (on(p) && k > 0 && p.det.sh) sc.chips.push(rvChip(p, "กันได้", "sh"));
+          var k = Math.floor(sc.dc[p.die] / sc.cx), s = p.det.crowded ? "f" : on(p) && k > 0 && p.det.sh ? "s" : "";
+          sc.lanes[p.die].push(rvMe(p, s));
+          if (s === "f") sc.chips.push(rvChip(p, String(p.det.crowded).replace("-", "−"), "mi")); else if (s === "s") sc.chips.push(rvChip(p, "กันได้", "sh"));
         });
-        sc.empty = !sc.chips.length;
+        LOL.DIE_IDS.forEach(function (d) { rvSort([sc.lanes[d]], "sf"); });
       }
-    } else if (id === "norepeat") {
+      sc.empty = !sc.chips.length && id !== "bubble";
+    } else if (id === "norepeat") {   /* user 2 Dec: a card for each player who rolled last round's number */
+      sc.pl = [];
       P.forEach(function (p) {
-        if (rvCommon(p, "norepeat")) sc.chips.push(rvChip(p, "−2", "mi", p.x));
-        else if (on(p) && p.px != null && p.px === p.x && p.det.sh) sc.chips.push(rvChip(p, "กันได้", "sh", p.x));
+        if (!on(p) || p.px == null || p.px !== p.x) return;
+        var d = rvCommon(p, "norepeat"), s = d ? "f" : p.det.sh ? "s" : ""; if (!s) return;
+        var o = rvMe(p, s); o.v = d; sc.pl.push(o);
+        sc.chips.push(s === "f" ? rvChip(p, "−" + (-d), "mi", p.x) : rvChip(p, "กันได้", "sh", p.x));
       });
-      sc.empty = !sc.chips.length;
-    } else if (id === "underdog") {
-      LOL.votingGroup(P.map(function (p) { return p.acc0; }), engCfg()).forEach(function (i) { if (on(P[i])) sc.chips.push(rvChip(P[i], "", "")); });
+      sc.empty = !sc.pl.length;
+    } else if (id === "underdog") {   /* user 2 Dec 14:30: the real characters and the count may show (bottom half; a roll tells little of a secret rule) */
+      sc.grp = [];
+      LOL.votingGroup(P.map(function (p) { return p.acc0; }), engCfg()).forEach(function (i) {
+        if (!on(P[i])) return; var d = rvCommon(P[i], "underdog"); sc.grp.push(rvMe(P[i], d ? "w" : "")); if (d) sc.chips.push(rvChip(P[i], "+" + d, "pl"));
+      });
+      rvSort([sc.grp], "w");
     } else if (id === "lucky") {
-      sc.lucky = H.lucky;
-      P.forEach(function (p) { if (rvCommon(p, "lucky")) sc.chips.push(rvChip(p, "+4", "pl", p.x)); });
-    } else if (id === "bust") {
-      P.forEach(function (p) { p.det.steps.forEach(function (s) { if (s.k === "bust") sc.chips.push(rvChip(p, "0", "zero", -s.d)); }); });
+      sc.lucky = H.lucky; sc.pl = [];
+      P.forEach(function (p) { var d = rvCommon(p, "lucky"); if (d) { sc.pl.push(rvMe(p, "w")); sc.chips.push(rvChip(p, "+" + d, "pl", p.x)); } });
+      sc.empty = !sc.pl.length;
+    } else if (id === "bust") {   /* user 2 Dec: only the players who busted fly, with their score before it broke (user 28 Nov: may show) */
+      P.forEach(function (p) { p.det.steps.forEach(function (s) { if (s.k === "bust") { var c = rvChip(p, (-s.d) + " → 0", "mi"); c.pre = -s.d; sc.chips.push(c); } }); });
+      sc.okn = P.filter(on).length - sc.chips.length;
       sc.empty = !sc.chips.length;
     } else if (id === "hit") {   /* Steal 2 and Spoiler: who was hit (never who played the card) */
       var st = {}, sp = {}, bl = {};
@@ -2211,12 +2536,13 @@ function revealPlan(res) {
       });
       if (!sc.chips.length) return;
     } else if (id === "delulu") {   /* batch 4: everyone who guessed wrong is gathered and hit once (user 28 Nov 15:14); guesses stay secret */
-      sc.ok = [];
+      sc.ok = []; sc.wr = [];
       P.forEach(function (p) {
         var d = p.det; if (!d || d.guess === undefined) return;
-        if (d.gOk) sc.ok.push(rvChip(p, "รอด", "pl")); else if (d.delulu) sc.chips.push(rvChip(p, "−6", "mi")); else sc.ok.push(rvChip(p, "กันได้", "sh"));
+        if (d.gOk) sc.ok.push(rvChip(p, "รอด", "pl")); else if (d.delulu) sc.wr.push(rvChip(p, "−6", "mi")); else sc.wr.push(rvChip(p, "กันได้", "sh"));
       });
-      sc.empty = !sc.chips.length && !sc.ok.length;
+      sc.chips = sc.wr.concat(sc.ok);
+      sc.empty = !sc.wr.length;
     } else if (id === "robin") {
       var top = Math.max.apply(null, P.map(function (p) { return p.acc - (p.det.robin || 0); }));
       sc.giv = []; sc.rec = []; sc.blk = [];
@@ -2225,11 +2551,11 @@ function revealPlan(res) {
         else if ((p.det.robin || 0) > 0) sc.rec.push(rvChip(p, "+" + p.det.robin, "pl"));
         else if (on(p) && p.det.sh && p.acc === top) sc.blk.push(rvChip(p, "กันได้", "sh"));
       });
+      sc.chips = sc.giv.concat(sc.rec, sc.blk);
       sc.empty = !sc.giv.length && !sc.blk.length;
     }
-    if (id === "curse" || id === "prime" || id === "median" || id === "outlier") sc.hist = hist;
     if (H.cookNow && H.cookNow.id === id && H.cookNow.scope) sc.cook = cookScopeT();
-    sc.dur = sc.empty ? 1700 : id === "median" ? 3800 : id === "delulu" ? 3400 : 3000;
+    sc.dur = (sc.empty ? 4600 : 5200) + 1200;   /* the names show at 5200 (4600 when nothing happened) */
     scenes.push(sc);
   });
   var plan = { step: step, scenes: scenes, ovAt: 0, ovEnd: 0, x2At: -1 };
@@ -2270,149 +2596,432 @@ function cntRun() {
   })();
 }
 
-function rvDieDots() { return ""; }
-function rvChips(sc, S, at) {
-  var list = sc.chips, cap = 16, out = list.slice(0, cap).map(function (c, k) {
-    var d = S + at + k * 70, inner = (c.av ? avSvg(c.av, 40, "avc") : "") + esc(c.n);
-    if (c.c === "zero" && c.x != null) inner += ' <b><span class="ovv a-out" style="--d:' + (S + 1500) + 'ms">' + c.x + '</span><span class="nvv a-show" style="--d:' + (S + 1550) + 'ms">0</span></b>';
-    else if (c.c === "sh") inner = "🛡 " + inner + " <b>กันได้</b>";
-    else if (c.v) inner += " <b>" + esc(c.v) + "</b>";
-    var fx = "";
-    if (c.c === "sh") fx = '<i class="dome a-dome" style="--d:' + (d + 200) + 'ms"></i>';
-    if (c.st) fx += '<i class="hook a-hook" style="--d:' + (S + 300 + k * 90) + 'ms">' + HOOK_SVG + "</i>";
-    if (c.sp) fx += '<i class="met a-met" style="--d:' + (S + 900 + k * 90) + 'ms">☄️</i><i class="fx fx7 a-fx sm" style="--d:' + (S + 1350 + k * 90) + 'ms"></i>';
-    return '<span class="cx ' + c.c + ' a-pop" style="--d:' + d + 'ms">' + fx + inner + "</span>";
-  }).join("");
-  if (list.length > cap) out += '<span class="cx a-pop" style="--d:' + (S + at + cap * 70) + 'ms">และอีก ' + (list.length - cap) + " คน</span>";
-  return '<div class="chx">' + out + "</div>";
+function rvChipHtml(c, k, d, S) {
+  var inner = (c.av ? avSvg(c.av, 40, "avc") : "") + esc(c.n);
+  if (c.c === "zero" && c.x != null) inner += ' <b><span class="ovv a-out" style="--d:' + (S + 1500) + 'ms">' + c.x + '</span><span class="nvv a-show" style="--d:' + (S + 1550) + 'ms">0</span></b>';
+  else if (c.c === "sh") inner = "🛡 " + inner + " <b>กันได้</b>";
+  else if (c.v) inner += " <b>" + esc(c.v) + "</b>";
+  var fx = "";
+  if (c.c === "sh") fx = '<i class="dome a-dome" style="--d:' + (d + 200) + 'ms"></i>';
+  if (c.st) fx += '<i class="hook a-hook" style="--d:' + (S + 300 + k * 90) + 'ms">' + HOOK_SVG + "</i>";
+  if (c.sp) fx += '<i class="met a-met" style="--d:' + (S + 900 + k * 90) + 'ms">☄️</i><i class="fx fx7 a-fx sm" style="--d:' + (S + 1350 + k * 90) + 'ms"></i>';
+  return '<span class="cx ' + c.c + ' a-pop" style="--d:' + d + 'ms">' + fx + inner + "</span>";
 }
-var HOOK_SVG = '<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0 V78 a14 14 0 1 1 -14 -14" fill="none" stroke="#C9D0E6" stroke-width="7" stroke-linecap="round"/></svg>';
-function xAt(v) { return v * RV_SLOT + 65; }
-function histH(hist, v) { return Math.round(hist[v] / Math.max(1, Math.max.apply(null, hist)) * 180); }
-function histHtml(sc, S, cls, extra) {
-  var hist = sc.hist, h = "";
-  for (var v = 0; v <= 7; v++) {
-    var c = hist[v], hh = histH(hist, v);
-    h += '<div class="hb ' + (cls ? cls(v) : "") + '" style="left:' + v * RV_SLOT + 'px"><div class="hbar a-grow" style="height:' + hh + "px;--d:" + (S + 80 + v * 40) + 'ms">' + (c ? "<b>" + c + "</b>" : "") + '</div><div class="hv">' + v + "</div></div>";
-  }
-  return '<div class="hist">' + h + (extra || "") + "</div>";
-}
-function sprinkle(vals, S, txt) {
-  var h = "";
-  vals.forEach(function (x, j) { for (var k = 0; k < 3; k++) h += '<span class="spk a-fall" style="left:' + (xAt(x) - 30 + k * 22) + "px;--d:" + (S + 1250 + j * 80 + k * 110) + 'ms">' + txt + "</span>"; });
-  return h;
-}
-function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
-function diceRowHtml(sc, S, per) {
-  return '<div class="drow">' + LOL.DIE_IDS.map(function (d) {
-    var o = per(d) || {}, ban = sc.allowed.indexOf(d) < 0;
-    return '<div class="dcell"><div class="dmini ' + DIE_CLS[d] + (ban ? " ban" : "") + (o.cls || "") + '"' + (o.st || "") + '><div class="n">' + DIE_T[d] + '</div><div class="c">' + sc.dc[d] + " คน</div></div>" + (o.html || "") + "</div>";
+/* beat 3 (user 2 Dec): the names in groups, got / hit / Shield, one row after another; a crowded row ends with a "+N" circle */
+var RV_GL = { pl: "ได้", mi: "โดน", sh: "🛡 กันได้", x: "รายชื่อ" };
+function rvGroups(sc, S, at) {
+  var G = { pl: [], mi: [], sh: [], x: [] }, lab = Object.assign({}, RV_GL, sc.id === "delulu" ? { pl: "รอด" } : sc.id === "bubble" ? { mi: "อด" } : sc.id === "underdog" ? { x: "กลุ่มครึ่งล่าง" } : {});
+  sc.chips.forEach(function (c) { G[c.c === "pl" ? "pl" : c.c === "sh" ? "sh" : c.c === "mi" || c.c === "zero" || c.c === "burst" ? "mi" : "x"].push(c); });
+  var cap = sc.id === "hit" ? 8 : 12, r = 0, k0 = 0;
+  return '<div class="grps">' + ["pl", "mi", "sh", "x"].map(function (g) {
+    var L = G[g]; if (!L.length) return "";
+    var d0 = at + r * 320; r++;
+    var h = '<div class="grp g-' + g + '"><span class="glb a-gin" style="--d:' + d0 + 'ms">' + lab[g] + " " + L.length + " คน</span>" +
+      L.slice(0, cap).map(function (c, k) { return rvChipHtml(Object.assign({}, c, { st: 0, sp: 0 }), k0 + k, d0 + 80 + k * 45, S); }).join("") +
+      (L.length > cap ? '<span class="govf a-gin" style="--d:' + (d0 + 80 + cap * 45) + 'ms">+' + (L.length - cap) + "</span>" : "") + "</div>";
+    k0 += L.length; return h;
   }).join("") + "</div>";
 }
+var HOOK_SVG = '<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0 V78 a14 14 0 1 1 -14 -14" fill="none" stroke="#C9D0E6" stroke-width="7" stroke-linecap="round"/></svg>';
+function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
 var RV_T = { delulu: "ทายผิดหรือไม่ทาย เสีย 6 คะแนนสะสม (โล่กันได้)", curse: "ทอยได้ฐานนิยม แต้มหน้าลูกเต๋าเป็น 0", prime: "จำนวนเฉพาะ +2 ไม่ใช่ −1", median: "ทอยได้มัธยฐาน +4", outlier: "ห่างจากค่าเฉลี่ยที่สุด +3", minority: "ใช้ลูกเต๋าที่คนใช้น้อยที่สุด +3",
   norepeat: "ทอยได้เลขเดิมจากรอบก่อน −2", bubble: "ใช้ลูกที่คนเลือกมากที่สุด +3 ถ้าไม่เกินครึ่งห้อง", underdog: "ครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่าน +2", lucky: "ทอยได้เลขนำโชค +4",
   bust: "คะแนนรอบนี้เกิน 10 กลายเป็น 0", hit: "การ์ดขโมยและตัดหน้า (ไม่บอกว่าใครใช้)", crowded: "ลูกเต๋าเบียดกัน คนที่ใช้เสียคะแนนสะสม", robin: "อันดับ 1 แบ่งให้ 3 อันดับสุดท้ายคนละ 1" };
 function scnName(id) { return id === "hit" ? "ขโมย / ตัดหน้า" : id === "delulu" ? "Delulu 🔮" : RULE_T[id]; }
+/* user 2 Dec: during beats 1 and 2 of a rule the button skips to the end of that rule; after that it starts the next rule */
+function rvMid() { var R = H.rv, k = H.rvStep || 0; return !!R && k >= 1 && k <= R.scenes.length && aniOn() && aniEl(H.rvAt) < RV_B3; }
 function rvNextT() {
   var R = H.rv, k = H.rvStep || 0; if (!R) return "ถัดไป ▶";
-  if (k < R.scenes.length) return "ถัดไป ▶ " + scnName(R.scenes[k].id);
+  if (rvMid()) return "⏩ ข้ามไปผล";
+  if (k < R.scenes.length) return "สรุปกฎ " + scnName(R.scenes[k].id) + " ▶";
   if (k === R.scenes.length) return "ถัดไป ▶ สรุปคะแนน";
   return H.ev && H.ev.stage === "pending" ? "ไป The 67 Event ▶" : H.round >= 12 ? "ดูผลสุดท้าย ▶" : "รอบถัดไป ▶";
 }
 /* the reveal step now shown: 0 = dice, 1..m = scene m, m + 1 = scores; times of the scores step start at 0 (fx) */
 function rvFinal() { var R = H.rv; return !!R && (H.rvStep || 0) > R.scenes.length; }
 function rvFx() { var R = H.rv; return R.x2At >= 0 ? R.x2At : R.cntAt; }
-function sceneHtml(sc) {
-  var S = sc.at, body = "", note = "", chipsAt = 1300, nm = scnName(sc.id);
-  if (sc.id === "curse") {
-    var bolts = sc.mode.map(function (v) { return '<div class="bolt a-bolt" style="left:' + (xAt(v) - 45) + "px;--d:" + (S + 700) + 'ms"><svg viewBox="0 0 90 260" aria-hidden="true"><path d="M55 0 L20 120 L48 120 L28 260 L80 95 L50 95 L70 0Z" fill="#05060C" stroke="#E8E2FF" stroke-width="5"/></svg></div>'; }).join("");
-    body = histHtml(sc, S, function (v) { return sc.mode.indexOf(v) >= 0 ? "hk" : ""; }, bolts + (sc.mode.length ? '<div class="flashw a-flsh" style="--d:' + (S + 750) + 'ms"></div>' : ""));
-    note = sc.mode.length ? "ฐานนิยม = " + sc.mode.join(", ") : "ทุกเลขมีคนทอยได้เท่ากัน ไม่มีฐานนิยม รอดทุกคน";
-  } else if (sc.id === "prime") {
-    body = histHtml(sc, S, function (v) { return isPrime(v) ? "hp" : "hn"; }, [0, 1, 2, 3, 4, 5, 6, 7].map(function (v) {
-      return sc.hist[v] ? '<span class="htag a-pop ' + (isPrime(v) ? "pl" : "mi") + '" style="left:' + (xAt(v) - 40) + "px;top:" + (290 - 44 - histH(sc.hist, v) - 84) + "px;--d:" + (S + 900 + v * 60) + 'ms">' + (isPrime(v) ? "+2" : "−1") + "</span>" : ""; }).join(""));
-    note = "จำนวนเฉพาะ: 2, 3, 5, 7";
-  } else if (sc.id === "median") {
-    var row = sc.row, nn = row.length, gp = 8, tw = Math.max(28, Math.min(96, Math.floor((1600 - gp * (nn - 1)) / nn))), stp = tw + gp, RW = nn * stp - gp, th = Math.min(96, tw + 10);
-    var mi = nn % 2 ? [(nn - 1) / 2, (nn - 1) / 2] : [nn / 2 - 1, nn / 2], lo = -1, hi = -1;
-    row.forEach(function (r, k) { if (sc.mh.indexOf(r[0]) >= 0) { if (lo < 0) lo = k; hi = k; } });
-    if (lo < 0) { lo = mi[0]; hi = mi[1]; }
-    var cx = function (k) { return k * stp + tw / 2; }, nl = Math.max(1, mi[0]), nr = Math.max(1, nn - 1 - mi[1]);
-    body = '<div class="mrow" style="width:' + RW + "px;font-size:" + Math.max(16, Math.round(tw * .55)) + 'px">' +
-      row.map(function (r, k) { return '<b class="mt ' + DIE_CLS[r[1]] + ' a-pop" style="left:' + k * stp + "px;width:" + tw + "px;height:" + th + "px;--d:" + (S + 100 + k * Math.min(40, 700 / nn)) + 'ms">' + r[0] + "</b>"; }).join("") +
-      '<i class="marr a-step" style="left:' + (cx(0) - 22) + "px;--dx:" + (cx(mi[0]) - cx(0)) + "px;--n:" + nl + ";--d:" + (S + 900) + 'ms">▼</i>' +
-      '<i class="marr a-step" style="left:' + (cx(nn - 1) - 22) + "px;--dx:" + (cx(mi[1]) - cx(nn - 1)) + "px;--n:" + nr + ";--d:" + (S + 900) + 'ms">▼</i>' +
-      '<div class="mbox a-pop" style="left:' + (lo * stp - 8) + "px;width:" + ((hi - lo + 1) * stp - gp + 16) + "px;height:" + (th + 28) + "px;--d:" + (S + 2150) + 'ms"></div>' +
-      '<div class="mval a-pop" style="left:' + ((lo + hi) / 2 * stp + tw / 2 - 200) + "px;top:" + (90 + th + 26) + "px;--d:" + (S + 2300) + 'ms">มัธยฐาน = ' + sc.mval + "</div></div>";
-    note = sc.mh.length > 1 ? "มัธยฐาน " + sc.mval + " ลงท้าย .5 คนที่ทอยได้ " + sc.mh.join(" และ ") + " ได้ทั้งคู่" : sc.mh.length ? "" : "ไม่มีใครทอยได้เลขที่เป็นมัธยฐาน";
-    chipsAt = 2450;
-  } else if (sc.id === "outlier") {
-    var mxv = 65 + sc.mean * RV_SLOT, tg = uniq(sc.chips.map(function (c) { return c.x; }));
-    body = histHtml(sc, S, function (v) { return tg.indexOf(v) >= 0 ? "hg" : ""; },
-      '<div class="meanl a-show" style="left:' + mxv + "px;--d:" + (S + 350) + 'ms"><span>ค่าเฉลี่ย ' + (Math.round(sc.mean * 100) / 100) + "</span></div>" +
-      '<div class="radar a-radar" style="left:' + (mxv - 300) + "px;--d:" + (S + 550) + 'ms"></div>' +
-      tg.map(function (v) { return '<div class="xh a-pop" style="left:' + (xAt(v) - 55) + "px;--d:" + (S + 1450) + 'ms">⌖</div>'; }).join("") + sprinkle(tg, S + 300, "+3"));
-    if (sc.empty) note = "ทุกคนทอยเลขเดียวกัน ไม่มีใครห่างจากค่าเฉลี่ย";
-  } else if (sc.id === "minority") {
-    body = diceRowHtml(sc, S, function (d) { return sc.hl.indexOf(d) >= 0 ? { cls: " spot a-spot", st: ' style="--d:' + (S + 700) + 'ms"' } : null; });
-    if (sc.zero) note = "มีลูกที่ไม่มีใครใช้ จึงไม่มีใครได้โบนัส";
-  } else if (sc.id === "bubble") {
-    var half = 0.45 + 1.1 * 0.5;
-    body = diceRowHtml(sc, S, function (d) {
-      if (sc.hl.indexOf(d) < 0) return null;
-      var s2 = 0.45 + 1.1 * Math.min(1, sc.dc[d] / sc.n);
-      return { html: '<div class="bwrap' + (sc.burst ? " a-burst" : "") + '" style="--d:' + (S + 1500) + 'ms"><div class="bub a-bgrow" style="--s:' + s2.toFixed(2) + ";--d:" + (S + 300) + 'ms"></div></div>' +
-        '<div class="bhalf" style="--s:' + half.toFixed(2) + '"><span>ครึ่งห้อง ' + Math.floor(sc.n / 2) + " คน</span></div>" +
-        (sc.burst ? [0, 1, 2, 3, 4, 5].map(function (k) { return '<i class="drop a-drop2" style="--a:' + (k * 60) + "deg;--d:" + (S + 1500) + 'ms"></i>'; }).join("") : "") };
-    });
-    if (sc.burst) note = '<b class="bigred a-pop" style="--d:' + (S + 1650) + 'ms">ฟองสบู่แตก! เกินครึ่งห้อง ไม่มีใครได้ +3</b>';
-    chipsAt = sc.burst ? 1100 : 1300;
-  } else if (sc.id === "crowded") {
-    body = diceRowHtml(sc, S, function (d) {
-      var k = Math.floor(sc.dc[d] / sc.cx); if (!k) return null;
-      return { cls: " a-squash", st: ' style="--d:' + (S + 700) + 'ms"', html: [0, 1, 2, 3].slice(0, Math.min(k, 4)).map(function (j) { return '<i class="kg a-kg" style="--d:' + (S + 350 + j * 180) + "ms;left:" + (14 + j * 64) + 'px">' + (j === 3 && k > 4 ? "−" + (k - 3) : "−1") + "</i>"; }).join("") };
-    });
-    note = "ทุก " + sc.cx + " คนที่ใช้ลูกเดียวกัน เสีย 1 คะแนนสะสม";
-  } else if (sc.id === "norepeat") {
-    body = '<div class="palm a-palm" style="--d:' + (S + 200) + 'ms"><span>✋</span></div>';   /* user 28 Nov 17:45: an open hand = not allowed */
-    sc.chips.forEach(function (c) { if (c.c === "mi") c.v = c.x + " ซ้ำ! −2"; });
-  } else if (sc.id === "underdog") {
-    body = '<div class="rkt a-rkt" style="--d:' + (S + 300) + 'ms">🚀</div>';
-    note = "กลุ่มครึ่งล่าง " + sc.chips.length + " คน (ไม่บอกว่าใครได้ เพราะขึ้นกับกฎส่วนตัว)";
-  } else if (sc.id === "lucky") {
-    var strip = ""; for (var r = 0; r < 3; r++) for (var v = 1; v <= 7; v++) strip += "<b>" + v + "</b>";
-    body = '<div class="slot"><div class="reel a-reel" style="--to:' + (-(14 + sc.lucky - 1) * 150) + "px;--d:" + (S + 150) + 'ms">' + strip + "</div></div>";
-    note = "เลขนำโชค " + sc.lucky;
-  } else if (sc.id === "bust") {
-    body = '<div class="gauges">' + sc.chips.slice(0, 8).map(function (c, k) {
-      var pre = c.x, hgt = 212, fill = Math.min(1, pre / Math.max(pre, 14)), d0 = S + 200 + k * 100;
-      return '<div class="gauge a-shake" style="--d:' + (S + 1250) + 'ms"><div class="gl" style="bottom:' + Math.round(10 / Math.max(pre, 14) * hgt) + 'px"></div><div class="gf a-gfill" style="height:' + Math.round(fill * hgt) + "px;--d:" + d0 + 'ms"></div>' +
-        '<div class="gv"><span class="ovv a-out" style="--d:' + (S + 1550) + 'ms">' + pre + '</span><span class="nvv a-show" style="--d:' + (S + 1600) + 'ms">0</span></div><i class="fx fx0 a-fx" style="--d:' + (S + 1500) + 'ms"></i><div class="gn">' + (c.av ? avSvg(c.av, 30, "avc") : "") + esc(c.n) + "</div></div>";
-    }).join("") + "</div>";
-    if (sc.empty) note = "ไม่มีใครเกิน 10";
-    sc = Object.assign({}, sc, { chips: [] });
-  } else if (sc.id === "hit") {
-    chipsAt = 100; body = '<div style="height:120px"></div>';
-  } else if (sc.id === "delulu") {
-    var wr = sc.chips;
-    body = '<div class="dlu"><div class="giant gsm">' + GIANT_SVG + "</div>" +
-      (wr.length ? '<div class="dgrp a-squish" style="--d:' + (S + 1250) + 'ms">' + wr.slice(0, 18).map(function (c, k) { return rvOne(c, S + 150 + k * 60); }).join("") + (wr.length > 18 ? '<span class="cx">และอีก ' + (wr.length - 18) + " คน</span>" : "") + "</div>" +
-        '<i class="hmr a-smash" style="--d:' + (S + 600) + 'ms">' + HAMMER_SVG + '</i><i class="boomx a-pop" style="--d:' + (S + 1250) + 'ms">💥</i>' : '<div class="scn2" style="align-self:center">ไม่มีใครโดนทุบ</div>') + "</div>";
-    sc = Object.assign({}, sc, { chips: sc.ok }); chipsAt = 1900;
-  } else if (sc.id === "robin") {
-    var rec = sc.rec, W = 1248, xs = rec.map(function (_, k) { return rec.length === 1 ? W / 2 : 180 + k * (W - 360) / Math.max(1, rec.length - 1); });
-    body = '<div class="robin"><div class="rgiv">' + sc.giv.concat(sc.blk).map(function (c, k) { return rvOne(c, S + 200 + k * 80); }).join("") + "</div>" +
-      (sc.giv.length ? '<svg class="rarr" viewBox="0 0 ' + W + ' 230" aria-hidden="true">' + xs.map(function (x, k) { return '<path class="a-draw" style="--d:' + (S + 600 + k * 150) + 'ms" d="M' + (W / 2) + " 20 L" + x + ' 200" />'; }).join("") + "</svg>" : "") +
-      '<div class="rrec">' + rec.map(function (c, k) { return '<div style="position:absolute;left:' + (xs[k] - 130) + 'px;width:260px;text-align:center">' + rvOne(c, S + 1300 + k * 150) + "</div>"; }).join("") + "</div></div>";
-    if (!sc.giv.length) note = "ผู้นำมีโล่ ไม่ต้องแบ่งคะแนน";
-    sc = Object.assign({}, sc, { chips: [] });
-  }
-  return '<div class="scn a-win' + (sc.id === "hit" ? " hitb" : "") + '" style="--d:' + S + "ms;--dur:" + sc.dur + 'ms"><div class="sct">' + esc(nm) + (sc.cook ? ' <span class="su">(Let Him Cook: ใช้กับ' + esc(sc.cook) + ")</span>" : "") + '</div><div class="scs">' + esc(RV_T[sc.id]) + "</div>" +
-    '<div class="scb">' + body + "</div>" + (note ? '<div class="scn2">' + note + "</div>" : "") + (sc.chips.length ? rvChips(sc, S, chipsAt) : "") + "</div>";
+function joinTh(a) { a = a.map(String); return a.length > 1 ? a.slice(0, -1).join(", ") + " และ " + a[a.length - 1] : a.join(""); }
+/* Cursed Mode, the bridge (user 2 Dec, idea from the user's friend): everyone stands on the number they rolled, stacked like a bar.
+   Setup: the stacks pop in. Strike: the planks under the mode shake and snap, those players fall into the abyss (their dice points
+   become 0), a Shield opens a parachute. Times are ms after the scene starts. */
+function curseHtml(sc) {
+  var anyF = false, hasMode = sc.mode.length > 0, A = 48, ST = 52, PT = 240, tops = [];   /* avatar size, row step, plank top (px) */
+  var cols = sc.cols.map(function (L, v) {
+    var md = sc.mode.indexOf(v) >= 0, n = L.length, over = n > 12, vis = over ? 11 : n, tot = vis + (over ? 1 : 0), rows = Math.ceil(tot / 3), nf = 0, h = "";
+    var hasS = L.some(function (o) { return o.s === "s"; });
+    var slot = function (k) { var r = Math.floor(k / 3), m = Math.min(3, tot - r * 3); return [100 - (m * ST - 4) / 2 + (k % 3) * ST, PT - (r + 1) * ST]; };
+    var land = function (j) { return [8 + (j % 4) * 44, PT + 46 + (Math.floor(j / 4) % 3) * 13]; };
+    for (var k = 0; k < tot; k++) {
+      var o = k < vis ? L[k] : { s: md ? "f" : "", more: n - vis }, xy = slot(k), cls = "cav", st = "left:" + xy[0] + "px;top:" + xy[1] + "px;", extra = "";
+      var faces = o.s === "f" ? [[3000, "shock"]] : o.s === "s" ? [[3700, "cool"]] : hasMode ? [[4100, "happy"]] : [[3700, "happy"]];
+      if (o.s === "f") {
+        var ld = land(nf++), fr = (nf % 2 ? 1 : -1) * (70 + (nf * 37) % 60); anyF = true;
+        cls += " fl a-fallv"; st += "--d:" + (3700 + Math.min(k, 8) * 30) + "ms;--fx:" + (ld[0] - xy[0]) + "px;--fy:" + (ld[1] - xy[1]) + "px;--fr:" + fr + "deg;";
+      } else if (o.s === "s") { cls += " sh a-chute"; st += "--d:3700ms;"; extra = '<i class="chu a-show" style="--d:3700ms">🪂</i>'; }
+      var pic = o.more ? '<span class="govf" style="width:' + A + "px;height:" + A + 'px;padding:0">+' + o.more + "</span>" : avFace(o.av, A, faces);
+      h += '<div class="' + cls + '" style="' + st + '">' + extra + '<span class="a-pop" style="display:block;--d:' + (1800 + v * 70 + Math.min(k, 12) * 35) + 'ms">' + pic + "</span></div>";
+    }
+    var pt = Math.min(PT - Math.max(1, rows) * ST - 36, hasS ? PT - ST - 30 - 50 - 40 : 1e9); tops.push(pt);   /* a parachute (bottom row, Shields come first) needs room above it */
+    var pill = '<span class="cpill' + (n ? "" : " z") + (md ? " a-hid" : "") + '" style="top:' + pt + "px" + (md ? ";--d:2900ms" : "") + '">' + n + " คน</span>" +
+      (md ? '<span class="cpill md a-pop" style="top:' + pt + 'px;--d:2900ms">' + n + " คน ฐานนิยม!</span>" : "");
+    var plank = md ? '<div class="cplk brk"><i class="cp l a-brkl" style="--d:3300ms"></i><i class="cp r a-brkr" style="--d:3300ms"></i></div>' :
+      '<div class="cplk' + (hasMode ? "" : " a-pwob") + '" style="--d:3300ms"><i class="cp l"></i><i class="cp r"></i></div>';
+    var sign = md ? '<b class="csign a-hid" style="--d:3900ms">' + v + '</b><b class="csign md a-pop" style="--d:3900ms">0</b>' : '<b class="csign">' + v + "</b>";
+    return '<div class="ccol">' + pill + plank + sign + h + "</div>";
+  }).join("");
+  var off = Math.min.apply(null, tops) - 4;   /* no empty space above the tallest stack (negative: the bridge grows instead of overflowing) */
+  return '<div class="cbr' + (anyF ? " a-bshk" : "") + '" style="--d:3700ms;--off:' + off + 'px"><div class="abyss"><span>🕳️ เหว (แต้มหน้าลูกเต๋า = 0)</span></div>' + cols + "</div>";
 }
-function rvOne(c, d) {
-  var nm = (c.av ? avSvg(c.av, 40, "avc") : "") + esc(c.n);
-  return '<span class="cx ' + c.c + ' a-pop" style="--d:' + d + 'ms">' + (c.c === "sh" ? '<i class="dome a-dome" style="--d:' + (d + 200) + 'ms"></i>🛡 ' + nm + " <b>กันได้</b>" : nm + " <b>" + esc(c.v) + "</b>") + "</span>";
+function curseMeme(sc) {
+  var nf = 0, ns = 0, m = joinTh(sc.mode);
+  sc.cols.forEach(function (c) { c.forEach(function (o) { if (o.s === "f") nf++; else if (o.s === "s") ns++; }); });
+  if (!sc.mode.length) return ["🛟✨ สะพานยังไหว! ไม่มีฐานนิยม รอดทั้งห้อง", "ทุกเลขที่ทอยได้มีจำนวนคนเท่ากัน ไม่มีใครเสียแต้มหน้าลูกเต๋า", "t-green"];
+  if (!nf) return ["🪂🛡 ฐานนิยมคือเลข " + m + " แต่ทุกคนรอด!", "คนที่ทอยได้เลขนี้มีโล่กันไว้ทั้งหมด", "t-cyan"];
+  return [sc.mode.length > 1 ? "💥🕳️ ฐานนิยมเสมอกัน! เลข " + m + " ร่วงเหวพร้อมกัน" : "🕳️😱 พากันลงเหว! เลข " + m + " ร่วงทั้งแผง",
+    "ทุกคนที่ทอยได้ " + m + " แต้มหน้าลูกเต๋ากลายเป็น 0" + (ns ? " ยกเว้นคนที่มีโล่ กางร่มชูชีพรอด" : ""), ""];
+}
+/* ---------- the other 13 scenes, the new way (user 2 Dec: the friend's themes; plan claude/logic-over-luck-reveal-redesign-plan.md).
+   Every scene: 0 the name slams in, 1800 the setup (RV_B2), 3300 the strike (RV_B3), then the meme banner and the names in groups.
+   Times are ms after the scene starts. The base style of every element is its end state. */
+function popIn(inner, d, cls) { return '<span class="a-pop' + (cls ? " " + cls : "") + '" style="display:block;--d:' + d + 'ms">' + inner + "</span>"; }
+function moreDot(n, A) { return '<span class="govf" style="width:' + A + "px;height:" + A + "px;padding:0;font-size:" + Math.max(16, Math.round(A * .38)) + 'px">+' + n + "</span>"; }
+function cntOf(L, s) { return L.filter(function (o) { return o.s === s; }).length; }
+function allOf(sc) { var a = []; (sc.cols || []).forEach(function (L) { a = a.concat(L); }); return a; }
+/* the numbers 0 to 7 on a floor (Prime Surge, Outlier Bonus): the bridge's columns without the bridge.
+   o.item(it, v) -> { cls, st, faces, extra }, o.pill(v, n, top), o.sign(v), o.extra(off) = things over the whole floor */
+function colsHtml(cols, o) {
+  var A = 46, ST = 50, PT = 240, tops = [];
+  var html = cols.map(function (L, v) {
+    var n = L.length, over = n > 12, vis = over ? 11 : n, tot = vis + (over ? 1 : 0), rows = Math.ceil(tot / 3), h = "";
+    var slot = function (k) { var r = Math.floor(k / 3), m = Math.min(3, tot - r * 3); return [100 - (m * ST - 4) / 2 + (k % 3) * ST, PT - (r + 1) * ST]; };
+    for (var k = 0; k < tot; k++) {
+      var it = k < vis ? L[k] : null, xy = slot(k), r = it ? o.item(it, v) || {} : {};
+      var pic = it ? avFace(it.av, A, r.faces) : moreDot(n - vis, A);
+      h += '<div class="cav' + (r.cls || "") + '" style="left:' + xy[0] + "px;top:" + xy[1] + "px;" + (r.st || "") + '">' + (r.extra || "") + popIn(pic, 1800 + v * 60 + Math.min(k, 12) * 30) + "</div>";
+    }
+    var pt = PT - Math.max(1, rows) * ST - 44; tops.push(pt);
+    return '<div class="ccol"><i class="cfl"></i>' + o.pill(v, n, pt) + o.sign(v) + h + "</div>";
+  }).join("");
+  var off = Math.min.apply(null, tops) - 4;
+  return '<div class="cbr flr' + (o.tp ? " tp" : "") + '" style="--off:' + off + 'px">' + (o.extra ? o.extra(off) : "") + html + "</div>";
+}
+function pillHtml(n, pt, swap) {   /* swap = [ms, class, text]: the pill turns into another at that time */
+  return '<span class="cpill' + (n ? "" : " z") + (swap ? " a-hid" : "") + '" style="top:' + pt + "px" + (swap ? ";--d:" + swap[0] + "ms" : "") + '">' + n + " คน</span>" +
+    (swap ? '<span class="cpill ' + swap[1] + ' a-pop" style="top:' + pt + "px;--d:" + swap[0] + 'ms">' + swap[2] + "</span>" : "");
+}
+/* Prime Surge: the prime numbers glow, +2 there and -1 everywhere else (a Shield stops the -1) */
+function primeHtml(sc) {
+  return colsHtml(sc.cols, {
+    item: function (it) {
+      if (it.s === "p") return { faces: [[3500, "happy"]] };
+      if (it.s === "m") return { faces: [[3500, "shock"]] };
+      if (it.s === "s") return { faces: [[3500, "cool"]], extra: '<i class="dome a-dome" style="--d:3500ms"></i>' };
+      return null;
+    },
+    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.act[v] ? [3300, isPrime(v) ? "pl" : "mi", n + " คน " + (isPrime(v) ? "+2" : "−1")] : null); },
+    sign: function (v) { return '<b class="csign">' + v + "</b>" + (isPrime(v) ? '<b class="csign pr a-pop" style="--d:3300ms">' + v + "</b>" : ""); }
+  });
+}
+function primeMeme(sc) {
+  var a = allOf(sc), np = cntOf(a, "p"), nm = cntOf(a, "m");
+  if (!np && !nm) return ["🛡 โล่กันไว้ได้หมด!", "ไม่มีใครได้หรือเสียคะแนนจากกฎนี้", "t-cyan"];
+  return ["💎✨ เลขเฉพาะกิจ! จำนวนเฉพาะได้ +2", "2, 3, 5, 7 ได้ +2 เลขอื่นเสีย 1 (ได้ " + np + " คน เสีย " + nm + " คน)", np >= nm ? "t-gold" : ""];
+}
+/* Outlier Bonus: the mean line drops in, measuring tapes go from it to the lowest and the highest roll, the farther side gets headphones */
+function outlierHtml(sc) {
+  var X = function (v) { return v * 200 + 100; }, mx = X(sc.mean), mean = Math.round(sc.mean * 100) / 100, dl = Math.round((sc.mean - sc.mn) * 100) / 100, dr = Math.round((sc.mx - sc.mean) * 100) / 100;
+  return colsHtml(sc.cols, {
+    tp: true,
+    item: function (it) { return it.s === "w" ? { faces: [[3900, "cool"]], extra: '<i class="hph a-pop" style="--d:3900ms">🎧</i>' } : null; },
+    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.far.indexOf(v) >= 0 ? [3900, "gd", n + " คน +3"] : null); },
+    sign: function (v) { return '<b class="csign">' + v + "</b>"; },
+    extra: function (off) {
+      var t = 286 - off, h = '<div class="mline a-show" style="left:' + mx + 'px;--d:2200ms"><span>ค่าเฉลี่ย ' + mean + "</span></div>";
+      if (sc.empty) return h;
+      var tape = function (side, a, b, d, win) { return '<div class="otp ' + side + (win ? " win a-show" : " a-carp") + '" style="left:' + a + "px;width:" + (b - a) + "px;top:" + t + "px;--d:" + (win ? 3900 : 3300) + 'ms">ห่าง ' + d + "</div>"; };
+      h += tape("l", X(sc.mn), mx, dl) + tape("r", mx, X(sc.mx), dr);
+      if (sc.far.indexOf(sc.mn) >= 0) h += tape("l", X(sc.mn), mx, dl, 1);
+      if (sc.far.indexOf(sc.mx) >= 0) h += tape("r", mx, X(sc.mx), dr, 1);
+      return h;
+    }
+  });
+}
+function outlierMeme(sc) {
+  var mean = Math.round(sc.mean * 100) / 100, d = Math.round(Math.max(sc.mean - sc.mn, sc.mx - sc.mean) * 100) / 100;
+  if (sc.empty) return ["🤝 ทุกคนทอยเลขเดียวกัน", "ไม่มีใครห่างจากค่าเฉลี่ย ไม่มีใครได้ +3", ""];
+  return [sc.far.length > 1 ? "⚖️🎧 ต่างคนต่างอยู่! เลข " + joinTh(sc.far) + " ได้คนละ +3" : "🎧😌 หนีสังคมสำเร็จ! เลข " + sc.far[0] + " ได้ +3",
+    "ห่างจากค่าเฉลี่ย (" + mean + ") มากที่สุด " + d, "t-cyan"];
+}
+/* four dice lanes (Bubble, Minority Game, Crowded Dice): the players of each die stand on its card.
+   o.lane(d, L, ban) -> { cls, avs (instead of the plain avatars), mid, top } */
+function lanesHtml(sc, o) {
+  return '<div class="dln">' + (o.top || "") + LOL.DIE_IDS.map(function (d) {
+    var L = sc.lanes[d] || [], ban = sc.allowed.indexOf(d) < 0, r = o.lane(d, L, ban) || {};
+    return '<div class="dlc' + (r.cls || "") + '">' + (r.back || "") + (r.avs != null ? r.avs : '<div class="lvs">' + laneAvs(L, 40, 16, r.face) + (r.st ? '<div class="lstw">' + r.st + "</div>" : "") + "</div>") + (r.mid || "") +
+      '<div class="dmini ' + DIE_CLS[d] + (ban ? " ban" : "") + '"><div class="n">' + DIE_T[d] + '</div><div class="c">' + (sc.dc[d] || 0) + " คน</div></div>" +
+      (ban ? '<div class="ltape"><b>ห้ามใช้รอบนี้</b></div>' : "") + (r.top || "") + "</div>";
+  }).join("") + "</div>";
+}
+function laneAvs(L, A, cap, face, d0) {
+  var vis = L.length > cap ? cap - 1 : L.length, h = "";
+  for (var k = 0; k < vis; k++) h += popIn(avFace(L[k].av, A, face ? face(L[k]) : null), (d0 || 1800) + Math.min(k, 14) * 30);
+  if (L.length > vis) h += popIn(moreDot(L.length - vis, A), (d0 || 1800) + Math.min(vis, 14) * 30);
+  return h;
+}
+function coinsHtml(n, d, left, w, ch) { var h = ""; for (var k = 0; k < n; k++) h += '<i class="cnf a-coin" style="left:' + (left + ((k * 37) % w)) + "px;top:" + ((k * 23) % 60) + "px;--d:" + (d + k * 60) + 'ms">' + (ch || "🪙") + "</i>"; return h; }
+/* Bubble: the most chosen die blows a bubble that grows with its players; past the half-room needle it pops */
+function bubbleHtml(sc) {
+  var half = sc.n / 2, D = function (c) { return Math.round(120 + 130 * Math.min(1.25, c / half) / 1.25); }, ny = 360 - 100 - D(half);
+  return lanesHtml(sc, {
+    top: '<div class="needle" style="top:' + ny + 'px"><span>📌 เพดานครึ่งห้อง: เกิน ' + Math.floor(half) + " คน ฟองแตก!</span></div>",
+    lane: function (d, L) {
+      if (sc.hl.indexOf(d) < 0) return { cls: "", face: null, avs: '<div class="lvs" style="opacity:.7">' + laneAvs(L, 32, 14) + "</div>" };
+      var bd = D(L.length), burst = sc.burst, face = function () { return burst ? [[3700, "dizzy"]] : [[3700, "happy"]]; };
+      var inner = '<div class="bbl-in" style="width:' + Math.round(bd * .78) + 'px">' + laneAvs(L, 34, 9, face) + "</div>";
+      var bub = '<div class="bbl' + (burst ? " bst a-bpop" : "") + '" style="--bd:' + bd + 'px;--d:3300ms"></div>';
+      var grow = '<div class="a-bgr2" style="position:absolute;left:0;right:0;bottom:0;top:0;transform-origin:50% 100%;--d:1800ms">' + bub + inner + "</div>";
+      var sw = function (c, t) { return '<span class="pstw bt" style="bottom:' + Math.min(bd + 80, 230) + 'px"><i class="lst ' + c + ' a-pop" style="position:static;display:block;transform:none;--d:3900ms">' + t + "</i></span>"; };
+      var after = burst ? coinsHtml(8, 3700, 110, 160, "💧") + sw("mi", "แตก! +0") :
+        '<div class="bbl gd a-show" style="--bd:' + bd + 'px;--d:3700ms"></div>' + coinsHtml(10, 3700, 70, 240) + sw("ok", "+3");
+      return { cls: "", avs: grow, mid: after };
+    }
+  });
+}
+function bubbleMeme(sc) {
+  var c = sc.hl.length ? sc.dc[sc.hl[0]] : 0, nm = joinTh(sc.hl.map(function (d) { return DIE_T[d]; })), h = Math.floor(sc.n / 2);
+  if (sc.burst) return ["💥🫧 โพล๊ะ! ฟองสบู่แตก ได้ +0", nm + " มีคนเลือก " + c + " คน เกินครึ่งห้อง (" + h + " คน) ไม่มีใครได้ +3", ""];
+  return ["💰🫧 รวยก่อนแตก! " + nm + " ได้คนละ +3", "มีคนเลือก " + c + " คน ไม่เกินครึ่งห้อง (" + h + " คน)", "t-gold"];
+}
+/* Minority Game: a camera flash on the least chosen die; a die nobody chose gets a tumbleweed and nobody wins */
+function minorityHtml(sc) {
+  return lanesHtml(sc, {
+    top: sc.zero ? "" : '<div class="flashl a-flashx" style="--d:3300ms"></div>',
+    lane: function (d, L, ban) {
+      var hl = sc.hl.indexOf(d) >= 0;
+      if (ban) return {};
+      if (sc.zero) return hl ? { mid: '<i class="tweed a-tweed" style="--d:3300ms">🌾</i>', st: '<i class="lst gr a-pop" style="--d:3500ms">ไม่มีใครใช้</i>' } :
+        { face: function () { return [[3700, "shock"]]; }, st: '<i class="lst gr a-pop" style="--d:3700ms">อด +0</i>' };
+      return hl ? { face: function () { return [[3400, "cool"]]; }, back: '<i class="lglow a-show" style="--d:3300ms"></i>', st: '<i class="lst pl a-pop" style="--d:3400ms">✨ นำเทรนด์ +3</i>' } :
+        { st: '<i class="lst gr a-pop" style="--d:3500ms">แมสแล้ว!</i>' };
+    }
+  });
+}
+function minorityMeme(sc) {
+  if (sc.zero) return ["🌾🦗 มีลูกที่ไม่มีใครใช้!", "ลูกที่คนใช้น้อยที่สุดมี 0 คน จึงไม่มีใครได้ +3", ""];
+  var nm = joinTh(sc.hl.map(function (d) { return DIE_T[d]; }));
+  return ["📸✨ นำเทรนด์! " + nm + " ได้คนละ +3", "ใช้ลูกที่คนเลือกน้อยที่สุด (" + sc.dc[sc.hl[0]] + " คน)", "t-cyan"];
+}
+/* Crowded Dice: the players of a die in groups of x; every full group brings an envelope (-1), and EVERYONE on that die pays
+   (the friend's picture made the leftover look safe, which is not the rule) */
+function crowdedHtml(sc) {
+  var x = sc.cx;
+  return lanesHtml(sc, {
+    top: '<div class="dlnt">ทุก ' + x + " คนที่ใช้ลูกเดียวกัน = 1 ซอง (เสีย 1 คะแนนสะสม) ทุกคนที่ใช้ลูกนั้นจ่ายเท่ากัน</div>",
+    lane: function (d, L, ban) {
+      if (ban) return {};
+      var k = Math.floor(L.length / x), rem = L.length - k * x, face = function (o) { return o.s === "f" ? [[3300 + k * 220, "shock"]] : o.s === "s" ? [[3300 + k * 220, "cool"]] : null; };
+      var boxes = "", show = Math.min(k, 3), i = 0, d0 = 1800;
+      for (var g = 0; g < show; g++) { boxes += '<div class="cgb"><span class="cgl">กลุ่ม ' + (g + 1) + "</span>" + laneAvs(L.slice(i, i + x), 30, 12, face, d0) + "</div>"; i += x; d0 += 120; }
+      if (k > show) { boxes += '<div class="cgb"><span class="cgl">อีก ' + (k - show) + " กลุ่ม</span>" + moreDot((k - show) * x, 30) + "</div>"; i += (k - show) * x; }
+      if (rem) boxes += '<div class="cgb rm"><span class="cgl">เศษ ' + rem + " คน</span>" + laneAvs(L.slice(i), 30, 12, face, d0) + "</div>";
+      var env = "";
+      for (var j = 0; j < Math.min(k, 4); j++) env += '<i class="env a-env" style="left:' + (28 + j * 12) + "px;bottom:" + (54 + j * 8) + "px;--d:" + (3300 + j * 220) + 'ms">💌 −1</i>';   /* a pile of envelopes on the card's corner */
+      var sh = L.filter(function (o) { return o.s === "s"; }).length && k ? '<i class="ebn a-ebnc" style="left:150px;bottom:150px;--d:' + (3400 + k * 220) + 'ms">💌</i>' : "";
+      var st = !L.length ? "" : k ? '<i class="lst mi a-pop" style="--d:' + (3500 + k * 220) + 'ms">คนละ −' + k + "</i>" : '<i class="lst ok a-pop" style="--d:3600ms">รอด (0 ซอง)</i>';
+      return { avs: '<div class="lvs cgx">' + boxes + (st ? '<div class="lstw">' + st + "</div>" : "") + "</div>", mid: env + sh };
+    }
+  });
+}
+function crowdedMeme(sc) {
+  var a = []; LOL.DIE_IDS.forEach(function (d) { a = a.concat(sc.lanes[d] || []); });
+  var nf = cntOf(a, "f"), ns = cntOf(a, "s");
+  if (!nf && !ns) return ["🕶️ ไม่มีลูกไหนคนเยอะพอ รอดทั้งห้อง", "ต้องมีคนใช้ลูกเดียวกันครบ " + sc.cx + " คนถึงจะโดนซอง", "t-green"];
+  if (!nf) return ["🛡 โล่กันซองได้หมด!", "คนที่ต้องจ่ายมีโล่ทุกคน", "t-cyan"];
+  return ["💌💸 ภาษีสังคม! ซองผ้าป่ามาแล้ว", "ทุก " + sc.cx + " คนที่ใช้ลูกเดียวกัน = 1 ซอง ทุกคนที่ใช้ลูกนั้นเสียคนละเท่ากัน (" + nf + " คน)", ""];
+}
+/* Median Club: the real rolls in a row; a broom sweeps one player off each end at a time until only the median number is left,
+   then a red carpet and a bow tie (user 28 Nov: a row of the rolls; user 2 Dec: the friend's broom, but per player, not per number) */
+function medianHtml(sc) {
+  var row = sc.row, nn = row.length, gp = 8, tw = Math.max(28, Math.min(96, Math.floor((1600 - gp * (nn - 1)) / nn))), stp = tw + gp, RW = nn * stp - gp, th = Math.min(96, tw + 10);
+  var A = tw >= 50 ? Math.min(46, tw - 4) : 0, top = A ? A + 10 : 0, mi = nn % 2 ? [(nn - 1) / 2, (nn - 1) / 2] : [nn / 2 - 1, nn / 2], lo = -1, hi = -1;
+  row.forEach(function (r, k) { if (sc.mh.indexOf(r[0]) >= 0) { if (lo < 0) lo = k; hi = k; } });
+  if (lo < 0) { lo = mi[0]; hi = mi[1]; }
+  var nl = lo, nr = nn - 1 - hi, steps = Math.max(nl, nr), step = steps ? Math.min(280, 1300 / steps) : 0, T0 = 2100, ty = top + 84, cx = function (k) { return k * stp + tw / 2; };
+  var h = row.map(function (r, k) {
+    var out = k < lo ? "a-swl" : k > hi ? "a-swr" : "", d = k < lo ? T0 + k * step : T0 + (nn - 1 - k) * step;
+    var av = A && r[2] ? '<span class="mta">' + avFace(r[2], A, out ? null : [[3700, "cool"]]) + "</span>" : "";
+    return '<div class="' + out + '" style="position:absolute;left:' + k * stp + "px;top:" + ty + "px;width:" + tw + "px;" + (out ? "--d:" + Math.round(d) + "ms" : "") + '">' +
+      '<b class="mt ' + DIE_CLS[r[1]] + ' a-pop" style="position:relative;top:0;width:' + tw + "px;height:" + th + "px;--d:" + Math.round(1800 + k * Math.min(30, 600 / nn)) + 'ms">' + av + r[0] + "</b></div>";
+  }).join("");
+  var by = ty + th / 2 - 28, brm = function (from, to, n) { return n ? '<i class="marr brm a-brm" style="left:' + (cx(from) - 22) + "px;top:" + by + "px;--dx:" + (cx(to) - cx(from)) + "px;--d:" + T0 + "ms;animation-duration:" + Math.round(n * step) + "ms;animation-timing-function:steps(" + n + ', end)">🧹</i>' : ""; };
+  h += brm(0, Math.max(0, lo - 1), nl) + brm(nn - 1, Math.min(nn - 1, hi + 1), nr);
+  var bl = lo * stp, bw = (hi - lo + 1) * stp - gp;
+  h += '<div class="mbox a-pop" style="left:' + (bl - 8) + "px;top:" + (ty - 14) + "px;width:" + (bw + 16) + "px;height:" + (th + 28) + 'px;--d:3500ms"></div>' +
+    '<div class="mcarp a-carp" style="left:' + (bl - 30) + "px;width:" + (bw + 60) + "px;top:" + (ty + th + 22) + 'px;--d:3500ms"></div>' +
+    '<div class="mbow a-pop" style="left:' + (bl + bw / 2 - 60) + "px;width:120px;top:" + (ty - top - 78) + 'px;--d:3700ms">🎀<b>+4</b></div>' +
+    '<div class="mval a-pop" style="left:' + (bl + bw / 2 - 200) + "px;top:" + (ty + th + 50) + 'px;--d:3700ms">มัธยฐาน = ' + sc.mval + "</div>";
+  return '<div class="mrow" style="width:' + RW + "px;height:" + (ty + th + 100) + "px;font-size:" + Math.max(16, Math.round(tw * .55)) + 'px">' + h + "</div>";
+}
+function medianMeme(sc) {
+  if (!sc.chips.length && !sc.mh.length) return ["🕶️ ไม่มีใครทอยได้เลขที่เป็นมัธยฐาน", "มัธยฐาน = " + sc.mval, ""];
+  if (sc.mval % 1) return ["👯🕶️ ชายกลางแฝด! เลข " + joinTh(sc.mh) + " ได้ +4", "มัธยฐานลงท้าย .5 (" + sc.mval + ") คนที่ทอยได้ทั้งสองเลขได้ +4", "t-gold"];
+  return ["🕶️🎀 ชายกลางตัวจริง! เลข " + sc.mval + " ได้ +4", "ไม้กวาดปัดหัวท้ายออกทีละคู่ เหลือตรงกลาง มัธยฐาน = " + sc.mval, "t-gold"];
+}
+/* Bust at 10: only the players who busted fly (user 2 Dec); they climb to their score, bump the red laser at 10 and drop to 0 */
+function bustHtml(sc) {
+  var B = sc.chips, cnt = Math.min(B.length, 8), W = 1500, top = Math.max(14, Math.max.apply(null, B.map(function (c) { return c.pre; }).concat([0])) + 2), y = function (v) { return Math.round(v / top * 250); };
+  var h = '<div class="lsr" style="bottom:' + y(10) + 'px"><span>🚨 เพดาน 10 คะแนน (10 พอดีรอด)</span></div>';
+  B.slice(0, cnt).forEach(function (c, i) {
+    var fth = ""; for (var f = 0; f < 5; f++) fth += '<i class="fth a-fall" style="--d:3560ms;--fx:' + ((f - 2) * 34) + "px;--fy:" + (80 + f * 18) + 'px">🪶</i>';
+    h += '<div class="chkn a-climb" style="left:' + Math.round((i + .5) * W / cnt) + "px;--ch:" + (-y(c.pre)) + 'px;--d:2000ms">' + fth +
+      '<span class="chp"' + seqAttr(H.rvAt || 0, [[0, 0], [2100, c.pre]]) + ">" + c.pre + '</span><span class="pstw" style="top:0;transform:translate(-50%, 0)"><b class="chp z a-pop" style="--d:3600ms">0 💥</b></span>' +
+      '<span class="cmb">🐓</span><span style="position:relative"><i class="wg l a-flap" style="--d:2000ms">🪽</i>' + avFace(c.av, 56, [[3560, "dizzy"]]) + '<i class="wg r a-flap" style="--d:2000ms">🪽</i></span><span class="cnm">' + esc(c.n) + "</span></div>";
+  });
+  if (B.length > cnt) h += '<div class="dlnt" style="top:auto;bottom:6px;left:auto;right:0;transform:none">และอีก ' + (B.length - cnt) + " คนที่เกิน 10</div>";
+  if (sc.okn > 0) h += '<div class="pstw" style="left:auto;right:0;top:4px;transform:none"><span class="dlnt a-pop" style="position:static;display:block;transform:none;border-color:#5BD98F;color:#B8F5CF;--d:' + (sc.empty ? 3300 : 4000) + 'ms">🕶️ อีก ' + sc.okn + " คนไม่เกิน 10 รอด</span></div>";
+  return '<div class="chs">' + h + "</div>";
+}
+function bustMeme(sc) {
+  if (sc.empty) return ["🐔🕶️ รอดยกฝูง! ไม่มีใครบินทะลุ 10", "คะแนนรอบนี้ไม่เกิน 10 ทุกคน", "t-green"];
+  return ["🐔💥 บินสูงเกินไป! " + sc.chips.length + " คนเกิน 10 แตกเป็น 0", "คะแนนรอบนี้เกิน 10 กลายเป็น 0 (โล่กันไม่ได้) 10 พอดีรอด", ""];
+}
+/* Robin Hood: the leader hugs the money bag, arrows with coin bags fly to the last 3; a Shield stops it */
+function robinHtml(sc) {
+  var L = sc.giv[0] || sc.blk[0], blk = !sc.giv.length && sc.blk.length;
+  if (!L) return '<div class="scn2">ผู้นำไม่ได้รับผลของกฎนี้</div>';
+  var lead = '<div class="rld a-pop" style="--d:1800ms">' + (blk ? '<i class="dome a-dome" style="--d:3300ms"></i>' : "") + '<span class="crn">👑</span>' + avFace(L.av, 92, [[3300, blk ? "cool" : "shock"]]) +
+    "<b>" + esc(L.n) + '</b><span class="rlt">อันดับ 1</span><span class="bag">💰</span>' +
+    (blk ? '<span class="rdl sh a-pop" style="--d:3300ms">โล่กันไว้! ไม่เสีย</span>' : '<span class="rdl a-pop" style="--d:3300ms">' + esc(L.v) + "</span>") + "</div>";
+  var rec = blk ? '<div class="scn2">3 คนสุดท้ายไม่ได้รับ</div>' : sc.rec.map(function (c, i) {
+    var t = 3300 + i * 250;
+    return '<div class="rrcd a-pop" style="--d:' + (2200 + i * 120) + 'ms"><i class="rarw a-arw" style="--d:' + t + 'ms">🏹💰</i>' + avFace(c.av, 56, [[t + 400, "happy"]]) + "<span>" + esc(c.n) + '</span><span class="bw">🥣</span><b>+0</b>' +
+      '<span class="ok a-pop" style="--d:' + (t + 400) + 'ms">' + esc(c.v) + " คะแนนสะสม</span></div>";
+  }).join("");
+  return '<div class="rbn">' + lead + '<div class="arch a-pop" style="--d:2000ms">🏹</div><div class="rrs">' + rec + "</div></div>";
+}
+function robinMeme(sc) {
+  if (!sc.giv.length && sc.blk.length) return ["🛡💸 คนรวยติดโล่! โรบินฮู้ดปล้นไม่เข้า", "อันดับ 1 ไม่เสียคะแนน และคนท้ายไม่ได้รับ", "t-cyan"];
+  if (!sc.giv.length) return ["🏹 ผู้นำไม่ได้รับผลของกฎนี้", "ไม่มีใครเสียหรือได้คะแนน", ""];
+  return ["🏹💰 ปล้นคนรวยช่วยคนจน!", "อันดับ 1 เสียคะแนนสะสม แบ่งให้ " + sc.rec.length + " คนสุดท้ายคนละ 1", "t-green"];
+}
+/* Never Gonna Give You Up: an 80s disco; the bottom half on stage with their real characters (user 2 Dec: names and the count may show),
+   the ones whose own rule passed put on neon glasses and dance (+2) */
+function underdogHtml(sc) {
+  var G = sc.grp, cap = 20, vis = G.length > cap ? cap - 1 : G.length, k = cntOf(G, "w");
+  var cards = G.slice(0, vis).map(function (o, i) {
+    var w = o.s === "w", d = 1800 + Math.min(i, 20) * 40;
+    return '<div class="udc a-pop" style="--d:' + d + 'ms">' + (w ? '<i class="ugl a-show" style="--d:3300ms"></i><span class="a-dance" style="display:block;--d:3400ms">' + avFace(o.av, 56, [[3300, "cool"]]) + "</span>" : '<i class="udm a-show" style="--d:3300ms"></i>' + avFace(o.av, 56)) +
+      '<span class="unm">' + esc(o.n) + "</span>" + (w ? '<i class="p2 a-pop" style="--d:3400ms">+2</i>' : "") + "</div>";
+  }).join("") + (G.length > vis ? '<div class="udc a-pop" style="--d:2600ms;justify-content:center;height:96px">' + moreDot(G.length - vis, 56) + "</div>" : "");
+  var notes = ""; if (k) for (var j = 0; j < 8; j++) notes += '<i class="mnote a-note" style="left:' + (150 + j * 170) + "px;top:" + (60 + (j % 3) * 40) + "px;color:" + (j % 2 ? "#F0ABFC" : "#67E8F9") + ";--d:" + (3400 + j * 110) + 'ms">' + "♪♫♬♩"[j % 4] + "</i>";
+  return '<div class="udg"><span class="disco a-disco" style="--d:1800ms">🪩</span><span class="mic' + (k ? "" : " tl a-mic") + '" style="--d:3300ms">🎤</span>' +
+    '<span class="ucnt a-hid" style="--d:3300ms">กลุ่มครึ่งล่าง ' + G.length + ' คน</span><span class="ucnt on a-pop" style="--d:3300ms">' + (k ? "ไม่ยอมแพ้ " + k + " คน!" : "ไม่มีใครผ่าน") + "</span>" +
+    notes + '<div class="ugr">' + cards + "</div></div>";
+}
+function underdogMeme(sc) {
+  var k = cntOf(sc.grp, "w");
+  if (!k) return ["😴 เงียบกริบ! ครึ่งล่างไม่มีใครผ่านเงื่อนไข", "ไม่มีใครได้ +2 รอบนี้", ""];
+  return ["🕺🎤 ครึ่งล่างไม่ยอมแพ้ " + k + " คน! ได้คนละ +2", "คนในครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่านรอบนี้", "t-cyan"];
+}
+/* cards of people (No Repeat, Steal 2 / Spoiler, Lucky Number) */
+function cardsHtml(L, cap, card) {
+  var vis = L.length > cap ? cap - 1 : L.length;
+  return L.slice(0, vis).map(card).join("") + (L.length > vis ? '<div class="pcd a-pop" style="--d:2400ms;justify-content:center;min-height:120px">' + moreDot(L.length - vis, 60) + "</div>" : "");
+}
+/* No Repeat: a big open hand; who rolled the same number as last round, -2 (a Shield stops it) */
+function norepeatHtml(sc) {
+  if (sc.empty) return '<div style="display:flex;align-items:center;gap:40px"><div class="bigx a-pop" style="--d:1800ms">✋</div><div class="scn2">ไม่มีใครทอยได้เลขเดิมจากรอบก่อน</div></div>';
+  return '<div style="display:flex;align-items:center;gap:40px"><div class="bigx a-pop" style="--d:1800ms">✋</div><div class="pcs">' + cardsHtml(sc.pl, 10, function (o, i) {
+    var f = o.s === "f", d = 2000 + i * 70;
+    return '<div class="pcd a-pop" style="--d:' + d + 'ms">' + (f ? "" : '<i class="dome a-dome" style="--d:3500ms"></i>') + avFace(o.av, 64, [[3400, f ? "shock" : "cool"]]) + '<span class="pnm">' + esc(o.n) + "</span>" +
+      '<span class="pln">รอบก่อน <b>' + o.x + '</b></span><span class="pln a-show" style="--d:3300ms">รอบนี้ <b>' + o.x + "</b></span>" +
+      '<span class="pstw"><i class="pst ' + (f ? "" : "sh") + ' a-pop" style="--d:3500ms">' + (f ? "ซ้ำ! −" + (-o.v) : "🛡 กันได้") + "</i></span></div>";
+  }) + "</div></div>";
+}
+function norepeatMeme(sc) {
+  if (sc.empty) return ["✨ ไม่มีใครทอยซ้ำ", "ไม่มีใครทอยได้เลขเดียวกับรอบก่อน", "t-green"];
+  var nf = cntOf(sc.pl, "f");
+  if (!nf) return ["🛡 ทอยซ้ำแต่มีโล่!", "ไม่มีใครเสียคะแนนจากกฎนี้", "t-cyan"];
+  return ["✋🚫 ทอยซ้ำ! " + nf + " คนเสีย 2", "ห้ามทอยได้เลขเดียวกับรอบก่อน", ""];
+}
+/* Lucky Number: the slot machine spins and stops on the number, the winners hit the jackpot */
+function luckyHtml(sc) {
+  var strip = ""; for (var r = 0; r < 3; r++) for (var v = 1; v <= 7; v++) strip += "<b>" + v + "</b>";
+  var slot = '<div class="slot" style="margin-bottom:0"><div class="reel a-reel" style="--to:' + (-(14 + sc.lucky - 1) * 150) + 'px;--d:1800ms;animation-duration:1500ms">' + strip + "</div></div>";
+  var win = sc.empty ? '<div class="scn2 a-show" style="--d:3400ms">ไม่มีใครทอยได้เลข ' + sc.lucky + "</div>" : '<div class="pcs">' + cardsHtml(sc.pl, 10, function (o, i) {
+    return '<div class="pcd a-pop" style="--d:' + (3400 + i * 70) + 'ms">' + avFace(o.av, 60, [[3600, "happy"]]) + '<span class="pnm">' + esc(o.n) + '</span><span class="pstw"><i class="pst pl a-pop" style="--d:' + (3700 + i * 70) + 'ms">+4</i></span></div>';
+  }) + "</div>";
+  return '<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:24px">' + slot + win + (sc.empty ? "" : '<div style="position:absolute;left:0;right:0;top:0;height:300px;pointer-events:none">' + coinsHtml(12, 3400, 300, 900) + "</div>") + "</div>";
+}
+function luckyMeme(sc) {
+  if (sc.empty) return ["🎰 ไม่มีใครทอยได้เลขนำโชค " + sc.lucky, "ไม่มีใครได้ +4 รอบนี้", ""];
+  return ["🎰💰 แจ็กพอต! เลขนำโชค " + sc.lucky + " ได้ +4", sc.pl.length + " คนทอยได้เลขนำโชค", "t-gold"];
+}
+/* Steal 2 and Spoiler: a hook or a meteor hits the players who lost points (never who played the card, user 28 Nov 15:05) */
+function hitHtml(sc) {
+  return '<div class="pcs" style="margin-top:130px">' + cardsHtml(sc.chips, 8, function (c, i) {
+    var sh = c.c === "sh", t = 3300 + i * 90, fx = "";
+    if (c.st) fx += '<i class="hook a-hook2" style="--d:' + t + 'ms">' + HOOK_SVG + "</i>";
+    if (c.sp) fx += '<i class="met a-met2" style="--d:' + (t + 150) + 'ms">☄️</i><i class="fx fx7 a-fx sm" style="--d:' + (t + 650) + 'ms"></i>';
+    return '<div class="pcd a-pop" style="--d:' + (1800 + i * 80) + 'ms">' + fx + (sh ? '<i class="dome a-dome" style="--d:' + (t + 500) + 'ms"></i>' : "") + avFace(c.av, 72, [[t + 500, sh ? "cool" : "shock"]]) +
+      '<span class="pnm">' + esc(c.n) + '</span><span class="pstw"><i class="pst ' + (sh ? "sh" : "") + ' a-pop" style="--d:' + (t + 700) + 'ms">' + (sh ? "🛡 กันได้" : esc(c.v)) + "</i></span></div>";
+  }) + "</div>";
+}
+function hitMeme(sc) {
+  var n = sc.chips.filter(function (c) { return c.c !== "sh"; }).length;
+  if (!n) return ["🛡 กันได้หมด! ตะขอและอุกกาบาตเด้งกลับ", "ไม่มีใครเสียคะแนนจากขโมยหรือตัดหน้า", "t-cyan"];
+  return ["🪝☄️ โดนขโมย / ตัดหน้า " + n + " คน!", "จอใหญ่ไม่บอกว่าใครเป็นคนใช้การ์ด", ""];
+}
+/* Delulu: everyone who guessed wrong is gathered and the friendly giant hits them all at once (user 28 Nov 15:14); guesses stay secret */
+function deluluHtml(sc) {
+  var wr = sc.wr || [];
+  if (!wr.length) return '<div class="dlu"><div class="giant gsm a-pop" style="--d:1800ms">' + GIANT_SVG + '</div><div class="scn2" style="position:absolute;left:320px;bottom:100px">ไม่มีใครโดนทุบ</div></div>';
+  var cap = 14, vis = wr.length > cap ? cap - 1 : wr.length;
+  var grp = wr.slice(0, vis).map(function (c, i) {
+    var sh = c.c === "sh";
+    return '<span class="cx a-pop" style="--d:' + (2000 + i * 50) + 'ms;display:inline-flex;align-items:center;gap:8px;padding:6px 14px">' + (sh ? '<i class="dome a-dome" style="--d:3950ms"></i>' : "") + avFace(c.av, 48, [[3950, sh ? "cool" : "dizzy"]]) + esc(c.n) + "</span>";
+  }).join("") + (wr.length > vis ? moreDot(wr.length - vis, 48) : "");
+  return '<div class="dlu"><div class="giant gsm a-pop" style="--d:1800ms">' + GIANT_SVG + "</div>" +
+    '<div class="dgrp a-squish" style="--d:3950ms">' + grp + "</div>" +
+    '<i class="hmr a-smash" style="--d:3300ms">' + HAMMER_SVG + '</i><i class="boomx a-boomo" style="--d:3950ms">💥</i></div>';
+}
+function deluluMeme(sc) {
+  var wr = (sc.wr || []).filter(function (c) { return c.c !== "sh"; }).length, ok = (sc.ok || []).filter(function (c) { return c.c === "pl"; }).length;
+  if (!wr) return ["🔮✨ ไม่มีใครโดนทุบ!", "ทายถูก " + ok + " คน (ไม่บอกเลขที่ทาย)", "t-green"];
+  return ["🔨🔮 Delulu! ทายผิด " + wr + " คน โดนทุบ −6", "ทายถูกรอด " + ok + " คน (ไม่บอกเลขที่ทาย)", ""];
+}
+var RV_SCN = { curse: [curseHtml, curseMeme], prime: [primeHtml, primeMeme], median: [medianHtml, medianMeme], outlier: [outlierHtml, outlierMeme],
+  minority: [minorityHtml, minorityMeme], norepeat: [norepeatHtml, norepeatMeme], bubble: [bubbleHtml, bubbleMeme], underdog: [underdogHtml, underdogMeme],
+  lucky: [luckyHtml, luckyMeme], bust: [bustHtml, bustMeme], hit: [hitHtml, hitMeme], delulu: [deluluHtml, deluluMeme], crowded: [crowdedHtml, crowdedMeme], robin: [robinHtml, robinMeme] };
+/* the sounds of each scene, [ms, sound] (the name's slam, the meme and the names are added for all) */
+function scnSnd(sc) {
+  var id = sc.id, q = [], c, i;
+  if (id === "curse") {
+    for (c = 0; c < 6; c++) q.push([1800 + c * 120, "popt"]);
+    var ns = 0, nf = 0; sc.cols.forEach(function (L) { L.forEach(function (o) { if (o.s === "s") ns++; else if (o.s === "f") nf++; }); });
+    if (sc.mode.length) { q.push([2900, "tick0"], [3300, "creak"], [3700, nf ? "whistle" : "chute"]); if (ns && nf) q.push([4000, "chute"]); } else q.push([3300, "chute"]);
+  } else if (id === "prime") { for (c = 0; c < 4; c++) q.push([1800 + c * 120, "popt"]); q.push([3300, "ding"], [3500, "buzz"]); }
+  else if (id === "outlier") { q.push([1800, "popt"], [2200, "whoosh"]); if (!sc.empty) q.push([3300, "tape"], [3900, "zen"]); }
+  else if (id === "minority") q.push(sc.zero ? [3300, "cricket"] : [3300, "shutter"], [3400, "ding"]);
+  else if (id === "bubble") { q.push([1800, "grow"]); if (sc.burst) q.push([3300, "tick0"], [3700, "pop"]); else q.push([3700, "coins"]); }
+  else if (id === "crowded") { var mk = 0; LOL.DIE_IDS.forEach(function (d) { mk = Math.max(mk, Math.floor((sc.lanes[d] || []).length / sc.cx)); }); for (i = 0; i < Math.min(mk, 4); i++) q.push([3300 + i * 220, "slap"]); }
+  else if (id === "median") { var st = Math.max(0, Math.round(Math.min(6, sc.row.length / 2))); for (i = 0; i < st; i++) q.push([2100 + i * 220, "broom"]); q.push([3500, "fanfare"]); }
+  else if (id === "bust") { if (!sc.empty) q.push([2000, "flap"], [3560, "bonk"]); }
+  else if (id === "robin") { if (sc.giv.length) sc.rec.forEach(function (_, k) { q.push([3300 + k * 250, "whoosh"], [3700 + k * 250, "ding"]); }); else if (sc.blk.length) q.push([3300, "clang"]); }
+  else if (id === "underdog") q.push(cntOf(sc.grp, "w") ? [3300, "rick"] : [3300, "scratch"]);
+  else if (id === "norepeat") { if (!sc.empty) q.push([3300, "buzz"], [3500, "thud"]); }
+  else if (id === "lucky") { q.push([1800, "slot"], [3300, "ding"]); if (!sc.empty) q.push([3400, "coins"]); }
+  else if (id === "hit") q.push([3300, "whoosh"], [3800, "boom"]);
+  else if (id === "delulu") { if ((sc.wr || []).length) q.push([3300, "whoosh"], [3950, "smash"]); }
+  return q;
+}
+function sceneHtml(sc) {
+  var R = RV_SCN[sc.id], nm = scnName(sc.id), body = R[0](sc), meme = R[1](sc), memeAt = sc.empty ? 4000 : 4600, gAt = memeAt + 600;
+  /* beat 1: the name big in the middle (no curtain, user 2 Dec), then it moves up to be the title; beats 2 and 3 under it */
+  return '<div class="scn a-win" style="--d:0ms;--dur:' + sc.dur + 'ms"><div class="shd a-tslam" style="--d:0ms;--cy:290px"><i class="sburst a-win" style="--d:0ms;--dur:1700ms"></i><div class="sct">' + esc(nm) + (sc.cook ? ' <span class="su">(Let Him Cook: ใช้กับ' + esc(sc.cook) + ")</span>" : "") + '</div><div class="scs">' + esc(RV_T[sc.id]) + "</div></div>" +
+    '<div class="sbd a-show" style="--d:' + (RV_B2 - 180) + 'ms"><div class="scb">' + body + "</div>" +
+    (meme ? '<div class="meme ' + meme[2] + ' a-mslam" style="--d:' + memeAt + 'ms"><b>' + esc(meme[0]) + "</b><span>" + esc(meme[1]) + "</span></div>" : "") +
+    (sc.chips.length ? rvGroups(sc, 0, gAt) : "") + "</div></div>";
 }
 function revealHtml() {
   var P = H.players, n = P.length, R = H.rv || { step: 0, scenes: [], cntAt: 0, sortAt: 0, x2At: -1 }, t0 = H.phaseAt || 0;
@@ -2957,6 +3566,7 @@ document.addEventListener("keydown", function (e) {   /* the teacher: Space or t
   if (H.phase === "lobby" && H.howto && !HV.cfgOpen && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { var b = document.createElement("i"); b.setAttribute("data-v", e.key === "ArrowRight" ? 1 : -1); HACT.howGo(b); return; }
   if (!H || H.phase !== "reveal" || HV.cfgOpen || (e.target && /INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))) return;
   if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); HACT.rvNext(); }
+  else if (e.code === "KeyP" && !Number(H.cfg.revAuto)) { e.preventDefault(); HACT.apause(); }   /* user 2 Dec: P pauses the picture (KeyP works on a Thai keyboard too) */
 });
 
 function renderPlayer(force) {

@@ -1006,7 +1006,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026120303"></script>
+<script src="/logic-over-luck/engine.js?v=2026120304"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -1016,7 +1016,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026120303;
+var LOL_V = 2026120304;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
@@ -1651,7 +1651,7 @@ function hostAct(p, a) {
       /* Compound Interest cannot be picked at the break; a player who already has it may keep it */
       var keepInt = p.eff === "interest" && a.eff === "interest";
       if (!LOL.buildOk(a.cond, a.eff, { when: keepInt ? "start" : "break" })) return;
-      p.cond = a.cond; p.eff = a.eff;
+      p.cond = a.cond; p.eff = a.eff; logRule(p, "break", 6);
     }
     p.brkDone = true; p.brkChanged = !a.keep;
     if (H.players.every(function (q) { return q.brkDone; })) H.deadline = Date.now() + 1500;
@@ -1674,7 +1674,7 @@ function hostAct(p, a) {
     if (H.players.every(function (q) { return !q.godNow || q.godX != null; })) H.deadline = Date.now() + 800;
   } else if (a.a === "lock" && H.phase === "locked") {
     if (p.lockDone || !LOL.buildOk(a.cond, a.eff, { when: "locked", old: p.lockOld, budget: p.lord ? 6 : 5 })) return;
-    p.cond = a.cond; p.eff = a.eff; p.lockDone = true;
+    p.cond = a.cond; p.eff = a.eff; p.lockDone = true; logRule(p, "locked", H.ev.round);
     if (H.players.every(function (q) { return q.lockDone; })) H.deadline = Date.now() + 1500;
   } else if (a.a === "guess" && H.phase === "guess") {   /* Delulu: a face of your own die; can change until time runs out */
     if (p.lord || LOL.DICE[p.die].indexOf(a.x) < 0) return;
@@ -1704,7 +1704,8 @@ function hostStart() {
   H.start = Math.max(0, Math.min(30, Math.round(Number(H.cfg.start)) || 0));   /* starting score, fixed for the game */
   H.players.forEach(function (p) { p.built = false; p.cond = p.eff = null; p.acc = H.start; p.hist = []; p.accH = []; p.prevX = null; p.prevDie = null; p.next6 = false; p.rrLeft = 1; p.rrBonus = false; p.det = null; p.rp = 0;
     p.trav = 0; p.psum = 0; p.stk = 0; p.bank = 0; p.qCond = null; p.godLeft = 0;   /* quests, Fire streak, piggy bank (user 3 Dec) */
-    p.lord = false; p.aura = false; p.god = 0; p.guess = null; p.swapped = 0; p.revealed = false; p.shLast = false; });
+    p.lord = false; p.aura = false; p.god = 0; p.guess = null; p.swapped = 0; p.revealed = false; p.shLast = false;
+    p.rlog = []; p.rstat = []; p.autoBuilt = false; p.auraAuto = false;   /* the teacher's view after the game (user 3 Dec): personal-rule changes and each round's result, Host only */ });
   H.round = 0; H.places = null; H.room = null; H.rules = []; H.special = null; H.vote = null; H.curRules = []; H.banned = []; H.lucky = null; H.pset = null;
   H.ev = null; H.evDone = false; H.cookNow = null; H.npcDie = null; H.delulu = false;
   setPhase("build", Number(H.cfg.tBuild) || 60);
@@ -1738,7 +1739,7 @@ function continueGame() {
 }
 function randomBuild(when) { return pick(LOL.allBuilds({ when: when })); }
 function finishBuild() {
-  H.players.forEach(function (p) { if (!p.built) { var b = randomBuild("start"); p.cond = b[0]; p.eff = b[1]; p.built = true; p.autoBuilt = true; } });
+  H.players.forEach(function (p) { if (!p.built) { var b = randomBuild("start"); p.cond = b[0]; p.eff = b[1]; p.built = true; p.autoBuilt = true; } logRule(p, p.autoBuilt ? "auto" : "start", 0); });
   startRound(1);
 }
 /* vote before rounds 4, 7, 10: 3 rules not active now and not the special rule; the voting group = lowest-ranked at the start of the round */
@@ -1866,6 +1867,9 @@ function endReroll() {
       top: o.eff === "steal2" && !!o.stealSelf, trav: p.cond === "trav" ? p.trav : null, psum: p.cond === "piggyc" ? p.psum : null, stk: p.stk };
     if (H.delulu && !p.lord) { p.det.guess = p.guess; p.det.gOk = !!o.deluluOk; p.det.shield = !!o.shield; }
     if (p.godRound === t) p.det.god = true;
+    var pts = 0;   /* personal-rule points (teacher's view): the effect, Steal/Spoiler/Bump gains, last round's +8; before x2 and Bust */
+    (o.steps || []).forEach(function (s) { if ((s.k === "personal" && s.fired) || s.k === "next6") pts += s.d; });
+    (p.rstat = p.rstat || []).push({ r: t, c: p.cond, e: p.eff, re: p.eff === "random" ? p.reff : null, ok: !!o.fired, pts: pts + (o.gain || 0), rp: res.roundPts[i], acc: p.acc });
     p.det.sh = !!o.shield;
     p.shLast = !!o.shield;   /* Fanum Tax: a Shield active in the round of the 67 */
   });
@@ -1940,7 +1944,7 @@ function evdNext() {
 function endAura() {   /* time ran out: a random one of the 2 */
   lordsP().forEach(function (p) {
     if (p.auraPick == null) { p.auraPick = rnd() < .5 ? 0 : 1; p.auraAuto = true; }
-    var b = p.auraOpts[p.auraPick]; p.cond = b[0]; p.eff = b[1];
+    var b = p.auraOpts[p.auraPick]; p.cond = b[0]; p.eff = b[1]; logRule(p, p.auraAuto ? "auraAuto" : "aura", H.ev.round);
   });
   H.ev.stage = "done"; continueGame();
 }
@@ -1953,7 +1957,7 @@ function endLocked() {   /* time ran out: a random legal rule that changes both 
   H.players.forEach(function (p) {
     if (p.lockDone) return;
     var b = pick(LOL.allBuilds({ when: "locked", old: p.lockOld, budget: p.lord ? 6 : 5 }));
-    p.cond = b[0]; p.eff = b[1]; p.lockDone = true; p.lockAuto = true;
+    p.cond = b[0]; p.eff = b[1]; p.lockDone = true; p.lockAuto = true; logRule(p, "lockAuto", H.ev.round);
   });
   H.ev.stage = "done"; continueGame();
 }
@@ -1970,11 +1974,76 @@ function endNpc() {   /* most votes wins; tied: random; nobody chose: a random a
    then the 3 highest-ranked of them (tie-break: round points latest first, then random) are revealed */
 function brainrot() {
   var E = H.ev, others = H.players.filter(function (p) { return !p.lord; });
-  others.forEach(function (p) { var b = LOL.brainrotBuild(rnd); p.cond = b[0]; p.eff = b[1]; p.swapped = E.round; });
+  others.forEach(function (p) { var b = LOL.brainrotBuild(rnd); p.cond = b[0]; p.eff = b[1]; p.swapped = E.round; logRule(p, "brainrot", E.round); });
   var top = LOL.rankOrder(H.players.map(function (p) { return p.acc; }), H.players.map(function (p) { return p.hist; }), H.players.map(function () { return rnd(); }),
     others.map(function (p) { return p.idx; })).slice(0, 3);
   top.forEach(function (i) { H.players[i].revealed = true; });
   E.brain = { round: E.round, shown: top.map(function (i) { var p = H.players[i]; return { pid: p.pid, c: p.cond, e: p.eff }; }) };
+}
+/* ---------- the teacher's view of everyone's personal rules (user 3 Dec 2026: after the game only; table, per-round stats, CSV) ----------
+   Host only: p.rlog and p.rstat are never sent to the phones (publicState and privOf pick their fields one by one). */
+function logRule(p, how, r) { (p.rlog = p.rlog || []).push({ r: r, how: how, c: p.cond, e: p.eff }); }
+var HOW_T = { start: "สร้างเอง", auto: "ระบบสุ่มให้ (ไม่ทันเวลา)", break: "เปลี่ยนตอนพักครึ่ง", aura: "Aura Farming (เลือกเอง)", auraAuto: "Aura Farming (ระบบสุ่มให้)",
+  locked: "Locked In (เลือกเอง)", lockAuto: "Locked In (ระบบสุ่มให้)", brainrot: "Brainrot (ระบบสุ่มให้)" };
+function ruleTxt(c, e) { return condName(c) + " → " + effName(e) + " (" + LOL.buildCost(c, e) + " เหรียญ)"; }
+function whenTxt(g) { return g.r === 0 ? "ก่อนเกม" : g.how === "break" ? "พักครึ่ง (หลังรอบ 6)" : "หลังรอบ " + g.r; }
+function rvOrder() { var pl = H.places || []; return H.players.map(function (p, i) { return i; }).sort(function (a, b) { return (pl[a] || 99) - (pl[b] || 99) || a - b; }); }
+var RV = { open: false };
+function rulesOpen() { if (H.phase !== "end") return; RV.open = true; rulesDraw(); }
+function rulesDraw() {
+  var ov = document.getElementById("rulov");
+  if (!RV.open || !H || H.phase !== "end") { RV.open = false; if (ov) ov.remove(); return; }
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "rulov";
+    ov.style.cssText = "position:fixed;inset:0;z-index:100;background:rgba(5,7,15,.94);display:flex;align-items:center;justify-content:center;color:#EEF1FA";
+    ov.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (!b) return; if (b.dataset.r === "csv") rulesCsv(); else if (b.dataset.r === "close") { RV.open = false; rulesDraw(); } });
+    document.body.appendChild(ov);
+  }
+  var pl = H.places || [], nR = Math.max(0, H.round || 0), cell = "padding:8px 10px;border-bottom:1px solid #2B3560;vertical-align:top;text-align:left";
+  var btn = "min-height:56px;padding:0 28px;border-radius:14px;font:inherit;font-size:24px;font-weight:700;cursor:pointer;";
+  var head = "<tr>" + ["อันดับ", "ชื่อ", "คะแนน", "กฎส่วนตัว"].map(function (t) { return '<th style="' + cell + '">' + t + "</th>"; }).join("");
+  for (var r = 1; r <= nR; r++) head += '<th style="' + cell + ';text-align:center">' + r + "</th>";
+  head += '<th style="' + cell + ';text-align:center">ผ่าน</th><th style="' + cell + ';text-align:center">ได้จากกฎ</th></tr>';
+  var rows = rvOrder().map(function (i) {
+    var p = H.players[i], lg = p.rlog || [], st = p.rstat || [];
+    var rules = lg.length ? lg.map(function (g) { return '<div style="margin-bottom:4px"><span style="color:#9C8CFF">' + esc(whenTxt(g)) + ":</span> " + esc(ruleTxt(g.c, g.e)) +
+      ' <span style="color:' + (g.how === "start" || g.how === "break" || g.how === "aura" || g.how === "locked" ? "#B4BEDA" : "#FFD65A") + '">(' + esc(HOW_T[g.how] || g.how) + ")</span></div>"; }).join("")
+      : '<span style="color:#B4BEDA">ไม่มีข้อมูล (เกมนี้เริ่มก่อนอัปเดต)</span>';
+    var cells = "", ok = 0, sum = 0;
+    for (var r = 1; r <= nR; r++) {
+      var s = st.filter(function (x) { return x.r === r; })[0];
+      if (s && s.ok) ok++;
+      if (s) sum += s.pts;
+      cells += '<td style="' + cell + ';text-align:center;white-space:nowrap' + (s && s.ok ? ";color:#5BD98F;font-weight:700" : s && s.pts ? ";color:#EEF1FA" : ";color:#7D88A8") + '"' +
+        (s && s.re ? ' title="Random สุ่มได้: ' + esc(effName(s.re)) + '"' : "") + ">" + (!s ? "–" : (s.ok ? "✓" : "✗") + (s.ok || s.pts ? " " + sign(s.pts) : "")) + (s && s.re ? "<sup>R</sup>" : "") + "</td>";
+    }
+    return '<tr><td style="' + cell + '">' + (pl[i] || "") + '</td><td style="' + cell + ';font-weight:700;white-space:nowrap">' + esc(p.name) + (p.lord ? " 👑" : "") + '</td><td style="' + cell + '">' + num(p.acc) +
+      '</td><td style="' + cell + ';min-width:420px;font-size:19px;line-height:1.45">' + rules + "</td>" + cells +
+      '<td style="' + cell + ';text-align:center">' + ok + "/" + st.length + '</td><td style="' + cell + ';text-align:center;font-weight:700">' + sign(sum) + "</td></tr>";
+  }).join("");
+  ov.innerHTML = '<div style="width:96vw;height:94vh;box-sizing:border-box;padding:28px 34px;border-radius:24px;background:#171E38;border:3px solid #2B3560;display:flex;flex-direction:column;gap:14px">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="font-family:Prompt,sans-serif;font-weight:700;font-size:40px">กฎส่วนตัวของผู้เล่นทุกคน</div>' +
+    '<div style="display:flex;gap:14px"><button type="button" data-r="csv" style="' + btn + 'background:#9C8CFF;color:#0E1326;border:0">ดาวน์โหลด CSV</button><button type="button" data-r="close" style="' + btn + 'background:transparent;color:#EEF1FA;border:3px solid #2B3560">ปิด</button></div></div>' +
+    '<div style="font-size:20px;color:#B4BEDA;line-height:1.5">ช่องรอบ: ✓ = เงื่อนไขผ่าน ✗ = ไม่ผ่าน ตามด้วยคะแนนที่ได้จากกฎส่วนตัว (รวมที่ได้จากขโมย/ตัดหน้า/ชนกันเจ็บ และ +8 ที่ได้จากรอบก่อน ก่อนคูณ 2 และก่อนเกิน 10 แตก ไม่รวมกระปุกที่ได้ตอนจบเกม) · <sup>R</sup> = ผล Random (ชี้เมาส์ดูผลที่สุ่มได้) · สีเหลือง = ระบบสุ่มกฎให้</div>' +
+    '<div style="flex:1;overflow:auto;font-size:21px"><table style="border-collapse:collapse;width:100%"><thead style="position:sticky;top:0;background:#171E38">' + head + "</thead><tbody>" + rows + "</tbody></table></div></div>";
+}
+function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function rulesCsv() {
+  var pl = H.places || [], out = [["อันดับ", "ชื่อเล่น", "เลขประจำตัว", "คะแนนสะสมตอนจบ", "Sigma Lord", "รอบ", "กฎเปลี่ยนก่อนรอบนี้", "เงื่อนไข", "ราคาเงื่อนไข", "ผล", "ราคาผล", "ผลที่ Random สุ่มได้",
+    "เงื่อนไขผ่าน", "คะแนนจากกฎส่วนตัว (รวม +8 จากรอบก่อน ก่อนคูณ 2)", "คะแนนรอบนี้", "คะแนนสะสมหลังรอบ"]];
+  rvOrder().forEach(function (i) {
+    var p = H.players[i], lg = p.rlog || [];
+    (p.rstat || []).forEach(function (s) {
+      var ch = lg.filter(function (g) { return (g.r === 0 ? 1 : g.r + 1) === s.r; }).map(function (g) { return HOW_T[g.how] || g.how; }).join(" + ");
+      out.push([pl[i] || "", p.name, p.sid || "", p.acc, p.lord ? "ใช่" : "", s.r, ch, condName(s.c), LOL.COND[s.c], effName(s.e), LOL.EFF[s.e], s.re ? effName(s.re) : "",
+        s.ok ? "ผ่าน" : "ไม่ผ่าน", s.pts, s.rp, s.acc]);
+    });
+  });
+  var csv = "\ufeff" + out.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+  var a = document.createElement("a"), d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "logic-over-luck-" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + ".csv";
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 function endGame() {
   H.places = LOL.finalPlaces(H.players.map(function (p) { return p.acc; }), H.players.map(function (p) { return p.hist; }));
@@ -2154,8 +2223,9 @@ var HACT = {
     if (Date.now() - HV.endAsk > 4000) { HV.endAsk = Date.now(); renderHost(); setTimeout(renderHost, 4100); return; }
     HV.endAsk = 0; endGame(); saveHost(); renderHost(); bcast();
   },
-  again: function () { H.phase = "lobby"; H.round = 0; H.places = null; H.deadline = 0; H.paused = 0; H.subOk = false; saveHost(); renderHost(); bcast(); },
+  again: function () { RV.open = false; rulesDraw(); H.phase = "lobby"; H.round = 0; H.places = null; H.deadline = 0; H.paused = 0; H.subOk = false; saveHost(); renderHost(); bcast(); },
   subOpen: function () { subOpen(); },
+  rulesOpen: function () { rulesOpen(); },
   cfgReset: function () { Object.keys(DEF_CFG).forEach(function (k) { var el = document.getElementById("cf_" + k); if (!el) return; if (CFG_BOOL.indexOf(k) >= 0) el.checked = !!DEF_CFG[k]; else el.value = DEF_CFG[k]; }); },
   rvNext: function () {   /* the reveal, one step per click (Space or the right arrow too) */
     if (H.phase !== "reveal" || !H.rv) return;
@@ -2264,7 +2334,7 @@ function renderHost() {
   } else if (ph === "end") {
     h = hdr("จบเกม", "คะแนนสะสมเท่ากัน ตัดสินด้วยคะแนนรอบ 12, 11, ... ตามลำดับ") + endHtml() +
       '<div class="ftr"><div>' + (subCounted().length ? '<button class="gb" data-h="subOpen">' + (H.subOk ? "ส่งผลแล้ว ✓ (ส่งอีกครั้ง)" : "ส่งผลเข้าระบบคะแนนชมรม") + "</button>" : '<span class="su" style="font-size:24px">ไม่มีใครใส่เลขประจำตัว จึงไม่มีผลให้ส่งเข้าระบบคะแนนชมรม</span>') +
-      '</div><div style="display:flex;gap:14px">' + (Number(H.cfg.anim) !== 0 && !RM ? '<button class="gb" data-h="askip">⏩ ข้ามภาพ</button>' : "") + '<button class="gb" data-h="again">กลับล็อบบี้ (เล่นอีกเกม)</button></div></div>';
+      '</div><div style="display:flex;gap:14px"><button class="gb" data-h="rulesOpen">🔒 กฎส่วนตัวทุกคน</button>' + (Number(H.cfg.anim) !== 0 && !RM ? '<button class="gb" data-h="askip">⏩ ข้ามภาพ</button>' : "") + '<button class="gb" data-h="again">กลับล็อบบี้ (เล่นอีกเกม)</button></div></div>';
   }
   if (H.roundAt && H.round && ["pick", "reroll", "npc", "guess", "god"].indexOf(ph) >= 0)   /* the round banner (1.3), invisible once it has played */
     h += '<div class="rban a-ban" data-t0="' + H.roundAt + '" aria-hidden="true">' + (H.round === 12 ? "รอบสุดท้าย<small>คะแนน ×2</small>" : "รอบ " + H.round + "<small>จาก 12</small>") + "</div>";

@@ -745,6 +745,12 @@ body.ani .a-step { animation-name: mstep; animation-duration: 1.2s; animation-ti
 .rkt { font-size: 150px; line-height: 1; }
 body.ani .a-rkt { animation-name: rkt; animation-duration: 1.2s; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
 @keyframes rkt { 0% { transform: translateY(240px) rotate(-45deg); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(0) rotate(-45deg); } }
+.prow { display: flex; gap: 16px; align-items: center; justify-content: center; margin: -6px 0 10px; }
+.prow .pfx { font-size: 30px; font-weight: 700; color: #C9B8FF; margin-right: 6px; white-space: nowrap; }
+.pbx { width: 76px; height: 76px; border-radius: 16px; border: 4px solid #B98CFF; background: #1E1640; color: #fff; font-family: Prompt, sans-serif; font-weight: 700; font-size: 54px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pbx.ps { display: block; border-color: #FFD84D; box-shadow: 0 0 26px rgba(255, 216, 77, .7); }
+.preel { display: flex; flex-direction: column; transform: translateY(var(--to)); }
+.preel b { height: 76px; flex: none; display: flex; align-items: center; justify-content: center; color: #FFD84D; }
 .slot { width: 170px; height: 150px; overflow: hidden; border-radius: 20px; border: 6px solid #FFD84D; background: #fff; box-shadow: 0 0 40px rgba(255, 216, 77, .6); margin-bottom: 60px; }
 .reel { display: flex; flex-direction: column; transform: translateY(var(--to)); }
 .reel b { height: 150px; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-size: 110px; color: #14213D; }
@@ -1000,7 +1006,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026120301"></script>
+<script src="/logic-over-luck/engine.js?v=2026120303"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -1010,7 +1016,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026120301;
+var LOL_V = 2026120303;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
@@ -1267,9 +1273,9 @@ var COND_T = {
 var EFF_T = {
   "+2": ["ได้รับ 4 คะแนน", "ได้ +4"],
   shield: ["ได้รับ 3 คะแนนและโล่", "ได้ +3 และกันผลร้ายรอบนี้ (ไม่กันเกิน 10 แตก)"],
-  flip: ["คะแนนจากการทอยจะเปลี่ยนเป็น 7 คะแนน", "คะแนนจากการทอยเป็น 7 (โดนพากันลงเหวยังเป็น 0)"],
+  flip: ["คะแนนจากการทอยจะเปลี่ยนเป็น 6 คะแนน", "คะแนนจากการทอยเป็น 6"],
   "+3": ["ได้รับ 5 คะแนน", "ได้ +5"],
-  crowd: ["ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ (สูงสุด 7)", "ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ สูงสุด 7 คะแนน"],
+  crowd: ["ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ (สูงสุด 7)", "ได้คะแนนเพิ่มเท่าจำนวนคนอื่นที่ทอยได้เลขนี้ (สูงสุด 7)"],
   interest: ["ได้ 1 คะแนน ทุก ๆ 8 คะแนนที่ทำได้ในเกมนี้ (ไม่นับคะแนนเริ่มต้น)", "ได้ 1 แต้มทุก 8 คะแนนที่ทำได้ระหว่างเกมจนถึงต้นรอบนี้ ไม่นับคะแนนเริ่มต้น (เลือกได้ก่อนเกมเท่านั้น)"],
   steal2: ["ได้ 4 คะแนน และคนที่อยู่สูงกว่าคุณหนึ่งอันดับเสียคะแนนสะสม 2 คะแนน", "อันดับที่อยู่ก่อนหน้าจะเสีย 2 คะแนน และคุณจะได้คะแนน 4 คะแนน"],
   echo: ["ได้คะแนนเท่ากับเลขลูกเต๋าในรอบที่แล้ว บวก 2", "ได้คะแนนเพิ่มเท่ากับแต้มที่ทอยรอบก่อน +2"],
@@ -1299,7 +1305,7 @@ var RULE_D = {
   underdog: "ผู้เล่นในอันดับครึ่งล่างที่ทำตามกฎส่วนตัวได้ ได้ 4 คะแนน",
   bust: "หากได้คะแนนประจำรอบเกิน 10 คะแนน คะแนนรอบนั้นจะกลายเป็น 0",
   robin: "ผู้เล่นอันดับหนึ่งหักคะแนนสะสม 3 คะแนน เพื่อแบ่งให้ผู้เล่น 3 คนสุดท้าย",
-  crowded: "ถูกหักคะแนนสะสม 1 คะแนน ต่อทุก ๆ x คนที่ใช้ลูกเต๋าลูกเดียวกับคุณ (รวมตัวเองด้วย)",
+  crowded: "ถูกหักคะแนนสะสม 3 คะแนน ต่อทุก ๆ x คนที่ใช้ลูกเต๋าลูกเดียวกับคุณ (รวมตัวเองด้วย)",
   bubble: "หากใช้ลูกเต๋าที่คนเลือกมากที่สุดและไม่เกินครึ่งห้อง จะได้ 5 คะแนน",
   lucky: "ต้นรอบสุ่มเลข 1–7 ใครทอยได้เลขนั้น +6"
 };
@@ -2042,6 +2048,7 @@ function publicState() {
     cnt: { built: H.players.filter(function (p) { return p.built; }).length, picked: H.players.filter(function (p) { return p.die; }).length } };
   if (H.phase === "reveal" || H.phase === "end") {
     st.rev = H.players.map(function (p) { return { die: p.prevDie, x: p.prevX, rp: p.rp, rk0: p.rkBefore }; });
+    st.rvFin = H.phase === "end" || !H.rv || rvFinal() ? 1 : 0;   /* user 3 Dec: phones wait for the rank summary before the common rules and the totals */
     st.stat = H.room;
   }
   if (H.phase === "end") { st.places = H.places; if (H.endPlan) st.podAt = H.endPlan.podAt; }
@@ -2929,8 +2936,11 @@ function pillHtml(n, pt, swap) {   /* swap = [ms, class, text]: the pill turns i
 }
 /* the prime rule (user 3 Dec): the 3 drawn numbers glow, +4 there and -2 everywhere else (a Shield stops the -2) */
 function primeHtml(sc) {
-  var inS = function (v) { return sc.pset.indexOf(v) >= 0; };
-  return colsHtml(sc.cols, {
+  var inS = function (v) { return sc.pset.indexOf(v) >= 0; }, ps = sc.pset, strip = "";
+  for (var r = 0; r < 3; r++) for (var v = 0; v <= 7; v++) strip += "<b>" + v + "</b>";
+  /* user 3 Dec: the hidden middle number spins like a slot and lands, then the floors light up */
+  var top = ps.length === 3 ? '<div class="prow a-pop" style="--d:1500ms"><span class="pfx">เลขที่กำหนด</span><b class="pbx">' + ps[0] + '</b><div class="pbx ps"><div class="preel a-reel" style="--to:' + (-(16 + ps[1]) * 76) + 'px;--d:1900ms;animation-duration:1300ms">' + strip + '</div></div><b class="pbx">' + ps[2] + "</b></div>" : "";
+  return '<div style="display:flex;flex-direction:column;align-items:center">' + top + colsHtml(sc.cols, {
     item: function (it) {
       if (it.s === "p") return { faces: [[3500, "happy"]] };
       if (it.s === "m") return { faces: [[3500, "shock"]] };
@@ -2939,7 +2949,7 @@ function primeHtml(sc) {
     },
     pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.act[v] ? [3300, inS(v) ? "pl" : "mi", n + " คน " + (inS(v) ? "+" + LOL.RULEV.prime : "−" + LOL.RULEV.primeLoss)] : null); },
     sign: function (v) { return '<b class="csign">' + v + "</b>" + (inS(v) ? '<b class="csign pr a-pop" style="--d:3300ms">' + v + "</b>" : ""); }
-  });
+  }) + "</div>";
 }
 function primeMeme(sc) {
   var a = allOf(sc), np = cntOf(a, "p"), nm = cntOf(a, "m");
@@ -3035,7 +3045,7 @@ function minorityMeme(sc) {
 function crowdedHtml(sc) {
   var x = sc.cx;
   return lanesHtml(sc, {
-    top: '<div class="dlnt">ทุก ' + x + " คนที่ใช้ลูกเดียวกัน = 1 ซอง (เสีย 1 คะแนนสะสม) ทุกคนที่ใช้ลูกนั้นจ่ายเท่ากัน</div>",
+    top: '<div class="dlnt">ทุก ' + x + " คนที่ใช้ลูกเดียวกัน = 1 ซอง (เสีย " + LOL.CROWD_LOSS + " คะแนนสะสม) ทุกคนที่ใช้ลูกนั้นจ่ายเท่ากัน</div>",
     lane: function (d, L, ban) {
       if (ban) return {};
       var k = Math.floor(L.length / x), rem = L.length - k * x, face = function (o) { return o.s === "f" ? [[3300 + k * 220, "shock"]] : o.s === "s" ? [[3300 + k * 220, "cool"]] : null; };
@@ -3044,9 +3054,9 @@ function crowdedHtml(sc) {
       if (k > show) { boxes += '<div class="cgb"><span class="cgl">อีก ' + (k - show) + " กลุ่ม</span>" + moreDot((k - show) * x, 30) + "</div>"; i += (k - show) * x; }
       if (rem) boxes += '<div class="cgb rm"><span class="cgl">เศษ ' + rem + " คน</span>" + laneAvs(L.slice(i), 30, 12, face, d0) + "</div>";
       var env = "";
-      for (var j = 0; j < Math.min(k, 4); j++) env += '<i class="env a-env" style="left:' + (28 + j * 12) + "px;bottom:" + (54 + j * 8) + "px;--d:" + (3300 + j * 220) + 'ms">💌 −1</i>';   /* a pile of envelopes on the card's corner */
+      for (var j = 0; j < Math.min(k, 4); j++) env += '<i class="env a-env" style="left:' + (28 + j * 12) + "px;bottom:" + (54 + j * 8) + "px;--d:" + (3300 + j * 220) + 'ms">💌 −' + LOL.CROWD_LOSS + "</i>";   /* a pile of envelopes on the card's corner */
       var sh = L.filter(function (o) { return o.s === "s"; }).length && k ? '<i class="ebn a-ebnc" style="left:150px;bottom:150px;--d:' + (3400 + k * 220) + 'ms">💌</i>' : "";
-      var st = !L.length ? "" : k ? '<i class="lst mi a-pop" style="--d:' + (3500 + k * 220) + 'ms">คนละ −' + k + "</i>" : '<i class="lst ok a-pop" style="--d:3600ms">รอด (0 ซอง)</i>';
+      var st = !L.length ? "" : k ? '<i class="lst mi a-pop" style="--d:' + (3500 + k * 220) + 'ms">คนละ −' + k * LOL.CROWD_LOSS + "</i>" : '<i class="lst ok a-pop" style="--d:3600ms">รอด (0 ซอง)</i>';
       return { avs: '<div class="lvs cgx">' + boxes + (st ? '<div class="lstw">' + st + "</div>" : "") + "</div>", mid: env + sh };
     }
   });
@@ -3261,7 +3271,7 @@ function revealHtml() {
     var k = slot(i), p = P[i], mv = p.rkBefore - rk[i], j = Math.min(oldPos[i], TOPN + Math.max(0, drop.indexOf(i)));
     var dx = 0, dy = (j - k) * (rh + 10);
     var fl = Math.round(p.idx * R.step) - off, up = p.acc - p.acc0, xc = p.prevDie === "risk" && (p.prevX === 0 || p.prevX === 7) ? " x" + p.prevX : p.prevDie === "prime" && isPrime(p.prevX) ? " pf" : "";
-    return '<div class="rr a-move' + (up > 0 ? " fup" : up < 0 ? " fdn" : "") + (p.aura ? " aura" : "") + (rk[i] === 1 ? " lead" : "") + '" style="height:' + rh + "px;font-size:" + fs + "px;grid-template-columns:" + tpl + ";padding:0 " + (cols === 3 ? 10 : 16) + "px;--dx:" + dx + "px;--dy:" + dy + "px;--d:" + SRT + "ms;--d2:" + (CNT + 500) + 'ms">' +
+    return '<div class="rr a-move' + (up > 0 ? " fup" : up < 0 ? " fdn" : "") + (p.aura ? " aura" : "") + (rk[i] === 1 ? " lead" : "") + '" data-t0="' + t0 + '" style="height:' + rh + "px;font-size:" + fs + "px;grid-template-columns:" + tpl + ";padding:0 " + (cols === 3 ? 10 : 16) + "px;--dx:" + dx + "px;--dy:" + dy + "px;--d:" + SRT + "ms;--d2:" + (CNT + 500) + 'ms">' +
       '<span class="rk"' + seqAttr(t0, [[0, p.rkBefore], [SRT, rk[i]]]) + ">" + rk[i] + '</span><span class="nm">' + avP(p, Math.round(fs * 1.2), "avr") + (p.bot ? "🤖 " : "") + (p.lord ? '<span class="lord">👑 </span>' : "") + esc(p.name) +
       (mv > 0 ? ' <span class="mv up a-pop" style="--d:' + (SRT + 600) + 'ms">▲' + mv + "</span>" : mv < 0 ? ' <span class="mv dn a-pop" style="--d:' + (SRT + 600) + 'ms">▼' + (-mv) + "</span>" : "") +
       '</span><span class="dn a-flip" style="--d:' + fl + 'ms"><i class="ddot ' + DIE_CLS[p.prevDie] + '"></i>' + DIE_T[p.prevDie].replace("เต๋า", "") +
@@ -3824,7 +3834,8 @@ function pTop(title, sub, timer) {
 }
 function statusBar() {
   var st = P.st, me = myPub(); if (!me) return "";
-  return '<div class="sbar"><span class="sbn">' + avSvg(me.av || P.av, 26, "", isLord() ? "lord" : "") + esc(me.name) + "</span><span>คะแนนสะสม <b>" + num(me.acc) + "</b></span><span>อันดับ <b>" + me.rank + "</b>/" + st.n + "</span><span>ทอยใหม่ <b>" + (P.priv ? Number(P.priv.rrLeft) || 0 : 0) + "</b></span></div>";
+  var wait = st.phase === "reveal" && !st.rvFin && P.priv && P.priv.det && st.rev && st.rev[me.idx], acc = wait ? P.priv.det.acc0 : me.acc, rank = wait ? st.rev[me.idx].rk0 : me.rank;   /* before the rank summary: last round's numbers */
+  return '<div class="sbar"><span class="sbn">' + avSvg(me.av || P.av, 26, "", isLord() ? "lord" : "") + esc(me.name) + "</span><span>คะแนนสะสม <b>" + num(acc) + "</b></span><span>อันดับ <b>" + rank + "</b>/" + st.n + "</span><span>ทอยใหม่ <b>" + (P.priv ? Number(P.priv.rrLeft) || 0 : 0) + "</b></span></div>";
 }
 /* at the break Compound Interest can only be kept, not newly picked */
 function breakOk(c, e) { var pr = P.priv || {}; return LOL.buildOk(c, e, { when: e === "interest" && pr.eff === "interest" ? "start" : "break" }); }
@@ -3849,7 +3860,7 @@ function optList(kind, table, prices, when) {
     var on = sel[kind] === k, off = cost > bud && !on;
     if (kind === "eff" && k === "interest" && when === "break" && pr.eff !== "interest") off = true;
     if (when === "locked" && (k === "interest" || (pr.lockOld && pr.lockOld[kind] === k))) off = true;   /* Locked In: both parts must change, no Compound Interest */
-    return '<button class="opt' + (on ? " on" : "") + '" data-p="' + kind + '" data-v="' + esc(k) + '"' + (off ? " disabled" : "") + '><span class="pr">' + prices[k] + '</span><span><span class="nm">' + esc(table[k][0]) + '</span></span></button>';   /* user 29 Nov: names only, the names already explain the card */
+    return '<button class="opt' + (on ? " on" : "") + '" data-p="' + kind + '" data-v="' + esc(k) + '"' + (off ? " disabled" : "") + '><span class="pr">' + prices[k] + '</span><span><span class="nm">' + esc(table[k][kind === "eff" ? 1 : 0]) + '</span></span></button>';   /* user 29 Nov: names only, the names already explain the card */
   }).join("");
 }
 function myPub() { var st = P.st; if (!st) return null; return st.players.filter(function (p) { return p.pid === P.pid; })[0] || null; }
@@ -4024,7 +4035,8 @@ function playerHtml() {
       '<button class="btn alt" data-p="bkeep">ใช้กฎเดิม</button>' +
       '<div class="pc budget"><div style="display:flex;justify-content:space-between;font-weight:700"><span>กฎใหม่ ใช้ไป ' + ((bs.cond ? LOL.COND[bs.cond] : 0) + (bs.eff ? LOL.EFF[bs.eff] : 0)) + ' / 5 เหรียญ</span></div>' +
       '<div class="muted">ถ้า ' + (bs.cond ? esc(condName(bs.cond)) : "…") + " → " + (bs.eff ? esc(effName(bs.eff)) : "…") + "</div>" +
-      '<button class="btn" data-p="bsend" style="width:100%;margin-top:8px"' + (bOk && !same ? "" : " disabled") + ">เปลี่ยนเป็นกฎนี้ (ครั้งเดียว)</button></div>" +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn alt" data-p="bclear"' + (bs.cond || bs.eff ? "" : " disabled") + '>เลือกใหม่</button>' +   /* user 3 Dec: reset in the break too; both parts are needed to send */
+      '<button class="btn" data-p="bsend" style="flex:1"' + (bOk && !same ? "" : " disabled") + ">เปลี่ยนเป็นกฎนี้ (ครั้งเดียว)</button></div></div>" +
       '<div class="pc"><div class="lbl">1. เงื่อนไข</div><div class="opts">' + optList("cond", COND_T, LOL.COND, "break") + "</div></div>" +
       '<div class="pc"><div class="lbl">2. ผล</div><div class="opts">' + optList("eff", EFF_T, LOL.EFF, "break") + "</div></div>";
   }
@@ -4059,9 +4071,10 @@ function playerHtml() {
     var d = pr.det || {}, rv = st.rev || [], mi = me.idx, my = rv[mi] || {};
     if (isLord() && !st.ev && st.lordAt) h += '<div class="pc sigc a-pop" data-t0="' + P.phaseStart + '" style="--d:' + st.lordAt + 'ms">' + avSvg(me.av || P.av, 96, "", "lord") + "<div><b>👑 คุณคือ Sigma Lord!</b><br>คะแนนสะสม 67 พอดี รอเลือก The 67 Event</div></div>";   /* 7.2 */
     return h + pTop("ผลรอบที่ " + st.round, st.round < 12 ? "รอครูกดไปรอบถัดไป" : "รอดูผลสุดท้าย", true) + ruleBox(pr) + rulesBoxP(st) +
-      '<div class="pc"><div class="steps">' + stepsHtml(d) + "</div>" +   /* user 29 Nov 10:52: roll, personal rule, common rules by name, then the total */
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>สรุปคะแนนรอบนี้</b><span style="font-family:Prompt,sans-serif;font-weight:700;font-size:1.8rem">' + sign((d.acc || 0) - (d.acc0 || 0)) + "</span></div>" +
-      '<div style="margin-top:10px;font-weight:700">คะแนนสะสม ' + num(d.acc0) + " → " + num(d.acc) + " อันดับ " + me.rank + " จาก " + st.n + "</div></div>" +
+      '<div class="pc"><div class="steps">' + stepsHtml(d, !st.rvFin) + "</div>" +   /* user 29 Nov 10:52: roll, personal rule, common rules by name, then the total */
+      (st.rvFin ? '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>สรุปคะแนนรอบนี้</b><span style="font-family:Prompt,sans-serif;font-weight:700;font-size:1.8rem">' + sign((d.acc || 0) - (d.acc0 || 0)) + "</span></div>" +
+      '<div style="margin-top:10px;font-weight:700">คะแนนสะสม ' + num(d.acc0) + " → " + num(d.acc) + " อันดับ " + me.rank + " จาก " + st.n + "</div>"
+        : '<div class="muted" style="margin-top:10px">⏳ คะแนนจากกฎส่วนรวมและคะแนนรวมรอบนี้ จะขึ้นเมื่อจอใหญ่สรุปอันดับ</div>') + "</div>" +   /* user 3 Dec: wait for the rank summary */
       '<div class="muted">' + (st.stat && st.stat.rr ? "รอบนี้มีคนทอยใหม่" : "รอบนี้ไม่มีใครทอยใหม่") + "</div>";
   }
   if (ph === "end") {
@@ -4092,7 +4105,7 @@ function rollBox(st, pr) {
     '<div class="rspin a-spin" data-t0="' + t0 + '" data-f="' + LOL.DICE[d].join(",") + '" aria-hidden="true">' + x + "</div>" +
     (fx != null ? '<div class="fx fx' + fx + ' a-fx" data-t0="' + t0 + '" style="--d:900ms" aria-hidden="true"></div>' : "") + "</div>";
 }
-function stepsHtml(d) {
+function stepsHtml(d, early) {   /* early (user 3 Dec): before the rank summary, only the roll and the personal rule */
   var out = [];
   function row(label, v) { out.push("<div><span>" + label + "</span><b class=\"" + (v > 0 ? "p" : v < 0 ? "m" : "") + "\">" + (typeof v === "number" ? sign(v) : v) + "</b></div>"); }
   (d.steps || []).forEach(function (s) {
@@ -4107,22 +4120,23 @@ function stepsHtml(d) {
       if (s.fired && s.eff === "steal2" && d.top) row("คุณเป็นอันดับ 1 ไม่มีใครเสียคะแนน", "");
     }
     else if (s.k === "next6") row("+" + s.d + " จากรอบที่แล้ว", s.d);
+    else if (s.k === "gain") row("ได้จาก " + esc(effName(d.eff)), s.d);
+    else if (early) return;
     else if (s.k === "common") row(esc(RULE_T[s.id] || s.id), s.d);
     else if (s.k === "floor") row("ติดลบ ปัดเป็น 0", s.d);
     else if (s.k === "bust") row("เกิน 10 แตก", s.d);
-    else if (s.k === "gain") row("ได้จาก " + esc(effName(d.eff)), s.d);
     else if (s.k === "double") row("รอบสุดท้าย คูณ 2", s.d);
   });
-  if (d.stolen) row("🪝☄️ ถูกหักจากคะแนนสะสม (ขโมย/ตัดหน้า/ชนกันเจ็บ)", -d.stolen);
+  if (!early && d.stolen) row("🪝☄️ ถูกหักจากคะแนนสะสม (ขโมย/ตัดหน้า/ชนกันเจ็บ)", -d.stolen);
   if (d.trav != null) row(d.fired ? "เควสต์เปลี่ยนลูกเต๋าสำเร็จ เริ่มนับใหม่" : "เควสต์เปลี่ยนลูกเต๋า: นับได้ " + d.trav + " / 3 รอบ", "");
   if (d.psum != null) row(d.fired ? "เควสต์สะสมเลขสำเร็จ เริ่มนับใหม่" : "เควสต์สะสมเลข: รวมได้ " + d.psum + " / 10", "");
-  if (d.guess !== undefined) {   /* Delulu */
+  if (!early && d.guess !== undefined) {   /* Delulu */
     if (d.gOk) row("Delulu ทาย " + d.guess + " ถูก", "รอด");
     else if (d.delulu) row("🔨 Delulu " + (d.guess == null ? "ไม่ได้ทาย" : "ทาย " + d.guess + " ผิด"), d.delulu);
     else row("Delulu " + (d.guess == null ? "ไม่ได้ทาย" : "ทาย " + d.guess + " ผิด") + " แต่มีโล่", 0);
   }
-  if (d.crowded) row("🏋️ " + esc(RULE_T.crowded), d.crowded);
-  if (d.robin) row("🏹 " + esc(RULE_T.robin), d.robin);
+  if (!early && d.crowded) row("🏋️ " + esc(RULE_T.crowded), d.crowded);
+  if (!early && d.robin) row("🏹 " + esc(RULE_T.robin), d.robin);
   if (d.piggy) row("🐷 ทุบกระปุกตอนจบเกม", d.piggy);
   return out.join("");
 }

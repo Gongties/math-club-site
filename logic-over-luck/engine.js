@@ -28,6 +28,7 @@
     "+5": 3, x2: 3, spoiler: 3, next6: 3, "+7": 4, x3: 4, rr: 1, streak: 1, piggy: 1, gamble: 1, bump: 1 };
   /* the numbers of the effects and the common rules (user 3 Dec 2026) */
   var EFFV = { "+2": 4, "+3": 5, "+5": 7, "+7": 10, shield: 3, echo: 2, crowdMax: 7, x2: 2, x3: 4, next6: 8, rr: 2, streak0: 2, piggy: 3, gamble: 6, bumpMax: 3 };
+  var CROWD_LOSS = 3;   /* crowded: points lost per envelope (user 3 Dec 2026, was 1) */
   var RULEV = { prime: 4, primeLoss: 2, median: 6, outlier: 5, minority: 5, bubble: 5, underdog: 4, lucky: 6 };
   var QUEST = { trav: 3, piggyc: 10 };   /* change die 3 rounds running; rolls since the last pass add up to 10 */
   var RULES = ["ban", "curse", "prime", "median", "outlier", "minority", "norepeat", "underdog", "bust", "robin", "crowded", "bubble", "lucky"];
@@ -172,7 +173,7 @@
           case "x2": case "x3": g = face * EFFV[o.eff]; break;
           case "crowd": g = face + Math.min(EFFV.crowdMax, R.cnt[x] - 1); break;   /* user 3 Dec: the others only (0..7) */
           case "shield": g = face + EFFV.shield; break;
-          case "flip": g = cursed ? 0 : 7; break;   /* user 29 Nov: the roll counts 7 (was 9 - X; 9 tested too strong) */
+          case "flip": g = cursed ? 0 : 6; break;   /* user 29 Nov: the roll counts 7 (was 9 - X; 9 tested too strong); user 3 Dec: 6 */
           case "echo": g = face + (R.prev[i] == null ? 0 : R.prev[i]) + EFFV.echo; break;
           case "rr": g = face + EFFV.rr; o.rrGain = 1; break;   /* +2 and one more re-roll, no cap (user 3 Dec) */
           case "streak": g = face + EFFV.streak0 + (p.stk || 0); break;   /* passes in a row: +2, +3, +4, ... no cap */
@@ -257,7 +258,7 @@
       out.forEach(function (o, i) {
         if (o.shield || !on("crowded", i)) return;
         var k = Math.floor((dc[dice[i]] || 0) / cx);
-        if (k) { acc[i] -= k; o.crowded = -k; }
+        if (k) { acc[i] -= k * CROWD_LOSS; o.crowded = -k * CROWD_LOSS; }   /* user 3 Dec: 3 per envelope */
       });
     }
     if (any("robin")) {
@@ -416,7 +417,7 @@
     modeOf: modeOf, medianHits: medianHits, votingGroup: votingGroup, bannedDice: bannedDice, leadersFor: leadersFor,
     buildCost: buildCost, buildOk: buildOk, scoreRound: scoreRound, sigmaLords: sigmaLords, applyFanum: applyFanum,
     finalPlaces: finalPlaces, voteOptions: voteOptions, voteWinner: voteWinner, drawRandomEffect: drawRandomEffect, drawLucky: drawLucky,
-    drawPset: drawPset, brainrotBuild: brainrotBuild, EFFV: EFFV, RULEV: RULEV, QUEST: QUEST,
+    drawPset: drawPset, brainrotBuild: brainrotBuild, EFFV: EFFV, RULEV: RULEV, QUEST: QUEST, CROWD_LOSS: CROWD_LOSS,
     rankOrder: rankOrder, EV_SELF: EV_SELF, EV_ROOM: EV_ROOM, eventDraw: eventDraw, allBuilds: allBuilds, auraOptions: auraOptions, derange: derange };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LOL = api;
 })(this);

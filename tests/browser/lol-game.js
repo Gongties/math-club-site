@@ -194,6 +194,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (t === 1) await host.screenshot({ path: "/tmp/lol_h_reveal.png" });
     if (t === 2) ok(await host.evaluate(() => H.players[1].rerolled && !H.players[1].rrLeft), "รอบ 2 บอสทอยใหม่ ใช้สิทธิ์แล้ว");
     if (t === 3) ok(await host.evaluate(() => H.players[2].autoDie && H.players[2].die === H.players[2].prevDie), "ไม่เลือกเต๋า ระบบใช้ลูกเดิม");
+    /* user 3 Dec: before the rank summary the phone shows no common-rule points and no totals; then the teacher steps to the summary */
+    if (t === 1) { const tx = await phones[0].evaluate(() => document.body.innerText); ok(!tx.includes("สรุปคะแนนรอบนี้") && tx.includes("จะขึ้นเมื่อจอใหญ่สรุปอันดับ"), "มือถือยังไม่โชว์คะแนนรวมก่อนจอใหญ่สรุปอันดับ"); }
+    await host.evaluate(() => { for (let i = 0; i < 40 && H.phase === "reveal" && !rvFinal(); i++) HACT.rvNext(); });
     /* phone's own breakdown matches the Host */
     for (let i = 0; i < 3; i++) {
       const p = phones[i];

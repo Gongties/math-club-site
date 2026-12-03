@@ -13,8 +13,8 @@ function run(players, rules, extra) { var inp = { round: 5, final: false, player
 eq("face only", run([pl("con", 3, "sq", "+7"), pl("std", 5, "sq", "+7")]).acc, [3, 5]);
 /* user 3 Dec 2026: the "+7" card gives +10, "+2" +4, "+3" +5, "+5" +7, Shield +3, Echo +2, Next Round +8, x3 is x4 */
 eq("+7 card fires (+10)", run([pl("std", 4, "sq", "+7"), pl("std", 5, "sq", "+7")]).acc, [14, 5]);
-eq("flip = 7", run([pl("risk", 0, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [7, 5]);
-eq("flip = 7 (high roll too)", run([pl("risk", 6, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [7, 5]);
+eq("flip = 6", run([pl("risk", 0, "even", "flip"), pl("std", 5, "deja", "+2")]).acc, [6, 5]);
+eq("flip = 6 (high roll too)", run([pl("risk", 7, "odd", "flip"), pl("std", 5, "deja", "+2")]).acc, [6, 5]);
 eq("echo = last roll + 2", run([pl("std", 4, "even", "echo", 0, { prevX: 6 }), pl("std", 5, "deja", "+2")]).acc, [12, 5]);
 eq("echo round 1 (+2 only)", run([pl("std", 4, "even", "echo"), pl("std", 5, "deja", "+2")]).acc, [6, 5]);
 eq("interest 1 per 8", run([pl("std", 4, "even", "interest", 23), pl("std", 5, "deja", "+2", -9)]).acc, [23 + 4 + 2, -9 + 5]);
@@ -71,10 +71,11 @@ eq("voting group 30%", L.votingGroup([5, 1, 2, 3, 9], { voteFrac: 0.3 }), [1, 2]
 eq("banned: tie of 3 leaves one die", L.bannedDice(["std", "con", "risk"]), ["std", "con", "risk"]);
 eq("banned: all 4 tied = none", L.bannedDice(["std", "con", "risk", "prime"]), []);
 eq("banned: most picked", L.bannedDice(["std", "std", "con"]), ["std"]);
-/* crowded: 7 players on con, 3 on std; x auto = ceil(10/5) = 2 -> con lose 3, std lose 1 */
+/* crowded: 7 players on con, 3 on std; x auto = ceil(10/5) = 2 -> con 3 envelopes, std 1; 3 points each envelope (user 3 Dec) */
 var ten = []; for (var i = 0; i < 7; i++) ten.push(pl("con", 3, "deja", "+2")); for (i = 0; i < 3; i++) ten.push(pl("std", 5, "deja", "+2"));
-eq("crowded auto x = ceil(N/5)", run(ten, ["crowded"]).acc, [0, 0, 0, 0, 0, 0, 0, 4, 4, 4]);
-eq("crowded x set to 3", run(ten, ["crowded"], { cfg: { crowdX: 3 } }).acc, [1, 1, 1, 1, 1, 1, 1, 4, 4, 4]);
+eq("crowded loss per envelope", L.CROWD_LOSS, 3);
+eq("crowded auto x = ceil(N/5)", run(ten, ["crowded"]).acc, [-6, -6, -6, -6, -6, -6, -6, 2, 2, 2]);
+eq("crowded x set to 3", run(ten, ["crowded"], { cfg: { crowdX: 3 } }).acc, [-3, -3, -3, -3, -3, -3, -3, 2, 2, 2]);
 /* robin: after the round totals 20, 0, 1, 1, 5 -> leader 20 gives 1 to the 3 lowest (0,1,1) */
 eq("robin hood", run([pl("std", 0 + 0, "deja", "+2", 20, { die: "risk" }), pl("risk", 0, "deja", "+2"), pl("risk", 1, "deja", "+2"), pl("risk", 1, "deja", "+2"), pl("std", 5, "deja", "+2")], ["robin"]).acc, [17, 1, 2, 2, 5]);
 /* user's rule: exactly 3 receive. All four lowest end on 1; this round p1 and p4 scored 0, p2 and p3 scored 1 -> p1, p4 lowest;

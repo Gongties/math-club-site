@@ -45,7 +45,7 @@ async function runOne(browser, ev) {
   const waitPh = (p, r, to) => host.waitForFunction((a) => H.phase === a[0] && (a[1] == null || H.round === a[1]), [p, r], { timeout: to || 60000 });
   const hv = (fn, arg) => host.evaluate(fn, arg);
   const END = ev === "god" || ev === "npc" || ev === "cook" ? 5 : 4;
-  let prev = null, before2 = null;
+  let prev = null, before2 = null, qs = null;
   for (let t = 1; t <= END; t++) {
     /* ---- inside the round ---- */
     if (ev === "fanum" && t === 2) {   /* give the bots totals over 67 so Fanum Tax has people to tax */
@@ -76,8 +76,8 @@ async function runOne(browser, ev) {
     if (ev === "cook" && t >= 3) {
       await waitPh("pick", t);
       const r = await hv(() => ({ now: H.cookNow, C: H.ev.cook, others: H.players.filter((p) => !p.lord).map((p) => p.pid) }));
-      if (t <= 4) ok(r.now && r.now.id === r.C.id && JSON.stringify(r.now.scope) === JSON.stringify(r.others), "รอบ " + t + " มีกฎ Let Him Cook " + r.C.id + " ใช้กับทุกคนยกเว้น Sigma Lord");
-      else ok(r.now === null, "รอบ 5 กฎ Let Him Cook หมดแล้ว (ใช้ 2 รอบ)");
+      /* user 3 Dec 2026: the cooked rule stays until the end of the game (was 2 rounds) */
+      ok(r.now && r.now.id === r.C.id && JSON.stringify(r.now.scope) === JSON.stringify(r.others), "รอบ " + t + " มีกฎ Let Him Cook " + r.C.id + " ใช้กับทุกคนยกเว้น Sigma Lord (อยู่จนจบเกม)");
       if (t === 3) { await ph[1].bringToFront(); await ph[1].waitForSelector("text=Let Him Cook:", { timeout: 10000 }); await host.screenshot({ path: "/tmp/lol67_cook_pick.png" }); }
     }
     if (ev === "god" && t === 3) {
@@ -94,7 +94,7 @@ async function runOne(browser, ev) {
     }
     if (ev === "god" && t === 4) {
       await waitPh("pick", 4); await ph[0].bringToFront(); await ph[0].waitForSelector(".die", { timeout: 10000 });
-      ok(await ph[0].locator("[data-p=god]").count() === 0, "ใช้ GOD MODE แล้ว รอบถัดไปไม่มีปุ่มอีก");
+      ok(await ph[0].locator("[data-p=god]").count() === 1, "ใช้ GOD MODE ไป 1 ครั้ง รอบถัดไปยังมีปุ่ม (ใช้ได้ 2 ครั้ง)");
     }
     if (ev === "delulu" && t === 3) {
       await waitPh("pick", 3);
@@ -124,21 +124,25 @@ async function runOne(browser, ev) {
     /* ---- the reveal: score the round again from the Host's data ---- */
     await waitPh("reveal", t, 90000);
     await hv(() => HACT.pause());
-    const s = await hv(() => ({ rules: rulesFor(), banned: H.banned, lucky: H.lucky, cfg: engCfg(), delulu: H.delulu,
+    const s = await hv(() => ({ rules: rulesFor(), banned: H.banned, lucky: H.lucky, pset: H.pset, cfg: engCfg(), delulu: H.delulu,
       pl: H.players.map((p) => ({ die: p.die, x: p.x, rerolled: p.rerolled, cond: p.cond, eff: p.eff, reff: p.reff, acc0: p.acc0, acc: p.acc, aura: !!p.aura, lord: !!p.lord, guess: p.guess,
-        hist: p.hist.slice(0, -1), tie: p.tie, shield: !!p.shLast, rrBlock: !!p.rrBlock, god: p.god, det: p.det })) }));
-    const res = L.scoreRound({ round: t, final: t === 12, rules: s.rules, banned: s.banned, lucky: s.lucky, cfg: s.cfg, delulu: s.delulu,
+        hist: p.hist.slice(0, -1), tie: p.tie, shield: !!p.shLast, rrBlock: !!p.rrBlock, god: p.god, godLeft: p.godLeft, det: p.det, coin: p.coin })) }));
+    if (!qs) qs = s.pl.map(() => ({ trav: 0, psum: 0, stk: 0, bank: 0, cond: null }));
+    s.pl.forEach((q, k) => { if (qs[k].cond !== q.cond) { qs[k].trav = qs[k].psum = qs[k].stk = 0; qs[k].cond = q.cond; } });   /* as the Host: a new condition starts its counters again */
+    const res = L.scoreRound({ round: t, final: t === 12, rules: s.rules, banned: s.banned, lucky: s.lucky, pset: s.pset, cfg: s.cfg, delulu: s.delulu,
       players: s.pl.map((q, k) => ({ die: q.die, x: q.x, rerolled: q.rerolled, cond: q.cond, eff: q.eff === "random" ? q.reff : q.eff, acc: q.acc0,
-        prevX: prev ? prev.x[k] : null, next6: prev ? prev.n6[k] : false, aura: q.aura, lord: q.lord, guess: q.guess, hist: q.hist, tie: q.tie })) });
+        prevX: prev ? prev.x[k] : null, next6: prev ? prev.n6[k] : false, aura: q.aura, lord: q.lord, guess: q.guess, hist: q.hist, tie: q.tie,
+        prevDie: prev ? prev.die[k] : null, trav: qs[k].trav, psum: qs[k].psum, stk: qs[k].stk, bank: qs[k].bank, coin: q.coin })) });
+    res.players.forEach((o, k) => { qs[k].trav = o.travNext; qs[k].psum = o.psumNext; qs[k].stk = o.stkNext; qs[k].bank = o.bankNext; });
     ok(JSON.stringify(res.acc) === JSON.stringify(s.pl.map((q) => q.acc)), "รอบ " + t + " คิดคะแนนใหม่ตรงกับจอใหญ่" + (s.rules.length ? " (กฎ " + s.rules.map((r) => r.id + (r.scope ? "[" + r.scope.length + " คน]" : "")).join(", ") + ")" : "") + (s.delulu ? " (Delulu)" : ""));
     if (s.delulu) {
       const d = s.pl.map((q) => q.lord ? "lord" : q.guess === q.x ? "ok" : q.shield ? "shield" : -6);
       ok(s.pl.every((q, k) => q.lord ? !q.det.delulu : q.guess === q.x || q.shield ? !q.det.delulu : q.det.delulu === -6), "Delulu: ทายผิดหรือไม่ทายเสีย 6, ทายถูก/มีโล่/Sigma Lord ไม่เสีย " + JSON.stringify(d));
     }
-    if (ev === "god" && t === 3) ok(s.pl[0].x === 6 && s.pl[0].rrBlock && s.pl[0].god === 2 && s.pl[0].det.god, "GOD MODE: Sigma Lord ได้ 6 ตามที่เลือก ทอยใหม่ไม่ได้ ใช้สิทธิ์แล้ว");
+    if (ev === "god" && t === 3) ok(s.pl[0].x === 6 && s.pl[0].rrBlock && s.pl[0].god === 1 && s.pl[0].godLeft === 1 && s.pl[0].det.god, "GOD MODE: Sigma Lord ได้ 6 ตามที่เลือก ทอยใหม่ไม่ได้ เหลือสิทธิ์อีก 1 ครั้ง");
     if (ev === "aura" && t >= 3) ok(s.pl[0].aura && s.pl[0].shield, "รอบ " + t + " Sigma Lord มีโล่ (Aura Farming)");
     if (t === 2) before2 = s;
-    prev = { x: s.pl.map((q) => q.x), n6: res.players.map((o) => o.next6Next) };
+    prev = { x: s.pl.map((q) => q.x), die: s.pl.map((q) => q.die), n6: res.players.map((o) => o.next6Next) };
     await hv(() => HACT.pause());
 
     /* ---- The 67 Event after round 2 ---- */
@@ -167,7 +171,7 @@ async function runOne(browser, ev) {
         await ph[0].click("[data-p=ckgo]");
         await waitPh("evd", 2, 20000);
         const C = await hv(() => H.ev.cook);
-        ok(C.id === first && C.scope === "others" && C.from === 3 && C.to === 4 && C.opts.length === 3 && new Set(C.opts).size === 3, "Let Him Cook: เลือก " + first + " ใช้กับคนอื่น รอบ 3–4 (ตัวเลือก " + C.opts.join(", ") + ")");
+        ok(C.id === first && C.scope === "others" && C.from === 3 && C.to === 12 && C.opts.length === 3 && new Set(C.opts).size === 3, "Let Him Cook: เลือก " + first + " ใช้กับคนอื่น รอบ 3–12 (ตัวเลือก " + C.opts.join(", ") + ")");
       } else await waitPh("evd", 2, 20000);
       await hv(() => HACT.pause());
       await host.screenshot({ path: "/tmp/lol67_" + ev + "_evd.png" });
@@ -186,8 +190,9 @@ async function runOne(browser, ev) {
       }
       if (ev === "brainrot") {
         const others = D.cond.map((r, i) => i).filter((i) => lordsIdx.indexOf(i) < 0);
-        const old = others.map((i) => before2.pl[i].cond + "/" + before2.pl[i].eff).sort().join(), now = others.map((i) => D.cond[i].join("/")).sort().join();
-        ok(old === now && others.every((i) => D.sw[i] === 2) && D.sw[0] === 0, "Brainrot: กฎของคนที่ไม่ใช่ Sigma Lord สลับกันเอง (กฎชุดเดิมครบ) Sigma Lord ไม่ถูกสลับ");
+        /* user 3 Dec 2026: everyone but the Sigma Lord gets a random new rule for 4 coins (was a swap) */
+        ok(others.every((i) => D.sw[i] === 2 && L.buildCost(D.cond[i][0], D.cond[i][1]) === 4 && D.cond[i][1] !== "interest") && D.sw[0] === 0 && D.cond[0].join() === [before2.pl[0].cond, before2.pl[0].eff].join(),
+          "Brainrot: คนที่ไม่ใช่ Sigma Lord ได้กฎใหม่แบบสุ่มราคา 4 เหรียญ Sigma Lord ใช้กฎเดิม");
         const pids = await hv(() => H.players.map((p) => p.pid));
         const shownI = D.brain.shown.map((r) => pids.indexOf(r.pid)), rest = others.filter((i) => shownI.indexOf(i) < 0);
         ok(D.brain.shown.length === 3 && shownI.every((i) => lordsIdx.indexOf(i) < 0 && rest.every((j) => D.acc[i] >= D.acc[j])) && D.brain.shown.every((r, k) => r.c === D.cond[shownI[k]][0] && r.e === D.cond[shownI[k]][1]),

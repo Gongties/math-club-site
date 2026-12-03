@@ -93,9 +93,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await host.waitForFunction(() => H.phase === "break", null, { timeout: 40000 });
       /* top half after round 6 (ties at the line too) got 1 more re-roll */
       const rb = await host.evaluate(() => { const acc = H.players.map((p) => p.acc), c = engCfg(), k = c.voteCount || Math.ceil(acc.length * c.voteFrac), thr = acc.slice().sort((a, b) => b - a)[k - 1];
-        return H.players.map((p) => ({ top: p.acc >= thr, bonus: p.rrBonus, left: p.rrLeft, used: p.pid })); });
+        return H.players.map((p) => ({ top: p.acc >= thr, bonus: p.rrBonus, left: p.rrLeft, used: p.pid, rrCard: p.eff === "rr" || p.eff === "random" })); });
       ok(rb.every((q) => q.top === q.bonus) && rb.filter((q) => q.bonus).length >= Math.ceil(rb.length / 2), "พักครึ่ง: ครึ่งบน " + rb.filter((q) => q.bonus).length + " คนได้ทอยใหม่เพิ่ม (สิทธิ์ที่เหลือ " + rb.map((q) => q.left).join(",") + ")");
-      ok(rb.every((q) => q.left >= (q.bonus ? 1 : 0) && q.left <= (q.bonus ? 2 : 1)), "จำนวนทอยใหม่ที่เหลือถูก (ครึ่งบน 1–2, คนอื่น 0–1)");
+      ok(rb.every((q) => q.left >= (q.bonus ? 1 : 0) && (q.rrCard || q.left <= (q.bonus ? 2 : 1))), "จำนวนทอยใหม่ที่เหลือถูก (ครึ่งบน 1–2, คนอื่น 0–1, ผล ♻️ ได้เพิ่มไม่จำกัด) " + JSON.stringify(rb));   /* the re-roll card adds more, no cap */
       const sp = await host.evaluate(() => H.special);
       ok(!!sp, "พักครึ่ง เปิดกฎพิเศษรอบสุดท้าย: " + sp);
       if (FORCE) await host.evaluate((r) => { H.special = r; }, FORCE[3]);
@@ -178,14 +178,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     await host.waitForFunction(() => H.phase === "reveal", null, { timeout: 30000 });
     if (t === 1) await host.evaluate(() => HACT.pause());   /* hold the reveal while taking pictures */
-    const snap = await host.evaluate(() => H.players.map((p) => ({ die: p.prevDie, x: p.prevX, rerolled: p.rerolled, cond: p.cond, eff: p.eff, reff: p.reff, acc: p.acc, rp: p.rp, tie: p.tie })));
-    const env = await host.evaluate(() => ({ rules: H.curRules, banned: H.banned, lucky: H.lucky, cfg: engCfg() }));
+    const snap = await host.evaluate(() => H.players.map((p) => ({ die: p.prevDie, x: p.prevX, rerolled: p.rerolled, cond: p.cond, eff: p.eff, reff: p.reff, acc: p.acc, rp: p.rp, tie: p.tie, coin: p.coin })));
+    const env = await host.evaluate(() => ({ rules: H.curRules, banned: H.banned, lucky: H.lucky, pset: H.pset, cfg: engCfg() }));
     if (env.banned.length) ok(snap.every((q) => env.banned.indexOf(q.die) < 0), "รอบ " + t + " ไม่มีใครใช้ลูกเต๋าต้องห้าม");
-    if (!mine) mine = snap.map(() => ({ acc: START, prevX: null, next6: false, hist: [] }));
-    const res = L.scoreRound({ round: t, final: t === 12, rules: env.rules.map((id) => ({ id: id, scope: null })), banned: env.banned, lucky: env.lucky, cfg: env.cfg,
+    if (!mine) mine = snap.map(() => ({ acc: START, prevX: null, prevDie: null, next6: false, hist: [], trav: 0, psum: 0, stk: 0, bank: 0, cond: null }));
+    snap.forEach((q, k) => { if (mine[k].cond !== q.cond) { mine[k].trav = mine[k].psum = mine[k].stk = 0; mine[k].cond = q.cond; } });   /* a new condition starts its counters again (as the Host) */
+    const res = L.scoreRound({ round: t, final: t === 12, rules: env.rules.map((id) => ({ id: id, scope: null })), banned: env.banned, lucky: env.lucky, pset: env.pset, cfg: env.cfg,
       players: snap.map((q, k) => ({ die: q.die, x: q.x, rerolled: q.rerolled, cond: q.cond,
-      eff: q.eff === "random" ? q.reff : q.eff, acc: mine[k].acc, prevX: mine[k].prevX, next6: mine[k].next6, hist: mine[k].hist.slice(), tie: q.tie })) });
-    snap.forEach((q, k) => { mine[k].acc = res.acc[k]; mine[k].prevX = q.x; mine[k].next6 = res.players[k].next6Next; mine[k].hist.push(res.roundPts[k]); });
+      eff: q.eff === "random" ? q.reff : q.eff, acc: mine[k].acc, prevX: mine[k].prevX, next6: mine[k].next6, hist: mine[k].hist.slice(), tie: q.tie,
+      prevDie: mine[k].prevDie, trav: mine[k].trav, psum: mine[k].psum, stk: mine[k].stk, bank: mine[k].bank, coin: q.coin })) });
+    snap.forEach((q, k) => { const o = res.players[k]; mine[k].acc = res.acc[k]; mine[k].prevX = q.x; mine[k].prevDie = q.die; mine[k].next6 = o.next6Next; mine[k].hist.push(res.roundPts[k]);
+      mine[k].trav = o.travNext; mine[k].psum = o.psumNext; mine[k].stk = o.stkNext; mine[k].bank = o.bankNext; });
     if (JSON.stringify(res.acc) === JSON.stringify(snap.map((q) => q.acc))) checks.replay++; else console.log("รอบ", t, "คิดใหม่", JSON.stringify(res.acc), "จอใหญ่", JSON.stringify(snap.map((q) => q.acc)));
     if (t === 1) for (let i = 0; i < 3; i++) await phones[i].screenshot({ path: "/tmp/lol_p" + i + "_reveal.png", fullPage: true });
     if (t === 1) await host.screenshot({ path: "/tmp/lol_h_reveal.png" });

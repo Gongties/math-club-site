@@ -103,6 +103,7 @@ body.ph #netb.ok { background: #2E9E6B; } body.ph #netb.local { background: #D9A
 .rcard.sp { border-color: #FF8A80; }
 .lucky { font-family: Prompt, sans-serif; font-weight: 700; font-size: 30px; background: #FFD84D; color: #0E1326; border-radius: 22px; padding: 12px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .lucky b { font-size: 64px; line-height: 1; }
+.pset .psn { display: flex; gap: 10px; } .pset .psn b { background: #fff; border-radius: 14px; padding: 4px 14px; min-width: 64px; text-align: center; } .pset .psn b.q { background: #0E1326; color: #FFD84D; }
 .dref .d .bt { font-size: 26px; color: #FF8A80; font-weight: 700; margin-top: 6px; }
 .ovb .ck { width: 34px; height: 34px; }
 /* The 67 Event */
@@ -280,11 +281,108 @@ body.ani .a-show { animation-name: shw; animation-duration: .3s; }
 @keyframes shw { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 .a-win { opacity: 0; visibility: hidden; }
 /* how-to slides (user 29 Nov) */
-.how { flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center; }
+.how { position: relative; flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center; }
 .how .ht { font-family: Prompt, sans-serif; font-weight: 700; font-size: 76px; color: #FFD84D; } .how .hs { font-size: 40px; color: #C9B8FF; } .how .hp { font-size: 36px; line-height: 1.6; max-width: 1500px; }
 .how .hcard { font-size: 40px; background: #2A2140; border: 4px solid #FFD84D; border-radius: 24px; padding: 24px 40px; }
 .how .hbox { width: 900px; background: #171E38; border-radius: 24px; padding: 16px 30px; } .hrw { display: flex; justify-content: space-between; font-size: 34px; padding: 8px 0; border-bottom: 2px dashed #2B3560; } .hrw .p { color: #5BD98F; } .hrw .big { font-family: Prompt, sans-serif; font-size: 52px; }
 .how .hev { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 1500px; } .how .hev .chip { font-size: 32px; padding: 8px 22px; }
+/* ---------- how-to slides (user 3 Dec 2026): show the game as it is played; base style = the end of each slide ---------- */
+.a-hwsel, .a-hwmeter, .a-hwlock, .a-hwtap, .a-hwlit, .a-hwx2, .a-hwdim, .a-hwreel, .a-hwland, .a-hwfog, .a-hwflk, .a-hwrise, .a-hwglt, .a-hwmark, .a-hwdark { animation-delay: calc(var(--d, 0ms) - var(--el, 0ms)); animation-fill-mode: both; }
+.how .hwrow { display: flex; gap: 70px; align-items: center; justify-content: center; }
+.how .hwtxt { text-align: left; font-size: 34px; line-height: 1.55; max-width: 820px; } .how .hwtxt li { margin: 6px 0; } .how .hwtxt ul { padding-left: 40px; margin: 0; }
+.how .hwtxt .sm { font-size: 27px; color: #9AA3C7; }
+.how .ht.hwh { font-size: 64px; }
+/* a phone */
+.hwph { width: 420px; height: 680px; border: 12px solid #0B0F1E; border-radius: 48px; background: #F7F4EC; color: #1B2140; padding: 26px 20px; box-shadow: 0 0 0 3px #2B3560, 0 20px 60px rgba(0, 0, 0, .5); display: flex; flex-direction: column; gap: 7px; position: relative; overflow: hidden; text-align: left; font-size: 22px; }
+.hwph .pt { font-family: Prompt, sans-serif; font-weight: 700; font-size: 26px; }
+.hwph .lb { font-size: 17px; color: #6B7194; margin-top: 2px; }
+.hwopt { position: relative; display: flex; justify-content: space-between; gap: 8px; border: 3px solid #D5D9EA; background: #fff; border-radius: 12px; padding: 6px 10px; font-size: 19px; line-height: 1.3; }
+.hwopt b { white-space: nowrap; color: #A07A00; }
+.hwopt.on { border-color: #E2A800; background: #FFF3C4; box-shadow: 0 0 0 3px rgba(255, 200, 40, .45); }
+body.ani .a-hwsel { animation-name: hwsel; animation-duration: .5s; }
+@keyframes hwsel { 0% { border-color: #D5D9EA; background: #fff; box-shadow: none; transform: none; } 40% { transform: scale(1.06); } 100% { border-color: #E2A800; background: #FFF3C4; box-shadow: 0 0 0 3px rgba(255, 200, 40, .45); transform: none; } }
+.hwmeter { display: flex; height: 18px; border-radius: 9px; background: #E3E6F2; overflow: hidden; } .hwmeter i { display: block; height: 100%; background: #E2A800; transform-origin: 0 50%; } .hwmeter i + i { background: #F0C030; }
+body.ani .a-hwmeter { animation-name: hwmeter; animation-duration: .5s; }
+@keyframes hwmeter { from { transform: scaleX(0); } to { transform: none; } }
+.hwbtns { display: flex; gap: 8px; margin-top: auto; } .hwbtns span { flex: 1; text-align: center; border-radius: 14px; padding: 12px; font-weight: 700; background: #FFD84D; color: #1B2140; } .hwbtns span.alt { flex: none; background: #E3E6F2; }
+.hwlock { position: absolute; inset: 0; background: rgba(14, 19, 38, .88); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 28px; text-align: center; }
+.hwlock .ic { font-size: 110px; line-height: 1; }
+body.ani .a-hwlock { animation-name: hwlock; animation-duration: .5s; }
+@keyframes hwlock { 0% { opacity: 0; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
+.hwfin { position: absolute; font-size: 56px; pointer-events: none; opacity: 0; visibility: hidden; }
+body.ani .a-hwtap { animation-name: hwtap; animation-duration: .8s; }
+@keyframes hwtap { 0% { opacity: 0; visibility: visible; transform: translate(40px, 40px); } 40% { opacity: 1; transform: none; } 60% { transform: scale(.85); } 100% { opacity: 0; visibility: hidden; transform: none; } }
+/* the big screen */
+.hwscr { width: 900px; border: 10px solid #0B0F1E; border-radius: 26px; background: #121831; padding: 26px; box-shadow: 0 0 0 3px #2B3560, 0 20px 60px rgba(0, 0, 0, .5); display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.hwscr .rb { font-family: Prompt, sans-serif; font-weight: 700; font-size: 44px; color: #FFD84D; }
+.hwscr .rcard { width: 640px; text-align: left; }
+.hwslot { position: absolute; left: 0; right: 0; top: 0; height: 58px; padding: 12px 20px 0; overflow: hidden; background: #232C50; opacity: 0; visibility: hidden; z-index: 2; }
+.hwslot .s { transform: translateY(-276px); } .hwslot b { display: block; height: 46px; font-family: Prompt, sans-serif; font-size: 30px; line-height: 46px; color: #FFD84D; }
+body.ani .a-hwreel { animation-name: hwreel; animation-duration: 1.6s; }
+@keyframes hwreel { 0%, 92% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+body.ani .a-hwreel .s { animation: hwstrip 1.5s cubic-bezier(.2, .7, .3, 1) both; animation-delay: inherit; }
+@keyframes hwstrip { from { transform: none; } to { transform: translateY(-276px); } }
+/* dice on the phone */
+.hwpd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hwpd div { position: relative; border-radius: 16px; padding: 14px 10px; text-align: center; font-weight: 700; border: 4px solid transparent; }
+.hwpd div small { display: block; font-size: 19px; font-weight: 400; margin-top: 4px; letter-spacing: 2px; }
+.hwpd .dz-std { background: #F4F1E8; color: #1B2140; border-color: #D5D9EA; } .hwpd .dz-con { background: #1E7A4C; color: #fff; } .hwpd .dz-risk { background: #6A1018; color: #FFD84D; } .hwpd .dz-prime { background: #8E5BFF; color: #fff; }
+.hwpd .pick { box-shadow: 0 0 0 5px #FFD84D; transform: scale(1.04); }
+.hwpd .not { opacity: .35; }
+body.ani .hwpd .pick.a-hwsel { animation-name: hwpick; } @keyframes hwpick { 0% { box-shadow: none; transform: none; } 50% { transform: scale(1.1); } 100% { box-shadow: 0 0 0 5px #FFD84D; transform: scale(1.04); } }
+body.ani .a-hwdim { animation-name: hwdim; animation-duration: .4s; } @keyframes hwdim { from { opacity: 1; } to { opacity: .35; } }
+/* the roll */
+.hwroll { width: 190px; height: 190px; margin: 26px auto 8px; border-radius: 34px; background: #1E7A4C; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-weight: 700; font-size: 130px; overflow: hidden; position: relative; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, .2); }
+.hwroll .rl { position: absolute; inset: 0; display: flex; flex-direction: column; transform: translateY(-1520px); } .hwroll .rl i { height: 190px; flex: none; display: flex; align-items: center; justify-content: center; font-style: normal; }
+body.ani .a-hwland { animation-name: hwland; animation-duration: 1.4s; animation-timing-function: cubic-bezier(.15, .6, .3, 1); } @keyframes hwland { 0% { transform: none; } 100% { transform: translateY(-1520px); } }
+.hwseen { text-align: center; font-size: 22px; background: #1B2140; color: #fff; border-radius: 12px; padding: 8px; }
+.hwrr { text-align: center; border: 3px dashed #8E5BFF; color: #5B2FC9; border-radius: 14px; padding: 10px; font-weight: 700; }
+/* the round sum */
+.hwsum { display: flex; align-items: center; gap: 22px; }
+.hwblk { width: 300px; border-radius: 26px; padding: 22px 14px; background: #171E38; border: 4px solid #2B3560; text-align: center; }
+.hwblk .ic { font-size: 54px; } .hwblk .v { font-family: Prompt, sans-serif; font-weight: 700; font-size: 92px; line-height: 1.05; } .hwblk .l { font-size: 28px; } .hwblk .s { font-size: 22px; color: #9AA3C7; margin-top: 4px; }
+.hwblk.d .v { color: #fff; } .hwblk.p .v { color: #5BD98F; } .hwblk.c .v { color: #6FD3FF; }
+.hwblk.t { background: #2A2140; border-color: #FFD84D; } .hwblk.t .v { color: #FFD84D; font-size: 120px; }
+.hwop { font-family: Prompt, sans-serif; font-weight: 700; font-size: 80px; color: #9AA3C7; }
+.hwacc { font-size: 40px; background: #171E38; border-radius: 20px; padding: 14px 34px; } .hwacc b { font-size: 52px; color: #FFD84D; }
+/* 12 rounds */
+.hwtrk { display: flex; gap: 12px; }
+.hwtrk i { width: 104px; height: 104px; border-radius: 22px; background: #FFD84D; color: #1B2140; font-style: normal; font-family: Prompt, sans-serif; font-weight: 700; font-size: 46px; display: flex; align-items: center; justify-content: center; position: relative; }
+.hwtrk i.f { background: #FF4D3D; color: #fff; box-shadow: 0 0 40px rgba(255, 77, 61, .8); }
+.hwtrk i.f em { position: absolute; top: -40px; font-style: normal; font-size: 40px; color: #FFD84D; }
+body.ani .a-hwlit { animation-name: hwlit; animation-duration: .35s; } @keyframes hwlit { 0% { background: #232C50; color: #5A648C; transform: none; } 50% { transform: scale(1.15); } 100% { transform: none; } }
+body.ani .a-hwx2 { animation-name: hwx2; animation-duration: .7s; } @keyframes hwx2 { 0% { background: #232C50; color: #5A648C; box-shadow: none; transform: none; } 40% { transform: scale(1.4) rotate(-6deg); } 100% { transform: none; } }
+.hwpod { display: flex; align-items: flex-end; gap: 16px; }
+.hwpod div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hwpod span { display: flex; align-items: center; justify-content: center; width: 170px; border-radius: 18px 18px 0 0; font-family: Prompt, sans-serif; font-weight: 700; font-size: 50px; color: #1B2140; }
+.hwtl { display: flex; gap: 10px; align-items: flex-end; margin-top: 70px; }
+.hwtl i { width: 92px; height: 92px; border-radius: 20px; background: #3A4470; color: #C9D0E6; font-style: normal; font-family: Prompt, sans-serif; font-weight: 700; font-size: 40px; display: flex; align-items: center; justify-content: center; position: relative; }
+.hwtl i.on { background: #FFD84D; color: #1B2140; } .hwtl i.f { background: #FF4D3D; color: #fff; }
+.hwtl u { position: absolute; bottom: 104px; left: -70px; right: -70px; margin: 0 auto; width: max-content; white-space: nowrap; text-decoration: none; font-family: Sarabun, sans-serif; font-weight: 700; font-size: 26px; color: #8FD3FF; background: #16234A; border: 2px solid #3E6BD6; border-radius: 12px; padding: 2px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.hwtl u small { font-size: 21px; color: #C9D0E6; font-weight: 400; }
+.hwtl .brk { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 92px; padding: 0 8px; font-size: 40px; border-left: 3px dashed #5A648C; border-right: 3px dashed #5A648C; }
+.hwtl .brk small { font-size: 21px; color: #FFD84D; font-weight: 700; }
+.hwbx { display: flex; gap: 30px; align-items: stretch; margin-top: 10px; }
+.hwbx > div { width: 760px; background: #171E38; border-radius: 24px; padding: 18px 30px; text-align: left; font-size: 30px; line-height: 1.5; }
+.hwbx .h { font-family: Prompt, sans-serif; font-weight: 700; font-size: 36px; color: #FFD84D; margin-bottom: 6px; }
+.hwbx ul { padding-left: 34px; margin: 0; } .hwbx li { margin: 4px 0; } .hwbx .sm { font-size: 24px; color: #9AA3C7; }
+.hwpod .p1 span { height: 170px; background: #FFD84D; } .hwpod .p2 span { height: 120px; background: #C9D0E6; } .hwpod .p3 span { height: 90px; background: #E0A070; }
+/* The 67 Event: the mystery */
+.hw67 { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.hwdark { position: absolute; inset: -30px -60px; background: radial-gradient(ellipse at 50% 45%, rgba(40, 10, 70, .35) 0%, rgba(2, 3, 10, .92) 70%); z-index: 0; pointer-events: none; }
+body.ani .a-hwdark { animation-name: hwdark; animation-duration: 1.2s; } @keyframes hwdark { from { opacity: 0; } to { opacity: 1; } }
+.hwfog { position: absolute; left: -10%; right: -10%; bottom: -30px; height: 55%; background: radial-gradient(ellipse at 20% 80%, rgba(160, 140, 255, .16), transparent 60%), radial-gradient(ellipse at 75% 90%, rgba(200, 160, 255, .14), transparent 55%); z-index: 0; pointer-events: none; }
+body.ani .a-hwfog { animation-name: hwfog; animation-duration: 9s; animation-iteration-count: infinite; animation-direction: alternate; animation-timing-function: ease-in-out; animation-fill-mode: none; } @keyframes hwfog { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+.hw67 > * { position: relative; z-index: 1; }
+.hw67n { font-family: Prompt, sans-serif; font-weight: 700; font-size: 150px; line-height: 1; color: #E9DDFF; text-shadow: 0 0 30px #8E5BFF, 0 0 80px #8E5BFF; }
+body.ani .a-hwglt { animation-name: hwglt; animation-duration: 3.2s; } @keyframes hwglt { 0%, 70% { transform: none; text-shadow: 0 0 10px #8E5BFF; } 72% { transform: translateX(-8px) skewX(8deg); text-shadow: 6px 0 #FF4D3D, -6px 0 #6FD3FF; } 74% { transform: translateX(6px); } 76% { transform: none; } 100% { text-shadow: 0 0 30px #8E5BFF, 0 0 80px #8E5BFF; } }
+.hwsil { filter: brightness(.22) saturate(.3) drop-shadow(0 0 22px #8E5BFF); }
+body.ani .a-hwrise { animation-name: hwrise; animation-duration: 1.4s; animation-timing-function: ease-out; } @keyframes hwrise { from { opacity: 0; transform: translateY(80px) scale(.8); } to { opacity: 1; transform: none; } }
+.hwcards { display: flex; gap: 16px; }
+.hwcards i { width: 100px; height: 140px; border-radius: 16px; font-style: normal; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-weight: 700; font-size: 64px; color: #C9B8FF;
+  background: repeating-linear-gradient(45deg, #1A1238 0 12px, #22184A 12px 24px); border: 3px solid #5B3FB0; box-shadow: 0 0 24px rgba(142, 91, 255, .45); }
+body.ani .a-hwflk { animation-name: hwflk; animation-duration: 2.4s; animation-iteration-count: infinite; animation-fill-mode: none; } @keyframes hwflk { 0%, 100% { opacity: 1; box-shadow: 0 0 24px rgba(142, 91, 255, .45); } 50% { opacity: .55; box-shadow: 0 0 6px rgba(142, 91, 255, .2); } }
+.hw67t { font-size: 36px; line-height: 1.45; text-align: center; color: #E9DDFF; } .hw67t b { color: #FFD84D; } .hw67t .q { font-size: 32px; color: #9A8CC9; font-style: italic; }
 /* The 67 Event slides and fork (user 29 Nov) */
 .evsl { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 22px; padding: 10px 40px; }
 .evsh { display: flex; gap: 30px; align-items: center; } .evic { font-size: 130px; line-height: 1; }
@@ -902,7 +1000,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026120201"></script>
+<script src="/logic-over-luck/engine.js?v=2026120301"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -912,7 +1010,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026120201;
+var LOL_V = 2026120301;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
@@ -1142,64 +1240,79 @@ function num(v) { return v < 0 ? "−" + (-v) : String(v); }
 function rankOf(vals) { return vals.map(function (v) { return 1 + vals.filter(function (w) { return w > v; }).length; }); }
 
 /* ---------- names on cards (claude/logic-over-luck-terms.md, checked by the user) ---------- */
-var DIE_T = { std: "เต๋ามาตรฐาน", con: "เต๋าสม่ำเสมอ", risk: "เต๋าเสี่ยงสูง", prime: "เต๋าจำนวนเฉพาะ" };
+/* user 3 Dec 2026: from the approved card sheet (Logic over Luck: ข้อความการ์ดรออนุมัติ) */
+var DIE_T = {std: "ลูกเต๋ามาตรฐาน", con: "ลูกเต๋าเซฟๆ", risk: "ลูกเต๋าวัดใจ", prime: "ลูกเต๋าจำนวนเฉพาะ"};
 var COND_T = {
   notrep: ["ทอยได้เลขไม่เหมือนกับรอบที่แล้ว", "เลขไม่เท่ากับรอบก่อน (รอบ 1 ไม่ผ่าน)"],
-  fib: ["ทอยได้เลขที่อยู่ในลำดับฟีโบนักชี", "ทอยได้ 1, 2, 3, 5, 8"],
-  even: ["ทอยได้เลขคู่", "ทอยได้ 0, 2, 4, 6, 8"],
+  even: ["ทอยได้เลขคู่", "ทอยได้ 0, 2, 4, 6"],
   odd: ["ทอยได้เลขคี่", "ทอยได้ 1, 3, 5, 7"],
   f6: ["ทอยได้เลขที่เป็นตัวประกอบของ 6", "ทอยได้ 1, 2, 3, 6"],
   gtmean: ["ทอยได้เลขที่มากกว่าค่าเฉลี่ยห้อง", "มากกว่าค่าเฉลี่ยของห้องรอบนี้"],
   samedie: ["เลือกลูกเต๋าแบบเดียวกับผู้นำ", "ใช้เต๋าลูกเดียวกับผู้นำของคุณ"],
   otherrr: ["มีคนอื่นทอยใหม่ในรอบนี้", "รอบนี้มีคนอื่นใช้สิทธิ์ทอยใหม่"],
-  div3: ["ทอยได้ 3 หรือ 6", "ทอยได้ 3, 6"],
-  sq: ["ทอยได้กำลังสองสมบูรณ์", "ทอยได้ 1, 4"],
-  ge6: ["ทอยได้ตั้งแต่ 6 ขึ้นไป", "ทอยได้ 6, 7, 8"],
+  div3: ["ทอยได้ 3 หรือ 6", "ทอยได้ 3 หรือ 6"],
+  sq: ["ทอยได้กำลังสองสมบูรณ์", "ทอยได้ 1 หรือ 4"],
+  ge6: ["ทอยได้ตั้งแต่ 6 ขึ้นไป", "ทอยได้ 6 หรือ 7"],
   up: ["ทอยได้เลขที่สูงกว่ารอบก่อน", "มากกว่าเลขรอบก่อน (รอบ 1 ไม่ผ่าน)"],
-  adj: ["ทอยได้เลขที่ติดกับรอบก่อน", "ห่างจากเลขรอบก่อน 1 พอดี (รอบ 1 ไม่ผ่าน)"],
+  adj: ["ทอยได้เลขที่ติดกับรอบก่อน", "ทอยได้แต้มต่างจากรอบก่อนหน้า 1 แต้ม"],
   mode: ["ทอยได้เลขที่เป็นฐานนิยมของห้อง", "ทอยได้ฐานนิยมของห้อง"],
-  deja: ["ทอยได้เลขเดิมกับรอบที่แล้ว", "เลขเท่ากับรอบก่อน (รอบ 1 ไม่ผ่าน)"],
+  deja: ["ทอยได้เลขเดิมกับรอบที่แล้ว", "เลขเท่ากับรอบก่อน"],
   uniq: ["ทอยได้เลขที่ไม่ซ้ำใครเลย", "ไม่มีใครในห้องทอยได้เลขเดียวกับคุณ"],
   sameroll: ["ทอยได้เลขเดียวกับอันดับสูงสุดที่ไม่ใช่คุณ", "ทอยได้เลขเดียวกับผู้นำของคุณ"],
-  ends7: ["ผลรวมของคะแนนสะสมกับการทอยครั้งนี้ลงท้ายด้วย 7", "คะแนนสะสมต้นรอบ + เลขที่ทอย ลงท้ายด้วย 7 (ติดลบก็นับ)"],
-  sum7: ["ผลรวมการทอยครั้งนี้กับครั้งที่แล้วเท่ากับ 7", "เลขรอบนี้ + เลขรอบก่อน = 7 (รอบ 1 นับรอบก่อนเป็น 0)"]
+  ends7: ["ผลรวมของคะแนนสะสมกับการทอยครั้งนี้ลงท้ายด้วย 7", "คะแนนสะสมต้นรอบ + เลขที่ทอย ลงท้ายด้วย 7"],
+  sum7: ["ผลรวมการทอยครั้งนี้กับครั้งที่แล้วเท่ากับ 7", "เลขรอบนี้ + เลขรอบก่อน = 7 (รอบ 1 นับรอบก่อนเป็น 0)"],
+  trav: ["เปลี่ยนลูกเต๋าทุกรอบ ครบ 3 รอบติด", "ใช้ลูกเต๋าไม่ซ้ำกับรอบก่อน 3 รอบติดกัน ผ่านแล้วเริ่มนับใหม่"],
+  piggyc: ["สะสมเลขที่ทอยให้ครบ 10", "รวมเลขที่ทอยได้ตั้งแต่ผ่านครั้งล่าสุด ถึง 10 ขึ้นไป ผ่านแล้วเริ่มนับใหม่"]
 };
 var EFF_T = {
-  "+2": ["ได้รับ 2 คะแนน", "ได้ +2"],
-  shield: ["ได้รับ 1 คะแนนและโล่", "ได้ +1 และกันผลร้ายรอบนี้ (ไม่กันเกิน 10 แตก)"],
+  "+2": ["ได้รับ 4 คะแนน", "ได้ +4"],
+  shield: ["ได้รับ 3 คะแนนและโล่", "ได้ +3 และกันผลร้ายรอบนี้ (ไม่กันเกิน 10 แตก)"],
   flip: ["คะแนนจากการทอยจะเปลี่ยนเป็น 7 คะแนน", "คะแนนจากการทอยเป็น 7 (โดนพากันลงเหวยังเป็น 0)"],
-  "+3": ["ได้รับ 3 คะแนน", "ได้ +3"],
-  crowd: ["ได้แต้มเท่าจำนวนคนที่ทอยเลขเดียวกับคุณ รวมตัวเอง (สูงสุด 4)", "ได้แต้มเท่าจำนวนคนที่ทอยเลขเดียวกับคุณ รวมตัวเอง (สูงสุด 4)"],
+  "+3": ["ได้รับ 5 คะแนน", "ได้ +5"],
+  crowd: ["ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ (สูงสุด 7)", "ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ สูงสุด 7 คะแนน"],
   interest: ["ได้ 1 คะแนน ทุก ๆ 8 คะแนนที่ทำได้ในเกมนี้ (ไม่นับคะแนนเริ่มต้น)", "ได้ 1 แต้มทุก 8 คะแนนที่ทำได้ระหว่างเกมจนถึงต้นรอบนี้ ไม่นับคะแนนเริ่มต้น (เลือกได้ก่อนเกมเท่านั้น)"],
-  steal2: ["ได้ 4 คะแนน และคนที่อยู่สูงกว่าคุณหนึ่งอันดับเสียคะแนนสะสม 2 คะแนน", "ได้ +4 คนที่อยู่เหนือคุณหนึ่งอันดับเสียคะแนนสะสม 2 (ถ้าคุณเป็นอันดับ 1 การ์ดไม่ทำอะไร)"],   /* user 28 Nov 12:35: draft text, to be checked */
-  echo: ["ได้คะแนนเท่ากับเลขลูกเต๋าในรอบที่แล้ว", "ได้แต้มเท่าเลขที่ทอยรอบก่อน"],
+  steal2: ["ได้ 4 คะแนน และคนที่อยู่สูงกว่าคุณหนึ่งอันดับเสียคะแนนสะสม 2 คะแนน", "อันดับที่อยู่ก่อนหน้าจะเสีย 2 คะแนน และคุณจะได้คะแนน 4 คะแนน"],
+  echo: ["ได้คะแนนเท่ากับเลขลูกเต๋าในรอบที่แล้ว บวก 2", "ได้คะแนนเพิ่มเท่ากับแต้มที่ทอยรอบก่อน +2"],
   random: ["สุ่มผลลัพธ์ 1 ข้อจากข้ออื่นในทุกราคา", "ทุกรอบสุ่มผล 1 ข้อจากผลอื่นทั้งหมด"],
-  "+5": ["ได้รับ 5 คะแนน", "ได้ +5"],
+  "+5": ["ได้รับ 7 คะแนน", "ได้คะแนนเพิ่ม 7 คะแนน"],
   x2: ["แต้มหน้าลูกเต๋าคูณ 2", "แต้มหน้าเต๋า × 2"],
-  spoiler: ["ได้รับ 5 คะแนน และคนที่ได้คะแนนในรอบนี้มากสุดเสียคะแนนสะสม 3 คะแนน", "ได้ +5 คนได้คะแนนรอบนี้สูงสุดเสียคะแนนสะสม 3 (คุณอาจเสีย 3 คะแนนเองได้)"],
-  next6: ["คะแนนรอบหน้าเพิ่ม 6 คะแนน", "ได้ +6 ในรอบถัดไป"],
-  "+7": ["ได้รับ 7 คะแนน", "ได้ +7"],
-  x3: ["แต้มหน้าลูกเต๋าคูณ 3", "แต้มหน้าเต๋า × 3"]
+  spoiler: ["ได้รับ 5 คะแนน และคนที่ได้คะแนนในรอบนี้มากสุดเสียคะแนนสะสม 3 คะแนน", "ได้ 5 คะแนน และคนได้คะแนนรอบนี้สูงสุดเสียคะแนนสะสม 3"],
+  next6: ["คะแนนรอบหน้าเพิ่ม 8 คะแนน", "ได้ +8 ในรอบถัดไป"],
+  "+7": ["ได้รับ 10 คะแนน", "ได้คะแนนเพิ่ม 10 คะแนน"],
+  x3: ["แต้มหน้าลูกเต๋าคูณ 4", "แต้มหน้าเต๋า × 4"],
+  rr: ["ได้รับ 2 คะแนนและสิทธิ์ทอยใหม่", "ได้ +2 และได้สิทธิ์ทอยใหม่เพิ่ม 1 ครั้ง"],
+  streak: ["ยิ่งทำได้ติดกัน ยิ่งได้มาก", "ผ่านติดกันรอบแรกได้ +2 รอบต่อไป +3, +4, ... เพิ่มไปเรื่อย ๆ ไม่ผ่านเริ่มนับใหม่"],
+  piggy: ["หยอดกระปุกครั้งละ 3 คะแนน", "จะได้ 3 คะแนนหยอดใส่กระปุก จะได้คะแนนที่หยอดไว้ตอนจบเกม"],
+  gamble: ["ลุ้น 6 คะแนน", "มีโอกาส 50% ที่จะได้คะแนนเพิ่ม 6 คะแนน"],
+  bump: ["ชนกันเจ็บ", "คนอื่นที่ทอยเลขเดียวกับคุณเสียคะแนนสะสมคนละ 1 (โล่กันได้) คุณได้ 1 คะแนนต่อคนที่เสีย สูงสุด 3 คะแนน"]
 };
 var RULE_T = { ban: "รอเติมสต๊อก", curse: "พากันลงเหว", prime: "เลขเฉพาะกิจ", median: "ชายกลาง", outlier: "หนีสังคม", minority: "เกาะติดเทรนด์ใหม่",
   norepeat: "อย่าให้มีครั้งที่สอง", underdog: "Never Gonna Give You Up", bust: "อย่าบินสูงในฝูงไก่", robin: "โรบินฮู้ด", crowded: "ภาษีสังคม", bubble: "ฟองสบู่", lucky: "เลขนำโชค" };
-var RULE_D = { ban: "ลูกเต๋าที่มีผู้เลือกมากที่สุดในรอบก่อนหน้าจะถูกห้ามใช้ในรอบนี้", curse: "หากทอยได้เลขที่เป็นฐานนิยม จะได้คะแนนหน้าลูกเต๋าเป็น 0",
-  prime: "หากทอยได้จำนวนเฉพาะ ได้ 2 คะแนน ถ้าไม่ใช่หัก 1 คะแนน", median: "หากทอยได้เลขที่เป็นมัธยฐานของห้อง ได้ 4 คะแนน",
-  outlier: "ผู้ที่ทอยได้เลขห่างจากค่าเฉลี่ยที่สุด ได้ 3 คะแนน", minority: "ผู้ที่ใช้ลูกเต๋าที่มีคนเลือกน้อยที่สุด รับเพิ่ม 3 คะแนน",
-  norepeat: "ผู้ที่ทอยได้เลขเดียวกับรอบก่อน หัก 2 คะแนน", underdog: "ผู้เล่นในอันดับครึ่งล่างที่ทำตามกฎส่วนตัวได้ ได้ 2 คะแนน",
-  bust: "หากได้คะแนนประจำรอบเกิน 10 คะแนน คะแนนรอบนั้นจะกลายเป็น 0", robin: "ผู้เล่นอันดับหนึ่งหักคะแนนสะสม 3 คะแนน เพื่อแบ่งให้ผู้เล่น 3 คนสุดท้าย",
-  crowded: "ถูกหักคะแนนสะสม 1 คะแนน ต่อทุก ๆ x คนที่ใช้ลูกเต๋าลูกเดียวกับคุณ (รวมตัวเองด้วย)", bubble: "หากใช้ลูกเต๋าที่คนเลือกมากที่สุดและไม่เกินครึ่งห้อง จะได้ 3 คะแนน",
-  lucky: "ต้นรอบสุ่มเลข 1–7 ใครทอยได้เลขนั้น +4" };
+var RULE_D = {
+  ban: "ลูกเต๋าที่มีผู้เลือกมากที่สุดในรอบก่อนหน้าจะถูกห้ามใช้ในรอบนี้",
+  curse: "หากทอยได้เลขที่เป็นฐานนิยม จะได้คะแนนหน้าลูกเต๋าเป็น 0",
+  prime: "ถ้าทอยได้เลข 1 จาก 3 ตัวที่สุ่มมานี้ แล้วจะได้คะแนนเพิ่ม 4 คะแนน ถ้าทำไม่ได้ เสีย 2 คะแนน",
+  median: "หากทอยได้เลขที่เป็นมัธยฐานของห้อง ได้ 6 คะแนน",
+  outlier: "ผู้ที่ทอยได้เลขห่างจากค่าเฉลี่ยที่สุด ได้ 5 คะแนน",
+  minority: "ผู้ที่ใช้ลูกเต๋าที่มีคนเลือกน้อยที่สุด รับเพิ่ม 5 คะแนน",
+  norepeat: "ผู้ที่ทอยได้เลขซ้ำกับรอบก่อน หัก 2 คะแนน",
+  underdog: "ผู้เล่นในอันดับครึ่งล่างที่ทำตามกฎส่วนตัวได้ ได้ 4 คะแนน",
+  bust: "หากได้คะแนนประจำรอบเกิน 10 คะแนน คะแนนรอบนั้นจะกลายเป็น 0",
+  robin: "ผู้เล่นอันดับหนึ่งหักคะแนนสะสม 3 คะแนน เพื่อแบ่งให้ผู้เล่น 3 คนสุดท้าย",
+  crowded: "ถูกหักคะแนนสะสม 1 คะแนน ต่อทุก ๆ x คนที่ใช้ลูกเต๋าลูกเดียวกับคุณ (รวมตัวเองด้วย)",
+  bubble: "หากใช้ลูกเต๋าที่คนเลือกมากที่สุดและไม่เกินครึ่งห้อง จะได้ 5 คะแนน",
+  lucky: "ต้นรอบสุ่มเลข 1–7 ใครทอยได้เลขนั้น +6"
+};
 /* card text; Crowded Dice shows the real x of this room */
 /* The 67 Event (claude/logic-over-luck-terms.md section 6): [English name, Thai tag, card text] */
 var EV_T = {
   fanum: ["Fanum Tax", "แบ่งบ้างสิ", "5 อันดับแรกที่ได้คะแนนเกิน 67 คะแนน โดนหัก 2 คะแนนเพื่อมอบให้ Sigma Lord"],
   aura: ["Aura Farming", "ฟาร์มออร่า", "Sigma Lord ได้รับโล่จบเกม และได้สิทธิ์เลือก 1 จาก 2 กฎส่วนตัวใหม่ในราคา 6–7 เหรียญ"],
-  cook: ["Let Him Cook", "ปล่อยพี่โชว์", "เพิ่มกฎส่วนรวม 1 ข้อ 2 รอบ และเลือกได้ว่ากฎจะมีผลต่อทุกคน คนอื่น หรือแค่ Sigma Lord เอง"],
-  god: ["GOD MODE", "ร่างทอง", "Sigma Lord ได้สิทธิ์เลือกได้ว่าจะให้ลูกเต๋าออกเลขอะไร 1 ครั้ง"],
-  locked: ["Locked In", "เบิกเนตร", "ทุกคนต้องเปลี่ยนกฎส่วนตัวทั้งเงื่อนไขและผลลัพธ์ภายใน 30 วินาที ส่วน Sigma Lord สามารถสร้างกฎในราคา 6 เหรียญได้"],
-  delulu: ["Delulu", "กาวพารวย", "รอบหน้าผู้เล่นคนอื่นจะต้องทายว่าตัวเองจะทอยลูกเต๋าได้เลขอะไร ทายถูกรอด ทายผิดหัก 6 แต้ม"],
-  brainrot: ["Brainrot, No Cap", "สมองไหล ไร้ความลับ", "ทุกคนยกเว้น Sigma Lord ต้องสลับกฎส่วนตัวของตนเองกับผู้อื่น และผู้เล่นคนอื่น 3 อันดับแรกต้องเปิดเผยกฎส่วนตัวของตนเอง"],
+  cook: ["Let Him Cook", "ปล่อยพี่โชว์", "เพิ่มกฎส่วนรวม 1 ข้อ จนจบเกม และเลือกได้ว่ากฎจะมีผลต่อทุกคน คนอื่น หรือแค่ Sigma Lord เอง"],
+  god: ["GOD MODE", "ร่างทอง", "Sigma Lord ควบคุมแต้มจากการทอยลูกเต๋าของตัวเองได้ 2 ครั้ง"],
+  locked: ["Locked In", "เบิกเนตร", "ทุกคนต้องเปลี่ยนกฎส่วนตัวทั้งเงื่อนไขและผลลัพธ์ภายใน 30 วินาที ส่วน Sigma Lord สามารถสร้างกฎใหม่ในราคา 6 เหรียญได้"],
+  delulu: ["Delulu", "พวกฝันเฟื่อง", "รอบหน้าผู้เล่นคนอื่นจะต้องทายว่าตัวเองจะทอยลูกเต๋าได้เลขอะไร ทายถูกรอด ทายผิดหัก 6 คะแนน"],
+  brainrot: ["Brainrot, No Cap", "สมองไหล ไร้ความลับ", "ทุกคนยกเว้น Sigma Lord จะถูกสุ่มกฎส่วนตัวใหม่ ราคาลดเหลือ 4 เหรียญ และ 3 อันดับแรกต้องเปิดเผยกฎ"],
   npc: ["NPC Mode", "เกิดใหม่อีกทีเป็น NPC ซะแล้ว", "Sigma Lord จะเลือกลูกเต๋าที่คนอื่นต้องใช้เป็นเวลา 2 รอบ"]
 };
 /* the card text with the room's real Locked In time */
@@ -1448,7 +1561,7 @@ function startHost() {
   HT = setInterval(function () {
     if (H.deadline && !H.paused && Date.now() >= H.deadline) advance();
     tickHost();
-    if (H.phase === "reveal") { var nb = document.querySelector('[data-h="rvNext"]'), nt = nb && rvNextT(); if (nb && nb.textContent !== nt) nb.textContent = nt; }   /* "ข้ามไปผล" turns into "สรุปกฎ ..." at the strike */
+    if (H.phase === "reveal") { var nb = document.querySelector('[data-h="rvNext"]'), nt = nb && rvNextT(); if (nb && nb.textContent !== nt) nb.textContent = nt; }   /* "สรุปกฎ" turns into "สรุปกฎ ..." at the strike */
   }, 200);
   if (!HB) HB = setInterval(function () { bcast(); }, 5000);   /* the state again every 5 s even without changes (28 Nov: was 3 s, fewer Supabase messages) */
 }
@@ -1584,8 +1697,9 @@ function hostStart() {
   H.n = H.players.length;
   H.start = Math.max(0, Math.min(30, Math.round(Number(H.cfg.start)) || 0));   /* starting score, fixed for the game */
   H.players.forEach(function (p) { p.built = false; p.cond = p.eff = null; p.acc = H.start; p.hist = []; p.accH = []; p.prevX = null; p.prevDie = null; p.next6 = false; p.rrLeft = 1; p.rrBonus = false; p.det = null; p.rp = 0;
+    p.trav = 0; p.psum = 0; p.stk = 0; p.bank = 0; p.qCond = null; p.godLeft = 0;   /* quests, Fire streak, piggy bank (user 3 Dec) */
     p.lord = false; p.aura = false; p.god = 0; p.guess = null; p.swapped = 0; p.revealed = false; p.shLast = false; });
-  H.round = 0; H.places = null; H.room = null; H.rules = []; H.special = null; H.vote = null; H.curRules = []; H.banned = []; H.lucky = null;
+  H.round = 0; H.places = null; H.room = null; H.rules = []; H.special = null; H.vote = null; H.curRules = []; H.banned = []; H.lucky = null; H.pset = null;
   H.ev = null; H.evDone = false; H.cookNow = null; H.npcDie = null; H.delulu = false;
   setPhase("build", Number(H.cfg.tBuild) || 60);
   botsDo(); saveHost(); renderHost(); bcast();
@@ -1664,6 +1778,7 @@ function startRound(t) {
   var anyOn = function (id) { return H.curRules.indexOf(id) >= 0 || !!(H.cookNow && H.cookNow.id === id); };
   H.banned = anyOn("ban") ? LOL.bannedDice(H.players.map(function (p) { return p.prevDie; })) : [];   /* set by everyone's picks last round */
   H.lucky = anyOn("lucky") ? 1 + Math.floor(rnd() * 7) : null;   /* Lucky Number 1..7, shown to everyone before dice are picked */
+  H.pset = anyOn("prime") ? LOL.drawPset(rnd) : null;   /* the prime rule (user 3 Dec): 3 numbers 0..7; everyone sees the smallest and largest now, the middle one after the roll */
   H.delulu = !!(H.ev && H.ev.delulu === t);
   H.npcDie = null;
   H.players.forEach(function (p) {
@@ -1698,7 +1813,7 @@ function rollAll() {
 function endGod() {
   H.players.forEach(function (p) {
     if (!p.godNow) return;
-    if (p.godX != null) { p.x = p.godX; p.god = 2; p.rrBlock = true; p.godRound = H.round; }
+    if (p.godX != null) { p.x = p.godX; p.godLeft = Math.max(0, (p.godLeft || 1) - 1); p.god = p.godLeft ? 1 : 2; p.rrBlock = true; p.godRound = H.round; }
     else { p.x = pick(LOL.DICE[p.die]); p.godNow = false; }
   });
   toReroll();
@@ -1723,9 +1838,11 @@ function npcAllowed() {
   return LOL.DIE_IDS.filter(function (d) { return ban.indexOf(d) < 0; });
 }
 function endReroll() {
-  var t = H.round, inp = { round: t, final: t === 12, rules: rulesFor(), banned: H.banned, lucky: H.lucky, cfg: engCfg(), delulu: H.delulu,
+  var t = H.round, inp = { round: t, final: t === 12, rules: rulesFor(), banned: H.banned, lucky: H.lucky, pset: H.pset, cfg: engCfg(), delulu: H.delulu,
     players: H.players.map(function (p) {
+      if (p.qCond !== p.cond) { p.trav = 0; p.psum = 0; p.stk = 0; p.qCond = p.cond; }   /* a new condition starts its counters again */
       return { die: p.die, x: p.x, rerolled: p.rerolled, cond: p.cond, eff: p.eff === "random" ? p.reff : p.eff, acc: p.acc, prevX: p.prevX,
+        prevDie: p.prevDie, trav: p.trav, psum: p.psum, stk: p.stk, bank: p.bank, coin: (p.coin = rnd() < .5),
         next6: p.next6, aura: !!p.aura, lord: !!p.lord, guess: p.guess, hist: p.hist.slice(), tie: (p.tie = rnd()) };
     }) };
   var res = LOL.scoreRound(inp), before = rankOf(H.players.map(function (p) { return p.acc; }));
@@ -1735,8 +1852,12 @@ function endReroll() {
     p.px = p.prevX;   /* last round's roll (No Repeat on the reveal screen) */
     (p.accH = p.accH || []).push(p.acc);   /* running total after each round (race chart at the end) */
     p.rvHit = o.fired && (o.eff === "steal2" || o.eff === "spoiler") ? { k: o.eff, t: o.targets || [], b: o.blocked || [] } : null;   /* Host only: never sent */
+    p.trav = o.travNext; p.psum = o.psumNext; p.stk = o.stkNext; p.bank = o.bankNext;
+    if (o.rrGain) p.rrLeft = (Number(p.rrLeft) || 0) + o.rrGain;   /* the re-roll card: one more, no cap */
     p.next6 = o.next6Next; p.prevX = p.x; p.prevDie = p.die; p.rkBefore = before[i];
-    p.det = { steps: o.steps, fired: o.fired, eff: o.eff, stolen: o.stolen || 0, crowded: o.crowded || 0, robin: o.robin || 0, delulu: o.delulu || 0, rp: o.roundPts, acc0: p.acc0, acc: p.acc };
+    p.det = { steps: o.steps, fired: o.fired, eff: o.eff, stolen: o.stolen || 0, crowded: o.crowded || 0, robin: o.robin || 0, delulu: o.delulu || 0, rp: o.roundPts, acc0: p.acc0, acc: p.acc,
+      bank: p.bank, piggy: o.piggyPaid || 0, rrGain: o.rrGain || 0, coin: o.eff === "gamble" && o.fired ? !!o.coin : null, bump: o.eff === "bump" && o.fired ? (o.targets || []).length : null,
+      top: o.eff === "steal2" && !!o.stealSelf, trav: p.cond === "trav" ? p.trav : null, psum: p.cond === "piggyc" ? p.psum : null, stk: p.stk };
     if (H.delulu && !p.lord) { p.det.guess = p.guess; p.det.gOk = !!o.deluluOk; p.det.shield = !!o.shield; }
     if (p.godRound === t) p.det.god = true;
     p.det.sh = !!o.shield;
@@ -1792,9 +1913,9 @@ function applyEvent() {
     E.next = "aura";
   } else if (ev === "cook") {   /* 3 common rules not active now (and not the revealed special rule) */
     E.cook = { opts: LOL.voteOptions((H.rules || []).concat([H.special], H.curRules || []).filter(Boolean), rnd), id: null, scope: null,
-      lords: L.map(function (p) { return p.pid; }), from: E.round + 1, to: Math.min(E.round + 2, 12) };
+      lords: L.map(function (p) { return p.pid; }), from: E.round + 1, to: 12 };   /* user 3 Dec: until the end of the game (was 2 rounds) */
     setPhase("cook", Number(H.cfg.tCook) || 30); botsDo(); return;
-  } else if (ev === "god") L.forEach(function (p) { p.god = 1; });
+  } else if (ev === "god") L.forEach(function (p) { p.god = 1; p.godLeft = 2; });   /* user 3 Dec: 2 times (was 1) */
   else if (ev === "locked") E.next = "locked";
   else if (ev === "delulu") E.delulu = E.round + 1;
   else if (ev === "brainrot") brainrot();
@@ -1839,14 +1960,11 @@ function endNpc() {   /* most votes wins; tied: random; nobody chose: a random a
   H.ev.npc.die[H.round] = H.npcDie;
   beginPick(); botsDo();
 }
-/* Brainrot, No Cap: everyone except the Sigma Lord(s) gets someone else's rule (nobody keeps their own; with only 1 such
-   player nothing is swapped), then the 3 highest-ranked of them (tie-break: round points latest first, then random) are revealed */
+/* Brainrot, No Cap (user 3 Dec 2026): everyone except the Sigma Lord(s) gets a random new rule for 4 coins (was: a swap),
+   then the 3 highest-ranked of them (tie-break: round points latest first, then random) are revealed */
 function brainrot() {
   var E = H.ev, others = H.players.filter(function (p) { return !p.lord; });
-  if (others.length >= 2) {
-    var perm = LOL.derange(others.length, rnd), rules = others.map(function (p) { return [p.cond, p.eff]; });
-    others.forEach(function (p, k) { p.cond = rules[perm[k]][0]; p.eff = rules[perm[k]][1]; p.swapped = E.round; });
-  }
+  others.forEach(function (p) { var b = LOL.brainrotBuild(rnd); p.cond = b[0]; p.eff = b[1]; p.swapped = E.round; });
   var top = LOL.rankOrder(H.players.map(function (p) { return p.acc; }), H.players.map(function (p) { return p.hist; }), H.players.map(function () { return rnd(); }),
     others.map(function (p) { return p.idx; })).slice(0, 3);
   top.forEach(function (i) { H.players[i].revealed = true; });
@@ -1902,7 +2020,7 @@ function privOf(p, i) {
   if (ph === "break") { o.brkDone = !!p.brkDone; o.brkChanged = !!p.brkChanged; o.rrBonus = !!p.rrBonus; }
   /* The 67 Event */
   if (p.aura) o.aura = 1;
-  if (p.god) o.god = p.god;
+  if (p.god) { o.god = p.god; o.godLeft = p.godLeft || 0; }
   if (ph === "pick") { o.ban = bannedFor(p); if (p.godNow) o.godNow = 1; if (p.npcForced) o.forced = 1; }
   if (ph === "god" && p.godNow) { o.godNow = 1; o.godX = p.godX; }
   if (ph === "ev" && H.ev.votes[p.pid]) o.myEv = H.ev.votes[p.pid][0];
@@ -1928,7 +2046,8 @@ function publicState() {
   }
   if (H.phase === "end") { st.places = H.places; if (H.endPlan) st.podAt = H.endPlan.podAt; }
   if (H.phase === "reveal" && H.rv && H.rv.lordAt && rvFinal()) st.lordAt = (H.rvAt || 0) - (H.phaseAt || 0) + H.rv.lordAt - rvFx();   /* the phone's "you are the Sigma Lord" card waits for the big screen */
-  st.cur = H.curRules || []; st.banned = H.banned || []; st.lucky = H.lucky; st.rules = H.rules || []; st.special = H.special; st.cx = crowdXNow();
+  st.cur = H.curRules || []; st.banned = H.banned || []; st.lucky = H.lucky;
+  st.pset = H.pset ? (H.phase === "reveal" || H.phase === "end" ? H.pset : [H.pset[0], null, H.pset[2]]) : null;   /* the middle number stays secret until the reveal */ st.rules = H.rules || []; st.special = H.special; st.cx = crowdXNow();
   if ((H.phase === "vote" || H.phase === "voted") && H.vote) {
     var V = H.vote;
     st.vote = { round: V.round, opts: V.opts, voters: V.voters, nv: Object.keys(V.votes).length, res: H.phase === "voted" ? V.res : null };   /* who voted what stays secret; the tally only after the vote */
@@ -1989,9 +2108,9 @@ function sendState() {
 /* ---------- host controls ---------- */
 var CFG_BOOL = ["special", "anim", "sound"];   /* settings that are on/off switches */
 var HACT = {
-  start: function () { if (Number(H.cfg.howto) !== 0 && H.players.length >= 2) { H.howto = { i: 0, go: 1 }; saveHost(); renderHost(); bcast(); } else hostStart(); },
-  howOpen: function () { H.howto = { i: 0, go: 0 }; saveHost(); renderHost(); bcast(); },
-  howGo: function (b) { if (!H.howto) return; H.howto.i = Math.max(0, Math.min(HOW.length - 1, H.howto.i + Number(b.getAttribute("data-v")))); if (H.howto.i === HOW.length - 1) H.cfg.howto = 0; saveHost(); renderHost(); bcast(); },
+  start: function () { if (Number(H.cfg.howto) !== 0 && H.players.length >= 2) { H.howto = { i: 0, go: 1, at: Date.now() }; saveHost(); renderHost(); bcast(); } else hostStart(); },
+  howOpen: function () { H.howto = { i: 0, go: 0, at: Date.now() }; saveHost(); renderHost(); bcast(); },
+  howGo: function (b) { if (!H.howto) return; H.howto.i = Math.max(0, Math.min(HOW.length - 1, H.howto.i + Number(b.getAttribute("data-v")))); H.howto.at = Date.now(); if (H.howto.i === HOW.length - 1) H.cfg.howto = 0; saveHost(); renderHost(); bcast(); },
   howEnd: function () { H.howto = null; saveHost(); renderHost(); bcast(); },
   howStart: function () { H.howto = null; hostStart(); },
   howSw: function () { H.cfg.howto = Number(H.cfg.howto) !== 0 ? 0 : 1; var c = hostCfg(); c.howto = H.cfg.howto; ls("lol-cfg", JSON.stringify(c)); saveHost(); renderHost(); },
@@ -2093,7 +2212,7 @@ function renderHost() {
   var h = "", ph = H.phase, n = H.players.length;
   if (ph === "lobby" && H.howto) {
     var hi = H.howto.i, last = hi === HOW.length - 1;
-    h = hdr("วิธีเล่น", "สไลด์ " + (hi + 1) + " / " + HOW.length) + '<div class="main how" data-t0="' + Date.now() + '">' + HOW[hi]() + "</div>" +
+    h = hdr("วิธีเล่น", "สไลด์ " + (hi + 1) + " / " + HOW.length) + '<div class="main how" data-t0="' + (H.howto.at || 0) + '">' + HOW[hi]() + "</div>" +
       '<div class="ftr"><div style="display:flex;gap:14px;align-items:center"><button class="gb" data-h="howGo" data-v="-1"' + (hi ? "" : " disabled") + '>◀ ก่อนหน้า</button>' + (last ? "" : '<button class="gb" data-h="howGo" data-v="1">ถัดไป ▶</button>') +
       '<button class="gb" data-h="howEnd">กลับล็อบบี้</button><span class="su">รหัสห้อง <b>' + esc(H.code) + "</b> เข้าแล้ว " + n + " คน</span></div>" +
       (last && n >= 2 ? '<button class="pb" data-h="howStart">เริ่มเกม!</button>' : "") + "</div>";
@@ -2184,7 +2303,7 @@ function aniResume(quiet) {
 function hostAni(el) {
   aniSet(Number(H.cfg.anim) !== 0);
   if (ANI.pauseAt && H.phase !== "reveal") { ANI.pauseAt = 0; document.body.classList.remove("apz"); }   /* a paused picture never outlives the reveal */
-  var ph = H.phase, t0 = H.phaseAt || 0;
+  var ph = H.phase, t0 = ph === "lobby" && H.howto ? H.howto.at || 0 : H.phaseAt || 0;   /* the how-to slides start when the teacher moves on */
   for (var i = 0; i < el.children.length; i++) {
     var c = el.children[i];
     if (c.classList.contains("hdr") || c.classList.contains("ftr") || c.classList.contains("ov") || c.classList.contains("rban")) continue;
@@ -2232,6 +2351,10 @@ function rulesStrip() {
   if (H.lucky != null) {   /* 3.3: the lucky number spins and stops */
     var st = ""; for (var r = 0; r < 2; r++) for (var v = 1; v <= 7; v++) st += "<i>" + v + "</i>";
     lk = '<div class="lucky">เลขนำโชค<span class="lreel"><span class="lstrip a-lucky" data-t0="' + t0 + '" style="--to:' + (-14 * 64) + "px;--d:" + (at + 300) + 'ms">' + st + "<i>" + H.lucky + "</i></span></span><b class=\"lnum\">" + H.lucky + "</b></div>";
+  }
+  if (H.pset) {   /* the prime rule (user 3 Dec): the smallest and largest of the 3 numbers now, the middle one after the roll */
+    var mid = H.phase === "reveal" || H.phase === "end" ? H.pset[1] : "?";
+    lk += '<div class="lucky pset a-pop" data-t0="' + t0 + '" style="--d:' + (at + 300) + 'ms">เลขเฉพาะกิจ<span class="psn"><b>' + H.pset[0] + "</b><b" + (mid === "?" ? ' class="q"' : "") + ">" + mid + "</b><b>" + H.pset[2] + "</b></span></div>";
   }
   return '<div class="rcards">' + cur.map(card).join("") +
     (ck ? rcard(ck.id, "sm sp", '<div class="re" style="color:#FFD84D">🍳 Let Him Cook: ใช้กับ' + cookScopeT() + "</div>") : "") + lk + "</div>";
@@ -2294,19 +2417,114 @@ function evVis(ev) {
 }
 
 /* the event screens: choosing, the result, and the steps that follow (Aura Farming, Let Him Cook, Locked In) */
-/* ---------- how-to slides before the game (user 29 Nov), the teacher moves with the buttons or the arrow keys ---------- */
+/* ---------- how-to slides (user 3 Dec 2026): the game as it is played, one step a slide; each plays once when the teacher
+   moves on (H.howto.at). Only one common rule (Bubble) is shown here; the 67 Event keeps its 8 events secret. ---------- */
 function howDie(d) { return '<div class="d ' + DIE_CLS[d] + '"><div class="n">' + DIE_T[d] + '</div><div class="f">' + facesHtml(d) + "</div></div>"; }
-function howRow(l, v, c) { return '<div class="hrw a-pop"><span>' + l + '</span><b class="' + (c || "") + '">' + v + "</b></div>"; }
+function hwTap(x, y, d) { return '<i class="hwfin a-hwtap" style="left:' + x + "px;top:" + y + "px;--d:" + d + 'ms">👆</i>'; }
+function hwOpt(t, c, on, d) { return '<div class="hwopt' + (on ? " on a-hwsel" : "") + '"' + (on ? ' style="--d:' + d + 'ms"' : "") + "><span>" + esc(t) + "</span><b>" + c + " 🪙</b></div>"; }
+var HW_EX = { cond: "even", eff: "+3", die: "con", x: 4, rule: "bubble" };   /* the example that runs through the slides */
 var HOW = [
-  function () { return '<div class="ht">Logic over Luck</div><div class="hs">เกมลูกเต๋าที่ตรรกะชนะดวง</div><div class="hp">เล่น <b>12 รอบ</b> ทุกคนเริ่ม <b>' + esc(H.cfg.start) + ' คะแนน</b><br>หลังรอบ 12 ใครมี <b>คะแนนสะสม</b> มากที่สุดชนะ</div><div class="dref">' + LOL.DIE_IDS.map(howDie).join("") + "</div>"; },
-  function () { var c = "even", e = "+3"; return '<div class="ht">1. สร้างกฎส่วนตัว (ลับ)</div><div class="hp">ก่อนเริ่มเกม เลือก <b>เงื่อนไข 1 ข้อ + ผลลัพธ์ 1 ข้อ</b> รวมไม่เกิน <b>5 เหรียญ</b> ภายใน ' + H.cfg.tBuild + " วินาที<br>คนอื่นมองไม่เห็นกฎของคุณ</div>" +
-    '<div class="hcard a-pop">ถ้า <b>' + esc(condName(c)) + "</b> (" + LOL.COND[c] + " เหรียญ) → <b>" + esc(effName(e)) + "</b> (" + LOL.EFF[e] + " เหรียญ)<div class='su'>รวม " + (LOL.COND[c] + LOL.EFF[e]) + " เหรียญ ทุกรอบที่ทอยได้เลขคู่ ได้เพิ่ม 3 คะแนน</div></div><div class='hp'>พักครึ่งหลังรอบ 6 เปลี่ยนกฎได้ 1 ครั้ง</div>"; },
-  function () { return '<div class="ht">2. เลือกลูกเต๋าทุกรอบ</div><div class="hp">เลือก 1 ใน 4 ลูกบนมือถือภายใน ' + H.cfg.tPick + " วินาที (เปลี่ยนลูกได้ทุกรอบ)<br>แต่ละลูกมีหน้าไม่เหมือนกัน เลือกให้เข้ากับกฎของคุณ</div><div class='dref'>" + LOL.DIE_IDS.map(howDie).join("") + "</div>"; },
-  function () { return '<div class="ht">3. ทอย และทอยใหม่</div><div class="hp">มือถือแสดงผลทอยของคุณคนเดียว คนอื่นยังไม่เห็น<br>ทอยใหม่ได้ <b>1 ครั้งต่อเกม</b> (ครึ่งบนหลังรอบ 6 ได้เพิ่มอีก 1 ครั้ง) ใช้ได้รอบละครั้ง<br>ทอยใหม่แล้วต้องใช้ผลใหม่ ตัดสินใจภายใน ' + H.cfg.tRr + " วินาที</div>"; },
-  function () { return '<div class="ht">4. กฎส่วนรวม</div><div class="hp">รอบ 1 ระบบสุ่มกฎส่วนรวม 1 ข้อ<br>ก่อนรอบ 4 และ 10 ผู้เล่นครึ่งล่างโหวต ก่อนรอบ 7 อันดับ 1 เป็นคนเลือก<br>ใช้ <b>2 ข้อล่าสุด</b> พร้อมกัน' + (Number(H.cfg.special) ? "<br>รอบ 12 เพิ่ม <b>กฎพิเศษ</b> อีก 1 ข้อ และ" : "<br>รอบ 12") + " คะแนนรอบนั้น <b>×2</b></div>"; },
-  function () { return '<div class="ht">5. คิดคะแนนทุกรอบ</div><div class="hp">ตัวอย่าง: ทอยได้ 4 กฎส่วนตัว "' + esc(condName("even")) + " → " + esc(effName("+3")) + '" และกฎส่วนรวม ฟองสบู่</div><div class="hbox">' +
-    howRow("คะแนนจากการทอย", "+4") + howRow("คะแนนจากกฎส่วนตัว", "+3", "p") + howRow(esc(RULE_T.bubble), "+3", "p") + howRow("<b>สรุปคะแนนรอบนี้</b>", "+10", "big") + howRow("คะแนนสะสม", esc(H.cfg.start) + " → " + (Number(H.cfg.start) + 10)) + "</div><div class='hp'>จอใหญ่เปิดผลทีละขั้น มือถือแสดงรายละเอียดของคุณ</div>"; },
-  function () { return '<div class="ht">6. The 67 Event</div><div class="hp">ใครมีคะแนนสะสม <b>67 พอดี</b> เป็นคนแรก (ก่อนรอบ 12) ได้เป็น <b>Sigma Lord</b><br>แล้วเลือก 1 จาก 2 Event ที่สุ่มได้</div><div class="hev">' + Object.keys(EV_IC).map(function (id) { return '<span class="chip a-pop">' + EV_IC[id] + " " + esc(EV_T[id][0]) + "</span>"; }).join("") + "</div>"; },
+  /* 0: the cover */
+  function () {
+    return '<div class="ht">Logic over Luck</div><div class="hs">เกมลูกเต๋าที่ตรรกะชนะดวง</div>' +
+      '<div class="hp">เล่น <b>12 รอบ</b> ทุกคนเริ่ม <b>' + esc(H.cfg.start) + " คะแนน</b><br>หลังรอบ 12 ใครมี <b>คะแนนสะสม</b> มากที่สุดชนะ</div>" +
+      "<div class='dref'>" + LOL.DIE_IDS.map(function (d, k) { return howDie(d).replace('class="d ', 'style="--d:' + (300 + k * 150) + 'ms" class="a-pop d '); }).join("") + "</div>";
+  },
+  /* 1: build the personal rule on the phone */
+  function () {
+    var c = HW_EX.cond, e = HW_EX.eff, cc = LOL.COND[c], ec = LOL.EFF[e], tot = cc + ec;
+    var ph = '<div class="hwph"><div class="pt">สร้างกฎส่วนตัว</div><div class="lb">เงื่อนไข (ถ้า...)</div>' +
+      hwOpt(condName("notrep"), LOL.COND.notrep) + hwOpt(condName(c), cc, 1, 900) + hwOpt(condName("sq"), LOL.COND.sq) +
+      '<div class="lb">ผล (จะได้...)</div>' + hwOpt(effName("+2"), LOL.EFF["+2"]) + hwOpt(effName(e), ec, 1, 2000) + hwOpt(effName("x2"), LOL.EFF.x2) +
+      '<div class="lb">ใช้ไป ' + tot + " / 5 เหรียญ</div>" +
+      '<div class="hwmeter"><i class="a-hwmeter" style="--d:900ms;width:' + cc * 20 + '%"></i><i class="a-hwmeter" style="--d:2000ms;width:' + ec * 20 + '%"></i></div>' +
+      '<div class="hwbtns"><span class="alt">เลือกใหม่</span><span>ส่งกฎนี้</span></div>' +
+      hwTap(300, 150, 600) + hwTap(300, 300, 1700) + hwTap(300, 590, 2900) +
+      '<div class="hwlock a-hwlock" style="--d:3300ms"><div class="ic">🔒</div><b>ส่งกฎแล้ว</b>คนอื่นมองไม่เห็นกฎของคุณ</div></div>';
+    return '<div class="ht hwh">1. ก่อนเริ่มเกม: สร้างกฎส่วนตัว (ลับ)</div><div class="hwrow">' + ph +
+      '<div class="hwtxt"><ul><li>เลือก <b>เงื่อนไข 1 ข้อ + ผล 1 ข้อ</b> รวมไม่เกิน <b>5 เหรียญ</b></li><li>รอบไหนเงื่อนไขผ่าน ได้ผลนั้น<br><span class="sm">ตัวอย่าง: ถ้า' + esc(condName(c)) + " → " + esc(effName(e)) + "</span></li>" +
+      "<li>กด <b>เลือกใหม่</b> เพื่อเริ่มเลือกอีกครั้ง</li><li>ส่งภายใน " + H.cfg.tBuild + " วินาที</li><li>พักครึ่งหลังรอบ 6 เปลี่ยนกฎได้ 1 ครั้ง</li></ul></div></div>";
+  },
+  /* 2: a round starts: the big screen shows the common rule */
+  function () {
+    var q = ""; for (var k = 0; k < 6; k++) q += "<b>? ? ?</b>";
+    var card = rcard(HW_EX.rule, "sm", '<div class="hwslot a-hwreel" style="--d:900ms"><div class="s">' + q + "<b>" + esc(RULE_T[HW_EX.rule]) + "</b></div></div>");
+    return '<div class="ht hwh">2. เริ่มรอบ: จอใหญ่เปิดกฎส่วนรวม</div><div class="hwrow"><div class="hwscr"><div class="rb a-pop" style="--d:200ms">รอบ 1</div>' +
+      '<div class="a-pop" style="--d:700ms">' + card + "</div></div>" +
+      '<div class="hwtxt"><ul><li>กฎส่วนรวม <b>ใช้กับทุกคน</b> อ่านจากการ์ดบนจอใหญ่และมือถือ</li><li>รอบ 1 ระบบสุ่ม 1 ข้อ</li><li>ก่อนรอบ 4, 7, 10 ได้กฎเพิ่ม ใช้ <b>2 ข้อล่าสุด</b> พร้อมกัน<br><span class="sm">รอบ 4 และ 10 ครึ่งล่างโหวต รอบ 7 อันดับ 1 เลือก รอบ 12 เพิ่มกฎพิเศษอีก 1 ข้อ</span></li></ul></div></div>';
+  },
+  /* 3: pick a die on the phone */
+  function () {
+    var ph = '<div class="hwph"><div class="pt">รอบ 1: เลือกลูกเต๋า</div><div class="hwpd">' + LOL.DIE_IDS.map(function (d) {
+      var me = d === HW_EX.die;
+      return '<div class="' + DIE_CLS[d] + (me ? " pick a-hwsel" : " not a-hwdim") + '" style="--d:1300ms">' + esc(DIE_T[d]) + "<small>" + LOL.DICE[d].join(" ") + "</small></div>";
+    }).join("") + '</div><div class="lb" style="text-align:center;margin-top:14px">เลือกแล้ว: <b>' + esc(DIE_T[HW_EX.die]) + "</b></div>" + hwTap(270, 140, 1000) + "</div>";
+    return '<div class="ht hwh">3. เลือกลูกเต๋าบนมือถือ</div><div class="hwrow">' + ph +
+      '<div class="hwtxt"><ul><li>เลือก <b>1 ใน 4 ลูก</b> ทุกรอบ ภายใน ' + H.cfg.tPick + " วินาที</li><li>แต่ละลูกมีหน้าไม่เหมือนกัน<br><span class=\"sm\">เลือกลูกที่ช่วยให้เงื่อนไขของคุณผ่านบ่อย</span></li><li>รอบหน้าเปลี่ยนลูกได้</li></ul></div></div>";
+  },
+  /* 4: roll; only you see it */
+  function () {
+    var f = [3, 5, 2, 4, 3, 5, 2, 3, HW_EX.x];
+    var ph = '<div class="hwph"><div class="pt">รอบ 1: ทอย!</div><div class="lb" style="text-align:center">' + esc(DIE_T[HW_EX.die]) + "</div>" +
+      '<div class="hwroll"><div class="rl a-hwland" style="--d:500ms">' + f.map(function (v) { return "<i>" + v + "</i>"; }).join("") + "</div></div>" +
+      '<div class="hwseen a-pop" style="--d:2100ms">🙈 เห็นแค่คุณ จนกว่าจอใหญ่จะเปิดผล</div><div class="hwrr a-pop" style="--d:2600ms">🎲 ทอยใหม่ (ใช้ได้ 1 ครั้งต่อเกม)</div></div>';
+    return '<div class="ht hwh">4. ทอย (และทอยใหม่ได้)</div><div class="hwrow">' + ph +
+      '<div class="hwtxt"><ul><li>ระบบทอยให้พร้อมกันทั้งห้อง</li><li>ไม่ชอบผล? กด <b>ทอยใหม่</b> ได้ <b>1 ครั้งต่อเกม</b><br><span class="sm">ทอยใหม่แล้วต้องใช้ผลใหม่ ตัดสินใจภายใน ' + H.cfg.tRr + " วินาที พักครึ่ง คนครึ่งบนได้เพิ่มอีก 1 ครั้ง</span></li></ul></div></div>";
+  },
+  /* 5: this round's points = the die + the personal rule + the common rule */
+  function () {
+    var x = HW_EX.x, pe = LOL.EFFV[HW_EX.eff], cm = LOL.RULEV.bubble, rp = x + pe + cm, st = Number(H.cfg.start), t0 = H.howto.at;
+    var blk = function (cls, ic, v, l, s, d) { return '<div class="hwblk ' + cls + ' a-pop" style="--d:' + d + 'ms"><div class="ic">' + ic + '</div><div class="v">' + v + '</div><div class="l">' + l + '</div><div class="s">' + s + "</div></div>"; };
+    var op = function (t, d) { return '<span class="hwop a-pop" style="--d:' + d + 'ms">' + t + "</span>"; };
+    return '<div class="ht hwh">5. เปิดผล: คะแนนรอบนี้มาจาก 3 อย่าง</div>' +
+      '<div class="hwsum">' + blk("d", "🎲", x, "แต้มบนลูกเต๋า", "ทอยได้ " + x, 300) + op("+", 900) +
+      blk("p", "✅", pe, "กฎส่วนตัวผ่าน", esc(condName(HW_EX.cond)), 1200) + op("+", 1800) +
+      blk("c", "🌐", cm, "กฎส่วนรวม", esc(RULE_T[HW_EX.rule]), 2100) + op("=", 2700) +
+      blk("t", "⭐", rp, "คะแนนรอบนี้", "&nbsp;", 3000) + "</div>" +
+      '<div class="hwacc a-pop" style="--d:3600ms">คะแนนสะสม <b' + seqAttr(t0, [[0, st], [3900, st + rp]]) + ">" + (st + rp) + "</b></div>" +
+      '<div class="hp a-pop" style="--d:4300ms;font-size:30px">เงื่อนไขไม่ผ่าน กฎส่วนตัวได้ 0 กฎส่วนรวมบางข้อหักคะแนนได้<br>รายละเอียดของคุณดูได้บนมือถือ</div>';
+  },
+  /* 6: 12 rounds, round 12 doubles, the most points wins */
+  function () {
+    var trk = ""; for (var r = 1; r <= 12; r++) trk += r < 12 ? '<i class="a-hwlit" style="--d:' + (200 + r * 140) + 'ms">' + r + "</i>" : '<i class="f a-hwx2" style="--d:' + (200 + r * 140 + 200) + 'ms"><em class="a-pop" style="--d:2300ms">×2</em>12</i>';
+    var pod = [[1, "p2", 1], [0, "p1", 0], [2, "p3", 2]].map(function (q) { return '<div class="' + q[1] + ' a-pop" style="--d:' + (3000 + q[2] * 250) + 'ms">' + avSvg(SIM_AV[q[0]], q[2] ? 90 : 120, "", q[2] ? "" : "lord") + "<span>" + (q[2] + 1) + "</span></div>"; }).join("");
+    return '<div class="ht hwh">6. เล่น 12 รอบ</div><div class="hwtrk">' + trk + "</div>" +
+      '<div class="hp a-pop" style="--d:2500ms">รอบ 12 รอบสุดท้าย <b>คะแนนรอบนั้น ×2</b></div>' +
+      '<div class="hwpod">' + pod + "</div>" +
+      '<div class="hp a-pop" style="--d:3800ms">หลังรอบ 12 ใครมี <b>คะแนนสะสมมากที่สุด</b> ชนะ 🏆</div>';
+  },
+  /* 7: during the game: when common rules are added (at most 2, 3 in round 12) and the half-time break (user 3 Dec 2026) */
+  function () {
+    var sp = Number(H.cfg.special), add = { 1: ["สุ่ม", 1], 4: ["โหวต", 2], 7: ["อันดับ 1", 2], 10: ["โหวต", 2] };
+    if (sp) add[12] = ["พิเศษ", 3];
+    var trk = "", k = 0;
+    for (var r = 1; r <= 12; r++) {
+      var a = add[r], d = 300 + r * 160;
+      trk += '<i class="a-hwlit' + (a ? " on" : "") + (r === 12 ? " f" : "") + '" style="--d:' + d + 'ms">' + r +
+        (a ? '<u class="a-pop" style="--d:' + (d + 120) + 'ms"><small>+' + a[0] + "</small>🌐 " + a[1] + " ข้อ</u>" : "") + "</i>";
+      if (r === 6) trk += '<b class="brk a-pop" style="--d:' + (d + 160) + 'ms">☕<small>พักครึ่ง</small></b>';
+    }
+    return '<div class="ht hwh">7. ระหว่างเกม</div><div class="hwtl">' + trk + "</div>" +
+      '<div class="hwbx"><div class="a-pop" style="--d:2600ms"><div class="h">🌐 กฎส่วนรวม</div><ul>' +
+      "<li>รอบ 1 ระบบสุ่ม 1 ข้อ</li><li>ก่อนรอบ 4 และ 10 <b>ครึ่งล่างโหวต</b> เพิ่ม 1 ข้อ</li><li>ก่อนรอบ 7 <b>อันดับ 1 เลือก</b> เพิ่ม 1 ข้อ</li>" +
+      "<li>ใช้พร้อมกัน <b>มากสุด 2 ข้อ</b><br><span class=\"sm\">กฎใหม่เข้า ข้อที่เก่าที่สุดหลุดออก</span></li>" +
+      (sp ? "<li>รอบ 12 เพิ่ม <b>กฎพิเศษ</b> อีก 1 ข้อ รวม <b>3 ข้อ</b></li>" : "") + "</ul></div>" +
+      '<div class="a-pop" style="--d:3400ms"><div class="h">☕ พักครึ่ง (หลังรอบ 6)</div><ul>' +
+      '<li><b>เปลี่ยนกฎส่วนตัว</b> ได้ 1 ครั้ง<br><span class="sm">ไม่เปลี่ยนก็ใช้กฎเดิมต่อ เลือกดอกเบี้ยทบต้นใหม่ไม่ได้</span></li>' +
+      "<li>คนคะแนนสะสม <b>ครึ่งบน</b> ได้ <b>ทอยใหม่เพิ่ม 1 ครั้ง</b></li></ul></div></div>";
+  },
+  /* 8: The 67 Event, a secret: no event names here */
+  function () {
+    var t0 = H.howto.at, cards = ""; for (var k = 0; k < 8; k++) cards += '<i class="a-pop" style="--d:' + (3600 + k * 120) + 'ms"><span class="a-hwflk" style="animation-delay:' + (k * 300) + 'ms">?</span></i>';
+    return '<div class="hwdark a-hwdark" style="--d:0ms"></div><div class="hwfog a-hwfog"></div><div class="hw67">' +
+      '<div class="ht hwh a-pop" style="--d:300ms;color:#C9B8FF;font-size:56px">8. The 67 Event</div>' +
+      '<div class="hw67n a-hwglt" style="--d:600ms"' + seqAttr(t0, [[0, 0], [700, 61], [1500, 67]]) + ">67</div>" +
+      '<div class="hw67t a-pop" style="--d:2300ms">ใครมีคะแนนสะสม <b>67 พอดี</b> เป็นคนแรก...</div>' +
+      '<div class="hwsil a-hwrise" style="--d:2800ms">' + avSvg(SIM_AV[3], 120, "", "lord") + "</div>" +
+      '<div class="hwcards">' + cards + "</div>" +
+      '<div class="hw67t a-pop" style="--d:4800ms">จะกลายเป็น <b>Sigma Lord</b> ผู้กำหนดชะตาของทั้งห้อง<br><span class="q">8 เหตุการณ์ลับ ไม่มีใครรู้ว่าจะเจออะไร จนกว่าจะถึงวันนั้น</span></div></div>';
+  },
+  /* 9: ready */
   function () { return '<div class="ht">พร้อมไหม?</div><div class="hp">สร้างกฎส่วนตัวบนมือถือได้เลยเมื่อครูกดเริ่มเกม</div>'; }
 ];
 /* the event slides: a made-up example of what each event does (names and numbers are not from this game) */
@@ -2316,10 +2534,10 @@ var EV_SIM = {   /* [who: 0-4 a friend, "L" the Sigma Lord, label, from, to (nul
   fanum: ["ตัวอย่าง: Sigma Lord มี 67 คะแนน คนที่เกิน 67 (สูงสุด 5 คน) จ่ายคนละ 2", [[0, "อันดับ 1", 82, 80, "−2"], [1, "อันดับ 2", 75, 73, "−2"], [2, "อันดับ 3", 70, 68, "−2"], ["L", "Sigma Lord", 67, 73, "+6 💰"], [3, "อันดับ 5", 60, 60, "ไม่เกิน 67 ไม่ต้องจ่าย"]]],
   aura: ["ตัวอย่าง: โล่อยู่จนจบเกม และได้กฎส่วนตัวใหม่ราคา 6–7 เหรียญ", [["L", "โดนขโมย 2 คะแนน", 67, 67, "🛡 กันได้"], ["L", "โรบินฮู้ดต้องแบ่งคะแนน", 67, 67, "🛡 กันได้"], ["L", "พากันลงเหว คะแนนจากการทอยเป็น 0", null, null, "🛡 กันได้"], ["L", "กฎใหม่ (เลือก 1 จาก 2)", null, null, "ถ้า ทอยได้เลขคู่ → ได้รับ 7 คะแนน"]]],
   cook: ["ตัวอย่าง: เลือกกฎ อย่าบินสูงในฝูงไก่ ให้มีผลกับทุกคนยกเว้น Sigma Lord", [[0, "คะแนนรอบนี้", 12, 0, "💥 เกิน 10 แตก"], [1, "คะแนนรอบนี้", 11, 0, "💥 เกิน 10 แตก"], [2, "คะแนนรอบนี้", 8, 8, "ไม่เกิน 10 รอด"], ["L", "คะแนนรอบนี้", 14, 14, "👑 ไม่โดนกฎนี้"]]],
-  god: ["ตัวอย่าง: เลือกรอบที่จะใช้ แล้วเลือกหน้าลูกเต๋าเอง (รอบ 12 ได้ ×2)", [["L", "รอบปกติ เต๋าเสี่ยงสูง ทอยได้", null, null, "0 😭"], ["L", "GOD MODE เต๋าเสี่ยงสูง เลือกหน้า", null, null, "7 🔥"], ["L", "ใช้ในรอบ 12 (×2)", 0, 14, "✨ +14"]]],
-  locked: ["ตัวอย่าง: ทุกคนต้องเปลี่ยนทั้งเงื่อนไขและผลลัพธ์ทันที", [[0, "ถ้า ทอยได้เลขคู่ → ได้รับ 3 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], [1, "ถ้า ทอยได้ตั้งแต่ 6 ขึ้นไป → แต้มหน้าลูกเต๋าคูณ 2", null, null, "🔒 ต้องเปลี่ยนใหม่"], [2, "ถ้า ทอยได้เลขคี่ → ได้รับ 5 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], ["L", "สร้างกฎใหม่", null, null, "👑 งบ 6 เหรียญ"]]],
+  god: ["ตัวอย่าง: เลือก 2 รอบที่จะใช้ แล้วเลือกหน้าลูกเต๋าเอง (รอบ 12 ได้ ×2)", [["L", "รอบปกติ เต๋าเสี่ยงสูง ทอยได้", null, null, "0 😭"], ["L", "GOD MODE เต๋าเสี่ยงสูง เลือกหน้า", null, null, "7 🔥"], ["L", "ใช้ในรอบ 12 (×2)", 0, 14, "✨ +14"]]],
+  locked: ["ตัวอย่าง: ทุกคนต้องเปลี่ยนทั้งเงื่อนไขและผลลัพธ์ทันที", [[0, "ถ้า ทอยได้เลขคู่ → ได้รับ 5 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], [1, "ถ้า ทอยได้ตั้งแต่ 6 ขึ้นไป → แต้มหน้าลูกเต๋าคูณ 2", null, null, "🔒 ต้องเปลี่ยนใหม่"], [2, "ถ้า ทอยได้เลขคี่ → ได้รับ 7 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], ["L", "สร้างกฎใหม่", null, null, "👑 งบ 6 เหรียญ"]]],
   delulu: ["ตัวอย่าง: รอบหน้าทุกคนยกเว้น Sigma Lord ต้องทายเลขของตัวเอง", [[0, "ทาย 3 ทอยได้ 3", 50, 50, "✓ รอด"], [1, "ทาย 5 ทอยได้ 2", 48, 42, "🔨 −6"], [2, "ไม่ได้ทาย", 45, 39, "🔨 −6"], ["L", "ไม่ต้องทาย", 67, 67, "😎 สบาย"]]],
-  brainrot: ["ตัวอย่าง: กฎส่วนตัวสลับกันทั้งห้อง แล้ว 3 อันดับแรกต้องเปิดกฎใหม่บนจอใหญ่", [[0, "ได้กฎของเพื่อน B", null, null, "🌀 สลับแล้ว"], [1, "ได้กฎของเพื่อน C", null, null, "🌀 สลับแล้ว"], [2, "ได้กฎของเพื่อน A", null, null, "🌀 สลับแล้ว"], ["L", "กฎของ Sigma Lord", null, null, "👑 ไม่โดนสลับ"]]],
+  brainrot: ["ตัวอย่าง: ทุกคนได้กฎส่วนตัวใหม่แบบสุ่ม ราคา 4 เหรียญ แล้ว 3 อันดับแรกต้องเปิดกฎใหม่บนจอใหญ่", [[0, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], [1, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], [2, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], ["L", "กฎของ Sigma Lord", null, null, "👑 ใช้กฎเดิม"]]],
   npc: ["ตัวอย่าง: 2 รอบถัดไป Sigma Lord เลือกลูกเต๋าให้ทุกคน", [["L", "เลือกให้ทุกคนใช้", null, null, "🎲 เต๋าเสี่ยงสูง"], [0, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], [1, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], ["L", "ตัวเอง", null, null, "เลือกเต๋าได้อิสระ"]]]
 };
 function evSlide(id, k) {
@@ -2457,10 +2675,10 @@ function revealPlan(res) {
       var rk = { s: 0, f: 1, "": 2 };   /* Shields first, so a parachute is never hidden under "+N" */
       sc.cols.forEach(function (c) { c.sort(function (a, b) { return rk[a.s] - rk[b.s]; }); });
       sc.empty = !sc.mode.length;
-    } else if (id === "prime") {   /* user 2 Dec: everyone on the floor of their number, +2 on a prime, -1 elsewhere */
-      sc.cols = cols8();
+    } else if (id === "prime") {   /* user 2 Dec: everyone on the floor of their number; user 3 Dec: +4 on the 3 drawn numbers, -2 elsewhere */
+      sc.cols = cols8(); sc.pset = (H.pset || []).slice();
       P.forEach(function (p) {
-        var d = rvCommon(p, "prime"), s = d > 0 ? "p" : d < 0 ? "m" : on(p) && !isPrime(p.x) && p.det.sh ? "s" : "";
+        var d = rvCommon(p, "prime"), s = d > 0 ? "p" : d < 0 ? "m" : on(p) && sc.pset.indexOf(p.x) < 0 && p.det.sh ? "s" : "";
         sc.cols[p.x].push(rvMe(p, s));
         if (s === "p") sc.chips.push(rvChip(p, "+" + d, "pl")); else if (s === "m") sc.chips.push(rvChip(p, "−" + (-d), "mi")); else if (s === "s") sc.chips.push(rvChip(p, "กันได้", "sh"));
       });
@@ -2471,7 +2689,7 @@ function revealPlan(res) {
       /* user 28 Nov 17:45: the rolls in a row from low to high; user 2 Dec: a broom sweeps them off the ends, with the characters on top */
       sc.row = P.map(function (p) { return [p.x, p.die, avOfP(p)]; }).sort(function (a, b) { return a[0] - b[0]; });
       var nn = sc.row.length; sc.mval = nn % 2 ? sc.row[(nn - 1) / 2][0] : (sc.row[nn / 2 - 1][0] + sc.row[nn / 2][0]) / 2;
-      P.forEach(function (p) { if (rvCommon(p, "median")) sc.chips.push(rvChip(p, "+4", "pl", p.x)); });
+      P.forEach(function (p) { if (rvCommon(p, "median")) sc.chips.push(rvChip(p, "+" + LOL.RULEV.median, "pl", p.x)); });
     } else if (id === "outlier") {   /* user 2 Dec: the floor of numbers, the mean line, tapes to both ends */
       sc.mean = room.mean; sc.cols = cols8();
       var xs = P.map(function (p) { return p.x; }), dl, dr; sc.mn = Math.min.apply(null, xs); sc.mx = Math.max.apply(null, xs); sc.far = [];
@@ -2624,15 +2842,15 @@ function rvGroups(sc, S, at) {
 }
 var HOOK_SVG = '<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0 V78 a14 14 0 1 1 -14 -14" fill="none" stroke="#C9D0E6" stroke-width="7" stroke-linecap="round"/></svg>';
 function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
-var RV_T = { delulu: "ทายผิดหรือไม่ทาย เสีย 6 คะแนนสะสม (โล่กันได้)", curse: "ทอยได้ฐานนิยม แต้มหน้าลูกเต๋าเป็น 0", prime: "จำนวนเฉพาะ +2 ไม่ใช่ −1", median: "ทอยได้มัธยฐาน +4", outlier: "ห่างจากค่าเฉลี่ยที่สุด +3", minority: "ใช้ลูกเต๋าที่คนใช้น้อยที่สุด +3",
-  norepeat: "ทอยได้เลขเดิมจากรอบก่อน −2", bubble: "ใช้ลูกที่คนเลือกมากที่สุด +3 ถ้าไม่เกินครึ่งห้อง", underdog: "ครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่าน +2", lucky: "ทอยได้เลขนำโชค +4",
+var RV_T = { delulu: "ทายผิดหรือไม่ทาย เสีย 6 คะแนนสะสม (โล่กันได้)", curse: "ทอยได้ฐานนิยม แต้มหน้าลูกเต๋าเป็น 0", prime: "ทอยได้เลขเหล่านี้ ได้ 4 คะแนน ทอยไม่ได้ หัก 2 คะแนน", median: "ทอยได้มัธยฐาน +6", outlier: "ห่างจากค่าเฉลี่ยที่สุด +5", minority: "ใช้ลูกเต๋าที่คนใช้น้อยที่สุด +5",
+  norepeat: "ทอยได้เลขเดิมจากรอบก่อน −2", bubble: "ใช้ลูกที่คนเลือกมากที่สุด +5 ถ้าไม่เกินครึ่งห้อง", underdog: "ครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่าน +4", lucky: "ทอยได้เลขนำโชค +6",
   bust: "คะแนนรอบนี้เกิน 10 กลายเป็น 0", hit: "การ์ดขโมยและตัดหน้า (ไม่บอกว่าใครใช้)", crowded: "ลูกเต๋าเบียดกัน คนที่ใช้เสียคะแนนสะสม", robin: "อันดับ 1 แบ่งให้ 3 อันดับสุดท้ายคนละ 1" };
 function scnName(id) { return id === "hit" ? "ขโมย / ตัดหน้า" : id === "delulu" ? "Delulu 🔮" : RULE_T[id]; }
 /* user 2 Dec: during beats 1 and 2 of a rule the button skips to the end of that rule; after that it starts the next rule */
 function rvMid() { var R = H.rv, k = H.rvStep || 0; return !!R && k >= 1 && k <= R.scenes.length && aniOn() && aniEl(H.rvAt) < RV_B3; }
 function rvNextT() {
   var R = H.rv, k = H.rvStep || 0; if (!R) return "ถัดไป ▶";
-  if (rvMid()) return "⏩ ข้ามไปผล";
+  if (rvMid()) return "⏩ สรุปกฎ";
   if (k < R.scenes.length) return "สรุปกฎ " + scnName(R.scenes[k].id) + " ▶";
   if (k === R.scenes.length) return "ถัดไป ▶ สรุปคะแนน";
   return H.ev && H.ev.stage === "pending" ? "ไป The 67 Event ▶" : H.round >= 12 ? "ดูผลสุดท้าย ▶" : "รอบถัดไป ▶";
@@ -2709,8 +2927,9 @@ function pillHtml(n, pt, swap) {   /* swap = [ms, class, text]: the pill turns i
   return '<span class="cpill' + (n ? "" : " z") + (swap ? " a-hid" : "") + '" style="top:' + pt + "px" + (swap ? ";--d:" + swap[0] + "ms" : "") + '">' + n + " คน</span>" +
     (swap ? '<span class="cpill ' + swap[1] + ' a-pop" style="top:' + pt + "px;--d:" + swap[0] + 'ms">' + swap[2] + "</span>" : "");
 }
-/* Prime Surge: the prime numbers glow, +2 there and -1 everywhere else (a Shield stops the -1) */
+/* the prime rule (user 3 Dec): the 3 drawn numbers glow, +4 there and -2 everywhere else (a Shield stops the -2) */
 function primeHtml(sc) {
+  var inS = function (v) { return sc.pset.indexOf(v) >= 0; };
   return colsHtml(sc.cols, {
     item: function (it) {
       if (it.s === "p") return { faces: [[3500, "happy"]] };
@@ -2718,14 +2937,14 @@ function primeHtml(sc) {
       if (it.s === "s") return { faces: [[3500, "cool"]], extra: '<i class="dome a-dome" style="--d:3500ms"></i>' };
       return null;
     },
-    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.act[v] ? [3300, isPrime(v) ? "pl" : "mi", n + " คน " + (isPrime(v) ? "+2" : "−1")] : null); },
-    sign: function (v) { return '<b class="csign">' + v + "</b>" + (isPrime(v) ? '<b class="csign pr a-pop" style="--d:3300ms">' + v + "</b>" : ""); }
+    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.act[v] ? [3300, inS(v) ? "pl" : "mi", n + " คน " + (inS(v) ? "+" + LOL.RULEV.prime : "−" + LOL.RULEV.primeLoss)] : null); },
+    sign: function (v) { return '<b class="csign">' + v + "</b>" + (inS(v) ? '<b class="csign pr a-pop" style="--d:3300ms">' + v + "</b>" : ""); }
   });
 }
 function primeMeme(sc) {
   var a = allOf(sc), np = cntOf(a, "p"), nm = cntOf(a, "m");
   if (!np && !nm) return ["🛡 โล่กันไว้ได้หมด!", "ไม่มีใครได้หรือเสียคะแนนจากกฎนี้", "t-cyan"];
-  return ["💎✨ เลขเฉพาะกิจ! จำนวนเฉพาะได้ +2", "2, 3, 5, 7 ได้ +2 เลขอื่นเสีย 1 (ได้ " + np + " คน เสีย " + nm + " คน)", np >= nm ? "t-gold" : ""];
+  return ["💎✨ เลขเฉพาะกิจ! ทอยได้เลขตามกำหนด ได้ " + LOL.RULEV.prime + " คะแนน", "เลขที่กำหนด " + sc.pset.join(", ") + " เลขอื่นเสีย " + LOL.RULEV.primeLoss + " (ได้ " + np + " คน เสีย " + nm + " คน)", np >= nm ? "t-gold" : ""];
 }
 /* Outlier Bonus: the mean line drops in, measuring tapes go from it to the lowest and the highest roll, the farther side gets headphones */
 function outlierHtml(sc) {
@@ -2733,7 +2952,7 @@ function outlierHtml(sc) {
   return colsHtml(sc.cols, {
     tp: true,
     item: function (it) { return it.s === "w" ? { faces: [[3900, "cool"]], extra: '<i class="hph a-pop" style="--d:3900ms">🎧</i>' } : null; },
-    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.far.indexOf(v) >= 0 ? [3900, "gd", n + " คน +3"] : null); },
+    pill: function (v, n, pt) { return pillHtml(n, pt, n && sc.far.indexOf(v) >= 0 ? [3900, "gd", n + " คน +5"] : null); },
     sign: function (v) { return '<b class="csign">' + v + "</b>"; },
     extra: function (off) {
       var t = 286 - off, h = '<div class="mline a-show" style="left:' + mx + 'px;--d:2200ms"><span>ค่าเฉลี่ย ' + mean + "</span></div>";
@@ -2748,8 +2967,8 @@ function outlierHtml(sc) {
 }
 function outlierMeme(sc) {
   var mean = Math.round(sc.mean * 100) / 100, d = Math.round(Math.max(sc.mean - sc.mn, sc.mx - sc.mean) * 100) / 100;
-  if (sc.empty) return ["🤝 ทุกคนทอยเลขเดียวกัน", "ไม่มีใครห่างจากค่าเฉลี่ย ไม่มีใครได้ +3", ""];
-  return [sc.far.length > 1 ? "⚖️🎧 ต่างคนต่างอยู่! เลข " + joinTh(sc.far) + " ได้คนละ +3" : "🎧😌 หนีสังคมสำเร็จ! เลข " + sc.far[0] + " ได้ +3",
+  if (sc.empty) return ["🤝 ทุกคนทอยเลขเดียวกัน", "ไม่มีใครห่างจากค่าเฉลี่ย ไม่มีใครได้ +5", ""];
+  return [sc.far.length > 1 ? "⚖️🎧 ต่างคนต่างอยู่! เลข " + joinTh(sc.far) + " ได้คนละ +5" : "🎧😌 หนีสังคมสำเร็จ! เลข " + sc.far[0] + " ได้ +5",
     "ห่างจากค่าเฉลี่ย (" + mean + ") มากที่สุด " + d, "t-cyan"];
 }
 /* four dice lanes (Bubble, Minority Game, Crowded Dice): the players of each die stand on its card.
@@ -2782,15 +3001,15 @@ function bubbleHtml(sc) {
       var grow = '<div class="a-bgr2" style="position:absolute;left:0;right:0;bottom:0;top:0;transform-origin:50% 100%;--d:1800ms">' + bub + inner + "</div>";
       var sw = function (c, t) { return '<span class="pstw bt" style="bottom:' + Math.min(bd + 80, 230) + 'px"><i class="lst ' + c + ' a-pop" style="position:static;display:block;transform:none;--d:3900ms">' + t + "</i></span>"; };
       var after = burst ? coinsHtml(8, 3700, 110, 160, "💧") + sw("mi", "แตก! +0") :
-        '<div class="bbl gd a-show" style="--bd:' + bd + 'px;--d:3700ms"></div>' + coinsHtml(10, 3700, 70, 240) + sw("ok", "+3");
+        '<div class="bbl gd a-show" style="--bd:' + bd + 'px;--d:3700ms"></div>' + coinsHtml(10, 3700, 70, 240) + sw("ok", "+5");
       return { cls: "", avs: grow, mid: after };
     }
   });
 }
 function bubbleMeme(sc) {
   var c = sc.hl.length ? sc.dc[sc.hl[0]] : 0, nm = joinTh(sc.hl.map(function (d) { return DIE_T[d]; })), h = Math.floor(sc.n / 2);
-  if (sc.burst) return ["💥🫧 โพล๊ะ! ฟองสบู่แตก ได้ +0", nm + " มีคนเลือก " + c + " คน เกินครึ่งห้อง (" + h + " คน) ไม่มีใครได้ +3", ""];
-  return ["💰🫧 รวยก่อนแตก! " + nm + " ได้คนละ +3", "มีคนเลือก " + c + " คน ไม่เกินครึ่งห้อง (" + h + " คน)", "t-gold"];
+  if (sc.burst) return ["💥🫧 โพล๊ะ! ฟองสบู่แตก ได้ +0", nm + " มีคนเลือก " + c + " คน เกินครึ่งห้อง (" + h + " คน) ไม่มีใครได้ +5", ""];
+  return ["💰🫧 รวยก่อนแตก! " + nm + " ได้คนละ +5", "มีคนเลือก " + c + " คน ไม่เกินครึ่งห้อง (" + h + " คน)", "t-gold"];
 }
 /* Minority Game: a camera flash on the least chosen die; a die nobody chose gets a tumbleweed and nobody wins */
 function minorityHtml(sc) {
@@ -2801,15 +3020,15 @@ function minorityHtml(sc) {
       if (ban) return {};
       if (sc.zero) return hl ? { mid: '<i class="tweed a-tweed" style="--d:3300ms">🌾</i>', st: '<i class="lst gr a-pop" style="--d:3500ms">ไม่มีใครใช้</i>' } :
         { face: function () { return [[3700, "shock"]]; }, st: '<i class="lst gr a-pop" style="--d:3700ms">อด +0</i>' };
-      return hl ? { face: function () { return [[3400, "cool"]]; }, back: '<i class="lglow a-show" style="--d:3300ms"></i>', st: '<i class="lst pl a-pop" style="--d:3400ms">✨ นำเทรนด์ +3</i>' } :
+      return hl ? { face: function () { return [[3400, "cool"]]; }, back: '<i class="lglow a-show" style="--d:3300ms"></i>', st: '<i class="lst pl a-pop" style="--d:3400ms">✨ นำเทรนด์ +5</i>' } :
         { st: '<i class="lst gr a-pop" style="--d:3500ms">แมสแล้ว!</i>' };
     }
   });
 }
 function minorityMeme(sc) {
-  if (sc.zero) return ["🌾🦗 มีลูกที่ไม่มีใครใช้!", "ลูกที่คนใช้น้อยที่สุดมี 0 คน จึงไม่มีใครได้ +3", ""];
+  if (sc.zero) return ["🌾🦗 มีลูกที่ไม่มีใครใช้!", "ลูกที่คนใช้น้อยที่สุดมี 0 คน จึงไม่มีใครได้ +5", ""];
   var nm = joinTh(sc.hl.map(function (d) { return DIE_T[d]; }));
-  return ["📸✨ นำเทรนด์! " + nm + " ได้คนละ +3", "ใช้ลูกที่คนเลือกน้อยที่สุด (" + sc.dc[sc.hl[0]] + " คน)", "t-cyan"];
+  return ["📸✨ นำเทรนด์! " + nm + " ได้คนละ +5", "ใช้ลูกที่คนเลือกน้อยที่สุด (" + sc.dc[sc.hl[0]] + " คน)", "t-cyan"];
 }
 /* Crowded Dice: the players of a die in groups of x; every full group brings an envelope (-1), and EVERYONE on that die pays
    (the friend's picture made the leftover look safe, which is not the rule) */
@@ -2858,14 +3077,14 @@ function medianHtml(sc) {
   var bl = lo * stp, bw = (hi - lo + 1) * stp - gp;
   h += '<div class="mbox a-pop" style="left:' + (bl - 8) + "px;top:" + (ty - 14) + "px;width:" + (bw + 16) + "px;height:" + (th + 28) + 'px;--d:3500ms"></div>' +
     '<div class="mcarp a-carp" style="left:' + (bl - 30) + "px;width:" + (bw + 60) + "px;top:" + (ty + th + 22) + 'px;--d:3500ms"></div>' +
-    '<div class="mbow a-pop" style="left:' + (bl + bw / 2 - 60) + "px;width:120px;top:" + (ty - top - 78) + 'px;--d:3700ms">🎀<b>+4</b></div>' +
+    '<div class="mbow a-pop" style="left:' + (bl + bw / 2 - 60) + "px;width:120px;top:" + (ty - top - 78) + 'px;--d:3700ms">🎀<b>+6</b></div>' +
     '<div class="mval a-pop" style="left:' + (bl + bw / 2 - 200) + "px;top:" + (ty + th + 50) + 'px;--d:3700ms">มัธยฐาน = ' + sc.mval + "</div>";
   return '<div class="mrow" style="width:' + RW + "px;height:" + (ty + th + 100) + "px;font-size:" + Math.max(16, Math.round(tw * .55)) + 'px">' + h + "</div>";
 }
 function medianMeme(sc) {
   if (!sc.chips.length && !sc.mh.length) return ["🕶️ ไม่มีใครทอยได้เลขที่เป็นมัธยฐาน", "มัธยฐาน = " + sc.mval, ""];
-  if (sc.mval % 1) return ["👯🕶️ ชายกลางแฝด! เลข " + joinTh(sc.mh) + " ได้ +4", "มัธยฐานลงท้าย .5 (" + sc.mval + ") คนที่ทอยได้ทั้งสองเลขได้ +4", "t-gold"];
-  return ["🕶️🎀 ชายกลางตัวจริง! เลข " + sc.mval + " ได้ +4", "ไม้กวาดปัดหัวท้ายออกทีละคู่ เหลือตรงกลาง มัธยฐาน = " + sc.mval, "t-gold"];
+  if (sc.mval % 1) return ["👯🕶️ ชายกลางแฝด! เลข " + joinTh(sc.mh) + " ได้ +6", "มัธยฐานลงท้าย .5 (" + sc.mval + ") คนที่ทอยได้ทั้งสองเลขได้ +6", "t-gold"];
+  return ["🕶️🎀 ชายกลางตัวจริง! เลข " + sc.mval + " ได้ +6", "ไม้กวาดปัดหัวท้ายออกทีละคู่ เหลือตรงกลาง มัธยฐาน = " + sc.mval, "t-gold"];
 }
 /* Bust at 10: only the players who busted fly (user 2 Dec); they climb to their score, bump the red laser at 10 and drop to 0 */
 function bustHtml(sc) {
@@ -2911,7 +3130,7 @@ function underdogHtml(sc) {
   var cards = G.slice(0, vis).map(function (o, i) {
     var w = o.s === "w", d = 1800 + Math.min(i, 20) * 40;
     return '<div class="udc a-pop" style="--d:' + d + 'ms">' + (w ? '<i class="ugl a-show" style="--d:3300ms"></i><span class="a-dance" style="display:block;--d:3400ms">' + avFace(o.av, 56, [[3300, "cool"]]) + "</span>" : '<i class="udm a-show" style="--d:3300ms"></i>' + avFace(o.av, 56)) +
-      '<span class="unm">' + esc(o.n) + "</span>" + (w ? '<i class="p2 a-pop" style="--d:3400ms">+2</i>' : "") + "</div>";
+      '<span class="unm">' + esc(o.n) + "</span>" + (w ? '<i class="p2 a-pop" style="--d:3400ms">+4</i>' : "") + "</div>";
   }).join("") + (G.length > vis ? '<div class="udc a-pop" style="--d:2600ms;justify-content:center;height:96px">' + moreDot(G.length - vis, 56) + "</div>" : "");
   var notes = ""; if (k) for (var j = 0; j < 8; j++) notes += '<i class="mnote a-note" style="left:' + (150 + j * 170) + "px;top:" + (60 + (j % 3) * 40) + "px;color:" + (j % 2 ? "#F0ABFC" : "#67E8F9") + ";--d:" + (3400 + j * 110) + 'ms">' + "♪♫♬♩"[j % 4] + "</i>";
   return '<div class="udg"><span class="disco a-disco" style="--d:1800ms">🪩</span><span class="mic' + (k ? "" : " tl a-mic") + '" style="--d:3300ms">🎤</span>' +
@@ -2920,8 +3139,8 @@ function underdogHtml(sc) {
 }
 function underdogMeme(sc) {
   var k = cntOf(sc.grp, "w");
-  if (!k) return ["😴 เงียบกริบ! ครึ่งล่างไม่มีใครผ่านเงื่อนไข", "ไม่มีใครได้ +2 รอบนี้", ""];
-  return ["🕺🎤 ครึ่งล่างไม่ยอมแพ้ " + k + " คน! ได้คนละ +2", "คนในครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่านรอบนี้", "t-cyan"];
+  if (!k) return ["😴 เงียบกริบ! ครึ่งล่างไม่มีใครผ่านเงื่อนไข", "ไม่มีใครได้ +4 รอบนี้", ""];
+  return ["🕺🎤 ครึ่งล่างไม่ยอมแพ้ " + k + " คน! ได้คนละ +4", "คนในครึ่งล่างที่เงื่อนไขกฎส่วนตัวผ่านรอบนี้", "t-cyan"];
 }
 /* cards of people (No Repeat, Steal 2 / Spoiler, Lucky Number) */
 function cardsHtml(L, cap, card) {
@@ -2949,13 +3168,13 @@ function luckyHtml(sc) {
   var strip = ""; for (var r = 0; r < 3; r++) for (var v = 1; v <= 7; v++) strip += "<b>" + v + "</b>";
   var slot = '<div class="slot" style="margin-bottom:0"><div class="reel a-reel" style="--to:' + (-(14 + sc.lucky - 1) * 150) + 'px;--d:1800ms;animation-duration:1500ms">' + strip + "</div></div>";
   var win = sc.empty ? '<div class="scn2 a-show" style="--d:3400ms">ไม่มีใครทอยได้เลข ' + sc.lucky + "</div>" : '<div class="pcs">' + cardsHtml(sc.pl, 10, function (o, i) {
-    return '<div class="pcd a-pop" style="--d:' + (3400 + i * 70) + 'ms">' + avFace(o.av, 60, [[3600, "happy"]]) + '<span class="pnm">' + esc(o.n) + '</span><span class="pstw"><i class="pst pl a-pop" style="--d:' + (3700 + i * 70) + 'ms">+4</i></span></div>';
+    return '<div class="pcd a-pop" style="--d:' + (3400 + i * 70) + 'ms">' + avFace(o.av, 60, [[3600, "happy"]]) + '<span class="pnm">' + esc(o.n) + '</span><span class="pstw"><i class="pst pl a-pop" style="--d:' + (3700 + i * 70) + 'ms">+6</i></span></div>';
   }) + "</div>";
   return '<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:24px">' + slot + win + (sc.empty ? "" : '<div style="position:absolute;left:0;right:0;top:0;height:300px;pointer-events:none">' + coinsHtml(12, 3400, 300, 900) + "</div>") + "</div>";
 }
 function luckyMeme(sc) {
-  if (sc.empty) return ["🎰 ไม่มีใครทอยได้เลขนำโชค " + sc.lucky, "ไม่มีใครได้ +4 รอบนี้", ""];
-  return ["🎰💰 แจ็กพอต! เลขนำโชค " + sc.lucky + " ได้ +4", sc.pl.length + " คนทอยได้เลขนำโชค", "t-gold"];
+  if (sc.empty) return ["🎰 ไม่มีใครทอยได้เลขนำโชค " + sc.lucky, "ไม่มีใครได้ +6 รอบนี้", ""];
+  return ["🎰💰 แจ็กพอต! เลขนำโชค " + sc.lucky + " ได้ +6", sc.pl.length + " คนทอยได้เลขนำโชค", "t-gold"];
 }
 /* Steal 2 and Spoiler: a hook or a meteor hits the players who lost points (never who played the card, user 28 Nov 15:05) */
 function hitHtml(sc) {
@@ -3062,7 +3281,7 @@ function revealHtml() {
   }
   return '<div class="main rvm" data-t0="' + (fin && H.rv ? H.rvAt || 0 : H.phaseAt || 0) + '" style="flex-direction:column;gap:16px;position:relative"><div class="stats"><span>ค่าเฉลี่ย <b>' + (Math.round(s.mean * 100) / 100) + "</b></span><span>ฐานนิยม <b>" + (s.mode && s.mode.length ? s.mode.join(", ") : "ไม่มี") +
     "</b></span><span>มัธยฐาน <b>" + (s.median || []).join(" และ ") + "</b></span><span>" + (s.rr ? "<b>รอบนี้มีคนทอยใหม่</b>" : "รอบนี้ไม่มีใครทอยใหม่") + "</span>" +
-    ((H.curRules || []).length ? "<span>กฎ <b>" + H.curRules.map(function (id) { return esc(RULE_T[id]); }).join(" + ") + "</b></span>" : "") + (H.lucky != null ? "<span>เลขนำโชค <b>" + H.lucky + "</b></span>" : "") + "</div>" +
+    ((H.curRules || []).length ? "<span>กฎ <b>" + H.curRules.map(function (id) { return esc(RULE_T[id]); }).join(" + ") + "</b></span>" : "") + (H.lucky != null ? "<span>เลขนำโชค <b>" + H.lucky + "</b></span>" : "") + (H.pset ? "<span>เลขเฉพาะกิจ <b>" + H.pset.join(", ") + "</b></span>" : "") + "</div>" +
     '<div class="rv" style="flex:none;overflow:hidden;height:' + (rows * (rh + 10) - 10) + 'px;grid-auto-flow:row;grid-template-rows:repeat(' + shown.length + ', auto);grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + rowsH + "</div>" +
     (more > 0 ? '<div class="su" style="text-align:center;font-size:28px">และอีก ' + more + " คน ดูอันดับของตัวเองบนมือถือ</div>" : "") + ov + x2 + "</div>";
 }
@@ -3514,6 +3733,7 @@ var PACT = {
   leave: function () { Net.close(); clearInterval(P.joinT); ss("lol-joined", null); P.joined = false; P.st = null; P.priv = null; P.err = ""; renderPlayer(true); },
   cond: function (b) { P.sel.cond = b.dataset.v; if (P.sel.eff && LOL.buildCost(P.sel.cond, P.sel.eff) > myBudget()) P.sel.eff = null; renderPlayer(true); },
   eff: function (b) { P.sel.eff = b.dataset.v; if (P.sel.cond && LOL.buildCost(P.sel.cond, P.sel.eff) > myBudget()) P.sel.cond = null; renderPlayer(true); },
+  bclear: function () { P.sel = { cond: null, eff: null }; P.bclr = true; renderPlayer(true); },
   build: function () { if (P.sel.cond && P.sel.eff && LOL.buildOk(P.sel.cond, P.sel.eff, { when: "start" })) { sendSec({ a: "build", cond: P.sel.cond, eff: P.sel.eff }); renderPlayer(true); } },
   vsel: function (b) { P.vsel = b.dataset.v; renderPlayer(true); },
   vote: function () { if (P.vsel) { sendSec({ a: "vote", opt: P.vsel }); renderPlayer(true); } },
@@ -3616,6 +3836,7 @@ function rulesBoxP(st) {
     out.push('<div class="crule"><b>Let Him Cook: ' + esc(RULE_T[st.cook.id]) + "</b> (ใช้กับ" + (C ? SCOPE_T[C.scope] : "") + (mine ? "" : " ไม่มีผลกับคุณ") + ")<br>" + esc(ruleDesc(st.cook.id, st.cx)) + "</div>");
   }
   if (st.lucky != null) out.push('<div class="crule"><b>เลขนำโชครอบนี้: ' + st.lucky + "</b></div>");
+  if (st.pset) out.push('<div class="crule"><b>เลขเฉพาะกิจรอบนี้: ' + st.pset[0] + ", " + (st.pset[1] == null ? "?" : st.pset[1]) + ", " + st.pset[2] + "</b>" + (st.pset[1] == null ? "<br>เลขตรงกลางเปิดหลังทอย" : "") + "</div>");
   return out.join("");
 }
 function isLord() { return !!(P.st && P.st.lords && P.st.lords.indexOf(P.pid) >= 0); }
@@ -3641,14 +3862,14 @@ function ruleBox(pr) {
   return h + "</div></div>" + sigBox(pr);
 }
 /* 11.6: a small picture for each effect (only on your own phone) */
-var EFF_IC = { "+2": "⭐", "+3": "⭐", "+5": "🌟", "+7": "💫", shield: "🛡️", flip: "🔄", crowd: "👥", interest: "🪙", steal2: "🪝", echo: "🔁", random: "🎲", x2: "✖️", x3: "✖️", spoiler: "☄️", next6: "🎁" };
+var EFF_IC = { "+2": "⭐", "+3": "⭐", "+5": "🌟", "+7": "💫", shield: "🛡️", flip: "🔄", crowd: "👥", interest: "🪙", steal2: "🪝", echo: "🔁", random: "🎲", x2: "✖️", x3: "✖️", spoiler: "☄️", next6: "🎁", rr: "♻️", streak: "🔥", piggy: "🐷", gamble: "🎰", bump: "💥" };
 /* The 67 Event status of this player */
 function sigBox(pr) {
   var st = P.st, t = [];
   if (isLord()) t.push("👑 คุณคือ Sigma Lord");
   if (pr.aura) t.push("มีโล่จนจบเกม (Aura Farming)");
-  if (pr.god === 1) t.push("GOD MODE ใช้ได้ 1 ครั้ง");
-  if (pr.swapped) t.push("กฎนี้ได้มาจาก Brainrot (หลังรอบ " + pr.swapped + ")" + (pr.revealed ? " และถูกเปิดเผยบนจอใหญ่" : ""));
+  if (pr.god === 1) t.push("GOD MODE ใช้ได้อีก " + (pr.godLeft || 1) + " ครั้ง");
+  if (pr.swapped) t.push("กฎนี้ได้มาจาก Brainrot (สุ่มใหม่หลังรอบ " + pr.swapped + ")" + (pr.revealed ? " และถูกเปิดเผยบนจอใหญ่" : ""));
   return t.length ? '<div class="sig">' + t.join("<br>") + "</div>" : "";
 }
 function evcBtn(id, act, on, dis) {
@@ -3673,7 +3894,7 @@ function evPhone(st, pr, h) {
   if (ph === "evd") {
     var ev = E.pick, more = "";
     if (ev === "fanum") { var d = (E.fanum || {})[P.pid] || 0; more = d ? '<div class="pc" style="font-weight:700">' + (d > 0 ? "คุณได้รับ " + d : "คุณจ่าย " + (-d)) + " คะแนนสะสม</div>" : '<div class="muted">คุณไม่ต้องจ่าย</div>'; }
-    else if (ev === "brainrot") more = pr.swapped ? '<div class="muted">กฎส่วนตัวของคุณถูกสลับแล้ว ดูกฎใหม่ด้านบน</div>' + (pr.revealed ? '<div class="err">กฎใหม่ของคุณถูกเปิดเผยบนจอใหญ่</div>' : "") : lord ? "" : '<div class="muted">ไม่มีการสลับ</div>' + (pr.revealed ? '<div class="err">กฎของคุณถูกเปิดเผยบนจอใหญ่</div>' : "");
+    else if (ev === "brainrot") more = pr.swapped ? '<div class="muted">ระบบสุ่มกฎส่วนตัวใหม่ราคา 4 เหรียญให้คุณแล้ว ดูกฎใหม่ด้านบน</div>' + (pr.revealed ? '<div class="err">กฎใหม่ของคุณถูกเปิดเผยบนจอใหญ่</div>' : "") : "";
     else if (ev === "cook" && E.cook) more = '<div class="crule"><b>เพิ่มกฎ: ' + esc(RULE_T[E.cook.id]) + "</b> ใช้กับ" + SCOPE_T[E.cook.scope] + " รอบ " + E.cook.from + (E.cook.to > E.cook.from ? "–" + E.cook.to : "") + "<br>" + esc(ruleDesc(E.cook.id, st.cx)) + "</div>";
     else if (ev === "god") more = lord ? '<div class="muted">ตอนเลือกเต๋ารอบไหนก็ได้ กด "ใช้ GOD MODE รอบนี้" แล้วเลือกหน้าเต๋าเอง รอบนั้นทอยใหม่ไม่ได้</div>' : "";
     else if (ev === "delulu") more = lord ? '<div class="muted">คุณไม่ต้องทาย</div>' : '<div class="muted">รอบ ' + E.delulu + " หลังเลือกเต๋า ทายเลขที่จะทอยได้ ทายผิดหรือไม่ทายเสีย 6 คะแนนสะสม (โล่กันได้)</div>";
@@ -3753,20 +3974,21 @@ function playerHtml() {
   var ph = st.phase, me = myPub(), h = warnOld;
   if (!pr && ph !== "lobby") return h + pTop("กำลังรับข้อมูล…", "รอสักครู่") + '<div class="muted">ถ้าค้างนาน ลองรีเฟรชหน้า</div>';
   if (ph === "lobby") {
-    P.sel = { cond: null, eff: null };
+    P.sel = { cond: null, eff: null }; P.bclr = false;
     var sidT = pr && pr.sid ? '<div class="ok">✓ นับคะแนนชมรม' + (P.sidInfo && P.sidInfo.state === "ok" && P.sidInfo.text ? " " + esc(P.sidInfo.text) : "") + "</div>" : P.sid ? '<div class="muted">กำลังส่งเลขประจำตัว…</div>' : "";
     return h + pTop("เข้าห้องแล้ว", "ห้อง " + esc(st.code) + " " + esc(st.room)) + (st.howto ? '<div class="pc" style="background:#FFF6CC"><b>👀 ครูกำลังอธิบายวิธีเล่นบนจอใหญ่</b></div>' : "") + '<div class="pc"><div style="font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:10px">' + avSvg(P.av, 44) + esc(me.name) + "</div>" + sidT + '<div class="muted">รอครูกดเริ่มเกม ระหว่างนี้ศึกษากฎส่วนรวมและกฎส่วนตัวไว้ก่อน เพราะเวลาสร้างกฎสั้น</div><div class="muted">ผู้เล่นในห้อง ' + st.n + " คน</div></div>" +
       avBlock() + '<button class="btn alt" data-p="leave">ออกจากห้อง</button>';
   }
   h += statusBar();
   if (ph === "build") {
-    if (!P.sel.cond && !P.sel.eff && pr.built) { P.sel.cond = pr.cond; P.sel.eff = pr.eff; }
+    if (!P.sel.cond && !P.sel.eff && pr.built && !P.bclr) { P.sel.cond = pr.cond; P.sel.eff = pr.eff; }
     var sel = P.sel, used = (sel.cond ? LOL.COND[sel.cond] : 0) + (sel.eff ? LOL.EFF[sel.eff] : 0);
     var sent = pr.built ? '<div class="ok">✓ ส่งกฎแล้ว: ถ้า ' + esc(condName(pr.cond)) + " → " + esc(effName(pr.eff)) + " (เปลี่ยนได้จนหมดเวลา)</div>" : '<div class="muted">ยังไม่ได้ส่งกฎ ถ้าหมดเวลา ระบบสุ่มกฎให้</div>';
     return h + pTop("สร้างกฎส่วนตัว", "เงื่อนไข 1 ข้อ + ผล 1 ข้อ ไม่เกิน 5 เหรียญ", true) +
       '<div class="pc budget"><div style="display:flex;justify-content:space-between;font-weight:700"><span>🪙 ใช้ไป ' + bumpN("coin", used) + ' / 5 เหรียญ</span><span>' + (sel.cond && sel.eff ? "ครบแล้ว" : "เลือกให้ครบ") + "</span></div>" +
       '<div class="muted">ถ้า ' + (sel.cond ? esc(condName(sel.cond)) : "…") + " → " + (sel.eff ? esc(effName(sel.eff)) : "…") + "</div>" +
-      '<button class="btn" data-p="build" style="width:100%;margin-top:8px"' + (sel.cond && sel.eff ? "" : " disabled") + ">ส่งกฎนี้</button></div>" + sent +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn alt" data-p="bclear"' + (sel.cond || sel.eff ? "" : " disabled") + '>เลือกใหม่</button>' +   /* user 3 Dec: clear both picks */
+      '<button class="btn" data-p="build" style="flex:1"' + (sel.cond && sel.eff ? "" : " disabled") + ">ส่งกฎนี้</button></div></div>" + sent +
       '<div class="pc"><div class="lbl">1. เงื่อนไข</div><div class="opts">' + optList("cond", COND_T, LOL.COND, "start") + "</div></div>" +
       '<div class="pc"><div class="lbl">2. ผล</div><div class="opts">' + optList("eff", EFF_T, LOL.EFF, "start") + "</div></div>";
   }
@@ -3875,15 +4097,25 @@ function stepsHtml(d) {
   function row(label, v) { out.push("<div><span>" + label + "</span><b class=\"" + (v > 0 ? "p" : v < 0 ? "m" : "") + "\">" + (typeof v === "number" ? sign(v) : v) + "</b></div>"); }
   (d.steps || []).forEach(function (s) {
     if (s.k === "face") row("คะแนนจากการทอย" + (d.god ? " (GOD MODE)" : "") + (s.cursed ? " (โดนพากันลงเหว)" : ""), s.v);
-    else if (s.k === "personal") row("คะแนนจากกฎส่วนตัว" + (s.fired ? "" : " (เงื่อนไขไม่ผ่าน)"), s.fired ? s.d : 0);
-    else if (s.k === "next6") row("+6 จากรอบที่แล้ว", 6);
+    else if (s.k === "personal") {
+      var lab = "คะแนนจากกฎส่วนตัว" + (s.fired ? "" : " (เงื่อนไขไม่ผ่าน)");
+      if (s.fired && s.eff === "gamble") lab += d.coin ? " (ลุ้นสำเร็จ 🎉)" : " (ลุ้นไม่สำเร็จ)";
+      if (s.fired && s.eff === "streak") lab += " (ผ่านติดกัน " + (d.stk || 1) + " รอบ 🔥)";
+      row(lab, s.fired ? s.d : 0);
+      if (s.fired && s.eff === "piggy") row("🐷 หยอดกระปุก" + (d.piggy ? "" : " (ได้ตอนจบเกม รวมตอนนี้ " + (d.bank || 0) + ")"), "+" + LOL.EFFV.piggy);
+      if (s.fired && s.eff === "rr") row("🎲 ได้สิทธิ์ทอยใหม่เพิ่ม", "+1 ครั้ง");
+      if (s.fired && s.eff === "steal2" && d.top) row("คุณเป็นอันดับ 1 ไม่มีใครเสียคะแนน", "");
+    }
+    else if (s.k === "next6") row("+" + s.d + " จากรอบที่แล้ว", s.d);
     else if (s.k === "common") row(esc(RULE_T[s.id] || s.id), s.d);
     else if (s.k === "floor") row("ติดลบ ปัดเป็น 0", s.d);
     else if (s.k === "bust") row("เกิน 10 แตก", s.d);
     else if (s.k === "gain") row("ได้จาก " + esc(effName(d.eff)), s.d);
     else if (s.k === "double") row("รอบสุดท้าย คูณ 2", s.d);
   });
-  if (d.stolen) row("🪝☄️ ถูกหักจากคะแนนสะสม (ขโมย/ตัดหน้า)", -d.stolen);
+  if (d.stolen) row("🪝☄️ ถูกหักจากคะแนนสะสม (ขโมย/ตัดหน้า/ชนกันเจ็บ)", -d.stolen);
+  if (d.trav != null) row(d.fired ? "เควสต์เปลี่ยนลูกเต๋าสำเร็จ เริ่มนับใหม่" : "เควสต์เปลี่ยนลูกเต๋า: นับได้ " + d.trav + " / 3 รอบ", "");
+  if (d.psum != null) row(d.fired ? "เควสต์สะสมเลขสำเร็จ เริ่มนับใหม่" : "เควสต์สะสมเลข: รวมได้ " + d.psum + " / 10", "");
   if (d.guess !== undefined) {   /* Delulu */
     if (d.gOk) row("Delulu ทาย " + d.guess + " ถูก", "รอด");
     else if (d.delulu) row("🔨 Delulu " + (d.guess == null ? "ไม่ได้ทาย" : "ทาย " + d.guess + " ผิด"), d.delulu);
@@ -3891,6 +4123,7 @@ function stepsHtml(d) {
   }
   if (d.crowded) row("🏋️ " + esc(RULE_T.crowded), d.crowded);
   if (d.robin) row("🏹 " + esc(RULE_T.robin), d.robin);
+  if (d.piggy) row("🐷 ทุบกระปุกตอนจบเกม", d.piggy);
   return out.join("");
 }
 

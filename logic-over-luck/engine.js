@@ -4,8 +4,9 @@
 
    Codes (same as the simulator):
    dice       std con risk prime
-   conditions notrep fib even odd f6 gtmean samedie otherrr div3 sq ge6 up adj mode deja uniq sameroll ends7 sum7
-   effects    +2 shield flip +3 crowd interest steal2 echo random +5 x2 spoiler next6 +7 x3
+   conditions notrep even odd f6 gtmean samedie otherrr div3 sq ge6 up adj mode deja uniq sameroll ends7 sum7 trav piggyc
+   effects    +2 shield flip +3 crowd interest steal2 echo random +5 x2 spoiler next6 +7 x3 rr streak piggy gamble bump
+   (user 3 Dec 2026: the codes stay, the points changed: "+2" gives +4, "+3" +5, "+5" +7, "+7" +10, x3 is x4, see EFFV)
    rules      ban curse prime median outlier minority norepeat underdog bust robin crowded bubble lucky
 
    Where the web version differs from the simulator on purpose (see the decisions file):
@@ -20,12 +21,17 @@
 
   var DICE = { std: [1, 2, 3, 4, 5, 6], con: [2, 3, 3, 4, 4, 5], risk: [0, 1, 2, 5, 6, 7], prime: [1, 2, 2, 3, 5, 5] };
   var DIE_IDS = ["std", "con", "risk", "prime"];
-  var COND = { notrep: 4, fib: 4, even: 3, odd: 3, f6: 3, gtmean: 3, samedie: 3, otherrr: 3, div3: 2, sq: 2, ge6: 2,
-    up: 2, adj: 2, mode: 2, deja: 1, uniq: 1, sameroll: 1, ends7: 1, sum7: 1 };
+  /* user 3 Dec 2026 (card sheet): Fibonacci removed; 2 quests added (trav, piggyc); 5 effects added (rr, streak, piggy, gamble, bump) */
+  var COND = { notrep: 4, even: 3, odd: 3, f6: 3, gtmean: 3, samedie: 3, otherrr: 3, div3: 2, sq: 2, ge6: 2,
+    up: 2, adj: 2, mode: 2, deja: 1, uniq: 1, sameroll: 1, ends7: 1, sum7: 1, trav: 1, piggyc: 1 };
   var EFF = { "+2": 1, shield: 1, flip: 1, "+3": 2, crowd: 2, interest: 2, steal2: 2, echo: 2, random: 2,
-    "+5": 3, x2: 3, spoiler: 3, next6: 3, "+7": 4, x3: 4 };
+    "+5": 3, x2: 3, spoiler: 3, next6: 3, "+7": 4, x3: 4, rr: 1, streak: 1, piggy: 1, gamble: 1, bump: 1 };
+  /* the numbers of the effects and the common rules (user 3 Dec 2026) */
+  var EFFV = { "+2": 4, "+3": 5, "+5": 7, "+7": 10, shield: 3, echo: 2, crowdMax: 7, x2: 2, x3: 4, next6: 8, rr: 2, streak0: 2, piggy: 3, gamble: 6, bumpMax: 3 };
+  var RULEV = { prime: 4, primeLoss: 2, median: 6, outlier: 5, minority: 5, bubble: 5, underdog: 4, lucky: 6 };
+  var QUEST = { trav: 3, piggyc: 10 };   /* change die 3 rounds running; rolls since the last pass add up to 10 */
   var RULES = ["ban", "curse", "prime", "median", "outlier", "minority", "norepeat", "underdog", "bust", "robin", "crowded", "bubble", "lucky"];
-  var RANDOM_POOL = Object.keys(EFF).filter(function (e) { return e !== "random"; });   /* Random draws from every other effect, equal chance */
+  var RANDOM_POOL = Object.keys(EFF).filter(function (e) { return e !== "random"; });   /* Random draws from every other effect, equal chance (19) */
   var DEFAULTS = { cap: 3, crowdX: null, voteFrac: 0.5, voteCount: null, underdogNeedsCond: true,
     stealGain: 4, stealLoss: 2, spoilGain: 5, spoilLoss: 3, deluluLoss: 6, fanumPts: 2, fanumTie: "order", start: 0, stealTarget: "above" };   /* start: starting score (rules 28 Nov: 15 on the web; Compound Interest does not count it) */
 
@@ -91,7 +97,6 @@
     var x = R.X[i], p = R.prev[i];
     switch (cond) {
       case "notrep": return p != null && x !== p;
-      case "fib": return x === 1 || x === 2 || x === 3 || x === 5 || x === 8;
       case "even": return x % 2 === 0;
       case "odd": return x % 2 === 1;
       case "f6": return x === 1 || x === 2 || x === 3 || x === 6;
@@ -109,6 +114,8 @@
       case "sameroll": return R.lead[i].some(function (j) { return R.X[j] === x; });
       case "ends7": return Math.abs(R.acc0[i] + x) % 10 === 7;
       case "sum7": return x + (p == null ? 0 : p) === 7;
+      case "trav": return R.trav[i] >= QUEST.trav;
+      case "piggyc": return R.psum[i] >= QUEST.piggyc;
     }
     throw new Error("unknown condition " + cond);
   }
@@ -117,12 +124,16 @@
      inp = {
        round: 1..12, final: true in round 12 (round points x2),
        players: [{ die, x (final roll), rerolled, cond, eff (the effect this round: Random already resolved),
+                   prevDie (null in round 1), trav (rounds running the die changed, before this round), psum (rolls added up since the
+                   last pass), stk (passes in a row before this round), bank (piggy bank so far), coin (true = Gamble pays; the caller draws it),
                    acc (running total at the start of the round), prevX (null in round 1), next6 (bonus earned last round),
                    hist (round points of rounds 1..t-1, for Robin Hood's tie-break), tie (random number, Robin Hood's last tie-break),
                    aura (Shield until the end of the game), lord (Sigma Lord), guess (Delulu guess; null = none) }],
        rules: [{ id, scope: null | [player indexes] }]   active common rules; a Let Him Cook rule carries its scope,
               and a rule listed twice (voted + cooked) applies to everyone,
-       banned: [dice], lucky: 1..7 | null, delulu: true in the Delulu round, cfg: {...} }
+       banned: [dice], lucky: 1..7 | null, pset: [3 numbers 0..7] | null (the prime rule), delulu: true in the Delulu round, cfg: {...} }
+     per player it also returns travNext, psumNext, stkNext (keep them for the next round; the caller resets them to 0 when the
+     player's condition changes), bankNext, rrGain (re-rolls to add), and in round 12 piggyPaid (the bank, added after step 8, not doubled)
      returns { players: [...per player detail...], acc: [running totals after step 8], room: {...} } */
   function scoreRound(inp) {
     var c = cfgOf(inp.cfg), P = inp.players, n = P.length, rules = inp.rules || [], banned = inp.banned || [];
@@ -132,6 +143,9 @@
     var R = { X: X, dice: dice, acc0: acc0, prev: P.map(function (p) { return p.prevX == null ? null : p.prevX; }),
       rr: P.map(function (p) { return !!p.rerolled; }), cnt: countOf(X), mode: modeOf(X), mh: medianHits(X),
       mean: X.reduce(function (a, b) { return a + b; }, 0) / n };
+    /* quests: the die changed from last round (round 1: no last round), rolls added up since the last pass */
+    R.trav = P.map(function (p) { return p.prevDie != null && p.die !== p.prevDie ? (p.trav || 0) + 1 : 0; });
+    R.psum = P.map(function (p) { return (p.psum || 0) + p.x; });
     R.lead = P.map(function (_, i) { return leadersFor(i, acc0); });
     var dev = X.map(function (x) { return Math.abs(x - R.mean); }), md = Math.max.apply(null, dev);
     var dc = countOf(dice), allowed = DIE_IDS.filter(function (d) { return !has(banned, d); });
@@ -154,27 +168,32 @@
       var g = face;
       if (o.fired) {
         switch (o.eff) {
-          case "+2": g = face + 2; break; case "+3": g = face + 3; break; case "+5": g = face + 5; break; case "+7": g = face + 7; break;
-          case "x2": g = face * 2; break; case "x3": g = face * 3; break;
-          case "crowd": g = face + Math.min(4, R.cnt[x]); break;
-          case "shield": g = face + 1; break;
+          case "+2": case "+3": case "+5": case "+7": g = face + EFFV[o.eff]; break;
+          case "x2": case "x3": g = face * EFFV[o.eff]; break;
+          case "crowd": g = face + Math.min(EFFV.crowdMax, R.cnt[x] - 1); break;   /* user 3 Dec: the others only (0..7) */
+          case "shield": g = face + EFFV.shield; break;
           case "flip": g = cursed ? 0 : 7; break;   /* user 29 Nov: the roll counts 7 (was 9 - X; 9 tested too strong) */
-          case "echo": g = face + (R.prev[i] == null ? 0 : R.prev[i]); break;
+          case "echo": g = face + (R.prev[i] == null ? 0 : R.prev[i]) + EFFV.echo; break;
+          case "rr": g = face + EFFV.rr; o.rrGain = 1; break;   /* +2 and one more re-roll, no cap (user 3 Dec) */
+          case "streak": g = face + EFFV.streak0 + (p.stk || 0); break;   /* passes in a row: +2, +3, +4, ... no cap */
+          case "piggy": o.bankAdd = EFFV.piggy; break;   /* 3 into the bank, paid after round 12 */
+          case "gamble": g = face + (p.coin ? EFFV.gamble : 0); o.coin = !!p.coin; break;
           case "interest": g = face + Math.floor(Math.max(0, acc0[i] - (c.start || 0)) / 8); break;   /* points earned in the game only */
-          default: g = face;   /* steal2, spoiler (step 5), next6 (next round) */
+          default: g = face;   /* steal2, spoiler, bump (step 5), next6 (next round) */
         }
       }
       s.push({ k: "personal", fired: o.fired, eff: o.eff, d: g - face });
-      if (p.next6) { g += 6; s.push({ k: "next6", d: 6 }); }
+      if (p.next6) { g += EFFV.next6; s.push({ k: "next6", d: EFFV.next6 }); }
       var com = [];
-      if (on("prime", i)) com.push(["prime", (x === 2 || x === 3 || x === 5 || x === 7) ? 2 : (o.shield ? 0 : -1)]);
-      if (on("median", i) && has(R.mh, x)) com.push(["median", 4]);
-      if (on("outlier", i) && md > 0 && dev[i] === md) com.push(["outlier", 3]);
-      if (on("minority", i) && mn > 0 && (dc[dice[i]] || 0) === mn) com.push(["minority", 3]);
+      /* the prime rule (user 3 Dec): 3 different numbers 0..7 drawn each round, rolled one of them +4, else -2 (Shield blocks) */
+      if (on("prime", i) && inp.pset) com.push(["prime", has(inp.pset, x) ? RULEV.prime : (o.shield ? 0 : -RULEV.primeLoss)]);
+      if (on("median", i) && has(R.mh, x)) com.push(["median", RULEV.median]);
+      if (on("outlier", i) && md > 0 && dev[i] === md) com.push(["outlier", RULEV.outlier]);
+      if (on("minority", i) && mn > 0 && (dc[dice[i]] || 0) === mn) com.push(["minority", RULEV.minority]);
       if (on("norepeat", i) && R.prev[i] != null && x === R.prev[i] && !o.shield) com.push(["norepeat", -2]);
-      if (on("bubble", i) && hi <= n / 2 && (dc[dice[i]] || 0) === hi) com.push(["bubble", 3]);
-      if (on("underdog", i) && has(under, i) && (!c.underdogNeedsCond || o.fired)) com.push(["underdog", 2]);
-      if (inp.lucky != null && on("lucky", i) && x === inp.lucky) com.push(["lucky", 4]);
+      if (on("bubble", i) && hi <= n / 2 && (dc[dice[i]] || 0) === hi) com.push(["bubble", RULEV.bubble]);
+      if (on("underdog", i) && has(under, i) && (!c.underdogNeedsCond || o.fired)) com.push(["underdog", RULEV.underdog]);
+      if (inp.lucky != null && on("lucky", i) && x === inp.lucky) com.push(["lucky", RULEV.lucky]);
       com.forEach(function (e) { if (e[1]) { g += e[1]; s.push({ k: "common", id: e[0], d: e[1] }); } });
       if (g < 0) { s.push({ k: "floor", d: -g }); g = 0; }
       if (on("bust", i) && g > 10) { s.push({ k: "bust", d: -g }); g = 0; }
@@ -182,22 +201,22 @@
       return g;
     });
 
-    /* step 5: Steal 2 and Spoiler, targets fixed once, all at the same time, loss cap per target */
+    /* step 5: Steal 2, Spoiler and Bump, targets fixed once, all at the same time, loss cap per target */
     var base = rp.map(function (v, i) { return acc0[i] + v; }), topB = Math.max.apply(null, base), topR = Math.max.apply(null, rp);
     var leaders = [], spikes = [], lost = P.map(function () { return 0; }), gain = P.map(function () { return 0; });
     for (var i = 0; i < n; i++) { if (base[i] === topB) leaders.push(i); if (rp[i] === topR) spikes.push(i); }
-    function take(v, k) { var room = c.cap == null ? k : Math.max(0, Math.min(k, c.cap - lost[v])); lost[v] += room; }
+    function take(v, k) { var room = c.cap == null ? k : Math.max(0, Math.min(k, c.cap - lost[v])); lost[v] += room; return room; }
     out.forEach(function (o, p) {
       if (!o.fired) return;
       if (o.eff === "steal2") {
         /* user (28 Nov 12:35): the target is the player(s) one rank above you, ranked by running total + round points after
-           step 4 (the next higher value; everyone tied there loses). Nobody above you (you are 1st): the card does nothing.
-           cfg.stealTarget "leader" = the old rule (1st place). */
+           step 4 (the next higher value; everyone tied there loses). Nobody above you (you are 1st): user 3 Dec 2026, you still
+           get +4 and nobody loses. cfg.stealTarget "leader" = the old rule (1st place). */
         var tg;
         if (c.stealTarget === "leader") { if (has(leaders, p)) { o.stealSelf = true; return; } tg = leaders; }
         else {
           var up = base.filter(function (v) { return v > base[p]; });
-          if (!up.length) { o.stealSelf = true; return; }
+          if (!up.length) { o.stealSelf = true; gain[p] = c.stealGain; o.targets = []; o.blocked = []; return; }
           var nx = Math.min.apply(null, up); tg = [];
           for (var q = 0; q < n; q++) if (base[q] === nx) tg.push(q);
         }
@@ -208,6 +227,12 @@
         var ws = spikes.filter(function (v) { return !out[v].shield; });
         ws.forEach(function (v) { take(v, c.spoilLoss); });
         gain[p] = ws.length ? c.spoilGain : 0; o.targets = ws; o.blocked = spikes.filter(function (v) { return out[v].shield; });
+      } else if (o.eff === "bump") {   /* user 3 Dec: everyone else who rolled your number loses 1 (Shield blocks); you get +1 for each, up to 3 */
+        var same = [];
+        for (var b = 0; b < n; b++) if (b !== p && X[b] === X[p]) same.push(b);
+        var hit = 0, hv = [];
+        same.forEach(function (v) { if (!out[v].shield && take(v, 1)) { hit++; hv.push(v); } });
+        gain[p] = Math.min(EFFV.bumpMax, hit); o.targets = hv; o.blocked = same.filter(function (v) { return out[v].shield; });
       }
     });
 
@@ -256,7 +281,17 @@
         });
       });
     }
-    out.forEach(function (o, i) { o.acc = acc[i]; o.next6Next = o.fired && o.eff === "next6"; });
+    out.forEach(function (o, i) {
+      var p = P[i];
+      o.next6Next = o.fired && o.eff === "next6";
+      o.travNext = p.cond === "trav" && o.fired ? 0 : R.trav[i];
+      o.psumNext = p.cond === "piggyc" && o.fired ? 0 : R.psum[i];
+      o.stkNext = o.fired ? (p.stk || 0) + 1 : 0;
+      o.bankNext = (p.bank || 0) + (o.fired && o.bankAdd ? o.bankAdd : 0);
+      o.rrGain = o.fired && o.rrGain ? o.rrGain : 0;
+      if (inp.final && o.bankNext) { o.piggyPaid = o.bankNext; acc[i] += o.bankNext; o.bankNext = 0; }   /* the piggy bank after round 12, not doubled */
+      o.acc = acc[i];
+    });
     return { players: out, acc: acc, roundPts: roundPts,
       room: { mode: R.mode, median: R.mh, mean: R.mean, diceCount: dc, someoneRerolled: R.rr.some(Boolean) } };
   }
@@ -332,6 +367,18 @@
   }
   function drawRandomEffect(rnd) { return RANDOM_POOL[Math.floor((rnd || Math.random)() * RANDOM_POOL.length)]; }
   function drawLucky(rnd) { return 1 + Math.floor((rnd || Math.random)() * 7); }
+  /* the prime rule (user 3 Dec 2026): 3 different numbers from 0..7, smallest first */
+  function drawPset(rnd) {
+    rnd = rnd || Math.random;
+    var pool = [0, 1, 2, 3, 4, 5, 6, 7], o = [];
+    while (o.length < 3) o.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    return o.sort(function (a, b) { return a - b; });
+  }
+  /* Brainrot (user 3 Dec 2026): a random new rule for 4 coins (no Compound Interest) */
+  function brainrotBuild(rnd) {
+    var pool = allBuilds({ when: "brainrot", budget: 4 }).filter(function (b) { return buildCost(b[0], b[1]) === 4; });
+    return pool[Math.floor((rnd || Math.random)() * pool.length)];
+  }
 
   /* ---------- The 67 Event ---------- */
   var EV_SELF = ["fanum", "aura", "cook", "god"], EV_ROOM = ["locked", "delulu", "brainrot", "npc"];
@@ -369,6 +416,7 @@
     modeOf: modeOf, medianHits: medianHits, votingGroup: votingGroup, bannedDice: bannedDice, leadersFor: leadersFor,
     buildCost: buildCost, buildOk: buildOk, scoreRound: scoreRound, sigmaLords: sigmaLords, applyFanum: applyFanum,
     finalPlaces: finalPlaces, voteOptions: voteOptions, voteWinner: voteWinner, drawRandomEffect: drawRandomEffect, drawLucky: drawLucky,
+    drawPset: drawPset, brainrotBuild: brainrotBuild, EFFV: EFFV, RULEV: RULEV, QUEST: QUEST,
     rankOrder: rankOrder, EV_SELF: EV_SELF, EV_ROOM: EV_ROOM, eventDraw: eventDraw, allBuilds: allBuilds, auraOptions: auraOptions, derange: derange };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LOL = api;
 })(this);

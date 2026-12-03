@@ -4,6 +4,39 @@
   <p class="lead">รวมเกมของชมรมที่เล่นพร้อมกันได้ทั้งห้องผ่านมือถือ เลือกเกม แล้วกดเข้าห้องหรือสร้างห้องได้เลย ไม่ต้องสมัคร อยากรู้กติกากดปุ่ม "กติกา" ข้างปุ่มเล่น</p>
 </div>
 <div class="wrap" style="padding-top:12px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px">
+  <div class="gc" id="logic-over-luck">
+    <div class="gb">
+      <div style="display:grid;grid-template-columns:repeat(2,auto);gap:8px" aria-hidden="true"><span style="width:62px;height:62px;border-radius:12px;border:2px solid var(--edge);display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;background:#F4F6FB;color:#14213D">6</span><span style="width:62px;height:62px;border-radius:12px;border:2px solid var(--edge);display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;background:#2F9E5B;color:#fff">4</span><span style="width:62px;height:62px;border-radius:12px;border:2px solid var(--edge);display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;background:#7A1F2B;color:#FFD84D">7</span><span style="width:62px;height:62px;border-radius:12px;border:2px solid var(--edge);display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;background:#7B4DFF;color:#fff">5</span></div>
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <h2 style="font-weight:800;font-size:38px;line-height:1.25">Logic over Luck</h2>
+          <span style="padding:3px 14px;border-radius:99px;background:#C9D6FF;color:#14213D;border:2px solid var(--edge);font-family:Prompt,'Noto Sans Thai',sans-serif;font-weight:700;font-size:15px;line-height:1.5">เล่นพร้อมกันหลายคน</span>
+        </div>
+        <p style="margin:0;font-size:19px;line-height:1.65">เกมลูกเต๋าที่ตรรกะชนะดวง สร้างกฎส่วนตัวลับของคุณเอง เลือกลูกเต๋าให้เข้ากับกฎ แล้วเอาตัวรอดจากกฎส่วนรวมที่เปลี่ยนไปทุกช่วง เล่น 12 รอบ ใครคะแนนสะสมมากสุดชนะ แต่ระวัง คนแรกที่ได้ 67 คะแนนพอดี จะกลายเป็น Sigma Lord และมีสิทธิ์กำหนดชะตาของทั้งห้อง</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
+          <a class="btn b-acc" href="/logic-over-luck/#player">เข้าห้อง</a>
+          <a class="btn b-gold" href="/logic-over-luck/#host">สร้างห้อง</a>
+          <button class="rb" type="button" data-rule="r3">ซ่อนกติกา ▴</button>
+        </div>
+      </div>
+    </div>
+    <div class="rules" id="r3">
+      <h3>กติกา Logic over Luck</h3>
+      <ol>
+        <li><b>สร้างกฎส่วนตัว (ลับ):</b> ก่อนเริ่มเกม เลือกเงื่อนไข 1 ข้อ + ผล 1 ข้อ รวมไม่เกิน 5 เหรียญ รอบไหนเงื่อนไขผ่าน ได้ผลนั้น คนอื่นมองไม่เห็นกฎของคุณ</li>
+        <li><b>เริ่มรอบ:</b> จอใหญ่เปิดกฎส่วนรวม ใช้กับทุกคน อ่านรายละเอียดได้จากการ์ดบนจอใหญ่และมือถือ</li>
+        <li><b>เลือกลูกเต๋า:</b> เลือก 1 ใน 4 ลูกบนมือถือ ทุกรอบ แต่ละลูกมีหน้าไม่เหมือนกัน เลือกลูกที่ช่วยให้เงื่อนไขของคุณผ่านบ่อย</li>
+        <li><b>ทอย:</b> ระบบทอยให้พร้อมกันทั้งห้อง ไม่ชอบผลกดทอยใหม่ได้ 1 ครั้งต่อเกม ทอยใหม่แล้วต้องใช้ผลใหม่</li>
+        <li><b>เปิดผล:</b> คะแนนรอบนี้ = แต้มบนลูกเต๋า + กฎส่วนตัว (ถ้าเงื่อนไขผ่าน) + กฎส่วนรวม (บางข้อหักคะแนนได้)</li>
+      </ol>
+      <ul>
+        <li>เล่น 12 รอบ ทุกคนเริ่มที่คะแนนตั้งต้นเท่ากัน (ปกติ 15) รอบ 12 คะแนนรอบนั้น ×2 หลังรอบ 12 ใครมีคะแนนสะสมมากที่สุดชนะ</li>
+        <li><b>กฎส่วนรวม:</b> รอบ 1 ระบบสุ่ม 1 ข้อ ก่อนรอบ 4 และ 10 ครึ่งล่างโหวตเพิ่ม 1 ข้อ ก่อนรอบ 7 อันดับ 1 เลือกเพิ่ม 1 ข้อ ใช้พร้อมกันมากสุด 2 ข้อ (กฎใหม่เข้า ข้อที่เก่าที่สุดหลุดออก) รอบ 12 เพิ่มกฎพิเศษอีก 1 ข้อ รวม 3 ข้อ</li>
+        <li><b>พักครึ่ง (หลังรอบ 6):</b> เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง และคนที่คะแนนสะสมอยู่ครึ่งบนได้ทอยใหม่เพิ่มอีก 1 ครั้ง</li>
+        <li><b>The 67 Event:</b> ใครมีคะแนนสะสม 67 พอดีเป็นคนแรก จะกลายเป็น Sigma Lord ผู้กำหนดชะตาของทั้งห้อง มี 8 เหตุการณ์ลับ ไม่มีใครรู้ว่าจะเจออะไร จนกว่าจะถึงวันนั้น</li>
+      </ul>
+    </div>
+  </div>
   <div class="gc" id="mathmory">
     <div class="gb">
       <div style="display:grid;grid-template-columns:repeat(3,auto);gap:6px" aria-hidden="true"><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#FF8FC8;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">7</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#63D68F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">2</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#05070F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#9C8CFF">?</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#F4F6FB;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">4</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#05070F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#9C8CFF">?</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#63D68F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">5</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#63D68F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">3</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#FF8FC8;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#14213D">8</span><span style="width:62px;height:56px;border-radius:10px;border:2px solid var(--edge);background:#05070F;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#9C8CFF">?</span></div>

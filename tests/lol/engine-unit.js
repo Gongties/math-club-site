@@ -129,6 +129,14 @@ var okD = true; for (var dd = 0; dd < 300; dd++) { var k = 2 + dd % 9, d = L.der
 eq("derange: a shuffle where nobody keeps their own (300 draws)", okD, true);
 var okE = true, seenE = {}; for (var de = 0; de < 400; de++) { var e2 = L.eventDraw(de % 2 === 1); seenE[e2[0]] = seenE[e2[1]] = 1; if (L.EV_SELF.indexOf(e2[0]) < 0 || L.EV_ROOM.indexOf(e2[1]) < 0 || (de % 2 === 1 && e2[0] === "cook")) okE = false; }
 eq("eventDraw: 1 from each pile, no Let Him Cook with several lords, all 8 seen", [okE, Object.keys(seenE).length], [true, 8]);
+/* Ultimate 67 (user 10 Dec 2026): events that happened never come again */
+var okU = true; for (de = 0; de < 300; de++) { var u3 = L.eventDraw(false, null, ["fanum", "locked", "npc"]); if (u3.length !== 2 || u3.some(function (e) { return ["fanum", "locked", "npc"].indexOf(e) >= 0; }) || L.EV_SELF.indexOf(u3[0]) < 0 || L.EV_ROOM.indexOf(u3[1]) < 0) okU = false; }
+eq("eventDraw used: never a used one, still 1 from each pile", okU, true);
+var okS = true; for (de = 0; de < 300; de++) { var s2 = L.eventDraw(false, null, L.EV_SELF); if (s2.length !== 2 || s2[0] === s2[1] || s2.some(function (e) { return L.EV_ROOM.indexOf(e) < 0; })) okS = false; }
+eq("eventDraw used: one pile empty -> 2 different from the other", okS, true);
+eq("eventDraw used: 1 left -> just that one", L.eventDraw(false, null, ["fanum", "aura", "cook", "god", "locked", "delulu", "brainrot"]), ["npc"]);
+eq("eventDraw used: none left", L.eventDraw(false, null, L.EV_SELF.concat(L.EV_ROOM)), []);
+eq("eventDraw used: only Let Him Cook left but several lords -> none", L.eventDraw(true, null, ["fanum", "aura", "god", "locked", "delulu", "brainrot", "npc"]), []);
 var okA = true; for (var da = 0; da < 300; da++) { var a2 = L.auraOptions(); var c0 = L.buildCost(a2[0][0], a2[0][1]), c1 = L.buildCost(a2[1][0], a2[1][1]);
   if (a2[0].join() === a2[1].join() || c0 < 6 || c0 > 7 || c1 < 6 || c1 > 7 || a2.some(function (b) { return b[1] === "shield" || b[1] === "interest"; })) okA = false; }
 eq("auraOptions: 2 different rules, 6-7 coins, no Shield or Compound Interest", okA, true);

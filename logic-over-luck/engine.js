@@ -384,10 +384,16 @@
   /* ---------- The 67 Event ---------- */
   var EV_SELF = ["fanum", "aura", "cook", "god"], EV_ROOM = ["locked", "delulu", "brainrot", "npc"];
   /* 1 event from each pile; Let Him Cook is not drawn when there are several Sigma Lords */
-  function eventDraw(several, rnd) {
-    rnd = rnd || Math.random;
-    var self = EV_SELF.filter(function (e) { return !(several && e === "cook"); });
-    return [self[Math.floor(rnd() * self.length)], EV_ROOM[Math.floor(rnd() * EV_ROOM.length)]];
+  /* used (Ultimate 67, user 10 Dec 2026): events that already happened never come again. One from each group while both
+     have some left; otherwise 2 different ones from what is left, then 1, then none ([]). Without used: as before. */
+  function eventDraw(several, rnd, used) {
+    rnd = rnd || Math.random; used = used || [];
+    var left = function (e) { return used.indexOf(e) < 0; };
+    var self = EV_SELF.filter(function (e) { return !(several && e === "cook") && left(e); }), room = EV_ROOM.filter(left);
+    if (self.length && room.length) return [self[Math.floor(rnd() * self.length)], room[Math.floor(rnd() * room.length)]];
+    var all = self.concat(room), out = [];
+    while (all.length && out.length < 2) out.push(all.splice(Math.floor(rnd() * all.length), 1)[0]);
+    return out;
   }
   /* every legal rule for a situation (see buildOk) as [cond, eff] pairs */
   function allBuilds(o) {

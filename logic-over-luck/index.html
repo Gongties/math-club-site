@@ -1006,7 +1006,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
 <div id="app"></div>
 <div id="netb" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/logic-over-luck/engine.js?v=2026120304"></script>
+<script src="/logic-over-luck/engine.js?v=2026121001"></script>
 <script>
 "use strict";
 /* Logic over Luck (Rules Race: Math Club Edition v5). Big screen (#host) + phones (#join=CODE).
@@ -1016,7 +1016,7 @@ body.ani .a-old { animation-name: oldx; animation-duration: .6s; }
    each phone and the Host make an ECDH P-256 key pair, the shared AES-GCM key is never sent. */
 
 /* page version: RAISE THIS NUMBER (and the ?v= of engine.js above) EVERY TIME THIS FOLDER CHANGES (YYYYMMDD + 2 digits) */
-var LOL_V = 2026120304;
+var LOL_V = 2026121001;
 
 /* ---------- animation and sound (step 8; ideas: claude/logic-over-luck-animation-ideas.md) ----------
    An animated element carries data-t0 = when its scene started (ms). After every redraw aniSync() sets --el = the time already
@@ -1520,7 +1520,7 @@ function qrSvg(text) {
 var DEF_CFG = { room: "ห้องเรียน", tBuild: 60, tPick: 15, tRr: 10, tRev: 12, tVote: 20, tBreak: 180,
   special: 1, votePct: 50, voteCount: 0, cap: 3, crowdX: 0,
   tEv: 15, tEvVote: 15, tCook: 30, tAura: 20, tGod: 10, tGuess: 10, tNpc: 10, tLocked: 30,
-  start: 15, anim: 1, sound: 1, revAuto: 0, howto: 1 };   /* howto: the how-to slides before the game (lobby switch) */   /* revAuto: tests only (not in the settings), the reveal moves on by itself after tRev */   /* anim: animations on the big screen and phones, sound: big screen only (step 8) */   /* starting score (rules 28 Nov, 0-30 by the user) */   /* The 67 Event time limits (rules section 12) */   /* voteCount 0 = use votePct; crowdX 0 = number of players / 5 rounded up */
+  start: 15, anim: 1, sound: 1, revAuto: 0, howto: 1, ult67: 0 };   /* ult67: Ultimate 67 mode (user 10 Dec 2026) */   /* howto: the how-to slides before the game (lobby switch) */   /* revAuto: tests only (not in the settings), the reveal moves on by itself after tRev */   /* anim: animations on the big screen and phones, sound: big screen only (step 8) */   /* starting score (rules 28 Nov, 0-30 by the user) */   /* The 67 Event time limits (rules section 12) */   /* voteCount 0 = use votePct; crowdX 0 = number of players / 5 rounded up */
 var PVC = Date.now();   /* version numbers of secret data keep growing across a reload of the Host (phones drop anything older) */
 var H = null, KEYS = {}, LASTPRIV = {}, DIRTY = {}, HOSTKEY = null, HV = { kill: null, killT: 0, cfgOpen: false, endAsk: 0 };
 var TEST = /[?&]test\b/.test(location.search);
@@ -1657,16 +1657,16 @@ function hostAct(p, a) {
     if (H.players.every(function (q) { return q.brkDone; })) H.deadline = Date.now() + 1500;
   } else if (a.a === "ev" && H.phase === "ev") {   /* the Sigma Lord picks (several Sigma Lords vote) 1 of the 2 events */
     var E = H.ev;
-    if (!p.lord || E.votes[p.pid] || E.opts.indexOf(a.ev) < 0) return;
+    if (!isCtlP(p) || E.votes[p.pid] || E.opts.indexOf(a.ev) < 0) return;
     E.votes[p.pid] = [a.ev, Date.now()];
     if (lordsP().every(function (q) { return E.votes[q.pid]; })) H.deadline = Date.now() + 800;
   } else if (a.a === "aura" && H.phase === "aura") {
-    if (!p.lord || !p.auraOpts || p.auraPick != null || (a.i !== 0 && a.i !== 1)) return;
+    if (!isCtlP(p) || !p.auraOpts || p.auraPick != null || (a.i !== 0 && a.i !== 1)) return;
     p.auraPick = a.i;
     if (lordsP().every(function (q) { return q.auraPick != null; })) H.deadline = Date.now() + 800;
   } else if (a.a === "cook" && H.phase === "cook") {
     var C = H.ev.cook;
-    if (!p.lord || C.id || C.opts.indexOf(a.id) < 0 || !SCOPE_T[a.scope]) return;
+    if (!isCtlP(p) || C.id || C.opts.indexOf(a.id) < 0 || !SCOPE_T[a.scope]) return;
     C.id = a.id; C.scope = a.scope; H.deadline = Date.now() + 800;
   } else if (a.a === "face" && H.phase === "god") {
     if (!p.godNow || p.godX != null || LOL.DICE[p.die].indexOf(a.x) < 0) return;
@@ -1682,9 +1682,9 @@ function hostAct(p, a) {
     if (H.players.every(function (q) { return q.lord || q.guess != null; })) H.deadline = Date.now() + 1500;
   } else if (a.a === "npc" && H.phase === "npc") {
     var NV = H.ev.npcVotes;
-    if (!p.lord || NV[p.pid] || npcAllowed().indexOf(a.die) < 0) return;
+    if (!isCtlP(p) || NV[p.pid] || npcAllowed().indexOf(a.die) < 0) return;
     NV[p.pid] = [a.die, Date.now()];
-    if (lordsP().every(function (q) { return NV[q.pid]; })) H.deadline = Date.now() + 800;
+    if (ctlPids().every(function (pid) { return NV[pid]; })) H.deadline = Date.now() + 800;
   } else if (a.a === "rr" && H.phase === "reroll") {
     if (!p.rrLeft || p.rrDone || p.rrBlock) return;
     p.rrDone = true;
@@ -1707,7 +1707,7 @@ function hostStart() {
     p.lord = false; p.aura = false; p.god = 0; p.guess = null; p.swapped = 0; p.revealed = false; p.shLast = false;
     p.rlog = []; p.rstat = []; p.autoBuilt = false; p.auraAuto = false;   /* the teacher's view after the game (user 3 Dec): personal-rule changes and each round's result, Host only */ });
   H.round = 0; H.places = null; H.room = null; H.rules = []; H.special = null; H.vote = null; H.curRules = []; H.banned = []; H.lucky = null; H.pset = null;
-  H.ev = null; H.evDone = false; H.cookNow = null; H.npcDie = null; H.delulu = false;
+  H.ev = null; H.evDone = false; H.evUsed = []; H.cookNow = null; H.npcDie = null; H.delulu = false;
   setPhase("build", Number(H.cfg.tBuild) || 60);
   botsDo(); saveHost(); renderHost(); bcast();
 }
@@ -1838,7 +1838,12 @@ function rulesFor() {
 }
 function ruleOn(id, p) { return (H.curRules || []).indexOf(id) >= 0 || !!(H.cookNow && H.cookNow.id === id && (!H.cookNow.scope || H.cookNow.scope.indexOf(p.pid) >= 0)); }
 function bannedFor(p) { return ruleOn("ban", p) ? (H.banned || []) : []; }
-function lordsP() { return H.players.filter(function (p) { return p.lord; }); }
+/* lordsP: the Sigma Lords of the current event (the ones who choose and gain). p.lord: anyone who has been a Sigma Lord
+   (immune to the room events). Same people unless Ultimate 67 has had more than one event. */
+function lordsP() { return H.ev ? H.ev.lords.map(byPid).filter(Boolean) : []; }
+/* who acts in this phase: NPC Mode and Let Him Cook belong to the event that made them */
+function ctlPids() { var E = H.ev; if (!E) return []; if (H.phase === "npc" && E.npc) return E.npc.lords || E.lords; if (H.phase === "cook" && E.cook) return E.cook.lords; return E.lords; }
+function isCtlP(p) { return ctlPids().indexOf(p.pid) >= 0; }
 /* NPC Mode: dice the forced players are allowed to use this round */
 function npcAllowed() {
   var q = H.players.filter(function (p) { return !p.lord; })[0], ban = q ? bannedFor(q) : [];
@@ -1874,16 +1879,22 @@ function endReroll() {
     p.shLast = !!o.shield;   /* Fanum Tax: a Shield active in the round of the 67 */
   });
   H.room = { mean: res.room.mean, mode: res.room.mode, median: res.room.median, rr: res.room.someoneRerolled };
-  /* The 67 Event: a running total of exactly 67 at the end of a round, once per game, nothing after round 12 */
-  if (!H.evDone && t < 12) {
-    var L = LOL.sigmaLords(res.acc), F = TEST && H.force67 && H.force67.round === t ? H.force67 : null;   /* ?test only: make given players Sigma Lords */
+  /* The 67 Event: a running total of exactly 67 at the end of a round, once per game, nothing after round 12.
+     Ultimate 67 (user 10 Dec 2026): every time someone has just reached 67 (was not 67 before this round) and was never a
+     Sigma Lord; events never repeat (H.evUsed), their effects stack; no more events once none is left */
+  var ult = Number(H.cfg.ult67) === 1;
+  if ((ult || !H.evDone) && t < 12) {
+    var L = newLords(res.acc, ult),
+      F = TEST && H.force67 && H.force67.round === t ? H.force67 : null;   /* ?test only: make given players Sigma Lords */
     if (F) L = F.idx.slice();
-    if (L.length) {
+    var opts = L.length ? LOL.eventDraw(L.length > 1, rnd, ult ? H.evUsed || [] : null) : [];
+    if (F && F.ev) opts[opts.length > 1 && LOL.EV_SELF.indexOf(F.ev) < 0 ? 1 : 0] = F.ev;
+    if (opts.length) {
       H.evDone = true;
       L.forEach(function (i) { H.players[i].lord = true; });
-      var opts = LOL.eventDraw(L.length > 1, rnd);
-      if (F && F.ev) opts[LOL.EV_SELF.indexOf(F.ev) >= 0 ? 0 : 1] = F.ev;
+      var old = H.ev;
       H.ev = { round: t, lords: L.map(function (i) { return H.players[i].pid; }), opts: opts, votes: {}, stage: "pending" };
+      if (old) ["cook", "delulu", "npc", "brain"].forEach(function (k) { if (old[k]) H.ev[k] = old[k]; });   /* effects of earlier events go on (each event happens once, so no clash) */
     }
   }
   H.rv = revealPlan(res);
@@ -1895,8 +1906,16 @@ function endReroll() {
 /* ---------- The 67 Event ---------- */
 /* user 29 Nov 10:52: one slide per event with a made-up example (EV_SL_MS each), then the fork; the Sigma Lord picks only at the fork */
 var EV_SL_MS = 8000;
-function startEv() { H.ev.stage = "show"; setPhase("evs", 2 * EV_SL_MS / 1000); }
-function evChoose() { H.ev.stage = "choose"; setPhase("ev", H.ev.lords.length > 1 ? Number(H.cfg.tEvVote) || 15 : Number(H.cfg.tEv) || 15); botsDo(); }
+/* who becomes a Sigma Lord after a round (acc = running totals after it). Normal: exactly 67. Ultimate 67: exactly 67, was not 67
+   before this round (p.acc0), never a Sigma Lord before */
+function newLords(acc, ult) {
+  if (!ult) return LOL.sigmaLords(acc);
+  return H.players.filter(function (p, i) { return acc[i] === 67 && p.acc0 !== 67 && !p.lord; }).map(function (p) { return p.idx; });
+}
+function startEv() { H.ev.stage = "show"; setPhase("evs", H.ev.opts.length * EV_SL_MS / 1000); }
+function evChoose() {
+  if (H.ev.opts.length === 1) { H.ev.pick = H.ev.opts[0]; H.ev.how = "only"; H.ev.tally = {}; applyEvent(); return; }   /* Ultimate 67: only 1 event left, nothing to choose */
+  H.ev.stage = "choose"; setPhase("ev", H.ev.lords.length > 1 ? Number(H.cfg.tEvVote) || 15 : Number(H.cfg.tEv) || 15); botsDo(); }
 /* most votes wins; tied or nobody chose in time: random */
 function endEv() {
   var E = H.ev, cnt = {};
@@ -1909,7 +1928,7 @@ function endEv() {
 }
 function applyEvent() {
   var E = H.ev, ev = E.pick, L = lordsP();
-  E.stage = "apply";
+  E.stage = "apply"; (H.evUsed = H.evUsed || []).push(ev);
   if (ev === "fanum") {   /* immediately: players 1–5 over 67 (no Shield in that round) give 2 each to every Sigma Lord */
     E.fTie = H.players.map(function () { return rnd(); });   /* tied in every round: random order */
     var r = LOL.applyFanum(H.players.map(function (p) { return p.acc; }), L.map(function (p) { return p.idx; }), H.players.map(function (p) { return !!p.shLast; }), engCfg(),
@@ -1917,7 +1936,7 @@ function applyEvent() {
     E.fanum = {};
     var rk0 = rankOf(H.players.map(function (p) { return p.acc; })), rk1 = rankOf(r.acc);
     H.players.forEach(function (p, i) { if (r.delta[i]) { E.fanum[p.pid] = r.delta[i]; p.acc = r.acc[i]; if (p.accH && p.accH.length) p.accH[p.accH.length - 1] = p.acc; } });
-    E.fRank = {}; H.players.forEach(function (p, i) { if (E.fanum[p.pid] || p.lord) E.fRank[p.pid] = [rk0[i], rk1[i]]; });   /* for the summary on the big screen */
+    E.fRank = {}; H.players.forEach(function (p, i) { if (E.fanum[p.pid] || E.lords.indexOf(p.pid) >= 0) E.fRank[p.pid] = [rk0[i], rk1[i]]; });   /* for the summary on the big screen */
   } else if (ev === "aura") {   /* immediately: Shield until the end of the game, then pick 1 of 2 new rules (6–7 coins) */
     L.forEach(function (p) { p.aura = true; p.auraOpts = LOL.auraOptions(rnd); p.auraPick = null; });
     E.next = "aura";
@@ -1929,7 +1948,7 @@ function applyEvent() {
   else if (ev === "locked") E.next = "locked";
   else if (ev === "delulu") E.delulu = E.round + 1;
   else if (ev === "brainrot") brainrot();
-  else if (ev === "npc") E.npc = { rounds: [E.round + 1, E.round + 2].filter(function (r) { return r <= 12; }), die: {} };
+  else if (ev === "npc") E.npc = { rounds: [E.round + 1, E.round + 2].filter(function (r) { return r <= 12; }), die: {}, lords: E.lords.slice() };
   toEvd();
 }
 function toEvd() { var ev = H.ev.pick; setPhase("evd", ev === "fanum" || ev === "brainrot" ? Math.max(10, Number(H.cfg.tRev) || 12) : 8); }
@@ -2068,10 +2087,10 @@ function botsDo() {
         hostAct(p, { a: "pick", die: rnd() < .7 && al.indexOf(p.prevDie) >= 0 ? p.prevDie : pick(al), god: p.god === 1 && (t === 12 || rnd() < .3) });
       }
       else if (ph === "reroll" && p.rrLeft && !p.rrBlock) hostAct(p, { a: "rr", use: p.x <= 1 && rnd() < .5 });
-      else if (ph === "ev" && p.lord) hostAct(p, { a: "ev", ev: pick(H.ev.opts) });
-      else if (ph === "aura" && p.lord) hostAct(p, { a: "aura", i: rnd() < .5 ? 0 : 1 });
-      else if (ph === "cook" && p.lord) hostAct(p, { a: "cook", id: pick(H.ev.cook.opts), scope: pick(Object.keys(SCOPE_T)) });
-      else if (ph === "npc" && p.lord) hostAct(p, { a: "npc", die: pick(npcAllowed()) });
+      else if (ph === "ev" && isCtlP(p)) hostAct(p, { a: "ev", ev: pick(H.ev.opts) });
+      else if (ph === "aura" && isCtlP(p)) hostAct(p, { a: "aura", i: rnd() < .5 ? 0 : 1 });
+      else if (ph === "cook" && isCtlP(p)) hostAct(p, { a: "cook", id: pick(H.ev.cook.opts), scope: pick(Object.keys(SCOPE_T)) });
+      else if (ph === "npc" && isCtlP(p)) hostAct(p, { a: "npc", die: pick(npcAllowed()) });
       else if (ph === "god" && p.godNow) hostAct(p, { a: "face", x: Math.max.apply(null, LOL.DICE[p.die]) });
       else if (ph === "locked") { var lb = pick(LOL.allBuilds({ when: "locked", old: p.lockOld, budget: p.lord ? 6 : 5 })); hostAct(p, { a: "lock", cond: lb[0], eff: lb[1] }); }
       else if (ph === "guess" && !p.lord) hostAct(p, { a: "guess", x: pick(LOL.DICE[p.die]) });
@@ -2099,11 +2118,11 @@ function privOf(p, i) {
   if (ph === "pick") { o.ban = bannedFor(p); if (p.godNow) o.godNow = 1; if (p.npcForced) o.forced = 1; }
   if (ph === "god" && p.godNow) { o.godNow = 1; o.godX = p.godX; }
   if (ph === "ev" && H.ev.votes[p.pid]) o.myEv = H.ev.votes[p.pid][0];
-  if (ph === "aura" && p.lord) { o.auraOpts = p.auraOpts; o.auraPick = p.auraPick; }
-  if (ph === "cook" && p.lord) o.cookDone = !!H.ev.cook.id;
+  if (ph === "aura" && isCtlP(p)) { o.auraOpts = p.auraOpts; o.auraPick = p.auraPick; }
+  if (ph === "cook" && isCtlP(p)) o.cookDone = !!H.ev.cook.id;
   if (ph === "locked") { o.lockOld = p.lockOld; o.lockDone = !!p.lockDone; }
   if ((ph === "guess" || ph === "reroll" || ph === "god") && H.delulu) o.guess = p.guess;
-  if (ph === "npc" && p.lord) { o.npcAl = npcAllowed(); if (H.ev.npcVotes[p.pid]) o.myNpc = H.ev.npcVotes[p.pid][0]; }
+  if (ph === "npc" && isCtlP(p)) { o.npcAl = npcAllowed(); if (H.ev.npcVotes[p.pid]) o.myNpc = H.ev.npcVotes[p.pid][0]; }
   if (p.swapped) o.swapped = p.swapped;
   if (p.revealed) o.revealed = 1;
   return o;
@@ -2130,7 +2149,8 @@ function publicState() {
   }
   if (H.phase === "break") st.cnt.brk = H.players.filter(function (p) { return p.brkDone; }).length;
   /* The 67 Event (public: who the Sigma Lords are, the 2 events, the choice, Fanum payments, the cooked rule, revealed rules, the NPC die) */
-  st.lords = lordsP().map(function (p) { return p.pid; });
+  st.lords = H.players.filter(function (p) { return p.lord; }).map(function (p) { return p.pid; });   /* everyone who has been a Sigma Lord */
+  st.cl = ctlPids().slice();   /* the Sigma Lords who act now (Ultimate 67: the latest event's, or NPC Mode's / Let Him Cook's own) */
   if (H.phase === "lobby" && H.howto) st.howto = 1;
   if (H.ev && H.ev.stage !== "pending") {
     var E = H.ev;
@@ -2182,7 +2202,7 @@ function sendState() {
 }
 
 /* ---------- host controls ---------- */
-var CFG_BOOL = ["special", "anim", "sound"];   /* settings that are on/off switches */
+var CFG_BOOL = ["special", "anim", "sound", "ult67"];   /* settings that are on/off switches */
 var HACT = {
   start: function () { if (Number(H.cfg.howto) !== 0 && H.players.length >= 2) { H.howto = { i: 0, go: 1, at: Date.now() }; saveHost(); renderHost(); bcast(); } else hostStart(); },
   howOpen: function () { H.howto = { i: 0, go: 0, at: Date.now() }; saveHost(); renderHost(); bcast(); },
@@ -2596,10 +2616,11 @@ var HOW = [
     return '<div class="hwdark a-hwdark" style="--d:0ms"></div><div class="hwfog a-hwfog"></div><div class="hw67">' +
       '<div class="ht hwh a-pop" style="--d:300ms;color:#C9B8FF;font-size:56px">8. The 67 Event</div>' +
       '<div class="hw67n a-hwglt" style="--d:600ms"' + seqAttr(t0, [[0, 0], [700, 61], [1500, 67]]) + ">67</div>" +
-      '<div class="hw67t a-pop" style="--d:2300ms">ใครมีคะแนนสะสม <b>67 พอดี</b> เป็นคนแรก...</div>' +
+      (Number(H.cfg.ult67) === 1 ? '<div class="hw67t a-pop" style="--d:2300ms"><b>โหมด Ultimate 67:</b> ทุกครั้งที่มีคนได้คะแนนสะสม <b>67 พอดี</b>...</div>'   /* user 10 Dec */
+        : '<div class="hw67t a-pop" style="--d:2300ms">ใครมีคะแนนสะสม <b>67 พอดี</b> เป็นคนแรก...</div>') +
       '<div class="hwsil a-hwrise" style="--d:2800ms">' + avSvg(SIM_AV[3], 120, "", "lord") + "</div>" +
       '<div class="hwcards">' + cards + "</div>" +
-      '<div class="hw67t a-pop" style="--d:4800ms">จะกลายเป็น <b>Sigma Lord</b> ผู้กำหนดชะตาของทั้งห้อง<br><span class="q">8 เหตุการณ์ลับ ไม่มีใครรู้ว่าจะเจออะไร จนกว่าจะถึงวันนั้น</span></div></div>';
+      '<div class="hw67t a-pop" style="--d:4800ms">จะกลายเป็น <b>Sigma Lord</b> ผู้กำหนดชะตาของทั้งห้อง<br><span class="q">8 เหตุการณ์ลับ' + (Number(H.cfg.ult67) === 1 ? " เกิดซ้อนกันได้ แต่ไม่ซ้ำ" : "") + ' ไม่มีใครรู้ว่าจะเจออะไร จนกว่าจะถึงวันนั้น</span></div></div>';
   },
   /* 9: ready */
   function () { return '<div class="ht">พร้อมไหม?</div><div class="hp">สร้างกฎส่วนตัวบนมือถือได้เลยเมื่อครูกดเริ่มเกม</div>'; }
@@ -2625,7 +2646,7 @@ function evSlide(id, k) {
     return '<div class="srow a-pop' + (L ? " sl" : "") + '" style="--d:' + d + 'ms">' + av + '<span class="sn">' + nm + '</span><span class="sd">' + esc(r[1]) + "</span>" + val + '<span class="st a-pop" style="--d:' + (d + 600) + 'ms">' + esc(r[4]) + "</span></div>";
   }).join("");
   return '<div class="evsl a-win" style="--d:' + S + "ms;--dur:" + (EV_SL_MS + (k ? 600 : 0)) + 'ms"><div class="evsh"><div class="evic a-pop" style="--d:' + (S + 100) + 'ms">' + EV_IC[id] + "</div><div>" +
-    '<div class="pile">ทางที่ ' + (k + 1) + " / 2: " + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") + '</div><div class="en">' + esc(EV_T[id][0]) + ' <span class="et">' + esc(EV_T[id][1]) + '</span></div><div class="ed">' + esc(evDesc(id, H.cfg.tLocked)) + "</div></div></div>" +
+    '<div class="pile">' + (H.ev.opts.length === 1 ? "Event ที่เหลืออยู่" : "ทางที่ " + (k + 1) + " / " + H.ev.opts.length) + ": " + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") + '</div><div class="en">' + esc(EV_T[id][0]) + ' <span class="et">' + esc(EV_T[id][1]) + '</span></div><div class="ed">' + esc(evDesc(id, H.cfg.tLocked)) + "</div></div></div>" +
     '<div class="sbox"><div class="scap a-pop" style="--d:' + (S + 1000) + 'ms">' + esc(sim[0]) + "</div>" + rows + "</div></div>";
 }
 /* the fork: the 2 events at the ends of a road that splits left and right, the Sigma Lord at the crossing */
@@ -2654,7 +2675,7 @@ function evHtml(ph) {
     body = '<div class="emerg a-fix"></div>' + ecard("locked", "win esm") + '<div class="big2" style="text-align:center">' + bumpN("lock", dn) + " / " + n + '</div><div class="su" style="text-align:center">คนที่เปลี่ยนกฎแล้ว ต้องเปลี่ยนทั้งเงื่อนไขและผล (ห้ามดอกเบี้ยทบต้น) ไม่ทันเวลา ระบบสุ่มกฎให้</div>' +
       '<div class="chips" style="justify-content:center;max-width:1600px;margin:0 auto">' + H.players.map(function (p) { return '<span class="chip' + (p.lockDone ? " done" : "") + '" style="padding-right:20px;font-size:24px">' + avP(p, 30) + (p.lockDone ? "🔓 " : "🔒 ") + esc(p.name) + "</span>"; }).join("") + "</div>";
   } else {   /* evd: what was chosen and what it did */
-    var ev = E.pick, how = E.how === "random" ? "ไม่มีใครเลือกทันเวลา ระบบสุ่ม" : E.how === "tie" ? "โหวตเสมอ ระบบสุ่ม" : nl > 1 ? "Sigma Lord โหวตเลือก" : "Sigma Lord เลือก";
+    var ev = E.pick, how = E.how === "only" ? "เหลือ Event เดียวที่ยังไม่เคยเกิด" : E.how === "random" ? "ไม่มีใครเลือกทันเวลา ระบบสุ่ม" : E.how === "tie" ? "โหวตเสมอ ระบบสุ่ม" : nl > 1 ? "Sigma Lord โหวตเลือก" : "Sigma Lord เลือก";
     var more = "";
     if (ev === "fanum") {
       var pay = H.players.filter(function (p) { return E.fanum[p.pid] < 0; });
@@ -3347,7 +3368,7 @@ function revealHtml() {
       '</span><span class="dn a-flip" style="--d:' + fl + 'ms"><i class="ddot ' + DIE_CLS[p.prevDie] + '"></i>' + DIE_T[p.prevDie].replace("เต๋า", "") +
       '</span><span class="x"><b class="a-flip' + xc + '" style="--d:' + fl + 'ms">' + p.prevX + '</b><i class="qb a-back" style="--dur:' + Math.max(1, fl) + 'ms">?</i></span>' +
       '<span class="pt a-show' + (p.rp ? "" : " z") + '" style="--d:' + CNT + 'ms"' + seqAttr(t0, [[0, 0], [CNT, p.rp]]) + " data-sign>" + sign(p.rp) + "</span>" +
-      '<span class="ac' + (!H.evDone && H.round < 12 && p.acc >= 60 && p.acc <= 66 ? " hot\" style=\"--h:" + ((p.acc - 59) / 7).toFixed(2) : "") + '"' + seqAttr(t0, [[0, p.acc0], [CNT + 500, p.acc]]) + ">" + num(p.acc) + "</span></div>";
+      '<span class="ac' + ((Number(H.cfg.ult67) === 1 ? !p.lord && (H.evUsed || []).length < 8 : !H.evDone) && H.round < 12 && p.acc >= 60 && p.acc <= 66 ? " hot\" style=\"--h:" + ((p.acc - 59) / 7).toFixed(2) : "") + '"' + seqAttr(t0, [[0, p.acc0], [CNT + 500, p.acc]]) + ">" + num(p.acc) + "</span></div>";
   }).join("");
   var s = H.room || {};
   var k = H.rvStep || 0, sc = H.rv && k >= 1 && k <= R.scenes.length ? R.scenes[k - 1] : null;   /* only the scene the teacher is on, it stays until the next click */
@@ -3463,6 +3484,7 @@ function cfgHtml() {
     row("start", "คะแนนเริ่มต้นของทุกคน (0–30)", 1) + row("cap", "เสียคะแนนจากขโมยและตัดหน้าได้สูงสุดต่อรอบ", 1) + row("crowdX", "ค่า x ของภาษีสังคม (0 = จำนวนผู้เล่น ÷ 5 ปัดขึ้น)", 1) +
     '<label>ภาพเคลื่อนไหว (จอใหญ่และมือถือ)<input type="checkbox" class="ck" id="cf_anim"' + (Number(c.anim) !== 0 ? " checked" : "") + "></label>" +
     '<label>เสียงบนจอใหญ่<input type="checkbox" class="ck" id="cf_sound"' + (Number(c.sound) !== 0 ? " checked" : "") + "></label>" +
+    '<label>โหมด Ultimate 67: เกิด The 67 Event ทุกครั้งที่มีคนเพิ่งได้คะแนนสะสม 67 พอดี (Event ไม่ซ้ำ คนละครั้ง)<input type="checkbox" class="ck" id="cf_ult67"' + (Number(c.ult67) ? " checked" : "") + "></label>" +
     '<div class="s1" style="margin-top:10px">The 67 Event (วินาที)</div>' + row("tEv", "Sigma Lord เลือก Event", 1) + row("tEvVote", "Sigma Lord หลายคนโหวต Event", 1) + row("tCook", "Let Him Cook เลือกกฎและผู้ได้รับผล", 1) +
     row("tAura", "Aura Farming เลือกกฎใหม่", 1) + row("tGod", "GOD MODE เลือกหน้าเต๋า", 1) + row("tGuess", "Delulu ทายเลข", 1) + row("tNpc", "NPC Mode เลือกเต๋าให้ทุกคน", 1) + row("tLocked", "Locked In เปลี่ยนกฎ", 1) +
     '<div style="display:flex;gap:16px;justify-content:space-between"><button class="gb" data-h="cfgReset">ใช้ค่าเริ่มต้นทั้งหมด</button><div style="display:flex;gap:16px"><button class="gb" data-h="cfgClose">ยกเลิก</button><button class="pb" data-h="cfgSave">บันทึก</button></div></div>' +
@@ -3603,7 +3625,7 @@ function simMsg(sp, m) {
 /* what a player does in each phase (random but legal) */
 function simAct(sp) {
   var st = sp.st, pr = sp.priv; if (!st || !pr) return;
-  var ph = st.phase, k = ph + ":" + st.round, lord = (st.lords || []).indexOf(sp.pid) >= 0;
+  var ph = st.phase, k = ph + ":" + st.round, lord = (st.lords || []).indexOf(sp.pid) >= 0, ctl = (st.cl || st.lords || []).indexOf(sp.pid) >= 0;
   if (ph === "reveal" && pr.det && st.rev) { var r = st.rev[sp.me.idx]; if (!sp.did["chk" + k]) { sp.did["chk" + k] = 1; if (!r || r.x !== pr.x || pr.det.acc !== sp.me.acc) sp.miss++; } }
   if (sp.did[k]) return;
   var a = null;
@@ -3612,13 +3634,13 @@ function simAct(sp) {
   else if (ph === "reroll" && pr.rrLeft && !pr.rrDone && !pr.rerolled && !pr.rrBlock) a = { a: "rr", use: rnd() < .2 };
   else if (ph === "vote" && st.vote && st.vote.voters.indexOf(sp.pid) >= 0) a = { a: "vote", opt: pick(st.vote.opts) };
   else if (ph === "break") { if (rnd() < .7) a = { a: "brk", keep: true }; else { var nb = pick(LOL.allBuilds({ when: "break" })); a = { a: "brk", cond: nb[0], eff: nb[1] }; } }
-  else if (ph === "ev" && lord) a = { a: "ev", ev: pick(st.ev.opts) };
-  else if (ph === "aura" && lord && pr.auraOpts) a = { a: "aura", i: rnd() < .5 ? 0 : 1 };
-  else if (ph === "cook" && lord) a = { a: "cook", id: pick(st.ev.cook.opts), scope: pick(Object.keys(SCOPE_T)) };
+  else if (ph === "ev" && ctl) a = { a: "ev", ev: pick(st.ev.opts) };
+  else if (ph === "aura" && ctl && pr.auraOpts) a = { a: "aura", i: rnd() < .5 ? 0 : 1 };
+  else if (ph === "cook" && ctl) a = { a: "cook", id: pick(st.ev.cook.opts), scope: pick(Object.keys(SCOPE_T)) };
   else if (ph === "god" && pr.godNow) a = { a: "face", x: Math.max.apply(null, LOL.DICE[pr.die]) };
   else if (ph === "locked" && pr.lockOld) { var lb = pick(LOL.allBuilds({ when: "locked", old: pr.lockOld, budget: lord ? 6 : 5 })); a = { a: "lock", cond: lb[0], eff: lb[1] }; }
   else if (ph === "guess" && !lord && pr.die) a = { a: "guess", x: pick(LOL.DICE[pr.die]) };
-  else if (ph === "npc" && lord && pr.npcAl) a = { a: "npc", die: pick(pr.npcAl) };
+  else if (ph === "npc" && ctl && pr.npcAl) a = { a: "npc", die: pick(pr.npcAl) };
   sp.did[k] = 1;
   if (a) setTimeout(function () { if (sp.st && sp.st.phase === ph) simSend(sp, a); }, 300 + rnd() * 3700);
 }
@@ -3777,8 +3799,8 @@ function myTurn() {
   if (ph === "break") return !pr.brkDone;
   if (ph === "locked") return !pr.lockDone;
   if (ph === "guess") return !lord && pr.guess == null;
-  if (ph === "ev") return lord && !pr.myEv;
-  if (ph === "aura" || ph === "cook" || ph === "npc") return lord;
+  if (ph === "ev") return isCtl() && !pr.myEv;
+  if (ph === "aura" || ph === "cook" || ph === "npc") return isCtl();
   if (ph === "god") return !!pr.godNow && pr.godX == null;
   return false;
 }
@@ -3921,6 +3943,7 @@ function rulesBoxP(st) {
   return out.join("");
 }
 function isLord() { return !!(P.st && P.st.lords && P.st.lords.indexOf(P.pid) >= 0); }
+function isCtl() { var c = P.st && (P.st.cl || P.st.lords); return !!(c && c.indexOf(P.pid) >= 0); }   /* acts in the current event step */
 /* coins for a personal rule: 5, or 6 for the Sigma Lord in Locked In */
 function myBudget() { return P.st && P.st.phase === "locked" && isLord() ? 6 : 5; }
 function optList(kind, table, prices, when) {
@@ -3957,13 +3980,14 @@ function evcBtn(id, act, on, dis) {
   return "<" + (act ? 'button data-p="' + act + '" data-v="' + id + '"' + (dis ? " disabled" : "") : "div") + ' class="evc' + (on ? " on" : "") + '"><div class="pile">' + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") +
     '</div><div class="nm">' + esc(EV_T[id][0]) + '</div><div class="th">' + esc(EV_T[id][1]) + '</div><div class="ds">' + esc(evDesc(id, P.st.evT)) + "</div></" + (act ? "button" : "div") + ">";
 }
-function lordNamesP() { var st = P.st; return st.players.filter(function (p) { return (st.lords || []).indexOf(p.pid) >= 0; }).map(function (p) { return p.name; }).join(", "); }
+function lordNamesP() { var st = P.st, c = st.cl || st.lords || []; return st.players.filter(function (p) { return c.indexOf(p.pid) >= 0; }).map(function (p) { return p.name; }).join(", "); }
 function uniqFaces(d) { return LOL.DICE[d].filter(function (v, i, a) { return a.indexOf(v) === i; }); }
 /* phone screens of The 67 Event */
 function evPhone(st, pr, h) {
-  var ph = st.phase, E = st.ev || {}, lord = isLord(), nl = (st.lords || []).length;
-  if (ph === "evs") return h + pTop(lord ? "คุณคือ Sigma Lord!" : "The 67 Event", lord ? "ดู 2 ทางเลือกบนจอใหญ่ เลือกได้เมื่อจอใหญ่ถึงทางแยก" : esc(lordNamesP()) + " ได้คะแนนสะสม 67 พอดี", true) +
-    '<div class="muted">จอใหญ่กำลังอธิบาย Event 2 แบบที่สุ่มได้</div>' + (E.opts || []).map(function (id) { return evcBtn(id); }).join("");
+  /* lord: acts in this event (Ultimate 67: only the latest Sigma Lords); isLord(): has ever been one (Delulu: no guess) */
+  var ph = st.phase, E = st.ev || {}, lord = isCtl(), nl = (st.cl || st.lords || []).length, no = (E.opts || []).length;
+  if (ph === "evs") return h + pTop(lord ? "คุณคือ Sigma Lord!" : "The 67 Event", lord ? (no === 1 ? "เหลือ Event เดียว ดูบนจอใหญ่" : "ดู " + no + " ทางเลือกบนจอใหญ่ เลือกได้เมื่อจอใหญ่ถึงทางแยก") : esc(lordNamesP()) + " ได้คะแนนสะสม 67 พอดี", true) +
+    '<div class="muted">' + (no === 1 ? "เหลือ Event ที่ยังไม่เคยเกิดแค่ 1 แบบ" : "จอใหญ่กำลังอธิบาย Event " + no + " แบบที่สุ่มได้") + "</div>" + (E.opts || []).map(function (id) { return evcBtn(id); }).join("");
   if (ph === "ev") {
     if (!lord) return h + pTop("The 67 Event", esc(lordNamesP()) + " ได้คะแนนสะสม 67 พอดี", true) + '<div class="muted">Sigma Lord กำลังเลือก 1 Event</div>' + E.opts.map(function (id) { return evcBtn(id); }).join("");
     var mine = pr.myEv || (P.pend && P.pend.a === "ev" ? P.pend.ev : null);
@@ -3978,7 +4002,7 @@ function evPhone(st, pr, h) {
     else if (ev === "brainrot") more = pr.swapped ? '<div class="muted">ระบบสุ่มกฎส่วนตัวใหม่ราคา 4 เหรียญให้คุณแล้ว ดูกฎใหม่ด้านบน</div>' + (pr.revealed ? '<div class="err">กฎใหม่ของคุณถูกเปิดเผยบนจอใหญ่</div>' : "") : "";
     else if (ev === "cook" && E.cook) more = '<div class="crule"><b>เพิ่มกฎ: ' + esc(RULE_T[E.cook.id]) + "</b> ใช้กับ" + SCOPE_T[E.cook.scope] + " รอบ " + E.cook.from + (E.cook.to > E.cook.from ? "–" + E.cook.to : "") + "<br>" + esc(ruleDesc(E.cook.id, st.cx)) + "</div>";
     else if (ev === "god") more = lord ? '<div class="muted">ตอนเลือกเต๋ารอบไหนก็ได้ กด "ใช้ GOD MODE รอบนี้" แล้วเลือกหน้าเต๋าเอง รอบนั้นทอยใหม่ไม่ได้</div>' : "";
-    else if (ev === "delulu") more = lord ? '<div class="muted">คุณไม่ต้องทาย</div>' : '<div class="muted">รอบ ' + E.delulu + " หลังเลือกเต๋า ทายเลขที่จะทอยได้ ทายผิดหรือไม่ทายเสีย 6 คะแนนสะสม (โล่กันได้)</div>";
+    else if (ev === "delulu") more = isLord() ? '<div class="muted">คุณไม่ต้องทาย</div>' : '<div class="muted">รอบ ' + E.delulu + " หลังเลือกเต๋า ทายเลขที่จะทอยได้ ทายผิดหรือไม่ทายเสีย 6 คะแนนสะสม (โล่กันได้)</div>";
     else if (ev === "npc") more = '<div class="muted">ก่อนรอบ ' + E.npc.rounds.join(" และ ") + (lord ? " คุณเลือกลูกเต๋าที่ทุกคนต้องใช้" : " Sigma Lord เลือกลูกเต๋าที่คุณต้องใช้") + "</div>";
     return h + pTop("The 67 Event", "Sigma Lord: " + esc(lordNamesP()), true) + ruleBox(pr) + evcBtn(ev, null, true) + more;
   }
@@ -4014,7 +4038,7 @@ function evPhone(st, pr, h) {
   }
   var rt = "รอบที่ " + st.round + " / 12";
   if (ph === "npc") {
-    if (!lord) return h + pTop(rt, "NPC Mode", true) + ruleBox(pr) + rulesBoxP(st) + '<div class="muted">Sigma Lord กำลังเลือกลูกเต๋าที่คุณต้องใช้รอบนี้</div>';
+    if (!lord) return h + pTop(rt, "NPC Mode", true) + ruleBox(pr) + rulesBoxP(st) + '<div class="muted">' + (isLord() ? "Sigma Lord ที่ได้ NPC Mode กำลังเลือกลูกเต๋าให้คนอื่น คุณเป็น Sigma Lord จึงเลือกเต๋าเองได้" : "Sigma Lord กำลังเลือกลูกเต๋าที่คุณต้องใช้รอบนี้") + "</div>";   /* Ultimate 67: an earlier Sigma Lord is not forced either */
     var nv = pr.myNpc || (P.pend && P.pend.a === "npc" ? P.pend.die : null), al = pr.npcAl || LOL.DIE_IDS;
     return h + pTop(rt, "NPC Mode: เลือกเต๋าที่ทุกคนต้องใช้", true) + ruleBox(pr) + rulesBoxP(st) + '<div class="dice">' + al.map(function (d) {
       return '<button class="die' + ((nv || P.npcsel) === d ? " on" : "") + '" data-p="npcsel" data-v="' + d + '"' + (nv ? " disabled" : "") + '><div class="n">' + DIE_T[d] + '</div><div class="f">' + facesOf(d) + "</div></button>";
@@ -4022,7 +4046,7 @@ function evPhone(st, pr, h) {
   }
   P.npcsel = null;
   if (ph === "guess") {
-    if (lord) return h + pTop(rt, "Delulu", true) + ruleBox(pr) + '<div class="muted">คุณเป็น Sigma Lord ไม่ต้องทาย รอคนอื่นทาย</div>';
+    if (isLord()) return h + pTop(rt, "Delulu", true) + ruleBox(pr) + '<div class="muted">คุณเป็น Sigma Lord ไม่ต้องทาย รอคนอื่นทาย</div>';
     var gs = P.pend && P.pend.a === "guess" ? P.pend.x : pr.guess;
     return h + pTop(rt, "Delulu: ทายเลขที่คุณจะทอยได้", true) + ruleBox(pr) + '<div class="muted">' + DIE_T[pr.die] + " (" + facesOf(pr.die) + ") ทายผิดหรือไม่ทาย เสีย 6 คะแนนสะสม (โล่กันได้) ทอยใหม่ได้ ตรวจกับเลขสุดท้าย</div>" +
       '<div class="faces">' + uniqFaces(pr.die).map(function (v) { return '<button class="btn' + (gs === v ? " on" : "") + '" data-p="guess" data-v="' + v + '">' + v + "</button>"; }).join("") + "</div>" +
@@ -4139,7 +4163,7 @@ function playerHtml() {
   }
   if (ph === "reveal") {
     var d = pr.det || {}, rv = st.rev || [], mi = me.idx, my = rv[mi] || {};
-    if (isLord() && !st.ev && st.lordAt) h += '<div class="pc sigc a-pop" data-t0="' + P.phaseStart + '" style="--d:' + st.lordAt + 'ms">' + avSvg(me.av || P.av, 96, "", "lord") + "<div><b>👑 คุณคือ Sigma Lord!</b><br>คะแนนสะสม 67 พอดี รอเลือก The 67 Event</div></div>";   /* 7.2 */
+    if (isCtl() && st.lordAt) h += '<div class="pc sigc a-pop" data-t0="' + P.phaseStart + '" style="--d:' + st.lordAt + 'ms">' + avSvg(me.av || P.av, 96, "", "lord") + "<div><b>👑 คุณคือ Sigma Lord!</b><br>คะแนนสะสม 67 พอดี รอเลือก The 67 Event</div></div>";   /* 7.2 */
     return h + pTop("ผลรอบที่ " + st.round, st.round < 12 ? "รอครูกดไปรอบถัดไป" : "รอดูผลสุดท้าย", true) + ruleBox(pr) + rulesBoxP(st) +
       '<div class="pc"><div class="steps">' + stepsHtml(d, !st.rvFin) + "</div>" +   /* user 29 Nov 10:52: roll, personal rule, common rules by name, then the total */
       (st.rvFin ? '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>สรุปคะแนนรอบนี้</b><span style="font-family:Prompt,sans-serif;font-weight:700;font-size:1.8rem">' + sign((d.acc || 0) - (d.acc0 || 0)) + "</span></div>" +

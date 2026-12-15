@@ -193,6 +193,36 @@ button.c3c:disabled{opacity:1}
 .c3dc{border:0;background:#FF8FC2;color:#14213D}
 .c3dr{border:2px solid #F4F6FB;background:transparent}
 .c3dc.arm,.c3dr.arm{background:#E5483B;border-color:#E5483B;color:#fff}
+/* Mathmory (ปรับจาก mathmory/index.html) */
+.mmg{display:grid;grid-template-columns:repeat(3,216px);gap:20px;flex:none}
+.mmc{width:216px;height:216px;border-radius:24px;background:#05070F;border:4px solid #2B3560;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:128px;position:relative;color:#2B3560}
+.mmc.ex{box-shadow:0 0 0 10px #FFD84D}
+.mmc.dim{opacity:.3}
+.mmc .ord{position:absolute;top:8px;left:10px;min-width:44px;height:44px;border-radius:12px;background:#FFD84D;color:#14213D;font-size:30px;line-height:44px;text-align:center;padding:0 6px}
+.mmc .cnt{position:absolute;top:-18px;right:-18px;min-width:64px;height:64px;border-radius:32px;padding:0 12px;background:#14213D;color:#F4F6FB;border:4px solid #F4F6FB;font-size:36px;line-height:56px;text-align:center}
+.mmrule{background:#1D2C50;border:4px solid #FFD84D;border-radius:24px;padding:26px 32px;font-family:Prompt,sans-serif;font-weight:700;font-size:52px;line-height:1.3}
+.twc{position:relative;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800}
+.twc .sy{position:absolute;top:12px;left:12px;line-height:0}
+.twr{display:flex;align-items:center;gap:20px;padding:6px 0;border-top:2px solid #26365E}
+.twd{width:72px;height:72px;flex:none;border-radius:16px;background:#F4F6FB;color:#14213D;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:48px}
+.twr .tx{flex:1;display:flex;flex-direction:column}
+.twr .tx b{font-family:Prompt,sans-serif;font-weight:700;font-size:32px;line-height:1.2}
+.twr .tx small{font-size:22px;color:#C9D3EA}
+.twr .pr{font-family:Prompt,sans-serif;font-weight:700;font-size:24px;color:#FFD84D;white-space:nowrap}
+.mmpg{display:grid;gap:8px;width:100%;max-width:400px;margin:0 auto}
+.mmpc{aspect-ratio:1;border-radius:14px;border:3px solid #3A4A72;background:#05070F;color:#F4F6FB;font-family:Prompt,sans-serif;font-weight:800;font-size:44px;position:relative;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+button.mmpc:disabled{opacity:1}
+.mmpc.s5{border-radius:10px;font-size:26px;border-width:2px}
+.mmpc.sel{border-color:#FFD84D;box-shadow:0 0 0 2px #FFD84D inset;color:#FFD84D}
+.mmpc.rv{font-size:40px}
+.mmpc.ex{box-shadow:0 0 0 4px #9C8CFF}
+.mmpc .mine{position:absolute;top:3px;left:5px;font-size:16px;background:#FFD84D;color:#14213D;border-radius:6px;padding:0 5px;line-height:1.3}
+.mmpc .cnt{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;border-radius:13px;background:#14213D;color:#F4F6FB;border:2px solid #F4F6FB;font-size:15px;line-height:22px;text-align:center}
+.mmrp{background:#1D2C50;border:2px solid #FFD84D;border-radius:14px;padding:12px 14px;font-family:Prompt,sans-serif;font-weight:700;font-size:20px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.mmrp small{font-family:Sarabun,sans-serif;font-weight:500;font-size:14px;color:#B4BEDA}
+.twph{display:flex;gap:14px;align-items:flex-start}
+.twpc{position:relative;width:84px;height:84px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:48px}
+.twpc .sy{position:absolute;top:6px;left:6px;line-height:0}
 </style>
 </head>
 <body>
@@ -206,10 +236,10 @@ button.c3c:disabled{opacity:1}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121506;
+var SIG_V = 2026121507;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
-var MG_READY = [null, true, true, true, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
+var MG_READY = [null, true, true, true, true, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -596,6 +626,8 @@ function onHostMsg(m) {
   if (m.type === "cp") return cpGuess(d, m);
   if (m.type === "cph") return cpHint(d, m);
   if (/^cc(pick|sub|decoy|drop)$/.test(m.type)) return ccMsg(d, m);
+  if (m.type === "mmans") return mmAns(d, m);
+  if (m.type === "twpick") return mmTwPick(d, m);
 }
 
 /* ---------- ลำดับเกม ---------- */
@@ -608,6 +640,7 @@ function mgBegin() {
   if (H.mg === 1) mdStart();
   else if (H.mg === 2) cpStart();
   else if (H.mg === 3) ccStart();
+  else if (H.mg === 4) mmStart();
   changed();
 }
 function eligDevs(k) { return (H.elig[k] || []).map(devBy).filter(Boolean); }
@@ -635,6 +668,7 @@ function hostTick() {
   if (H.phase === "md_q") mdTick();
   if (H.phase === "cp_play") cpTick();
   if (H.phase === "cc_play") ccTick();
+  if (/^mm_/.test(H.phase)) mmTick();
   var ck = document.getElementById("clk");
   if (ck) { var l = leftMs(); ck.querySelector("b").textContent = secs(l); ck.classList.toggle("warn", !H.paused && l <= 10000 && l > 0); ck.classList.toggle("paused", !!H.paused); }
   if (HV.pop && Date.now() > HV.popUntil) { HV.pop = ""; renderHost(); }
@@ -663,6 +697,7 @@ function pubState() {
   if (H.mg === 1 && H.md && /^md_/.test(H.phase)) mdPub(st);
   if (H.mg === 2 && H.cp && /^cp_/.test(H.phase)) cpPub(st);
   if (H.mg === 3 && H.cc && /^cc_/.test(H.phase)) ccPub(st);
+  if (H.mg === 4 && H.mm && /^mm_/.test(H.phase)) mmPub(st);
   return st;
 }
 
@@ -682,6 +717,9 @@ function hostClick(e) {
   else if (a === "cpnext") cpNext();
   else if (a === "ccend") ccEnd();
   else if (a === "ccnext") ccNext();
+  else if (a === "mmskip") mmSkip();
+  else if (a === "mmnext") mmNext();
+  else if (a === "mmsum") mmSum();
   else if (a === "nextmg") nextMg();
   else if (a === "subOpen") subOpen();
   else if (a === "copy") copyRanks();
@@ -723,6 +761,7 @@ function renderHost() {
   else if (/^md_/.test(H.phase)) h = mdHost();
   else if (/^cp_/.test(H.phase)) h = cpHost();
   else if (/^cc_/.test(H.phase)) h = ccHost();
+  else if (/^mm_/.test(H.phase)) h = mmHost();
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
 }
@@ -738,12 +777,13 @@ function hLobby() {
     '<div class="sub" style="margin-top:auto">แต่ละมินิเกม อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … ลงไปได้ 1 รวมเต็ม 50</div></div></div>' +
     '<div class="ft"><div class="l"><span>ใส่เลขประจำตัวได้เมื่อครูเปิดเช็กชื่อในหน้าแอดมิน (สัปดาห์ประเภท "เกม")</span></div><div class="r"><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="start"' + (H.devs.length ? "" : " disabled") + ">เริ่มเกม ▶</button></div></div>";
 }
-var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "รวมคนที่คะแนนเป็น 0 หรือติดลบ", "", ""];
+var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "รวมคนที่คะแนนเป็น 0 หรือติดลบ", "รวมคนที่ไม่ได้คะแนนเลย", ""];
 var MG_RULES = [null,
   ["3 ข้อ ข้อละ 75 วินาที ทายได้ข้อละ 6 ครั้ง", "ดูแถวใบ้บนมือถือ แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "พิมพ์สมการที่เป็นจริงแล้วกดส่ง: เขียว = ถูกตัวถูกช่อง, เหลือง = มีตัวนี้แต่ผิดช่อง, เทา = ไม่มีตัวนี้", "สมการที่ไม่เป็นจริงหรือไม่ครบช่อง ไม่เสียสิทธิ์", "คะแนนแต่ละข้อ = ไขได้ครั้งที่ 1 ได้ 60, 2 ได้ 50, … 6 ได้ 10 บวกวินาทีที่เหลือ"],
   ["รูปปริศนา 3 รูปต่อเนื่องบนมือถือ ไขรูปนี้ได้ถึงเห็นรูปถัดไป เวลารวม 3 นาที", "พิมพ์รหัสลับแล้วกดเจาะรหัส ตอบผิดรอ 5 วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ติดตรงไหนกดขอใบ้ได้ รูปที่ขอใบ้หัก 40 คะแนน", "คะแนน = ไขได้รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด"],
   ["ทุกคนได้กระดานปิรามิดเดียวกันบนมือถือ เวลา 180 วินาที ใช้เลขตั้งต้นตัวละครั้ง อย่างน้อย 2 ตัว", "แตะเลือกช่อง แล้วต้องอยู่กับช่องนั้นจนไขได้ ได้แต้มของช่อง", "คิดว่าทำไม่ได้แน่ ๆ กด \"ช่องหลอก!\" ถูกได้แต้มช่อง (อย่างน้อย 6) ผิดเสียเท่ากัน บอกผลตอนจบ", "ไขไม่ได้แต่ไม่แน่ใจ กด \"ทิ้งช่อง\" เสีย 2 แล้วไปเลือกช่องอื่น", "คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ ถ้ายังเท่ากัน ใครไขช่องสุดท้ายได้ก่อนชนะ"],
-  [], []];
+  ["10 ข้อ จำกระดาน 3×3 บนจอใหญ่ 10 วินาที แล้วตอบบนมือถือ 15 วินาที", "เลือกช่องตามกฎในลำดับที่แตะ แล้วกด \"ส่งคำตอบ\" ส่งได้ครั้งเดียว", "คะแนน = (วินาทีที่เหลือ + 10 ÷ จำนวนคนที่ถูก) × ตัวคูณของข้อ ข้อสุดท้าย ×4", "ข้อกฎเดาใจ 🧠 ไม่มีคำตอบตายตัว ขึ้นกับว่าทุกคนเลือกอะไร", "คะแนนเท่ากัน ใครตอบถูกมากข้อกว่าชนะ"],
+  []];
 function hIntro() {
   var k = H.mg, nE = H.devs.filter(function (d) { return d.from <= k; }).length;
   var rules = MG_READY[k] ? MG_RULES[k].map(function (r) { return '<li style="margin:8px 0">' + esc(r) + "</li>"; }).join("") : "";
@@ -1637,6 +1677,454 @@ function ccPhoneTick() {   /* ปุ่มยืนยันหมดเวล�
   if (due) renderPlayer();
 }
 /* =====================================================================
+   มินิเกม 4: Mathmory ส่วนกฎและกระดาน คัดจาก mathmory/index.html (ส่วน LOGIC บรรทัด 319–476) ห่อไว้ใน MMX ไม่ให้ชื่อชนกับส่วนอื่น
+   เปลี่ยนจากเดิม: กฎเดาใจไม่ใช้แบ่งเค้ก (cake) และเพิ่ม lowUnique, nearMean (แผนหัวข้อ 7)
+   ===================================================================== */
+var MMX = (function () {
+/* board size: 3x3, 4x4 or 5x5, chosen before the game (setSize). One page runs one game, so plain globals are enough. */
+var N = 3, CELLS = 9;
+function setSize(n) { n = Number(n); N = n === 4 || n === 5 ? n : 3; CELLS = N * N; }
+/* number of cells a rule asks for: a number, or one number per board size, or null (= "all cells that ...") */
+function K(R) { return R.k !== null && typeof R.k === "object" ? R.k[N] : R.k; }
+var COLORS = [{ id: "p", name: "ชมพู" }, { id: "g", name: "เขียว" }, { id: "w", name: "ขาว" }];
+var PRIMES = { 2: 1, 3: 1, 5: 1, 7: 1 };
+function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function genGrid() { var g = []; for (var i = 0; i < CELLS; i++) g.push({ n: rint(0, 9), c: rint(0, 2) }); return g; }
+function pairs(f) { for (var i = 0; i < CELLS; i++) for (var j = i + 1; j < CELLS; j++) f(i, j); }
+function triples(f) { for (var i = 0; i < CELLS; i++) for (var j = i + 1; j < CELLS; j++) for (var k = j + 1; k < CELLS; k++) f(i, j, k); }
+function adjacent(i, j) { var ri = Math.floor(i / N), ci = i % N, rj = Math.floor(j / N), cj = j % N; return Math.abs(ri - rj) + Math.abs(ci - cj) === 1; }
+function uniq(sel) { return sel.every(function (x, i) { return sel.indexOf(x) === i; }); }
+function sumOf(g, sel) { return sel.reduce(function (s, i) { return s + g[i].n; }, 0); }
+/* ---------- the rules ----------
+   One entry per rule. tier: 1 = easy (×1 questions), 2 = medium (×2), 3 = hard (×3 and ×4).
+   k = number of cells to pick (null = "all cells that ..."; the player decides how many).
+   make(grid) -> params, or null when this board has no answer (a new board is drawn then).
+   text(params) -> the rule shown to the players.  ok(grid, sel, params) -> is the answer right (sel = cell numbers 0..CELLS-1 in tap order).
+   ex(grid, params) -> one right answer, shown on the reveal screen.
+   To add a rule: add one entry here. */
+var RULES = {
+  same4: { tier: 1, k: { 3: 4, 4: 4, 5: 5 },
+    make: function (g) { var k = K(RULES.same4), cs = [0, 1, 2].filter(function (c) { return g.filter(function (x) { return x.c === c; }).length >= k; }); return cs.length ? {} : null; },
+    text: function () { return "เลือก " + K(RULES.same4) + " ช่อง ที่มีสีเหมือนกัน"; },
+    ok: function (g, s) { return s.every(function (i) { return g[i].c === g[s[0]].c; }); },
+    ex: function (g) { for (var c = 0; c < 3; c++) { var l = []; g.forEach(function (x, i) { if (x.c === c) l.push(i); }); if (l.length >= K(RULES.same4)) return l.slice(0, K(RULES.same4)); } return []; } },
+  prime3: { tier: 1, k: 3,
+    make: function (g) { return g.filter(function (x) { return PRIMES[x.n]; }).length >= 3 ? {} : null; },
+    text: function () { return "เลือก 3 ช่อง ที่เป็นจำนวนเฉพาะ"; },
+    ok: function (g, s) { return s.every(function (i) { return PRIMES[g[i].n]; }); },
+    ex: function (g) { var l = []; g.forEach(function (x, i) { if (PRIMES[x.n]) l.push(i); }); return l.slice(0, 3); } },
+  diff2: { tier: 1, k: 2,
+    make: function (g) { var ds = {}; pairs(function (i, j) { var d = Math.abs(g[i].n - g[j].n); if (d > 0) ds[d] = 1; }); var l = Object.keys(ds); return l.length ? { d: Number(pick(l)) } : null; },
+    text: function (p) { return "เลือก 2 ช่อง ที่ผลต่างเป็น " + p.d; },
+    ok: function (g, s, p) { return Math.abs(g[s[0]].n - g[s[1]].n) === p.d; },
+    ex: function (g, p) { var r = null; pairs(function (i, j) { if (!r && Math.abs(g[i].n - g[j].n) === p.d) r = [i, j]; }); return r || []; } },
+  prod2: { tier: 1, k: 2,
+    make: function (g) { var ps = {}; pairs(function (i, j) { var v = g[i].n * g[j].n; if (v > 0) ps[v] = 1; }); var l = Object.keys(ps); return l.length ? { v: Number(pick(l)) } : null; },
+    text: function (p) { return "เลือก 2 ช่อง ที่ผลคูณเป็น " + p.v; },
+    ok: function (g, s, p) { return g[s[0]].n * g[s[1]].n === p.v; },
+    ex: function (g, p) { var r = null; pairs(function (i, j) { if (!r && g[i].n * g[j].n === p.v) r = [i, j]; }); return r || []; } },
+  sum3: { tier: 2, k: 3,
+    make: function (g) { var ss = {}; triples(function (i, j, k) { ss[g[i].n + g[j].n + g[k].n] = 1; }); var l = Object.keys(ss).filter(function (v) { return v >= 4 && v <= 25; }); return l.length ? { v: Number(pick(l)) } : null; },
+    text: function (p) { return "เลือก 3 ช่อง ที่ผลรวมเป็น " + p.v; },
+    ok: function (g, s, p) { return sumOf(g, s) === p.v; },
+    ex: function (g, p) { var r = null; triples(function (i, j, k) { if (!r && g[i].n + g[j].n + g[k].n === p.v) r = [i, j, k]; }); return r || []; } },
+  distinct3: { tier: 2, k: 3,
+    make: function (g) { return RULES.distinct3.ex(g).length ? {} : null; },
+    text: function () { return "เลือก 3 ช่อง ที่มีสีและตัวเลขไม่ซ้ำกัน"; },
+    ok: function (g, s) { var a = g[s[0]], b = g[s[1]], c = g[s[2]]; return a.c !== b.c && a.c !== c.c && b.c !== c.c && a.n !== b.n && a.n !== c.n && b.n !== c.n; },
+    ex: function (g) { var r = null; triples(function (i, j, k) { if (!r && RULES.distinct3.ok(g, [i, j, k])) r = [i, j, k]; }); return r || []; } },
+  colorOdd3: { tier: 2, k: 3,
+    make: function (g) { var cs = [0, 1, 2].filter(function (c) { return g.filter(function (x) { return x.c === c && x.n % 2 === 1; }).length >= 3; }); return cs.length ? { c: pick(cs) } : null; },
+    text: function (p) { return "เลือก 3 ช่องสี" + COLORS[p.c].name + " ที่เป็นเลขคี่"; },
+    ok: function (g, s, p) { return s.every(function (i) { return g[i].c === p.c && g[i].n % 2 === 1; }); },
+    ex: function (g, p) { var l = []; g.forEach(function (x, i) { if (x.c === p.c && x.n % 2 === 1) l.push(i); }); return l.slice(0, 3); } },
+  sum3mod7: { tier: 2, k: 3,
+    make: function (g) { return RULES.sum3mod7.ex(g).length ? {} : null; },
+    text: function () { return "เลือก 3 ช่อง ที่ผลรวมหารด้วย 7 ลงตัว"; },
+    ok: function (g, s) { return sumOf(g, s) % 7 === 0; },
+    ex: function (g) { var r = null; triples(function (i, j, k) { if (!r && (g[i].n + g[j].n + g[k].n) % 7 === 0) r = [i, j, k]; }); return r || []; } },
+  inc: { tier: 3, k: { 3: 4, 4: 5, 5: 6 },
+    make: function (g) { var d = {}; g.forEach(function (x) { d[x.n] = 1; }); return Object.keys(d).length >= K(RULES.inc) ? {} : null; },
+    text: function () { return "เลือก " + K(RULES.inc) + " ช่อง ให้เลขเรียงจากน้อยไปมาก"; },
+    ok: function (g, s) { for (var i = 1; i < s.length; i++) if (g[s[i]].n <= g[s[i - 1]].n) return false; return true; },
+    ex: function (g) { var seen = {}, l = []; g.map(function (x, i) { return i; }).sort(function (a, b) { return g[a].n - g[b].n; }).forEach(function (i) { if (!seen[g[i].n]) { seen[g[i].n] = 1; l.push(i); } }); return l.slice(0, K(RULES.inc)); } },
+  even: { tier: 3, k: { 3: 4, 4: 8, 5: 10 },
+    make: function (g) { return g.filter(function (x) { return x.n % 2 === 0; }).length >= K(RULES.even) ? {} : null; },
+    text: function () { return "เลือก " + K(RULES.even) + " ช่อง ที่เป็นจำนวนคู่"; },
+    ok: function (g, s) { return s.every(function (i) { return g[i].n % 2 === 0; }); },
+    ex: function (g) { var l = []; g.forEach(function (x, i) { if (x.n % 2 === 0) l.push(i); }); return l.slice(0, K(RULES.even)); } },
+  adjSum: { tier: 3, k: 2,
+    make: function (g) { var ss = {}; pairs(function (i, j) { if (adjacent(i, j)) ss[g[i].n + g[j].n] = 1; }); var l = Object.keys(ss).filter(function (v) { return v > 0; }); return l.length ? { v: Number(pick(l)) } : null; },
+    text: function (p) { return "เลือก 2 ช่อง ที่อยู่ติดกัน (บน ล่าง ซ้าย ขวา) และผลรวมเป็น " + p.v; },
+    ok: function (g, s, p) { return adjacent(s[0], s[1]) && g[s[0]].n + g[s[1]].n === p.v; },
+    ex: function (g, p) { var r = null; pairs(function (i, j) { if (!r && adjacent(i, j) && g[i].n + g[j].n === p.v) r = [i, j]; }); return r || []; } },
+  allOf: { tier: 3, k: null,
+    make: function (g) { var cnt = {}; g.forEach(function (x) { cnt[x.n] = (cnt[x.n] || 0) + 1; }); var l = Object.keys(cnt).filter(function (n) { return cnt[n] >= 2; }); if (!l.length) l = Object.keys(cnt); return { n: Number(pick(l)) }; },
+    text: function (p) { return "เลือกทุกช่องที่เป็นเลข " + p.n; },
+    ok: function (g, s, p) { var want = g.filter(function (x) { return x.n === p.n; }).length; return s.length === want && s.every(function (i) { return g[i].n === p.n; }); },
+    ex: function (g, p) { var l = []; g.forEach(function (x, i) { if (x.n === p.n) l.push(i); }); return l; } }
+};
+/* ---------- "เดาใจ" (crowd) rules: there is no fixed answer, the result depends on what everyone picked.
+   Used only with CROWD_MIN players or more, never in solo. Everyone picks 1 cell.
+   judge(grid, picks) with picks = { pid: cell } returns { win: [pids], info } (scored like the other rules: seconds left + 10 / winners)
+   or { pts: { pid: points }, info } (the cake rule: its own points). "Least" / "most" must be a single colour: equal counts = nobody wins. ---------- */
+var CROWD_MIN = 5;
+function colorCounts(g, pk) { var c = [0, 0, 0]; Object.keys(pk).forEach(function (p) { c[g[pk[p]].c]++; }); return c; }
+function colorJudge(g, pk, most) {
+  var c = colorCounts(g, pk), v = most ? Math.max.apply(null, c) : Math.min.apply(null, c), hits = [0, 1, 2].filter(function (k) { return c[k] === v; });
+  var line = COLORS.map(function (x, k) { return x.name + " " + c[k]; }).join(", ");
+  if (hits.length !== 1) return { win: [], info: line + " → เท่ากัน ไม่มีสีที่" + (most ? "มาก" : "น้อย") + "ที่สุดจริง" };
+  return { win: Object.keys(pk).filter(function (p) { return g[pk[p]].c === hits[0]; }), info: line + " → " + (most ? "มาก" : "น้อย") + "ที่สุด: สี" + COLORS[hits[0]].name + (v === 0 ? " (ไม่มีใครเลือก)" : "") };
+}
+var CROWD = {
+  leastColor: { text: "เลือก 1 ช่อง ที่เป็นสีที่คนเลือกน้อยที่สุด", colors: true, judge: function (g, pk) { return colorJudge(g, pk, false); } },
+  mostColor: { text: "เลือก 1 ช่อง ที่เป็นสีที่คนเลือกมากที่สุด", colors: true, judge: function (g, pk) { return colorJudge(g, pk, true); } },
+  uniqueCell: { text: "เลือก 1 ช่อง ที่คิดว่าไม่มีใครเลือกซ้ำกับคุณ",
+    judge: function (g, pk) { var c = {}; Object.keys(pk).forEach(function (p) { c[pk[p]] = (c[pk[p]] || 0) + 1; }); var w = Object.keys(pk).filter(function (p) { return c[pk[p]] === 1; }); return { win: w, info: "ช่องที่มีคนเลือกคนเดียว " + w.length + " ช่อง" }; } },
+  highUnique: { text: "เลือก 1 ช่อง ที่เป็นเลขมากที่สุด ที่ไม่มีใครเลือกเลขซ้ำกับคุณ",
+    judge: function (g, pk) {
+      var c = {}; Object.keys(pk).forEach(function (p) { var n = g[pk[p]].n; c[n] = (c[n] || 0) + 1; });
+      var u = Object.keys(c).filter(function (n) { return c[n] === 1; }).map(Number), best = u.length ? Math.max.apply(null, u) : null;
+      return { win: best === null ? [] : Object.keys(pk).filter(function (p) { return g[pk[p]].n === best; }), info: best === null ? "ทุกเลขมีคนเลือกซ้ำ" : "เลขมากที่สุดที่ไม่ซ้ำใคร: " + best };
+    } },
+  lowUnique: { text: "เลือก 1 ช่อง ที่เป็นเลขน้อยที่สุด ที่ไม่มีใครเลือกเลขซ้ำกับคุณ",
+    judge: function (g, pk) {
+      var c = {}; Object.keys(pk).forEach(function (p) { var n = g[pk[p]].n; c[n] = (c[n] || 0) + 1; });
+      var u = Object.keys(c).filter(function (n) { return c[n] === 1; }).map(Number), best = u.length ? Math.min.apply(null, u) : null;
+      return { win: best === null ? [] : Object.keys(pk).filter(function (p) { return g[pk[p]].n === best; }), info: best === null ? "ทุกเลขมีคนเลือกซ้ำ" : "เลขน้อยที่สุดที่ไม่ซ้ำใคร: " + best };
+    } },
+  nearMean: { text: "เลือก 1 ช่อง ที่เป็นเลขใกล้ค่าเฉลี่ยของเลขที่ทุกคนเลือกมากที่สุด",
+    judge: function (g, pk) {
+      var ps = Object.keys(pk); if (!ps.length) return { win: [], info: "ไม่มีใครส่งคำตอบ" };
+      var mean = ps.reduce(function (s, p) { return s + g[pk[p]].n; }, 0) / ps.length, d = Math.min.apply(null, ps.map(function (p) { return Math.abs(g[pk[p]].n - mean); }));
+      var w = ps.filter(function (p) { return Math.abs(Math.abs(g[pk[p]].n - mean) - d) < 1e-9; }), nums = {}; w.forEach(function (p) { nums[g[pk[p]].n] = 1; });
+      return { win: w, info: "ค่าเฉลี่ย " + (Math.round(mean * 100) / 100) + " เลขที่ใกล้ที่สุด: " + Object.keys(nums).join(" และ ") };
+    } }
+};
+function makeCrowd(type) {
+  var C = CROWD[type], g;
+  for (var t = 0; t < 200; t++) { g = genGrid(); if (!C.colors || [0, 1, 2].every(function (c) { return g.some(function (x) { return x.c === c; }); })) break; }   /* colour rules: all 3 colours on the board */
+  return { type: type, crowd: true, size: N, grid: g, p: {}, text: C.text, k: 1, ex: [] };
+}
+function makeQ(entry) { return entry.indexOf("crowd:") === 0 ? makeCrowd(entry.slice(6)) : (makeQuestion(entry) || makeQuestion("same4")); }
+/* check one answer against a question; sel = cell numbers in tap order (crowd rules: only that it is 1 real cell) */
+function checkAnswer(q, sel) {
+  var R = q.crowd ? { k: 1 } : RULES[q.type];
+  if (!Array.isArray(sel) || !sel.length || sel.length > CELLS || !uniq(sel) || !sel.every(function (i) { return i === (i | 0) && i >= 0 && i < CELLS; })) return false;
+  if (K(R) !== null && sel.length !== K(R)) return false;
+  return q.crowd ? true : !!R.ok(q.grid, sel, q.p);
+}
+/* a question of this rule: draw boards until the rule has an answer on it */
+function makeQuestion(type) {
+  var R = RULES[type];
+  for (var t = 0; t < 500; t++) {
+    var g = genGrid(), p = R.make(g);
+    if (p) { var q = { type: type, size: N, grid: g, p: p, text: R.text(p), k: K(R) }; q.ex = R.ex(g, p); if (q.ex.length && checkAnswer(q, q.ex)) return q; }
+  }
+  return null;
+}
+/* multipliers for n questions: the last one ×4, the others split 4 : 3 : 2 into ×1, ×2, ×3 (10 questions = 4, 3, 2, 1) */
+function multipliers(n) {
+  n = Math.max(1, n | 0); var m = n - 1, a = Math.round(m * 4 / 9), b = Math.round(m * 3 / 9), c = m - a - b, out = [];
+  if (c < 0) { b += c; c = 0; }
+  for (var i = 0; i < a; i++) out.push(1); for (i = 0; i < b; i++) out.push(2); for (i = 0; i < c; i++) out.push(3); out.push(4);
+  return out;
+}
+/* the rule of every question: easy rules for ×1, medium for ×2, hard for ×3 and ×4; inside a tier no rule repeats until all were used */
+function planRules(mults, crowdN) {
+  var bags = {}, out = [], crowdAt = {}, cb = [];
+  function draw(t) { if (!bags[t] || !bags[t].length) bags[t] = shuffle(Object.keys(RULES).filter(function (k) { return RULES[k].tier === t; })); return bags[t].pop(); }
+  shuffle(mults.map(function (m, i) { return i; })).slice(0, crowdN || 0).forEach(function (i) { crowdAt[i] = 1; });   /* crowd rules go to random questions */
+  mults.forEach(function (m, i) {
+    if (crowdAt[i]) { if (!cb.length) cb = shuffle(Object.keys(CROWD)); out.push("crowd:" + cb.pop()); }
+    else out.push(draw(m >= 3 ? 3 : m));
+  });
+  return out;
+}
+function t10(x) { return Math.round(x * 10) / 10; }                     /* to 0.1 */
+function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }          /* show with 1 decimal */
+function letter(i) { return String.fromCharCode(65 + i); }               /* A, B, C, ... */
+  return { setSize: setSize, RULES: RULES, CROWD: CROWD, CROWD_MIN: CROWD_MIN, makeQ: makeQ, checkAnswer: checkAnswer, multipliers: multipliers, planRules: planRules, t10: t10, f1: f1, letter: letter, COLORS: COLORS, cellCounts: function (pk) { var c = {}; Object.keys(pk || {}).forEach(function (p) { c[pk[p]] = (c[pk[p]] || 0) + 1; }); return c; } };
+})();
+/* =====================================================================
+   มินิเกม 4: Mathmory (แผนหัวข้อ 7) 10 ข้อ กระดาน 3×3 (ข้อปกติ 6 + ข้อกฎเดาใจ 4 สุ่มตำแหน่ง) จำ 10 วินาที ตอบ 15 วินาที
+   ตัวคูณแบบเดิม ×1 4 ข้อ, ×2 3 ข้อ, ×3 2 ข้อ, ข้อสุดท้าย ×4; ผู้เล่นไม่ถึง 5 เครื่อง ข้อกฎเดาใจเป็นข้อปกติ
+   คะแนนดิบ = สูตรเดิม (วินาทีที่เหลือ ปัดลง 0.1 + 10 ÷ จำนวนที่ถูก) × ตัวคูณ ไทเบรก: ตอบถูก (ชนะข้อเดาใจ) หลายข้อกว่า → อันดับร่วม
+   ตามด้วยข้อพิเศษ (ข้อหักมุม) กระดาน 5×5 จำ 15 วินาที แล้วแตะ 1 ช่องใน 30 วินาที ได้กฎส่วนตัวสำหรับมินิเกม 5 ไม่มีคะแนน
+   กระดานไม่ถูกส่งไปมือถือก่อนเฉลย (กระดานข้อพิเศษไม่ถูกส่งเลย มือถือได้แค่ช่องของตัวเอง) จอใหญ่ตรวจคำตอบเอง
+   ===================================================================== */
+var MM = { NQ: 10, CROWD: 4, PRE: 6000, PRE_MX: 3000, MEM: 10, ANS: 15, TMEM: 15, TPICK: 30 };
+var MM_COLHEX = ["#FF8FC8", "#63D68F", "#F4F6FB"];   /* ชมพู เขียว ขาว แบบ Mathmory เดิม */
+var MM_MCOL = { 1: "#C9D1EA", 2: "#9C8CFF", 3: "#FF8A80", 4: "#FFD84D" };
+/* ข้อพิเศษ: เลข = เงื่อนไข สี = ผล (แผนหัวข้อ 7 ฉบับล่าสุด) ราคาเป็นเหรียญ */
+var TW_D = [null,
+  { t: "ทอยได้เลขคู่", s: "0, 2, 4, 6", p: 3 }, { t: "ทอยได้เลขคี่", s: "1, 3, 5, 7", p: 3 }, { t: "ทอยได้ตัวประกอบของ 6", s: "1, 2, 3, 6", p: 3 },
+  { t: "ทอยได้กำลังสองสมบูรณ์", s: "1 หรือ 4", p: 2 }, { t: "ทอยได้ 3 หรือ 6", s: "3, 6", p: 2 }];
+var TW_C = [
+  { n: "ขาว", bg: "#F4F6FB", fg: "#14213D", sym: '<circle cx="12" cy="12" r="9"/>', t: "ได้ +7", p: 3 },
+  { n: "เขียว", bg: "#5CC98A", fg: "#14213D", sym: '<path d="M12 3L22 21H2z"/>', t: "+3 ต่อคนอื่นที่ทอยได้เลขเดียวกับคุณ สูงสุด +15", p: 4 },
+  { n: "ชมพู", bg: "#FF8FC2", fg: "#14213D", sym: '<path d="M12 21C5 15.5 2 12.3 2 8.5C2 5.5 4.3 3.5 7 3.5C9 3.5 10.8 4.6 12 6.5C13.2 4.6 15 3.5 17 3.5C19.7 3.5 22 5.5 22 8.5C22 12.3 19 15.5 12 21z"/>', t: "ได้ +6 และคนที่ได้คะแนนรอบนี้สูงสุดเสียคะแนนสะสม 3", p: 3 },
+  { n: "ฟ้า", bg: "#2F66D0", fg: "#FFFFFF", sym: '<rect x="4" y="4" width="16" height="16"/>', t: "แต้มหน้าลูกเต๋า × 3", p: 3 },
+  { n: "ทอง", bg: "#FFC21A", fg: "#14213D", sym: '<path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.7 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/>', t: "ทอยได้มากกว่าค่าเฉลี่ยห้อง ได้ +10 ไม่เช่นนั้นได้ +4", p: 3 }];
+function twSym(c, px) { return '<svg aria-hidden="true" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="' + TW_C[c].fg + '">' + TW_C[c].sym + "</svg>"; }
+/* กระดานข้อพิเศษ: แบ่ง 5×5 เป็นก้อนติดกัน 5 ก้อน ก้อนละ 5 ช่อง (สีละก้อน สุ่มรูปร่าง/ตำแหน่ง) เลขในก้อนเรียง 1–5 ตามลำดับการอ่าน */
+function twBoard() {
+  var lab;
+  for (var t = 0; t < 1000; t++) {
+    lab = []; for (var i = 0; i < 25; i++) lab.push(-1);
+    var ok = true;
+    for (var k = 0; k < 5 && ok; k++) {
+      var st = lab.indexOf(-1), reg = [st]; lab[st] = k;
+      while (reg.length < 5) {
+        var cand = [];
+        reg.forEach(function (x) { var r = Math.floor(x / 5), c = x % 5; [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]].forEach(function (q) { if (q[0] >= 0 && q[0] < 5 && q[1] >= 0 && q[1] < 5 && lab[q[0] * 5 + q[1]] < 0) cand.push(q[0] * 5 + q[1]); }); });
+        if (!cand.length) { ok = false; break; }
+        var pk = cand[Math.floor(Math.random() * cand.length)]; lab[pk] = k; reg.push(pk);
+      }
+    }
+    if (ok) break;
+  }
+  var cols = shuffle([0, 1, 2, 3, 4]), used = [0, 0, 0, 0, 0];
+  return lab.map(function (k) { return { d: ++used[k], c: cols[k] }; });
+}
+function twPrice(x) { return TW_D[x.d].p + TW_C[x.c].p; }
+
+/* ---------- จอใหญ่ ---------- */
+function mmStart() {
+  MMX.setSize(3);
+  var units = eligDevs(4).length, mults = MMX.multipliers(MM.NQ);
+  H.mm = { qi: -1, mults: mults, plan: MMX.planRules(mults, units >= MMX.CROWD_MIN ? MM.CROWD : 0), sc: {}, nc: {}, q: null, ans: {}, last: null, tw: null };
+  mmNextQ();
+}
+function mmNextQ() {
+  var M = H.mm; M.qi++;
+  if (M.qi >= MM.NQ) { mmTwStart(); return; }
+  M.q = MMX.makeQ(M.plan[M.qi]); M.ans = {}; M.last = null;
+  setPhase("mm_pre", MM.PRE / 1000);
+}
+function mmOk(d) { return (H.elig[4] || []).indexOf(d.pid) >= 0 && !H.paused; }
+function mmTick() {
+  if (H.paused || !H.deadline || Date.now() < H.deadline) { if (H.phase === "mm_pre" && !H.paused) { var s = leftMs() > MM.PRE - MM.PRE_MX ? "mx" : "c" + Math.max(1, Math.ceil(leftMs() / 1000)); if (s !== HV.mmStep) { HV.mmStep = s; renderHost(); } } return; }
+  if (H.phase === "mm_pre") setPhase("mm_mem", MM.MEM);
+  else if (H.phase === "mm_mem") setPhase("mm_ask", MM.ANS);
+  else if (H.phase === "mm_ask") mmFinish();
+  else if (H.phase === "mm_tmem") setPhase("mm_tpick", MM.TPICK);
+  else if (H.phase === "mm_tpick") mmTwEnd();
+  else return;
+  changed();
+}
+function mmSkip() {   /* ปุ่มครู: ข้ามเวลาจำ / จบเวลาตอบ / ซ่อนกระดาน / ปิดรับ */
+  if (H.phase === "mm_mem") setPhase("mm_ask", MM.ANS);
+  else if (H.phase === "mm_ask") mmFinish();
+  else if (H.phase === "mm_tmem") setPhase("mm_tpick", MM.TPICK);
+  else if (H.phase === "mm_tpick") mmTwEnd();
+  else return;
+  changed();
+}
+function mmAns(d, m) {
+  var M = H.mm;
+  if (H.phase !== "mm_ask" || !mmOk(d) || M.ans[d.pid] || m.qi !== M.qi) return;
+  var sel = Array.isArray(m.sel) ? m.sel.slice(0, 9).map(Number) : [];
+  M.ans[d.pid] = { sel: sel, ok: MMX.checkAnswer(M.q, sel), left: Math.floor(leftMs() / 100) / 10, pts: 0 };   /* ข้อเดาใจ: ok = เลือก 1 ช่องจริง ตัดสินตอนจบข้อ */
+  if (eligDevs(4).every(function (x) { return M.ans[x.pid]; }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1200);
+  changed();
+}
+function mmFinish() {
+  var M = H.mm, m = M.mults[M.qi], info = "", pk = null;
+  if (M.q.crowd) {
+    pk = {}; Object.keys(M.ans).forEach(function (p) { if (M.ans[p].ok) pk[p] = M.ans[p].sel[0]; });
+    var res = MMX.CROWD[M.q.type].judge(M.q.grid, pk); info = res.info;
+    Object.keys(M.ans).forEach(function (p) { M.ans[p].ok = res.win.indexOf(p) >= 0; });
+    var cells = {}; Object.keys(M.ans).forEach(function (p) { if (M.ans[p].ok) cells[M.ans[p].sel[0]] = 1; }); M.q.ex = Object.keys(cells).map(Number);
+  }
+  var right = Object.keys(M.ans).filter(function (p) { return M.ans[p].ok; }), bonus = right.length ? MMX.t10(10 / right.length) : 0;
+  Object.keys(M.ans).forEach(function (p) {
+    var a = M.ans[p]; a.pts = a.ok ? MMX.t10((a.left + bonus) * m) : 0;
+    M.sc[p] = MMX.t10((M.sc[p] || 0) + a.pts); if (a.ok) M.nc[p] = (M.nc[p] || 0) + 1;
+  });
+  M.last = { bonus: bonus, right: right.length, m: m, crowd: !!M.q.crowd, info: info, picks: pk };
+  setPhase("mm_rev", 0);
+}
+function mmRaw(pid) { return H.mm.sc[pid] || 0; }
+function mmCmp(a, b) { return (mmRaw(b) - mmRaw(a)) || ((H.mm.nc[b] || 0) - (H.mm.nc[a] || 0)); }   /* ไทเบรก: ตอบถูกหลายข้อกว่า */
+function mmNext() { if (H.phase === "mm_rev") { mmNextQ(); changed(); } }
+/* ข้อพิเศษ */
+function mmTwStart() { H.mm.tw = { board: twBoard(), pick: {}, auto: {} }; setPhase("mm_tmem", MM.TMEM); }
+function mmTwPick(d, m) {
+  var c = Number(m.cell);
+  if (H.phase !== "mm_tpick" || !mmOk(d) || !(c >= 0 && c < 25 && c === (c | 0))) return;
+  H.mm.tw.pick[d.pid] = c; changed();   /* แตะใหม่ได้จนหมดเวลา ใช้ช่องล่าสุด */
+}
+function mmTwEnd() {
+  var T = H.mm.tw;
+  eligDevs(4).forEach(function (d) { if (T.pick[d.pid] === undefined) { T.pick[d.pid] = Math.floor(Math.random() * 25); T.auto[d.pid] = 1; } });   /* ไม่แตะ = สุ่มช่องให้ */
+  H.rule = H.rule || {};
+  Object.keys(T.pick).forEach(function (pid) { var x = T.board[T.pick[pid]]; H.rule[pid] = { d: x.d, c: x.c, auto: !!T.auto[pid] }; });   /* กฎส่วนตัวเริ่มต้นของมินิเกม 5 (ต่อเครื่อง) */
+  setPhase("mm_tdone", 0);
+}
+function mmSum() { if (H.phase === "mm_tdone") { mgResult(4, mmRaw, mmCmp); changed(); } }
+function mmPub(st) {
+  var M = H.mm, ph = H.phase, mmS = { qi: M.qi, nq: MM.NQ, m: M.mults[Math.min(M.qi, MM.NQ - 1)] };
+  if (ph === "mm_ask" || ph === "mm_rev") { mmS.text = M.q.text; mmS.k = M.q.k; mmS.crowd = !!M.q.crowd; }
+  if (ph === "mm_rev") { mmS.grid = M.q.grid; mmS.ex = M.q.ex; mmS.last = { bonus: M.last.bonus, right: M.last.right, m: M.last.m, crowd: M.last.crowd, info: M.last.info }; if (M.q.crowd) mmS.cnt = MMX.cellCounts(M.last.picks); }
+  st.mm = mmS;
+  var ids = eligDevs(4).map(function (d) { return d.pid; }), rk = ph === "mm_rev" || ph === "mm_tdone" ? compRank(ids, mmCmp) : null;
+  H.devs.forEach(function (d) {
+    var me = st.me[d.pid]; if (!me || !me.play) return;
+    var a = M.ans[d.pid], o = { sent: !!a, sel: a ? a.sel : null, left: a ? a.left : null, sc: mmRaw(d.pid) };
+    if (ph === "mm_rev") { o.ok = a ? a.ok : false; o.pts = a ? a.pts : 0; }
+    if (rk) { o.rank = rk[d.pid]; o.of = ids.length; }
+    if (M.tw && ph === "mm_tpick") o.tp = M.tw.pick[d.pid] === undefined ? null : M.tw.pick[d.pid];
+    if (ph === "mm_tdone" && H.rule && H.rule[d.pid]) o.rule = H.rule[d.pid];
+    me.mm = o;
+  });
+}
+
+function mmHost() {
+  var ph = H.phase;
+  if (ph === "mm_pre") return mmHostPre();
+  if (ph === "mm_mem" || ph === "mm_ask") return mmHostQ();
+  if (ph === "mm_rev") return mmHostRev();
+  if (ph === "mm_tmem") return twHostMem();
+  if (ph === "mm_tpick") return twHostPick();
+  return twHostDone();
+}
+function mmTitle() { var M = H.mm; return "ข้อ " + (M.qi + 1) + "/" + MM.NQ + ' <span style="color:' + MM_MCOL[M.mults[M.qi]] + '">×' + M.mults[M.qi] + "</span>"; }
+function mmGrid(show, opt) {
+  opt = opt || {};
+  var g = H.mm.q.grid, ex = {}; (opt.ex || []).forEach(function (c, i) { ex[c] = i; });
+  return '<div class="mmg">' + g.map(function (x, i) {
+    var sty = show ? "background:" + MM_COLHEX[x.c] + ";border-color:" + MM_COLHEX[x.c] + ";color:#14213D" : "";
+    return '<div class="mmc' + (ex[i] !== undefined ? " ex" : "") + (opt.dim && opt.dim[i] ? " dim" : "") + '" style="' + sty + '">' + (show ? x.n : opt.q ? "?" : "") +
+      (ex[i] !== undefined && H.mm.q.type === "inc" ? '<span class="ord">' + MMX.letter(ex[i]) + "</span>" : "") + (opt.cnt && opt.cnt[i] ? '<span class="cnt">' + opt.cnt[i] + "</span>" : "") + "</div>";
+  }).join("") + "</div>";
+}
+function mmHd(title, sub, right) { return '<div class="hd"><div class="l" style="width:1100px">' + hdTags() + '<h1 class="h1">' + title + '</h1><div class="sub">' + sub + "</div></div>" + (right || "") + "</div>"; }
+function mmCtl(extra) { return '<div class="ft"><div class="l">' + (joinPill() || "<span>" + (extra || "") + "</span>") + '</div><div class="r">' + (H.deadline || H.paused ? '<button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + "</button>" : ""); }
+function mmHostPre() {
+  var M = H.mm, m = M.mults[M.qi], fin = M.qi + 1 >= MM.NQ, l = leftMs(), mx = l > MM.PRE - MM.PRE_MX;
+  var big = mx ? '<div class="pf" style="font-size:44px;font-weight:700;color:#C9D3EA">' + (fin ? "ข้อสุดท้าย!" : "ข้อ " + (M.qi + 1) + " / " + MM.NQ) + '</div><div class="pf" style="font-size:260px;font-weight:800;line-height:1;color:' + MM_MCOL[m] + '">×' + m + '</div><div class="sub" style="font-size:36px">คะแนนข้อนี้ คูณ ' + m + "</div>"
+    : '<div class="pf" style="font-size:56px;font-weight:700">เตรียมพร้อม</div><div class="sub" style="font-size:34px">กระดานจะโผล่ใน</div><div class="pf" style="font-size:260px;font-weight:800;line-height:1;color:#FFD84D">' + Math.max(1, Math.ceil(l / 1000)) + "</div>";
+  return mmHd(mmTitle(), "จำตัวเลข สี และตำแหน่ง", "") + '<div class="card" style="flex:1;align-items:center;justify-content:center;gap:10px">' + big + "</div>" + mmCtl("") + "</div></div>";
+}
+function mmHostQ() {
+  var M = H.mm, ask = H.phase === "mm_ask", E = eligDevs(4), n = E.filter(function (d) { return M.ans[d.pid]; }).length;
+  var side = ask ? (M.q.crowd ? '<div class="chip" style="align-self:flex-start;color:#FFD84D">🧠 กฎเดาใจ ไม่มีคำตอบตายตัว</div>' : "") + '<div class="mmrule">' + esc(M.q.text) + '</div><div class="sub" style="font-size:32px">เลือกช่องบนมือถือ แล้วกด "ส่งคำตอบ" ส่งได้ครั้งเดียว</div>' +
+      '<div class="kpi-l">ตอบแล้ว ' + n + " / " + E.length + '</div><div class="chips">' + E.map(function (d) { return '<span class="chip"' + (M.ans[d.pid] ? ' style="background:#FFD84D;color:#14213D"' : "") + ">" + esc(devName(d)) + (M.ans[d.pid] ? " ✓" : "") + "</span>"; }).join("") + "</div>"
+    : '<div class="pf" style="font-size:88px;font-weight:800;color:#FFD84D;line-height:1.2">จำให้ได้!</div><div style="font-size:40px;line-height:1.5">จำทั้ง <b>ตัวเลข</b> <b>สี</b> และ <b>ตำแหน่ง</b><br>หมดเวลาแล้วทุกช่องจะกลายเป็นสีดำ<br>แล้วกฎจะปรากฏ</div>';
+  return mmHd(mmTitle(), ask ? "ตอบบนมือถือ" : "ตารางแสดงบนจอนี้เท่านั้น", clockHtml() + '<div class="r"></div>') +
+    '<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:center">' + mmGrid(!ask) + '<div style="width:820px;display:flex;flex-direction:column;gap:20px">' + side + "</div></div>" +
+    mmCtl("") + '<button class="hb p" data-a="mmskip">' + (ask ? "จบเวลาตอบ ▶" : "ข้ามเวลาจำ ▶") + "</button></div></div>";
+}
+function mmHostRev() {
+  var M = H.mm, L = M.last, E = eligDevs(4), last = M.qi + 1 >= MM.NQ;
+  var list = E.filter(function (d) { var a = M.ans[d.pid]; return a && a.ok; }).sort(function (a, b) { return M.ans[b.pid].pts - M.ans[a.pid].pts; });
+  var rows = list.slice(0, 6).map(function (d, i) { var a = M.ans[d.pid]; return '<div class="lrow"><span class="n">' + (i + 1) + '</span><span class="nm">' + esc(devName(d)) + '</span><span style="font-size:22px;color:#C9D3EA">เหลือ ' + MMX.f1(a.left) + ' วิ</span><span class="sc" style="width:110px">+' + MMX.f1(a.pts) + "</span></div>"; }).join("");
+  var dim = null;
+  if (L.crowd) { dim = {}; var exs = {}; (M.q.ex || []).forEach(function (c) { exs[c] = 1; }); for (var i = 0; i < 9; i++) if (!exs[i]) dim[i] = 1; }
+  var rk = compRank(E.map(function (d) { return d.pid; }), mmCmp), lead = E.filter(function (d) { return rk[d.pid] === 1; });
+  return mmHd(mmTitle() + " เฉลย", (L.crowd ? "ได้คะแนน " : "ตอบถูก ") + L.right + " / " + E.length, "") +
+    '<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:center">' + mmGrid(true, { ex: L.crowd ? [] : M.q.ex, cnt: L.crowd ? MMX.cellCounts(L.picks) : null, dim: dim }) +
+    '<div style="width:820px;display:flex;flex-direction:column;gap:14px"><div class="mmrule" style="font-size:42px">' + (L.crowd ? "🧠 " : "") + esc(M.q.text) + '</div><div class="sub">' + (L.crowd ? "ตัวเลขมุมช่อง = จำนวนคนที่เลือก ช่องสว่าง = ช่องของคนที่ได้คะแนน" : "กรอบเหลือง = ตัวอย่างคำตอบที่ถูก") + "</div>" +
+    (L.info ? '<div class="pf" style="font-size:32px;font-weight:700">' + esc(L.info) + "</div>" : "") + '<div class="sub">คะแนน = (วินาทีที่เหลือ + โบนัส ' + MMX.f1(L.bonus) + ") × " + L.m + "</div>" +
+    (rows || '<div class="pf" style="font-size:40px;color:#FF8A80;font-weight:700">ข้อนี้ไม่มีใครได้คะแนน</div>') + (list.length > 6 ? '<div class="sub">และอีก ' + (list.length - 6) + " คน</div>" : "") + "</div></div>" +
+    '<div class="ft"><div class="l"><span>อันดับ 1 ตอนนี้: ' + esc(lead.map(devName).join(", ") || "-") + " " + (lead[0] ? MMX.f1(mmRaw(lead[0].pid)) : "") + '</span></div><div class="r"><button class="hb p" data-a="mmnext">' + (last ? "ไปข้อพิเศษ ▶" : "ข้อถัดไป ▶") + "</button></div></div>";
+}
+function twBoardHtml(px) {
+  return '<div style="display:grid;grid-template-columns:repeat(5,' + px + "px);grid-auto-rows:" + px + 'px;gap:12px">' + H.mm.tw.board.map(function (x) { var C = TW_C[x.c]; return '<div class="twc" style="background:' + C.bg + ";color:" + C.fg + ";font-size:" + Math.round(px * .6) + 'px"><span class="sy">' + twSym(x.c, 30) + "</span>" + x.d + "</div>"; }).join("") + "</div>";
+}
+function twHostMem() {
+  return mmHd("ข้อพิเศษ", "กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่อง", clockHtml() + '<div class="r"><div class="kpi-l">ผู้เล่น</div><div class="kpi">' + eligDevs(4).length + "<small> เครื่อง</small></div></div>") +
+    '<div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center">' + twBoardHtml(134) + "</div>" + mmCtl("") + '<button class="hb p" data-a="mmskip">ซ่อนกระดาน ▶</button></div></div>';
+}
+function twHostPick() {
+  var E = eligDevs(4), T = H.mm.tw, n = E.filter(function (d) { return T.pick[d.pid] !== undefined; }).length;
+  var dl = [1, 2, 3, 4, 5].map(function (d) { var D = TW_D[d]; return '<div class="twr"><span class="twd">' + d + '</span><span class="tx"><b>' + D.t + "</b><small>" + D.s + '</small></span><span class="pr">' + D.p + " เหรียญ</span></div>"; }).join("");
+  var cl = TW_C.map(function (C, k) { return '<div class="twr"><span class="twd" style="background:' + C.bg + ";color:" + C.fg + '">' + twSym(k, 40) + '</span><span class="tx"><b style="font-size:26px">' + C.t + "</b><small>สี" + C.n + '</small></span><span class="pr">' + C.p + " เหรียญ</span></div>"; }).join("");
+  return '<div class="hd"><div class="l" style="width:1100px">' + hdTags() + '<h1 class="h1" style="color:#FFD84D">หักมุม!</h1><div class="sub">แตะ 1 ช่องจากความจำ ช่องนั้นจะเป็นกฎส่วนตัวของคุณในมินิเกม 5</div></div>' + clockHtml() +
+    '<div class="r"><div class="kpi-l">เลือกแล้ว</div><div class="kpi">' + n + "<small> / " + E.length + '</small></div><div class="bar"><i style="width:' + (E.length ? Math.round(n / E.length * 100) : 0) + '%"></i></div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:24px"><div class="card" style="flex:1"><div class="ct">ตัวเลข = เงื่อนไข (ดูจากผลทอยของคุณ)</div>' + dl + '</div><div class="card" style="flex:1.25"><div class="ct">สี = ผล (ได้เมื่อทำตามเงื่อนไข)</div>' + cl + "</div></div>" +
+    '<div class="chips" style="max-height:64px">' + E.map(function (d) { var on = T.pick[d.pid] !== undefined; return '<span class="chip" style="font-size:22px;padding:4px 14px;' + (on ? "background:#FFD84D;color:#14213D" : "") + '">' + esc(devName(d)) + (on ? " ✓" : "") + "</span>"; }).join("") + "</div>" +
+    mmCtl("ไม่แตะ ระบบสุ่มช่องให้ ข้อนี้ไม่มีคะแนน Mathmory") + '<button class="hb p" data-a="mmskip">ปิดรับ ▶</button></div></div>';
+}
+function twHostDone() {
+  var E = eligDevs(4), T = H.mm.tw, auto = E.filter(function (d) { return T.auto[d.pid]; }).length;
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">หมดเวลา!</h1><div class="sub">ดูกฎส่วนตัวบนมือถือ เก็บเป็นความลับไว้ใช้ในมินิเกม 5</div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:center;justify-content:center"><div class="card" style="width:520px;align-items:center"><div class="kpi">' + (E.length - auto) + '</div><div class="ct">คนเลือกเอง</div></div><div class="card" style="width:520px;align-items:center"><div class="kpi">' + auto + '</div><div class="ct">คนที่ระบบสุ่มให้</div></div></div>' +
+    '<div class="card"><div class="ct">ความคืบหน้า</div>' + progHtml() + "</div>" +
+    '<div class="ft"><div class="l"><span>ต่อไป: Logic over Luck</span></div><div class="r"><button class="hb p" data-a="mmsum">สรุปคะแนน Mathmory ▶</button></div></div>';
+}
+
+/* ---------- มือถือ ---------- */
+var MMP = { key: "", sel: [], sent: {} };
+function mmPadGrid(sel, tap, size, cell) {   /* กระดานดำสำหรับแตะ (size 3 หรือ 5) */
+  var ord = {}; (sel || []).forEach(function (c, i) { ord[c] = i; });
+  var h = '<div class="mmpg" style="grid-template-columns:repeat(' + size + ',minmax(0,1fr))">';
+  for (var i = 0; i < size * size; i++) {
+    var o = ord[i];
+    h += '<button type="button" class="mmpc' + (o !== undefined || cell === i ? " sel" : "") + (size === 5 ? " s5" : "") + '"' + (tap ? ' data-a="' + (size === 5 ? "twtap" : "mmtap") + '" data-i="' + i + '"' : " disabled") + ' aria-label="ช่องที่ ' + (i + 1) + '">' + (o !== undefined && size === 3 ? MMX.letter(o) : cell === i ? "✓" : "") + "</button>";
+  }
+  return h + "</div>";
+}
+function mmRevGrid(st, m) {
+  var g = st.mm.grid, ord = {}, ex = {}; (m.sel || []).forEach(function (c, i) { ord[c] = i; }); (st.mm.ex || []).forEach(function (c) { ex[c] = 1; });
+  var h = '<div class="mmpg" style="grid-template-columns:repeat(3,minmax(0,1fr))">';
+  g.forEach(function (x, i) { h += '<div class="mmpc rv' + (ex[i] ? " ex" : "") + '" style="background:' + MM_COLHEX[x.c] + ";border-color:" + MM_COLHEX[x.c] + ';color:#14213D">' + x.n + (ord[i] !== undefined ? '<span class="mine">' + MMX.letter(ord[i]) + "</span>" : "") + (st.mm.cnt && st.mm.cnt[i] ? '<span class="cnt">' + st.mm.cnt[i] + "</span>" : "") + "</div>"; });
+  return h + "</div>";
+}
+function mmPhone(st, m, head) {
+  var M = st.mm, o = m.mm || {}, ph = st.phase, qa = "ข้อ " + (M.qi + 1) + "/" + M.nq + " ×" + M.m;
+  var bar = function (r) { return '<div class="mdbar"><span class="c">' + (ph.indexOf("mm_t") === 0 ? "ข้อพิเศษ" : qa) + "</span>" + (r || tmHtml()) + "</div>"; };
+  if (ph === "mm_pre") {
+    var l = pLeft() || 0, mx = l > MM.PRE - MM.PRE_MX;
+    return '<div id="pw">' + head + '<div class="box" style="align-items:center;text-align:center">' + (mx ? '<div class="muted">' + (M.qi + 1 >= M.nq ? "ข้อสุดท้าย!" : qa) + '</div><div class="pf" style="font-size:96px;font-weight:800;line-height:1;color:' + MM_MCOL[M.m] + '">×' + M.m + '</div><div class="pf" style="font-weight:700">คะแนนข้อนี้ คูณ ' + M.m + "</div>" : '<div class="pf" style="font-size:24px;font-weight:700">มองจอใหญ่!</div><div class="pf" style="font-size:96px;font-weight:800;line-height:1;color:#FFD84D">' + Math.max(1, Math.ceil(l / 1000)) + "</div>") + "</div></div>";
+  }
+  if (ph === "mm_mem") return '<div id="pw">' + bar() + '<div class="box" style="text-align:center"><div class="pf" style="font-size:30px;font-weight:800;color:#FFD84D">ดูจอใหญ่!</div><div class="muted">จำตัวเลข สี และตำแหน่ง หมดเวลาแล้วกฎจะขึ้นที่นี่</div></div>' + mmPadGrid([], false, 3) + "</div>";
+  if (ph === "mm_ask") {
+    var key = "q" + M.qi; if (MMP.key !== key) { MMP.key = key; MMP.sel = []; }
+    if (o.sent) return '<div id="pw">' + bar() + '<div class="mmrp">' + (M.crowd ? "🧠 " : "") + esc(M.text) + "</div>" + mmPadGrid(o.sel, false, 3) + '<div class="box"><div class="muted">ส่งแล้ว (เหลือ ' + MMX.f1(o.left) + " วินาที) รอเฉลยบนจอใหญ่</div></div></div>";
+    var n = MMP.sel.length, off = st.paused || !!MMP.sent[key], can = !off && (M.k === null ? n > 0 : n === M.k);
+    return '<div id="pw">' + bar() + '<div class="mmrp">' + (M.crowd ? "🧠 " : "") + esc(M.text) + "<small>" + (M.k === null ? "เลือกให้ครบทุกช่อง แล้วกดส่ง เลือกแล้ว " + n + " ช่อง" : "เลือกแล้ว " + n + " / " + M.k + " ช่อง") + "</small></div>" +
+      mmPadGrid(MMP.sel, !off, 3) + '<div style="display:flex;gap:8px"><button class="go ghost" style="flex:1" data-a="mmreset"' + (n && !off ? "" : " disabled") + '>เริ่มใหม่</button><button class="go" style="flex:2" data-a="mmsend"' + (can ? "" : " disabled") + ">" + (MMP.sent[key] ? "กำลังส่ง…" : "ส่งคำตอบ") + "</button></div>" + (st.paused ? '<div class="err">ครูหยุดเวลาอยู่</div>' : "") + "</div>";
+  }
+  if (ph === "mm_rev") {
+    var L = M.last || {}, res = !o.sent ? '<div class="pf badc" style="font-size:26px;font-weight:800">ไม่ได้ส่งคำตอบ</div><div class="muted">ข้อนี้ได้ 0 คะแนน</div>' : !o.ok ? '<div class="pf badc" style="font-size:26px;font-weight:800">✗ ' + (L.crowd ? "ไม่ได้คะแนน" : "ไม่ถูกต้อง") + '</div><div class="muted">ข้อนี้ได้ 0 คะแนน</div>'
+      : '<div class="pf okc" style="font-size:26px;font-weight:800">✓ ' + (L.crowd ? "ได้คะแนน" : "ถูกต้อง") + '</div><div class="big">+' + MMX.f1(o.pts) + '</div><div class="muted">(เหลือ ' + MMX.f1(o.left) + " วิ + โบนัส " + MMX.f1(L.bonus) + ") × " + L.m + "</div>";
+    return '<div id="pw">' + bar('<span class="c">เฉลย</span>') + '<div class="box" style="text-align:center">' + res + '</div><div class="box"><div class="pf" style="font-weight:700">คะแนน Mathmory ' + MMX.f1(o.sc) + '</div><div class="muted">อันดับ ' + (o.rank || "-") + " จาก " + (o.of || "-") + "</div></div>" +
+      '<div class="mmrp" style="font-size:17px">' + (L.crowd ? "🧠 " : "") + esc(M.text) + "</div>" + (L.info ? '<div class="box" style="font-weight:700">' + esc(L.info) + "</div>" : "") + mmRevGrid(st, o) +
+      '<div class="muted" style="font-size:13px;text-align:center">ตัวอักษรเหลือง = ช่องที่คุณกด กรอบม่วง = ' + (L.crowd ? "ช่องของคนที่ได้คะแนน ตัวเลขมุมช่อง = จำนวนคนที่เลือก" : "ตัวอย่างคำตอบที่ถูก") + "</div></div>";
+  }
+  if (ph === "mm_tmem") return '<div id="pw">' + bar() + '<div class="box" style="text-align:center"><div class="pf" style="font-size:30px;font-weight:800;color:#FFD84D">ดูจอใหญ่!</div><div class="muted">ข้อพิเศษ กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่อง</div></div>' + mmPadGrid([], false, 5) + "</div>";
+  if (ph === "mm_tpick") return '<div id="pw">' + bar() + '<div class="mmrp" style="color:#FFD84D">หักมุม!<small>แตะ 1 ช่องจากความจำ ช่องนั้นจะเป็นกฎส่วนตัวของคุณในมินิเกม 5 (แตะช่องใหม่ได้จนหมดเวลา) ดูความหมายของเลขและสีบนจอใหญ่</small></div>' +
+    mmPadGrid([], !st.paused, 5, o.tp) + '<div class="muted">' + (o.tp === null || o.tp === undefined ? "ยังไม่ได้เลือก ไม่แตะ ระบบสุ่มช่องให้" : "เลือกแล้ว ✓ ช่องที่ " + (o.tp + 1)) + "</div></div>";
+  if (ph === "mm_tdone") {
+    var r = o.rule;
+    if (!r) return '<div id="pw">' + head + '<div class="box"><div class="muted">รอครู</div></div></div>';
+    var D = TW_D[r.d], C = TW_C[r.c];
+    return '<div id="pw">' + head + '<div class="box"><h2>กฎส่วนตัวของคุณ</h2><div class="muted">' + (r.auto ? "คุณไม่ได้แตะ ระบบสุ่มช่องให้" : "จากช่องที่คุณแตะ") + ' เก็บเป็นความลับไว้ใช้ในมินิเกม 5</div>' +
+      '<div class="twph"><span class="twpc" style="background:' + C.bg + ";color:" + C.fg + '"><span class="sy">' + twSym(r.c, 18) + "</span>" + r.d + '</span><div><div class="muted">ถ้า (เลข ' + r.d + ")</div><b>" + D.t + " (" + D.s + ')</b><div class="muted" style="margin-top:4px">จะได้ (สี' + C.n + ")</div><b>" + C.t + "</b></div></div>" +
+      '<div class="muted">ราคา ' + (D.p + C.p) + " เหรียญ</div></div>" + '<div class="box"><div class="pf" style="font-weight:700">คะแนน Mathmory ' + MMX.f1(o.sc) + '</div><div class="muted">อันดับ ' + (o.rank || "-") + " จาก " + (o.of || "-") + " (ข้อพิเศษไม่มีคะแนน)</div></div></div>";
+  }
+  return '<div id="pw">' + head + "</div>";
+}
+function mmAct(a, b) {
+  var st = P.st, m = me(); if (!st || !m || !st.mm) return;
+  var M = st.mm, key = "q" + M.qi;
+  if (a === "twtap") { if (st.phase !== "mm_tpick" || st.paused) return; Net.send({ type: "twpick", pid: P.pid, tok: P.tok, cell: Number(b.dataset.i) }); m.mm.tp = Number(b.dataset.i); renderPlayer(); return; }
+  if (st.phase !== "mm_ask" || (m.mm && m.mm.sent) || MMP.sent[key] || st.paused) return;
+  if (a === "mmtap") { var i = Number(b.dataset.i), at = MMP.sel.indexOf(i); if (at >= 0) MMP.sel.splice(at, 1); else if (M.k === null || MMP.sel.length < M.k) MMP.sel.push(i); }
+  else if (a === "mmreset") MMP.sel = [];
+  else if (a === "mmsend") {
+    if (M.k === null ? !MMP.sel.length : MMP.sel.length !== M.k) return;
+    var sel = MMP.sel.slice(), qi = M.qi; MMP.sent[key] = 1;
+    Net.send({ type: "mmans", pid: P.pid, tok: P.tok, qi: qi, sel: sel });
+    setTimeout(function () { if (P.st && P.st.phase === "mm_ask" && P.st.mm.qi === qi && me() && !(me().mm && me().mm.sent)) { MMP.sent[key] = 0; renderPlayer(); } }, 3000);   /* จอใหญ่ยังไม่ได้รับใน 3 วินาที: ส่งใหม่ได้ (จอใหญ่ไม่นับซ้ำ) */
+  }
+  renderPlayer();
+}
+/* =====================================================================
    มือถือ: เข้าห้องด้วยชื่อเล่น (+ เลขประจำตัวเมื่อครูเปิดเช็กชื่อ) เล่นคู่ได้ 2 คนต่อเครื่อง
    ===================================================================== */
 var P = { pid: ss("sig1-pid") || rid(), tok: ss("sig1-tok") || rid(), code: "", mems: [], pair: false, joined: false, joining: false, st: null, recvAt: 0, error: "", ckOpen: !!ss("sig1-sidok"), sidInfo: {}, waitT: null, addOpen: false,
@@ -1789,6 +2277,7 @@ function viewPhase(st, m) {
   if (st.mg === 1 && st.md) return mdPhone(st, m, head);
   if (st.mg === 2 && st.cp) return cpPhone(st, m, head);
   if (st.mg === 3 && st.cc) return ccPhone(st, m, head);
+  if (st.mg === 4 && st.mm) return mmPhone(st, m, head);
   return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
 }
 
@@ -1866,6 +2355,7 @@ function playerTick() {
   if (t && P.st && l !== null) { t.textContent = P.st.paused ? "หยุด" : Math.ceil(l / 1000); t.classList.toggle("warn", !P.st.paused && l <= 10000); }
   var PM = P.md;
   ccPhoneTick();
+  if (P.st && P.st.phase === "mm_pre") { var mst = (pLeft() || 0) > MM.PRE - MM.PRE_MX ? "mx" : "c" + Math.max(1, Math.ceil((pLeft() || 0) / 1000)); if (mst !== MMP.step) { MMP.step = mst; renderPlayer(); } }
   if (P.st && P.st.phase === "cp_play" && me()) {
     if (CPP.sent && Date.now() - CPP.sent.at > 4000) CPP.sent = null;   /* ไม่ได้รับผลใน 4 วินาที: ส่งใหม่ได้ */
     cpPatch(P.st, me());
@@ -1889,6 +2379,7 @@ function playerClick(e) {
   else if (a === "cpsend") cpSend();
   else if (a === "cphint") cpHintTap();
   else if (/^cc/.test(a)) ccAct(a, b);
+  else if (/^(mm|tw)/.test(a)) mmAct(a, b);
 }
 function playerBoot() {
   var hm = location.hash.match(/join=(\d{4})/); P.code = hm ? hm[1] : ss("sig1-code") || "";

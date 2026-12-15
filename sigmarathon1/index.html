@@ -143,6 +143,7 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
 .ky.wide{grid-column:span 2;font-size:18px}
 .ky.send{grid-column:span 3;background:#FFD84D;color:#14213D}
 @media (max-height:600px){.ky{min-height:40px;font-size:19px}.kb{gap:5px}}
+.cpimg{border-radius:12px;overflow:hidden}.cpimg svg,.cpimg img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -156,10 +157,10 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121501;
+var SIG_V = 2026121503;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
-var MG_READY = [null, true, false, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
+var MG_READY = [null, true, true, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -180,68 +181,103 @@ function compRank(ids, cmp) {
 /* ---------- การเชื่อมต่อ: Supabase Realtime broadcast (ถ้าใช้ไม่ได้ ใช้ BroadcastChannel = แท็บในเบราว์เซอร์เดียวกัน)
    แบบเดียวกับ Mathmory: ช่อง "sig1-<รหัส>" จอใหญ่ส่งสถานะลงมือถือ, ช่อง "sig1-<รหัส>-up" มือถือส่งขึ้นจอใหญ่ (จอใหญ่ฟังคนเดียว) */
 var SB = { url: "https://pmiwrnbpoumkpmbbylvw.supabase.co", key: "sb_publishable_XhPC1F8vvNzOt7KoaEaQKw_C_0pJksR" };
+/* การเชื่อมต่อคัดจาก Logic over Luck (ต่อใหม่อัตโนมัติ 1, 2, 4, 8, 10 วินาที และทันทีเมื่อกลับมาที่หน้า/เน็ตกลับมา) ช่อง sig1-<รหัส> ลง, sig1-<รหัส>-up ขึ้น
+   Reconnecting (Logic over Luck only, 28 Nov): with the Supabase library loaded, the page never drops to the local test mode;
+   a failed or lost connection is retried after 1, 2, 4, 8, 10, 10 ... s, and right away when the page becomes visible again or
+   the network comes back. Messages sent meanwhile wait in a queue (only the newest state). Each try has a generation number so
+   events of an old connection are ignored. Without the library (tests with the CDN blocked) it uses BroadcastChannel. */
 var SBC = null;
 function sbc() { if (!SBC) { try { if (window.supabase && window.supabase.createClient) SBC = window.supabase.createClient(SB.url, SB.key, { auth: { persistSession: false } }); } catch (e) {} } return SBC; }
 var Net = {
-  ch: null, up: null, me: null, mode: "", ready: false, q: [], client: null, timer: null, code: "", onmsg: null,
-  setStatus: function (st) { var b = document.getElementById("netb"); if (!b) return; b.className = st; b.textContent = st === "ok" ? "เชื่อมต่อแล้ว" : st === "local" ? "โหมดทดสอบ: ใช้ได้เฉพาะแท็บในเบราว์เซอร์เดียวกัน" : st === "bad" ? "ขาดการเชื่อมต่อ กำลังลองใหม่" : "กำลังเชื่อมต่อ…"; },
+  up: null, ch: null, me: null, mode: "", ready: false, q: [], client: null, timer: null, retryT: null, code: "", onmsg: null,
+  gen: 0, retries: 0, opened: false, quiet: false, onReady: null, stats: null,
+  setStatus: function (st) {
+    if (this.quiet) return;
+    var b = document.getElementById("netb"); if (!b) return;
+    b.className = st;
+    b.textContent = st === "ok" ? "เชื่อมต่อแล้ว" : st === "local" ? "โหมดทดสอบ: ใช้ได้เฉพาะแท็บในเบราว์เซอร์เดียวกัน" : st === "bad" ? "ขาดการเชื่อมต่อ กำลังลองใหม่" : "กำลังเชื่อมต่อ…";
+  },
   open: function (code, me, onmsg) {
-    this.close(); this.me = me; this.code = code; this.onmsg = onmsg; this.q = []; this.ready = false;
-    var self = this;
-    if (window.supabase && window.supabase.createClient) {
-      try {
-        this.mode = "supabase"; this.setStatus("wait");
-        this.client = window.supabase.createClient(SB.url, SB.key, { realtime: { params: { eventsPerSecond: 40 } } });
-        var isHost = me === "host", cfg = { config: { broadcast: { self: false, ack: false } } };
-        var ch = this.client.channel("sig1-" + code, cfg), up = this.client.channel("sig1-" + code + "-up", cfg);
-        this.ch = ch; this.up = up;
-        function recv(p) { try { onmsg(p.payload); } catch (err) { if (window.console) console.error(err); } }
-        if (isHost) up.on("broadcast", { event: "m" }, recv); else ch.on("broadcast", { event: "m" }, recv);
-        this.timer = setTimeout(function () { if (self.ch === ch && !self.ready) self.fallback(); }, 5000);
-        var need = isHost ? 2 : 1, got = 0;
-        function status(s) {
-          if (self.ch !== ch) return;
-          if (s === "SUBSCRIBED") { if (++got === need) { clearTimeout(self.timer); self.ready = true; self.setStatus("ok"); self.flush(); } }
-          else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT" || s === "CLOSED") { if (!self.ready) self.fallback(); else self.setStatus("bad"); }
-        }
-        ch.subscribe(status); if (isHost) up.subscribe(status);
-        return;
-      } catch (err) { if (window.console) console.error(err); this.teardown(); }
-    }
-    this.local();
+    this.close(); this.me = me; this.code = code; this.onmsg = onmsg; this.q = []; this.ready = false; this.opened = true; this.retries = 0;
+    if (window.supabase && window.supabase.createClient) { this.mode = "supabase"; this.connect(); }
+    else this.local();
+  },
+  connect: function () {
+    var self = this, g = ++this.gen, code = this.code, me = this.me, onmsg = this.onmsg;
+    this.ready = false; this.setStatus(this.retries ? "bad" : "wait");
+    try {
+      this.client = window.supabase.createClient(SB.url, SB.key, { realtime: { params: { eventsPerSecond: 40 } } });
+      var isHost = me === "host", cfg = { config: { broadcast: { self: false, ack: false } } };
+      var ch = this.client.channel("sig1-" + code, cfg), up = this.client.channel("sig1-" + code + "-up", cfg);
+      this.ch = ch; this.up = up;
+      function recv(p) { if (g !== self.gen) return; self.lastRecv = Date.now(); if (self.stats) self.stats(p.payload); try { onmsg(p.payload); } catch (err) { if (window.console) console.error(err); } }
+      if (isHost) up.on("broadcast", { event: "m" }, recv); else ch.on("broadcast", { event: "m" }, recv);
+      this.timer = setTimeout(function () { if (g === self.gen && !self.ready) self.retry(); }, 6000);
+      var need = isHost ? 2 : 1, got = 0;
+      function status(st) {
+        if (g !== self.gen) return;
+        if (st === "SUBSCRIBED") {
+          if (++got === need) { clearTimeout(self.timer); self.ready = true; self.retries = 0; self.lastRecv = Date.now(); self.setStatus("ok"); self.flush(); if (self.onReady) self.onReady(); }
+        } else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") { self.ready = false; self.setStatus("bad"); self.retry(); }
+      }
+      ch.subscribe(status); if (isHost) up.subscribe(status);
+    } catch (err) { if (window.console) console.error(err); this.teardown(); this.local(); }   /* the library itself is broken: local mode, as before */
+  },
+  retry: function () {
+    if (!this.opened || this.mode !== "supabase" || this.retryT) return;
+    var self = this, d = Math.min(10000, 1000 * Math.pow(2, this.retries++));
+    this.setStatus("bad");
+    this.retryT = setTimeout(function () { self.retryT = null; if (!self.opened) return; self.teardown(); self.connect(); }, d);
+  },
+  /* reconnect now (page visible again, network back, or a phone hears nothing from the Host for too long) */
+  kick: function () {
+    if (!this.opened || this.mode !== "supabase") return;
+    clearTimeout(this.retryT); this.retryT = null; this.retries = 0;
+    this.teardown(); this.connect();
   },
   teardown: function () {
-    clearTimeout(this.timer);
-    try { if (this.client && this.ch) this.client.removeChannel(this.ch); } catch (e) {}
-    try { if (this.client && this.up) this.client.removeChannel(this.up); } catch (e) {}
-    try { if (this.client && this.client.realtime && this.client.realtime.disconnect) this.client.realtime.disconnect(); } catch (e) {}
+    this.gen++; clearTimeout(this.timer);
+    var c = this.client, ch = this.ch, up = this.up;
     this.client = null; this.ch = null; this.up = null; this.ready = false;
+    try { if (c && ch) c.removeChannel(ch); } catch (e) {}
+    try { if (c && up) c.removeChannel(up); } catch (e) {}
+    try { if (c && c.realtime && c.realtime.disconnect) c.realtime.disconnect(); } catch (e) {}
   },
-  fallback: function () { this.teardown(); this.local(); },
   local: function () {
-    var onmsg = this.onmsg; this.mode = "local";
+    var onmsg = this.onmsg, me = this.me, self = this; this.mode = "local";
     this.ch = new BroadcastChannel("sig1-" + this.code);
-    this.ch.onmessage = function (e) { try { onmsg(e.data); } catch (err) { if (window.console) console.error(err); } };
+    this.ch.onmessage = function (e) { var m = e.data; if (!m || m.from === me || (me !== "host" && m.from !== "host")) return; self.lastRecv = Date.now(); try { onmsg(m); } catch (err) { if (window.console) console.error(err); } };
     this.ready = true; this.setStatus("local"); this.flush();
   },
   flush: function () { var q = this.q; this.q = []; for (var i = 0; i < q.length; i++) this.post(q[i]); },
   post: function (m) {
-    if (this.mode !== "supabase") { this.ch.postMessage(m); return; }
-    var c = this.me === "host" ? this.ch : this.up;
-    try { var r = c.send({ type: "broadcast", event: "m", payload: m }); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    if (this.mode === "supabase") {
+      var c = this.me === "host" ? this.ch : this.up;
+      try { var r = c.send({ type: "broadcast", event: "m", payload: m }); if (r && r.catch) r.catch(function () {}); } catch (e) { if (window.console) console.error(e); }
+    } else this.ch.postMessage(m);
   },
   send: function (m) {
-    if (!this.ch) return;
-    m.from = this.me; m = JSON.parse(JSON.stringify(m));
+    if (!this.opened) return;
+    m.from = this.me === "host" ? "host" : "p"; m = JSON.parse(JSON.stringify(m));
     if (!this.ready) { if (m.type === "state") this.q = this.q.filter(function (x) { return x.type !== "state"; }); if (this.q.length < 60) this.q.push(m); return; }
     this.post(m);
   },
   close: function () {
+    this.opened = false; clearTimeout(this.retryT); this.retryT = null;
     if (this.mode === "supabase") this.teardown(); else if (this.ch) { try { this.ch.close(); } catch (e) {} }
     this.ch = null; this.up = null; this.ready = false; this.q = []; clearTimeout(this.timer);
-    var b = document.getElementById("netb"); if (b) { b.className = ""; b.textContent = ""; }
+    var b = document.getElementById("netb"); if (b) { b.className = ""; b.textContent = ""; }   /* ออกจากห้องแล้ว: ซ่อนป้าย (แบบเดิมของหน้านี้) */
   }
 };
+/* back on screen or back online: reconnect if the connection is not up, or (phone) if nothing came from the Host for 8 s */
+function netWake() {
+  if (!Net.opened || Net.mode !== "supabase") return;
+  if (!Net.ready || (Net.me !== "host" && Date.now() - (Net.lastRecv || 0) > 8000)) Net.kick();
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) netWake(); });
+window.addEventListener("online", netWake);
+window.addEventListener("pageshow", function (e) { if (e.persisted) netWake(); });
+
 
 /* =====================================================================
    มินิเกม 1: Mathdle (หัวข้อ 4 ของแผน)
@@ -508,6 +544,8 @@ function onHostMsg(m) {
   var d = devBy(String(m.pid || "")); if (!d) return;
   if (m.tok && d.tok && m.tok !== d.tok) return;   /* เครื่องเก่าที่ถูกแทนแล้ว */
   if (m.type === "md") return mdGuess(d, m);
+  if (m.type === "cp") return cpGuess(d, m);
+  if (m.type === "cph") return cpHint(d, m);
 }
 
 /* ---------- ลำดับเกม ---------- */
@@ -518,6 +556,7 @@ function mgBegin() {
   H.roster = H.roster || {}; H.roster[H.mg] = {};
   H.devs.forEach(function (d) { if (d.from <= H.mg) H.roster[H.mg][d.pid] = d.mems.filter(function (k) { return H.mem[k] && H.mem[k].from <= H.mg; }); });
   if (H.mg === 1) mdStart();
+  else if (H.mg === 2) cpStart();
   changed();
 }
 function eligDevs(k) { return (H.elig[k] || []).map(devBy).filter(Boolean); }
@@ -543,6 +582,7 @@ function memRanks() { var ms = memList(); var pl = compRank(ms.map(function (M) 
 /* ---------- ทุก 0.25 วินาที ---------- */
 function hostTick() {
   if (H.phase === "md_q") mdTick();
+  if (H.phase === "cp_play") cpTick();
   var ck = document.getElementById("clk");
   if (ck) { var l = leftMs(); ck.querySelector("b").textContent = secs(l); ck.classList.toggle("warn", !H.paused && l <= 10000 && l > 0); ck.classList.toggle("paused", !!H.paused); }
   if (HV.pop && Date.now() > HV.popUntil) { HV.pop = ""; renderHost(); }
@@ -568,6 +608,7 @@ function pubState() {
     if (R && R.units) R.units.forEach(function (pid) { if (st.me[pid]) st.me[pid].sum = { place: R.place[pid], pts: R.pts[pid], raw: R.raw[pid], of: R.units.length }; });
   }
   if (H.mg === 1 && H.md && /^md_/.test(H.phase)) mdPub(st);
+  if (H.mg === 2 && H.cp && /^cp_/.test(H.phase)) cpPub(st);
   return st;
 }
 
@@ -583,6 +624,8 @@ function hostClick(e) {
   else if (a === "pause") togglePause();
   else if (a === "mdend") mdEndQ();
   else if (a === "mdnext") mdNext();
+  else if (a === "cpend") cpEnd();
+  else if (a === "cpnext") cpNext();
   else if (a === "nextmg") nextMg();
   else if (a === "subOpen") subOpen();
   else if (a === "copy") copyRanks();
@@ -622,6 +665,7 @@ function renderHost() {
   else if (H.phase === "sum") h = hSum();
   else if (H.phase === "final") h = hFinal();
   else if (/^md_/.test(H.phase)) h = mdHost();
+  else if (/^cp_/.test(H.phase)) h = cpHost();
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
 }
@@ -640,7 +684,8 @@ function hLobby() {
 var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "", "", ""];
 var MG_RULES = [null,
   ["3 ข้อ ข้อละ 75 วินาที ทายได้ข้อละ 6 ครั้ง", "ดูแถวใบ้บนมือถือ แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "พิมพ์สมการที่เป็นจริงแล้วกดส่ง: เขียว = ถูกตัวถูกช่อง, เหลือง = มีตัวนี้แต่ผิดช่อง, เทา = ไม่มีตัวนี้", "สมการที่ไม่เป็นจริงหรือไม่ครบช่อง ไม่เสียสิทธิ์", "คะแนนแต่ละข้อ = ไขได้ครั้งที่ 1 ได้ 60, 2 ได้ 50, … 6 ได้ 10 บวกวินาทีที่เหลือ"],
-  [], [], [], []];
+  ["รูปปริศนา 3 รูปต่อเนื่องบนมือถือ ไขรูปนี้ได้ถึงเห็นรูปถัดไป เวลารวม 3 นาที", "พิมพ์รหัสลับแล้วกดเจาะรหัส ตอบผิดรอ 5 วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ติดตรงไหนกดขอใบ้ได้ รูปที่ขอใบ้หัก 40 คะแนน", "คะแนน = ไขได้รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด"],
+  [], [], []];
 function hIntro() {
   var k = H.mg, nE = H.devs.filter(function (d) { return d.from <= k; }).length;
   var rules = MG_READY[k] ? MG_RULES[k].map(function (r) { return '<li style="margin:8px 0">' + esc(r) + "</li>"; }).join("") : "";
@@ -857,6 +902,137 @@ function subDraw() {
   var nw = document.getElementById("subpw"); if (nw) { nw.value = keep; if (had || SUB.st === "ready") nw.focus(); }
 }
 /* =====================================================================
+   มินิเกม 2: ไขรหัสลับ (แผนหัวข้อ 5)
+   3 รูปต่อเนื่อง ต่างคนต่างไปบนมือถือ เวลารวม 3 นาที ตอบผิดรอ 5 วินาที ขอใบ้ได้ (รูปที่ขอใบ้หัก 40)
+   คะแนนดิบ = รูปที่ไขได้ × 300 − 40 × จำนวนรูปที่ขอใบ้ + วินาทีที่เหลือตอนไขรูปล่าสุด; ไขไม่ได้สักรูป = 0
+   **รูป รหัส และคำใบ้ตอนนี้เป็นตัวอย่าง รอของจริงจากผู้ใช้** (แก้ที่ CP.IMG, CP.A, CP.HT)
+   รหัสและคำใบ้เข้ารหัส XOR (คีย์ sigma67) แบบสัปดาห์ 2 จอใหญ่เป็นคนตรวจคำตอบ รูปอยู่ในหน้าเว็บ (แบบสัปดาห์ 2)
+   ===================================================================== */
+var CP = {
+  T: 180, WRONG: 5000, PER: 300, HINT: 40,
+  IMG: [
+    '<svg viewBox="0 0 400 260" role="img" aria-label="รูปตัวอย่าง 1"><rect width="400" height="260" rx="18" fill="#0B1A12"/><text x="200" y="70" text-anchor="middle" font-family="monospace" font-size="34" fill="#7CFFB2">97 = a</text><text x="200" y="150" text-anchor="middle" font-family="monospace" font-size="34" fill="#39FF88">112 114 105 109 101</text><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#3C8F5F">รูปตัวอย่าง (รอรูปจริง)</text></svg>',
+    '<svg viewBox="0 0 400 260" role="img" aria-label="รูปตัวอย่าง 2"><rect width="400" height="260" rx="18" fill="#0B1A12"/><text x="200" y="130" text-anchor="middle" font-family="monospace" font-size="38" fill="#39FF88">1, 1, 2, 3, 5, 8, ?</text><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#3C8F5F">รูปตัวอย่าง (รอรูปจริง)</text></svg>',
+    '<svg viewBox="0 0 400 260" role="img" aria-label="รูปตัวอย่าง 3"><rect width="400" height="260" rx="18" fill="#0B1A12"/><text x="200" y="135" text-anchor="middle" font-family="monospace" font-size="60" fill="#39FF88">2<tspan dy="-26" font-size="34">10</tspan></text><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#3C8F5F">รูปตัวอย่าง (รอรูปจริง)</text></svg>'
+  ],
+  A: ["AxsOAAQ=", "Qlo=", "QllVWQ=="],
+  HT: ["k9HyjdmH18vOh9Th1o/Wid/vgY+2k9Hyjdi+18vMh9XR1o/mid/cgY6Qk9HjjdmB18vEh9XC1o/Yid/cgY6dk9Hljdmb18vuh9X01o/Cid/KgY6ak9HWjdm318vAh9XCFtfK6YfV9taPxonfz4GOrZPR743ZhNfL6EdUVhYKUwg=",
+    "k9Dmjdmj18rhh9XE1o/Did/lgY6Ek9H+jdmR18vwh9Tl1o/nid7kgY6/k9HVjdm318v1h9XE1o/pid/KgY62k9Hljdmb18vuR19B1o/7id/egY6uk9HAjdmv18voh9Tp1o/eid/0gY6ck9H+jdi/18vb",
+    "QUmH1eXWj8qJ3/6BjraT0daN2a/XyumH1czWj/RJVl1B1o/3id/OgY6Gk9Dujdmx"]
+};
+function cpDec(s) { var b = atob(s), k = "sigma67", a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) ^ k.charCodeAt(i % k.length); return new TextDecoder().decode(a); }
+function cpNorm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+
+/* ---------- จอใหญ่ ---------- */
+function cpStart() { H.cp = { P: {}, rv: 0 }; setPhase("cp_play", CP.T); }
+function cpRow(pid) { return H.cp.P[pid] || (H.cp.P[pid] = { n: 0, hint: [0, 0, 0], left: 0, wait: 0, bad: 0 }); }
+function cpHints(r) { return r.hint[0] + r.hint[1] + r.hint[2]; }
+function cpRaw(pid) { var r = cpRow(pid); return r.n ? r.n * CP.PER - CP.HINT * cpHints(r) + r.left : 0; }
+function cpGuess(d, m) {
+  if (H.phase !== "cp_play" || H.paused || (H.elig[2] || []).indexOf(d.pid) < 0) return;
+  var r = cpRow(d.pid); if (r.n >= 3 || m.k !== r.n || Date.now() < r.wait) return;
+  if (cpNorm(m.g) && cpNorm(m.g) === cpNorm(cpDec(CP.A[r.n]))) {
+    r.n++; r.left = Math.floor(leftMs() / 1000);
+    if (eligDevs(2).every(function (x) { return cpRow(x.pid).n >= 3; }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1500);
+  } else { r.wait = Date.now() + CP.WRONG; r.bad++; }
+  changed();
+}
+function cpHint(d, m) {
+  if (H.phase !== "cp_play" || H.paused || (H.elig[2] || []).indexOf(d.pid) < 0) return;
+  var r = cpRow(d.pid); if (r.n >= 3 || m.k !== r.n || r.hint[r.n]) return;
+  r.hint[r.n] = 1; changed();
+}
+function cpTick() { if (H.phase === "cp_play" && !H.paused && H.deadline && Date.now() >= H.deadline) cpEnd(); }
+function cpEnd() { if (H.phase !== "cp_play") return; H.cp.rv = 0; setPhase("cp_rev", 0); changed(); }
+function cpNext() {
+  if (H.phase !== "cp_rev") return;
+  if (H.cp.rv < 3) { H.cp.rv++; changed(); return; }
+  mgResult(2, cpRaw, function (a, b) { return cpRaw(b) - cpRaw(a); });
+  changed();
+}
+function cpPub(st) {
+  st.cp = { n: 3 };
+  if (H.phase === "cp_rev") { st.cp.rv = H.cp.rv; st.cp.ans = CP.A.slice(0, Math.min(3, H.cp.rv + 1)).map(cpDec); }
+  var ids = eligDevs(2).map(function (d) { return d.pid; }), rk = H.phase === "cp_rev" ? compRank(ids, function (a, b) { return cpRaw(b) - cpRaw(a); }) : null;
+  H.devs.forEach(function (d) {
+    if (!st.me[d.pid] || !st.me[d.pid].play) return;
+    var r = cpRow(d.pid);
+    st.me[d.pid].cp = { n: r.n, hint: r.hint, wait: Math.max(0, r.wait - Date.now()), left: r.left, bad: r.bad, raw: cpRaw(d.pid), ht: r.n < 3 && r.hint[r.n] ? cpDec(CP.HT[r.n]) : "" };
+    if (rk) { st.me[d.pid].cp.rank = rk[d.pid]; st.me[d.pid].cp.of = ids.length; }
+  });
+}
+function cpHost() { return H.phase === "cp_rev" ? cpHostRev() : cpHostPlay(); }
+function cpChip(d) { var r = cpRow(d.pid), hn = cpHints(r); return '<span class="chip" style="font-size:24px;padding:6px 14px">' + esc(devName(d)) + (hn ? ' <span style="font-size:17px;padding:1px 8px;border-radius:99px;background:#FFD84D;color:#14213D">ใบ้ ' + hn + "</span>" : "") + "</span>"; }
+function cpHostPlay() {
+  var E = eligDevs(2), done = E.filter(function (d) { return cpRow(d.pid).n >= 3; }).length;
+  var cols = [0, 1, 2, 3].map(function (n) {
+    var ds = E.filter(function (d) { return Math.min(3, cpRow(d.pid).n) === n; });
+    return '<div class="card" style="flex:1;min-width:0;' + (n === 3 ? "border:3px solid #6AAA64" : "") + '"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="pf" style="font-weight:800;font-size:34px">' + (n < 3 ? "รูป " + (n + 1) : "เจาะสำเร็จ ✓") + '</div><div class="pf" style="font-weight:800;font-size:40px;color:#FFD84D">' + ds.length + '</div></div><div class="chips" style="gap:10px">' + ds.map(cpChip).join("") + "</div></div>";
+  }).join("");
+  return '<div class="hd"><div class="l">' + hdTags() + '<h1 class="h1">ไขรหัสลับ</h1><div class="sub">3 รูปต่อเนื่อง ไขรูปนี้ได้ถึงเห็นรูปถัดไป</div></div>' + clockHtml() +
+    '<div class="r"><div class="kpi-l">เจาะสำเร็จ</div><div class="kpi">' + done + "<small> / " + E.length + ' คน</small></div><div class="bar"><i style="width:' + (E.length ? Math.round(done / E.length * 100) : 0) + '%"></i></div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:24px">' + cols + "</div>" +
+    '<div class="ft"><div class="l">' + (joinPill() || "<span>ตอบผิดรอ 5 วินาที, ขอใบ้รูปไหนรูปนั้นหัก 40</span>") + '</div><div class="r"><button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb p" data-a="cpend">จบเวลา ▶</button></div></div>';
+}
+function cpHostRev() {
+  var rv = H.cp.rv, E = eligDevs(2);
+  if (rv < 3) {
+    var got = E.filter(function (d) { return cpRow(d.pid).n > rv; }).length;
+    return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">เฉลยรูปที่ ' + (rv + 1) + "/3</h1></div>" +
+      '<div class="r"><div class="kpi">' + got + '<small> ไขได้</small></div><div class="sub" style="font-size:30px">จาก ' + E.length + " คน</div></div></div>" +
+      '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:stretch"><div class="card" style="flex:1.4;align-items:center;justify-content:center"><div class="cpimg" style="width:100%;max-width:1000px">' + CP.IMG[rv] + "</div></div>" +
+      '<div class="card" style="flex:1;justify-content:center;gap:24px"><div class="ct">รหัสลับ</div><div class="pf" style="font-weight:800;font-size:96px;color:#6AD58F;word-break:break-all">' + esc(cpDec(CP.A[rv])) + '</div><div class="ct">คำใบ้</div><div style="font-size:32px">' + esc(cpDec(CP.HT[rv])) + "</div></div></div>" +
+      '<div class="ft"><div class="l"><span>มือถือของทุกคนเห็นเฉลยเดียวกัน</span></div><div class="r"><button class="hb p" data-a="cpnext">' + (rv < 2 ? "เฉลยรูปที่ " + (rv + 2) + " ▶" : "ดูคะแนน ▶") + "</button></div></div>";
+  }
+  var ids = E.map(function (d) { return d.pid; }), rk = compRank(ids, function (a, b) { return cpRaw(b) - cpRaw(a); });
+  var top = ids.sort(function (a, b) { return rk[a] - rk[b]; }).slice(0, 5);
+  var rows = top.map(function (pid) { var r = cpRow(pid), hn = cpHints(r); return '<div class="lrow' + (rk[pid] === 1 ? " top" : "") + '"><span class="n">' + rk[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;color:#C9D3EA;width:560px;text-align:right">' + (r.n ? r.n + " รูป × 300" + (hn ? " − ใบ้ " + hn + " × 40" : "") + " + เวลาที่เหลือ " + r.left : "ไขไม่ได้สักรูป") + '</span><span class="sc" style="width:110px">' + cpRaw(pid) + "</span></div>"; }).join("");
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">คะแนนไขรหัสลับ</h1><div class="sub">รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด</div></div></div>' +
+    '<div class="card" style="flex:1">' + (rows || '<div class="sub">ไม่มีผู้เล่น</div>') + "</div>" +
+    '<div class="ft"><div class="l"><span>มือถือของทุกคนแสดงคะแนนและอันดับของตัวเอง</span></div><div class="r"><button class="hb p" data-a="cpnext">สรุปมินิเกมไขรหัสลับ ▶</button></div></div>';
+}
+
+/* ---------- มือถือ ---------- */
+var CPP = { cur: "", key: "", hintArm: 0 };
+function cpPhone(st, m, head) {
+  var c = m.cp || { n: 0, hint: [0, 0, 0] };
+  if (st.phase === "cp_rev") {
+    var rv = st.cp.rv;
+    if (rv < 3) return '<div id="pw">' + head + '<div class="box"><h2>เฉลยรูปที่ ' + (rv + 1) + '/3</h2><div class="cpimg">' + CP.IMG[rv] + '</div><div class="muted">รหัสลับ</div><div class="big okc" style="word-break:break-all">' + esc(st.cp.ans[rv]) + "</div>" + (c.n > rv ? '<div class="okc pf" style="font-weight:700">คุณไขรูปนี้ได้ ✓</div>' : '<div class="badc pf" style="font-weight:700">คุณยังไม่ได้ไขรูปนี้</div>') + "</div></div>";
+    return '<div id="pw">' + head + '<div class="box"><h2>คะแนนไขรหัสลับ</h2><div class="big">' + c.raw + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">ไขได้ ' + c.n + " รูป" + (c.hint[0] + c.hint[1] + c.hint[2] ? " ขอใบ้ " + (c.hint[0] + c.hint[1] + c.hint[2]) + " รูป" : "") + (c.n ? " เวลาที่เหลือ " + c.left : "") + '</div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (c.rank || "-") + " จาก " + (c.of || "-") + "</div></div></div>";
+  }
+  if (c.n >= 3) return '<div id="pw">' + head + '<div class="box"><h2 class="okc">เจาะระบบสำเร็จ!</h2><div class="big">' + c.raw + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">ไขครบ 3 รูป รอจบเวลาบนจอใหญ่</div></div></div>';
+  var k = c.n, hinted = !!c.hint[k];
+  return '<div id="pw"><div class="mdbar"><span class="c">รูปที่ ' + (k + 1) + "/3</span>" + tmHtml() + '<span class="c">ใบ้ −' + CP.HINT + "</span></div>" +
+    '<div class="cpimg">' + CP.IMG[k] + "</div>" +
+    '<div class="box"><label for="cpin">รหัสลับรูปที่ ' + (k + 1) + '</label><input id="cpin" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(CPP.cur) + '">' +
+    '<button class="go" data-a="cpsend" id="cpsend">เจาะรหัส ▶</button>' +
+    (hinted ? '<div style="color:#FFD84D;line-height:1.5">ใบ้: ' + esc(c.ht) + "</div>" : '<button class="go ghost" data-a="cphint" id="cphint" style="min-height:44px;font-size:17px">' + (CPP.hintArm > Date.now() ? "แตะอีกครั้งเพื่อขอใบ้ (หัก 40)" : "ขอใบ้ (รูปนี้หัก 40)") + "</button>") +
+    '<div id="cpmsg" aria-live="polite"></div></div></div>';
+}
+/* ระหว่างเล่นไม่วาดหน้าใหม่ทั้งหน้า (ช่องพิมพ์จะหลุดและแป้นพิมพ์จะปิด) วาดใหม่เฉพาะเมื่อรูปหรือสถานะใบ้เปลี่ยน */
+function cpKey(st, m) { var c = m.cp || { n: 0, hint: [] }; return st.phase + ":" + c.n + ":" + (c.hint[c.n] || 0) + ":" + (st.phase === "cp_rev" ? st.cp.rv : "") + ":" + (CPP.hintArm > Date.now() ? 1 : 0); }
+function cpPatch(st, m) {
+  var c = m.cp || {}, el = document.getElementById("cpmsg"), b = document.getElementById("cpsend");
+  var w = Math.max(0, (c.wait || 0) - (Date.now() - P.recvAt));
+  if (el) el.innerHTML = st.paused ? '<span class="err">ครูหยุดเวลาอยู่</span>' : w > 0 ? '<span class="err">รหัสไม่ถูกต้อง ลองใหม่ได้ใน ' + Math.ceil(w / 1000) + " วินาที</span>" : CPP.sent ? '<span class="muted">กำลังตรวจ…</span>' : "";
+  if (b) b.disabled = st.paused || w > 0 || !!CPP.sent;
+}
+function cpSend() {
+  var st = P.st, m = me(); if (!st || st.phase !== "cp_play" || !m || !m.cp || st.paused) return;
+  var inp = document.getElementById("cpin"), g = inp ? inp.value : CPP.cur;
+  if (!cpNorm(g)) return;
+  CPP.sent = { k: m.cp.n, at: Date.now(), bad: m.cp.bad || 0 }; CPP.cur = "";
+  if (inp) inp.value = "";
+  Net.send({ type: "cp", pid: P.pid, tok: P.tok, k: m.cp.n, g: g });
+  cpPatch(st, m);
+}
+function cpHintTap() {
+  var st = P.st, m = me(); if (!st || st.phase !== "cp_play" || !m || !m.cp || st.paused) return;
+  if (CPP.hintArm > Date.now()) { CPP.hintArm = 0; Net.send({ type: "cph", pid: P.pid, tok: P.tok, k: m.cp.n }); return; }
+  CPP.hintArm = Date.now() + 3000; renderPlayer(); setTimeout(function () { if (CPP.hintArm && CPP.hintArm <= Date.now()) { CPP.hintArm = 0; renderPlayer(); } }, 3100);
+}
+/* =====================================================================
    มือถือ: เข้าห้องด้วยชื่อเล่น (+ เลขประจำตัวเมื่อครูเปิดเช็กชื่อ) เล่นคู่ได้ 2 คนต่อเครื่อง
    ===================================================================== */
 var P = { pid: ss("sig1-pid") || rid(), tok: ss("sig1-tok") || rid(), code: "", mems: [], pair: false, joined: false, joining: false, st: null, recvAt: 0, error: "", ckOpen: !!ss("sig1-sidok"), sidInfo: {}, waitT: null, addOpen: false,
@@ -939,6 +1115,7 @@ function pjoin() {
   Net.open(P.code, P.pid, onPlayerMsg); sendJoin();
   clearTimeout(P.waitT); P.waitT = setTimeout(function () { if (!P.joined) { Net.close(); show("ไม่พบห้องนี้ ตรวจรหัสห้องบนจอใหญ่ แล้วลองใหม่"); } }, 9000);
 }
+Net.onReady = function () { if (MODE === "player" && P.joined) Net.send({ type: "hello", pid: P.pid }); };   /* ต่อใหม่ได้แล้ว: ขอสถานะล่าสุดทันที */
 function sendJoin() { Net.send({ type: "join", pid: P.pid, tok: P.tok, v: SIG_V, mems: P.mems }); }
 function onPlayerMsg(m) {
   if (!m || m.from !== "host") return;
@@ -949,6 +1126,10 @@ function onPlayerMsg(m) {
   P.st = m; P.recvAt = Date.now();
   if (first) { P.joined = true; P.joining = false; clearTimeout(P.waitT); ss("sig1-joined", "1"); }
   if (!P.joined) return;
+  var mm = me();
+  if (CPP.sent && mm && mm.cp && (mm.cp.n > CPP.sent.k || (mm.cp.bad || 0) > CPP.sent.bad || m.phase !== "cp_play")) CPP.sent = null;   /* จอใหญ่ตรวจคำตอบแล้ว */
+  /* ไขรหัสลับ: ระหว่างพิมพ์ไม่วาดหน้าใหม่ทั้งหน้า (ช่องพิมพ์จะหลุดและแป้นพิมพ์จะปิด) วาดใหม่เมื่อรูปหรือคำใบ้เปลี่ยน */
+  if (mm && m.phase === "cp_play" && mm.tok === P.tok && document.getElementById("cpin") && CPP.key === cpKey(m, mm)) { cpPatch(m, mm); return; }
   renderPlayer();
 }
 function renderPlayer() {
@@ -959,8 +1140,10 @@ function renderPlayer() {
   if ((st.v || 0) > SIG_V) h = '<div id="pw"><div class="box"><h2>มีเวอร์ชันใหม่ของเกม</h2><div class="muted">กดรีเฟรชเพื่อเล่นต่อ (ชื่อและคะแนนยังอยู่)</div><button class="go" data-a="reload">รีเฟรชหน้า</button></div></div>';
   else if (!m) h = '<div id="pw"><div class="box"><h2>ไม่พบชื่อของคุณในห้องนี้</h2><button class="go" data-a="leave">กลับไปหน้าเข้าห้อง</button></div></div>';
   else if (m.tok !== P.tok) h = '<div id="pw"><div class="box"><h2>มีเครื่องอื่นเข้ามาแทนแล้ว</h2><div class="muted">เลขประจำตัวนี้กำลังเล่นอยู่บนเครื่องอื่น ถ้าจะเล่นต่อบนเครื่องนี้ กดปุ่มด้านล่าง</div><button class="go" data-a="rejoin">เล่นต่อบนเครื่องนี้</button></div></div>';
-  else h = viewPhase(st, m);
+  else { var ci = document.getElementById("cpin"); if (ci) CPP.cur = ci.value; h = viewPhase(st, m); }
   app.innerHTML = h;
+  CPP.key = m && st.phase === "cp_play" ? cpKey(st, m) : "";
+  if (st.phase === "cp_play" && m) cpPatch(st, m);
   if (st.phase === "md_q") mdFit();
 }
 function namesBox(m) {
@@ -1000,6 +1183,7 @@ function viewPhase(st, m) {
       (s ? '<div class="big">อันดับ ' + s.place + ' <span style="font-size:22px;color:#B4BEDA">จาก ' + s.of + '</span></div><div class="pf" style="font-weight:700;font-size:22px">ได้ <span style="color:#FFD84D">+' + s.pts + "</span> คะแนน (คะแนนในมินิเกม " + s.raw + ")</div>" : '<div class="muted">คุณไม่ได้เล่นมินิเกมนี้ ได้ 0</div>') + "</div>" + namesBox(m) + "</div>";
   }
   if (st.mg === 1 && st.md) return mdPhone(st, m, head);
+  if (st.mg === 2 && st.cp) return cpPhone(st, m, head);
   return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
 }
 
@@ -1015,7 +1199,7 @@ function mdPhone(st, m, head) {
   if (PM.qi !== md.qi) { PM.qi = md.qi; PM.cur = ""; PM.msg = ""; PM.cls = ""; PM.keep = false; PM.seenK = me2.g.length; PM.pend = -1; }
   if (st.phase === "md_rev") {
     var ok = me2.ok;
-    return '<div id="pw">' + head + '<div class="box"><h2>เฉลยข้อ ' + (md.qi + 1) + "/" + md.nq + '</h2><div style="display:flex;justify-content:center;padding:6px 0">' + mdRowHtml(md.ans, md.ans.split("").map(function () { return "g"; }).join(""), n) + "</div>" +
+    return '<div id="pw">' + head + '<div class="box"><h2>เฉลยข้อ ' + (md.qi + 1) + "/" + md.nq + '</h2><div style="display:flex;justify-content:center;padding:6px 0;--n:' + n + ';--sz:' + Math.min(44, Math.floor(300 / n)) + 'px">' + mdRowHtml(md.ans, md.ans.split("").map(function () { return "g"; }).join(""), n) + "</div>" +
       (ok ? '<div class="pf okc" style="font-weight:700;font-size:20px">ไขได้ในครั้งที่ ' + me2.tries + " ได้ " + me2.base + " + " + me2.left + " = " + me2.pts + " คะแนน</div>" : '<div class="pf badc" style="font-weight:700;font-size:20px">ข้อนี้ไขไม่ได้ ได้ 0 คะแนน</div>') +
       '<div class="big" style="margin-top:6px">' + (me2.total || 0) + ' <span style="font-size:20px;color:#B4BEDA">คะแนน Mathdle รวม</span></div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (me2.rank || "-") + " จาก " + (me2.of || "-") + "</div></div></div>";
   }
@@ -1072,9 +1256,14 @@ function mdPress(x) {
   renderPlayer();
 }
 function playerTick() {
+  if (P.joined && Net.opened && Net.mode === "supabase" && Net.ready && Date.now() - (Net.lastRecv || 0) > 8000) Net.kick();   /* ไม่ได้ยินจอใหญ่ 8 วินาที (จอใหญ่ส่งซ้ำทุก 2.5 วินาที): ต่อใหม่ */
   var t = document.getElementById("tm"), l = pLeft();
   if (t && P.st && l !== null) { t.textContent = P.st.paused ? "หยุด" : Math.ceil(l / 1000); t.classList.toggle("warn", !P.st.paused && l <= 10000); }
   var PM = P.md;
+  if (P.st && P.st.phase === "cp_play" && me()) {
+    if (CPP.sent && Date.now() - CPP.sent.at > 4000) CPP.sent = null;   /* ไม่ได้รับผลใน 4 วินาที: ส่งใหม่ได้ */
+    cpPatch(P.st, me());
+  }
   if (PM.pend >= 0 && Date.now() - PM.pendAt > 4000 && P.st && P.st.phase === "md_q") {   /* ไม่ได้รับผลใน 4 วินาที: ปล่อยให้ส่งใหม่ (จอใหญ่ไม่นับซ้ำ) */
     PM.pend = -1; PM.msg = "<b>ยังไม่ได้รับผล</b> ตรวจอินเทอร์เน็ต แล้วพิมพ์ส่งใหม่ได้ (ไม่เสียสิทธิ์)"; PM.cls = "bad"; renderPlayer();
   }
@@ -1091,6 +1280,8 @@ function playerClick(e) {
   else if (a === "addopen") { P.addOpen = true; P.error = ""; renderPlayer(); }
   else if (a === "addclose") { P.addOpen = false; P.error = ""; renderPlayer(); }
   else if (a === "addsend") addSend();
+  else if (a === "cpsend") cpSend();
+  else if (a === "cphint") cpHintTap();
 }
 function playerBoot() {
   var hm = location.hash.match(/join=(\d{4})/); P.code = hm ? hm[1] : ss("sig1-code") || "";
@@ -1105,7 +1296,8 @@ function playerBoot() {
     if (P.st && P.st.phase === "md_q" && document.body.classList.contains("md-play")) {
       var k = e.key; if (k === "Enter") k = "send"; else if (k === "Backspace") k = "del"; else if (k === "x" || k === "X" || k === "×") k = "*"; else if (k === "÷") k = "/"; else if (k === "−") k = "-";
       if (k === "send" || k === "del" || /^[0-9+\-*\/=]$/.test(k)) { e.preventDefault(); mdPress(k); }
-    } else if (e.key === "Enter" && !P.joined && e.target && e.target.tagName === "INPUT") pjoin();
+    } else if (e.key === "Enter" && e.target && e.target.id === "cpin") { e.preventDefault(); cpSend(); }
+    else if (e.key === "Enter" && !P.joined && e.target && e.target.tagName === "INPUT") pjoin();
   });
   addEventListener("resize", mdFit);
   setInterval(playerTick, 250);

@@ -157,7 +157,7 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121504;
+var SIG_V = 2026121505;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -571,7 +571,7 @@ function mgResult(k, rawOf, cmp) {
     var ro = (H.roster && H.roster[k] && H.roster[k][pid]) || [];
     ro.concat(devBy(pid).mems).forEach(function (key) { var M = H.mem[key]; if (M && (ro.indexOf(key) >= 0 || M.from <= k) && M.pts[k] == null) { M.pts[k] = R.pts[pid]; M.raw[k] = R.raw[pid]; M.place[k] = R.place[pid]; } });
   });
-  for (var key in H.mem) { var M = H.mem[key]; if (M.dev && M.from === k + 1 && devBy(M.dev)) R.late.push(M.nick); }
+  for (var key in H.mem) { var M = H.mem[key]; if (M.dev && M.from === k + 1 && devBy(M.dev) && M.pts[k] == null) R.late.push(M.nick); }   /* คนที่ย้ายออกจากคู่ระหว่างมินิเกมได้คะแนนคู่แล้ว ไม่ใช่คนเข้าช้า */
   H.res[k] = R;
   setPhase("sum", 0);
 }

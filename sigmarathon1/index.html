@@ -350,6 +350,61 @@ button.mmpc:disabled{opacity:1}
 .howb{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #FFD84D;background:transparent;color:#FFD84D;font-weight:800;font-size:18px;padding:0;line-height:1}
 #howov{position:fixed;inset:0;z-index:60;background:rgba(10,16,32,.96);overflow:auto}
 .howin{max-width:560px;margin:0 auto;padding:14px 14px 30px;display:flex;flex-direction:column;gap:12px}
+/* ---------- ไขรหัสลับ: ธีมแฮกเกอร์แบบสัปดาห์ 2 ---------- */
+.hkboard{flex:1;min-height:0;display:flex;gap:10px;align-items:stretch}
+.hkarw{align-self:center;color:#1F8F4E;font-size:34px}
+.hkcol{flex:1;min-width:0;background:radial-gradient(ellipse at 50% 30%,#0E2A18 0%,#050B07 80%);border:3px solid #1F8F4E;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.hkcol.ok{border-color:#39FF88;box-shadow:0 0 30px rgba(57,255,136,.25)}
+.hkhd{display:flex;justify-content:space-between;align-items:baseline;font-family:'Share Tech Mono',monospace;color:#7CFFB2;font-size:26px}
+.hkhd b{font-family:Prompt,sans-serif;font-size:46px;color:#39FF88}
+.hkchips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.hkchip{padding:6px 14px;border:2px solid #39FF88;border-radius:4px;color:#BFF5D5;background:#031007;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;animation:hkIn .6s ease both}
+.hkh{font-size:16px;padding:1px 8px;border-radius:3px;background:#FFD84D;color:#14213D}
+@keyframes hkIn{0%{opacity:0;transform:translateX(-40px);box-shadow:0 0 0 #39FF88}60%{opacity:1;box-shadow:0 0 24px #39FF88}100%{transform:none;box-shadow:none}}
+.hkpanel{background:radial-gradient(ellipse at 50% 40%,#0E2A18 0%,#050B07 75%);border:3px solid #39FF88;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.hkt{font-family:'Share Tech Mono',monospace;color:#7CFFB2;font-size:28px}
+.hkcode{font-family:'Share Tech Mono',monospace;color:#39FF88;font-size:104px;line-height:1.1;word-break:break-all;text-shadow:0 0 18px rgba(57,255,136,.5)}
+.hkty{animation:hkTy .01s step-end both}@keyframes hkTy{from{opacity:0}to{opacity:1}}
+.hkcur{display:inline-block;width:.5em;height:.9em;background:#39FF88;vertical-align:-.08em;animation:hkBl 1s steps(1) infinite}@keyframes hkBl{50%{opacity:0}}
+.hkok{font-family:'Share Tech Mono',monospace;color:#031007;background:#39FF88;padding:4px 14px;border-radius:4px;font-size:30px;animation:sPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.hkhint{font-size:30px;color:#BFF5D5;border:2px dashed #39FF88;padding:10px 16px;border-radius:4px;animation:sIn .5s ease both}
+.hkbad{font-family:'Share Tech Mono',monospace;color:#FF8FA3;font-size:18px}
+.hkbar{height:8px;border-radius:4px;background:#0B3D22;overflow:hidden;margin-top:6px}.hkbar i{display:block;height:100%;background:#FF5C5C;transition:width .25s linear}
+html.hk2{background:#050B07}
+body.hk2{min-height:100vh;background:#050B07;background-image:linear-gradient(rgba(57,255,136,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,136,.05) 1px,transparent 1px);background-size:24px 24px;color:#BFF5D5}
+body.hk2 #pw .box{background:#0A1A10;border:2px solid #1F8F4E;border-radius:8px}
+body.hk2 #pw label,body.hk2 #pw .hkt{font-family:'Share Tech Mono',monospace;color:#7CFFB2;font-size:17px}
+body.hk2 #pw .hkt{font-size:17px}
+body.hk2 #pw .hkcode{font-size:34px}
+body.hk2 #pw .hkok{font-size:18px;align-self:center}
+body.hk2 #pw .hkhint{font-size:16px}
+body.hk2 #pw input{border-radius:4px;border:2px solid #39FF88;background:#020503;color:#7CFFB2;font-family:'Share Tech Mono',monospace;font-size:22px;letter-spacing:.04em}
+body.hk2 #pw input::placeholder{color:#3C8F5F}
+body.hk2 #pw .go{border-radius:4px;background:#39FF88;color:#031007;font-family:'Share Tech Mono',Prompt,monospace}
+body.hk2 #pw .go:disabled{background:transparent;color:#3C8F5F;border:2px solid #1F8F4E}
+body.hk2 #pw .go.ghost{background:transparent;color:#39FF88;border:2px dashed #39FF88}
+body.hk2 #pw .mdbar .c{background:#031007;border-color:#1F8F4E;color:#7CFFB2;font-family:'Share Tech Mono',monospace}
+body.hk2 #pw .tm{border-color:#39FF88;color:#39FF88}body.hk2 #pw .tm.warn{background:#E5483B;border-color:#E5483B;color:#fff}
+body.hk2 #pw .err{color:#FF8FA3;font-family:'Share Tech Mono',Sarabun,monospace}
+body.hk2 #pw .muted{color:#6FBF92}
+body.hk2 #pw .top .a,body.hk2 #pw .top .b{color:#7CFFB2}
+body.hk2 .howb{border-color:#39FF88;color:#39FF88}
+.hktag{font-family:'Share Tech Mono',monospace;font-size:14px;padding:2px 8px;border:1.5px solid #1F8F4E;color:#3C8F5F;border-radius:3px}
+.hktag.ok{border-color:#39FF88;color:#39FF88}.hktag.cur{border-color:#FFD84D;color:#FFD84D}
+/* ---------- Mathmory ข้อ 1–10 ---------- */
+.chip.mmdone{background:#FFD84D;color:#14213D;animation:sPop .45s cubic-bezier(.3,1.6,.5,1) both}
+.mmrv .mmc.ex{animation:mmEx .6s ease both}@keyframes mmEx{0%{box-shadow:0 0 0 0 #FFD84D}100%{box-shadow:0 0 0 10px #FFD84D}}
+.mmcv{display:flex;gap:40px;align-items:flex-end;height:300px}
+.mmcb{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:Prompt,sans-serif;font-weight:800}
+.mmcb i{width:120px;border-radius:14px 14px 0 0;transform-origin:bottom;animation:pRise .7s cubic-bezier(.3,1.3,.5,1) both}
+.mmcb b{font-size:40px}.mmcb span{font-size:24px;color:#C9D3EA}
+.mmcb.w i{box-shadow:0 0 0 6px #FFD84D}.mmcb.w b{color:#FFD84D}
+.mmnv{display:flex;gap:8px}
+.mmnb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:#24345C;animation:sIn .4s ease both}
+.mmnb b{font-family:Prompt,sans-serif;font-size:40px}.mmnb span{font-size:16px;color:#C9D3EA;min-height:20px}.mmnb .dots{color:#7FB2FF;letter-spacing:1px;font-size:14px}
+.mmnb.w{background:#FFD84D;color:#14213D}.mmnb.w span{color:#14213D}.mmnb.x{opacity:.45}
+.twp{padding:12px 26px;border-radius:99px;background:#26365E;font-family:Prompt,sans-serif;font-weight:700;font-size:26px;color:#C9D3EA}
+.twp.now{background:#FFD84D;color:#14213D}.twp.nx{background:transparent;border:3px dashed #8C98B5;color:#F4F6FB}
 </style>
 </head>
 <body>
@@ -363,7 +418,7 @@ button.mmpc:disabled{opacity:1}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121511;
+var SIG_V = 2026121512;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -1198,7 +1253,8 @@ function cpGuess(d, m) {
   if (H.phase !== "cp_play" || H.paused || (H.elig[2] || []).indexOf(d.pid) < 0) return;
   var r = cpRow(d.pid); if (r.n >= 3 || m.k !== r.n || Date.now() < r.wait) return;
   if (cpNorm(m.g) && cpNorm(m.g) === cpNorm(cpDec(CP.A[r.n]))) {
-    r.n++; r.left = Math.floor(leftMs() / 1000);
+    r.n++; r.left = Math.floor(leftMs() / 1000); r.at = Date.now();   /* r.at ใช้แสดงภาพเท่านั้น */
+    if (r.n >= 3 && !H.cp.firstDone) { H.cp.firstDone = 1; HV.pop = "มีคนเจาะระบบสำเร็จแล้ว!"; HV.popUntil = Date.now() + 3500; }
     if (eligDevs(2).every(function (x) { return cpRow(x.pid).n >= 3; }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1500);
   } else { r.wait = Date.now() + CP.WRONG; r.bad++; }
   changed();
@@ -1209,10 +1265,10 @@ function cpHint(d, m) {
   r.hint[r.n] = 1; changed();
 }
 function cpTick() { if (H.phase === "cp_play" && !H.paused && H.deadline && Date.now() >= H.deadline) cpEnd(); }
-function cpEnd() { if (H.phase !== "cp_play") return; H.cp.rv = 0; setPhase("cp_rev", 0); changed(); }
+function cpEnd() { if (H.phase !== "cp_play") return; H.cp.rv = 0; H.cp.rvAt = Date.now(); setPhase("cp_rev", 0); changed(); }
 function cpNext() {
   if (H.phase !== "cp_rev") return;
-  if (H.cp.rv < 3) { H.cp.rv++; changed(); return; }
+  if (H.cp.rv < 3) { H.cp.rv++; H.cp.rvAt = Date.now(); changed(); return; }
   mgResult(2, cpRaw, function (a, b) { return cpRaw(b) - cpRaw(a); });
   changed();
 }
@@ -1228,52 +1284,57 @@ function cpPub(st) {
   });
 }
 function cpHost() { return H.phase === "cp_rev" ? cpHostRev() : cpHostPlay(); }
-function cpChip(d) { var r = cpRow(d.pid), hn = cpHints(r); return '<span class="chip" style="font-size:24px;padding:6px 14px">' + esc(devName(d)) + (hn ? ' <span style="font-size:17px;padding:1px 8px;border-radius:99px;background:#FFD84D;color:#14213D">ใบ้ ' + hn + "</span>" : "") + "</span>"; }
+function cpD(at, t) { return "animation-delay:" + ((t || 0) - (Date.now() - (at || 0)) / 1000).toFixed(2) + "s"; }
+function cpChip(d) { var r = cpRow(d.pid), hn = cpHints(r); return '<span class="hkchip" style="' + cpD(r.at) + '">' + esc(devName(d)) + (hn ? ' <span class="hkh">ใบ้ ' + hn + "</span>" : "") + "</span>"; }
 function cpHostPlay() {
   var E = eligDevs(2), done = E.filter(function (d) { return cpRow(d.pid).n >= 3; }).length;
   var cols = [0, 1, 2, 3].map(function (n) {
-    var ds = E.filter(function (d) { return Math.min(3, cpRow(d.pid).n) === n; });
-    return '<div class="card" style="flex:1;min-width:0;' + (n === 3 ? "border:3px solid #6AAA64" : "") + '"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="pf" style="font-weight:800;font-size:34px">' + (n < 3 ? "รูป " + (n + 1) : "เจาะสำเร็จ ✓") + '</div><div class="pf" style="font-weight:800;font-size:40px;color:#FFD84D">' + ds.length + '</div></div><div class="chips" style="gap:10px">' + ds.map(cpChip).join("") + "</div></div>";
-  }).join("");
+    var ds = E.filter(function (d) { return Math.min(3, cpRow(d.pid).n) === n; }).sort(function (a, b) { return (cpRow(a.pid).at || 0) - (cpRow(b.pid).at || 0); });
+    return '<div class="hkcol' + (n === 3 ? " ok" : "") + '"><div class="hkhd"><span>' + (n < 3 ? "ΣYS.LOCKED // รูป " + (n + 1) : "ACCESS GRANTED ✓") + "</span><b>" + ds.length + '</b></div><div class="hkchips">' + ds.map(cpChip).join("") + "</div></div>";
+  }).join('<div class="hkarw">▶</div>');
   return '<div class="hd"><div class="l">' + hdTags() + '<h1 class="h1">ไขรหัสลับ</h1><div class="sub">3 รูปต่อเนื่อง ไขรูปนี้ได้ถึงเห็นรูปถัดไป</div></div>' + clockHtml() +
     '<div class="r"><div class="kpi-l">เจาะสำเร็จ</div><div class="kpi">' + done + "<small> / " + E.length + ' คน</small></div><div class="bar"><i style="width:' + (E.length ? Math.round(done / E.length * 100) : 0) + '%"></i></div></div></div>' +
-    '<div style="flex:1;min-height:0;display:flex;gap:24px">' + cols + "</div>" +
+    '<div class="hkboard">' + cols + "</div>" +
     '<div class="ft"><div class="l">' + (joinPill() || "<span>ตอบผิดรอ 5 วินาที, ขอใบ้รูปไหนรูปนั้นหัก 40</span>") + '</div><div class="r"><button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb p" data-a="cpend">จบเวลา ▶</button></div></div>';
 }
+function cpType(txt, at, t0, step) {   /* รหัสพิมพ์ขึ้นทีละตัว */
+  return Array.prototype.map.call(String(txt), function (ch, i) { return '<span class="hkty" style="' + cpD(at, t0 + i * step) + '">' + esc(ch) + "</span>"; }).join("") + '<span class="hkcur"></span>';
+}
 function cpHostRev() {
-  var rv = H.cp.rv, E = eligDevs(2);
+  var rv = H.cp.rv, E = eligDevs(2), at = H.cp.rvAt || H.phaseAt;
   if (rv < 3) {
-    var got = E.filter(function (d) { return cpRow(d.pid).n > rv; }).length;
+    var got = E.filter(function (d) { return cpRow(d.pid).n > rv; }).length, code = cpDec(CP.A[rv]), cs = Math.max(60, Math.min(180, 1100 / Math.max(1, code.length))) / 1000;
     return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">เฉลยรูปที่ ' + (rv + 1) + "/3</h1></div>" +
       '<div class="r"><div class="kpi">' + got + '<small> ไขได้</small></div><div class="sub" style="font-size:30px">จาก ' + E.length + " คน</div></div></div>" +
-      '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:stretch"><div class="card" style="flex:1.4;align-items:center;justify-content:center"><div class="cpimg" style="width:100%;max-width:1000px">' + CP.IMG[rv] + "</div></div>" +
-      '<div class="card" style="flex:1;justify-content:center;gap:24px"><div class="ct">รหัสลับ</div><div class="pf" style="font-weight:800;font-size:96px;color:#6AD58F;word-break:break-all">' + esc(cpDec(CP.A[rv])) + '</div><div class="ct">คำใบ้</div><div style="font-size:32px">' + esc(cpDec(CP.HT[rv])) + "</div></div></div>" +
+      '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:stretch"><div class="hkpanel" style="flex:1.4"><div class="cpimg" style="width:100%;max-width:1000px">' + CP.IMG[rv] + "</div></div>" +
+      '<div class="hkpanel" style="flex:1;align-items:flex-start;justify-content:center;gap:18px;padding:32px 40px"><div class="hkt">&gt; DECRYPT รูป ' + (rv + 1) + '</div><div class="hkcode">' + cpType(code, at, 0.6, cs) + '</div><div class="hkok" style="' + cpD(at, 0.9 + code.length * cs) + '">ACCESS GRANTED ✓</div><div class="hkt" style="margin-top:10px">&gt; คำใบ้</div><div class="hkhint" style="' + cpD(at, 1.3 + code.length * cs) + '">' + esc(cpDec(CP.HT[rv])) + "</div></div></div>" +
       '<div class="ft"><div class="l"><span>มือถือของทุกคนเห็นเฉลยเดียวกัน</span></div><div class="r"><button class="hb p" data-a="cpnext">' + (rv < 2 ? "เฉลยรูปที่ " + (rv + 2) + " ▶" : "ดูคะแนน ▶") + "</button></div></div>";
   }
   var ids = E.map(function (d) { return d.pid; }), rk = compRank(ids, function (a, b) { return cpRaw(b) - cpRaw(a); });
-  var top = ids.sort(function (a, b) { return rk[a] - rk[b]; }).slice(0, 5);
-  var rows = top.map(function (pid) { var r = cpRow(pid), hn = cpHints(r); return '<div class="lrow' + (rk[pid] === 1 ? " top" : "") + '"><span class="n">' + rk[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;color:#C9D3EA;width:560px;text-align:right">' + (r.n ? r.n + " รูป × 300" + (hn ? " − ใบ้ " + hn + " × 40" : "") + " + เวลาที่เหลือ " + r.left : "ไขไม่ได้สักรูป") + '</span><span class="sc" style="width:110px">' + cpRaw(pid) + "</span></div>"; }).join("");
-  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">คะแนนไขรหัสลับ</h1><div class="sub">รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด</div></div></div>' +
-    '<div class="card" style="flex:1">' + (rows || '<div class="sub">ไม่มีผู้เล่น</div>') + "</div>" +
+  var top = ids.sort(function (a, b) { return rk[a] - rk[b]; }).slice(0, 8);
+  var rows = top.map(function (pid, i) { var r = cpRow(pid), hn = cpHints(r); return '<div class="srow' + (rk[pid] === 1 ? " first" : "") + '" style="' + cpD(at, 0.2 + i * 0.12) + '"><span class="n">' + rk[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;color:#C9D3EA;width:620px;text-align:right">' + (r.n ? r.n + " รูป × " + CP.PER + (hn ? " − ใบ้ " + hn + " × " + CP.HINT : "") + " + เวลาที่เหลือ " + r.left : "ไขไม่ได้สักรูป") + '</span><span class="bd"><span style="' + cpD(at, 0.45 + i * 0.12) + '">' + cpRaw(pid) + "</span></span></div>"; }).join("");
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">คะแนนไขรหัสลับ</h1><div class="sub">รูปละ ' + CP.PER + " − รูปที่ขอใบ้ " + CP.HINT + ' + วินาทีที่เหลือตอนไขรูปล่าสุด</div></div></div>' +
+    '<div class="card" style="flex:1;gap:9px">' + (rows || '<div class="sub">ไม่มีผู้เล่น</div>') + "</div>" +
     '<div class="ft"><div class="l"><span>มือถือของทุกคนแสดงคะแนนและอันดับของตัวเอง</span></div><div class="r"><button class="hb p" data-a="cpnext">สรุปมินิเกมไขรหัสลับ ▶</button></div></div>';
 }
 
 /* ---------- มือถือ ---------- */
 var CPP = { cur: "", key: "", hintArm: 0 };
+function cpTags(c) { return '<div style="display:flex;gap:6px;flex-wrap:wrap">' + [0, 1, 2].map(function (i) { return '<span class="hktag' + (i < c.n ? " ok" : i === c.n ? " cur" : "") + '">[รหัส ' + (i + 1) + (i < c.n ? " ✓" : i === c.n ? " ▶" : " 🔒") + "]</span>"; }).join("") + "</div>"; }
 function cpPhone(st, m, head) {
   var c = m.cp || { n: 0, hint: [0, 0, 0] };
   if (st.phase === "cp_rev") {
     var rv = st.cp.rv;
-    if (rv < 3) return '<div id="pw">' + head + '<div class="box"><h2>เฉลยรูปที่ ' + (rv + 1) + '/3</h2><div class="cpimg">' + CP.IMG[rv] + '</div><div class="muted">รหัสลับ</div><div class="big okc" style="word-break:break-all">' + esc(st.cp.ans[rv]) + "</div>" + (c.n > rv ? '<div class="okc pf" style="font-weight:700">คุณไขรูปนี้ได้ ✓</div>' : '<div class="badc pf" style="font-weight:700">คุณยังไม่ได้ไขรูปนี้</div>') + "</div></div>";
-    return '<div id="pw">' + head + '<div class="box"><h2>คะแนนไขรหัสลับ</h2><div class="big">' + c.raw + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">ไขได้ ' + c.n + " รูป" + (c.hint[0] + c.hint[1] + c.hint[2] ? " ขอใบ้ " + (c.hint[0] + c.hint[1] + c.hint[2]) + " รูป" : "") + (c.n ? " เวลาที่เหลือ " + c.left : "") + '</div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (c.rank || "-") + " จาก " + (c.of || "-") + "</div></div></div>";
+    if (rv < 3) return '<div id="pw">' + head + '<div class="box"><div class="hkt">&gt; เฉลยรูปที่ ' + (rv + 1) + '/3</div><div class="cpimg">' + CP.IMG[rv] + '</div><div class="hkt">&gt; รหัสลับ</div><div class="hkcode" style="font-size:34px;word-break:break-all">' + esc(st.cp.ans[rv]) + "</div>" + (c.n > rv ? '<div class="hkok">คุณเจาะรูปนี้ได้ ✓</div>' : '<div class="hkbad">คุณยังไม่ได้เจาะรูปนี้</div>') + "</div></div>";
+    return '<div id="pw">' + head + '<div class="box"><div class="hkt">&gt; คะแนนไขรหัสลับ</div><div class="big">' + c.raw + ' <span style="font-size:20px">คะแนน</span></div><div class="muted">ไขได้ ' + c.n + " รูป" + (c.hint[0] + c.hint[1] + c.hint[2] ? " ขอใบ้ " + (c.hint[0] + c.hint[1] + c.hint[2]) + " รูป" : "") + (c.n ? " เวลาที่เหลือ " + c.left : "") + '</div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (c.rank || "-") + " จาก " + (c.of || "-") + "</div></div></div>";
   }
-  if (c.n >= 3) return '<div id="pw">' + head + '<div class="box"><h2 class="okc">เจาะระบบสำเร็จ!</h2><div class="big">' + c.raw + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">ไขครบ 3 รูป รอจบเวลาบนจอใหญ่</div></div></div>';
+  if (c.n >= 3) return '<div id="pw"><div class="mdbar"><span class="c">ACCESS GRANTED</span>' + tmHtml() + "</div>" + cpTags(c) + '<div class="box" style="text-align:center"><div class="hkok" style="font-size:24px">เจาะระบบสำเร็จ // สุดยอด Sigma!</div><div class="big">' + c.raw + ' <span style="font-size:20px">คะแนน</span></div><div class="muted">ไขครบ 3 รูป รอจบเวลาบนจอใหญ่</div></div></div>';
   var k = c.n, hinted = !!c.hint[k];
-  return '<div id="pw"><div class="mdbar"><span class="c">รูปที่ ' + (k + 1) + "/3</span>" + tmHtml() + '<span class="c">ใบ้ −' + CP.HINT + "</span></div>" +
+  return '<div id="pw"><div class="mdbar"><span class="c">ΣYS.LOCKED // รูป ' + (k + 1) + "/3</span>" + tmHtml() + "</div>" + cpTags(c) +
     '<div class="cpimg">' + CP.IMG[k] + "</div>" +
-    '<div class="box"><label for="cpin">รหัสลับรูปที่ ' + (k + 1) + '</label><input id="cpin" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(CPP.cur) + '">' +
+    '<div class="box"><label for="cpin">&gt; ใส่รหัสลับรูปที่ ' + (k + 1) + '</label><input id="cpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="_" value="' + esc(CPP.cur) + '">' +
     '<button class="go" data-a="cpsend" id="cpsend">เจาะรหัส ▶</button>' +
-    (hinted ? '<div style="color:#FFD84D;line-height:1.5">ใบ้: ' + esc(c.ht) + "</div>" : '<button class="go ghost" data-a="cphint" id="cphint" style="min-height:44px;font-size:17px">' + (CPP.hintArm > Date.now() ? "แตะอีกครั้งเพื่อขอใบ้ (หัก 40)" : "ขอใบ้ (รูปนี้หัก 40)") + "</button>") +
+    (hinted ? '<div class="hkhint">ใบ้: ' + esc(c.ht) + "</div>" : '<button class="go ghost" data-a="cphint" id="cphint" style="min-height:44px;font-size:17px">' + (CPP.hintArm > Date.now() ? "แตะอีกครั้งเพื่อขอใบ้ (หัก " + CP.HINT + ")" : "ขอใบ้ (รูปนี้หัก " + CP.HINT + ")") + "</button>") +
     '<div id="cpmsg" aria-live="polite"></div></div></div>';
 }
 /* ระหว่างเล่นไม่วาดหน้าใหม่ทั้งหน้า (ช่องพิมพ์จะหลุดและแป้นพิมพ์จะปิด) วาดใหม่เฉพาะเมื่อรูปหรือสถานะใบ้เปลี่ยน */
@@ -1281,7 +1342,7 @@ function cpKey(st, m) { var c = m.cp || { n: 0, hint: [] }; return st.phase + ":
 function cpPatch(st, m) {
   var c = m.cp || {}, el = document.getElementById("cpmsg"), b = document.getElementById("cpsend");
   var w = Math.max(0, (c.wait || 0) - (Date.now() - P.recvAt));
-  if (el) el.innerHTML = st.paused ? '<span class="err">ครูหยุดเวลาอยู่</span>' : w > 0 ? '<span class="err">รหัสไม่ถูกต้อง ลองใหม่ได้ใน ' + Math.ceil(w / 1000) + " วินาที</span>" : CPP.sent ? '<span class="muted">กำลังตรวจ…</span>' : "";
+  if (el) el.innerHTML = st.paused ? '<span class="err">ครูหยุดเวลาอยู่</span>' : w > 0 ? '<span class="err">เจาะไม่ผ่าน: รหัสไม่ถูกต้อง ลองใหม่ได้ใน ' + Math.ceil(w / 1000) + ' วินาที</span><div class="hkbar"><i style="width:' + (w / CP.WRONG * 100) + '%"></i></div>' : CPP.sent ? '<span class="muted">กำลังตรวจ…</span>' : "";
   if (b) b.disabled = st.paused || w > 0 || !!CPP.sent;
 }
 function cpSend() {
@@ -2095,7 +2156,7 @@ function mmAns(d, m) {
   var M = H.mm;
   if (H.phase !== "mm_ask" || !mmOk(d) || M.ans[d.pid] || m.qi !== M.qi) return;
   var sel = Array.isArray(m.sel) ? m.sel.slice(0, 9).map(Number) : [];
-  M.ans[d.pid] = { sel: sel, ok: MMX.checkAnswer(M.q, sel), left: Math.floor(leftMs() / 100) / 10, pts: 0 };   /* ข้อเดาใจ: ok = เลือก 1 ช่องจริง ตัดสินตอนจบข้อ */
+  M.ans[d.pid] = { sel: sel, ok: MMX.checkAnswer(M.q, sel), left: Math.floor(leftMs() / 100) / 10, pts: 0, at: Date.now() };   /* at: ใช้แสดงภาพเท่านั้น */   /* ข้อเดาใจ: ok = เลือก 1 ช่องจริง ตัดสินตอนจบข้อ */
   if (eligDevs(4).every(function (x) { return M.ans[x.pid]; }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1200);
   changed();
 }
@@ -2179,27 +2240,47 @@ function mmHostPre() {
     : '<div class="pf" style="font-size:56px;font-weight:700">เตรียมพร้อม</div><div class="sub" style="font-size:34px">กระดานจะโผล่ใน</div><div class="pf" style="font-size:260px;font-weight:800;line-height:1;color:#FFD84D">' + Math.max(1, Math.ceil(l / 1000)) + "</div>";
   return mmHd(mmTitle(), "จำตัวเลข สี และตำแหน่ง", "") + '<div class="card" style="flex:1;align-items:center;justify-content:center;gap:10px">' + big + "</div>" + mmCtl("") + "</div></div>";
 }
+function mmTop(right) { return '<div class="r" style="width:640px">' + right + "</div>"; }
 function mmHostQ() {
   var M = H.mm, ask = H.phase === "mm_ask", E = eligDevs(4), n = E.filter(function (d) { return M.ans[d.pid]; }).length;
-  var side = ask ? (M.q.crowd ? '<div class="chip" style="align-self:flex-start;color:#FFD84D">🧠 กฎเดาใจ ไม่มีคำตอบตายตัว</div>' : "") + '<div class="mmrule">' + esc(M.q.text) + '</div><div class="sub" style="font-size:32px">เลือกช่องบนมือถือ แล้วกด "ส่งคำตอบ" ส่งได้ครั้งเดียว</div>' +
-      '<div class="kpi-l">ตอบแล้ว ' + n + " / " + E.length + '</div><div class="chips">' + E.map(function (d) { return '<span class="chip"' + (M.ans[d.pid] ? ' style="background:#FFD84D;color:#14213D"' : "") + ">" + esc(devName(d)) + (M.ans[d.pid] ? " ✓" : "") + "</span>"; }).join("") + "</div>"
+  var right = ask ? '<div class="kpi-l">ตอบแล้ว</div><div class="kpi">' + n + "<small> / " + E.length + ' คน</small></div><div class="bar"><i style="width:' + (E.length ? Math.round(n / E.length * 100) : 0) + '%"></i></div>' : '<div class="kpi-l">ผู้เล่น</div><div class="kpi">' + E.length + "<small> คน</small></div>";
+  var side = ask ? (M.q.crowd ? '<div class="chip" style="align-self:flex-start;color:#FFD84D">🧠 ข้อเดาใจ ไม่มีคำตอบตายตัว</div>' : "") + '<div class="mmrule apop" style="' + dl(0) + '">' + esc(M.q.text) + '</div><div class="sub" style="font-size:30px">เลือกช่องบนมือถือ แล้วกด "ส่งคำตอบ" ส่งได้ครั้งเดียว</div>' +
+      '<div class="chips" style="gap:10px">' + E.map(function (d) { var a = M.ans[d.pid]; return '<span class="chip' + (a ? " mmdone" : "") + '"' + (a ? ' style="animation-delay:' + ((a.at - Date.now()) / 1000).toFixed(2) + 's"' : "") + ">" + esc(devName(d)) + (a ? " ✓" : "") + "</span>"; }).join("") + "</div>"
     : '<div class="pf" style="font-size:88px;font-weight:800;color:#FFD84D;line-height:1.2">จำให้ได้!</div><div style="font-size:40px;line-height:1.5">จำทั้ง <b>ตัวเลข</b> <b>สี</b> และ <b>ตำแหน่ง</b><br>หมดเวลาแล้วทุกช่องจะกลายเป็นสีดำ<br>แล้วกฎจะปรากฏ</div>';
-  return mmHd(mmTitle(), ask ? "ตอบบนมือถือ" : "ตารางแสดงบนจอนี้เท่านั้น", clockHtml() + '<div class="r"></div>') +
-    '<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:center">' + mmGrid(!ask) + '<div style="width:820px;display:flex;flex-direction:column;gap:20px">' + side + "</div></div>" +
+  return '<div class="hd"><div class="l" style="width:640px">' + hdTags() + '<h1 class="h1">' + mmTitle() + '</h1><div class="sub">' + (ask ? "ตอบบนมือถือ" : "ตารางแสดงบนจอนี้เท่านั้น") + "</div></div>" + clockHtml() + mmTop(right) + "</div>" +
+    '<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:center">' + mmGrid(!ask) + '<div style="width:860px;display:flex;flex-direction:column;gap:20px">' + side + "</div></div>" +
     mmCtl("") + '<button class="hb p" data-a="mmskip">' + (ask ? "จบเวลาตอบ ▶" : "ข้ามเวลาจำ ▶") + "</button></div></div>";
+}
+/* ข้อเดาใจ: ภาพเฉลยตามชนิดกฎ (สี = แท่ง 3 สี, เลข = แถวเลข 0–9 พร้อมจุดตามจำนวนคน) */
+function mmCrowdViz(M, L) {
+  var g = M.q.grid, pk = L.picks || {}, t = M.q.type, pids = Object.keys(pk), wins = {}; (M.q.ex || []).forEach(function (c) { wins[c] = 1; });
+  if (t === "leastColor" || t === "mostColor") {
+    var cnt = [0, 0, 0]; pids.forEach(function (p) { cnt[g[pk[p]].c]++; });
+    var mx = Math.max(1, Math.max.apply(null, cnt)), win = {}; pids.forEach(function (p) { if (wins[pk[p]]) win[g[pk[p]].c] = 1; });
+    return '<div class="mmcv">' + ["ชมพู", "เขียว", "ขาว"].map(function (nm, c) { return '<div class="mmcb' + (win[c] ? " w" : "") + '"><b>' + cnt[c] + '</b><i style="height:' + Math.round(cnt[c] / mx * 220 + 6) + "px;background:" + MM_COLHEX[c] + ";" + dl(0.3 + c * 0.2) + '"></i><span>' + nm + "</span></div>"; }).join("") + "</div>";
+  }
+  if (t === "highUnique" || t === "lowUnique" || t === "nearMean") {
+    var byN = {}; pids.forEach(function (p) { var v = g[pk[p]].n; byN[v] = (byN[v] || 0) + 1; });
+    var wn = {}; pids.forEach(function (p) { if (wins[pk[p]]) wn[g[pk[p]].n] = 1; });
+    var mean = null; if (t === "nearMean" && pids.length) { var sm = 0; pids.forEach(function (p) { sm += g[pk[p]].n; }); mean = sm / pids.length; }
+    return '<div class="mmnv">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (v, i) { var c = byN[v] || 0; return '<div class="mmnb' + (wn[v] ? " w" : c > 1 && t !== "nearMean" ? " x" : "") + '" style="' + dl(0.2 + i * 0.12) + '"><span class="dots">' + new Array(Math.min(c, 8) + 1).join("●") + (c > 8 ? "+" : "") + "</span><b>" + v + "</b><span>" + (c ? c + " คน" : "") + "</span></div>"; }).join("") + "</div>" +
+      (mean != null ? '<div class="sub" style="font-size:28px">ค่าเฉลี่ย ' + (Math.round(mean * 100) / 100) + "</div>" : "");
+  }
+  return "";
 }
 function mmHostRev() {
   var M = H.mm, L = M.last, E = eligDevs(4), last = M.qi + 1 >= MM.NQ;
   var list = E.filter(function (d) { var a = M.ans[d.pid]; return a && a.ok; }).sort(function (a, b) { return M.ans[b.pid].pts - M.ans[a.pid].pts; });
-  var rows = list.slice(0, 6).map(function (d, i) { var a = M.ans[d.pid]; return '<div class="lrow"><span class="n">' + (i + 1) + '</span><span class="nm">' + esc(devName(d)) + '</span><span style="font-size:22px;color:#C9D3EA">เหลือ ' + MMX.f1(a.left) + ' วิ</span><span class="sc" style="width:110px">+' + MMX.f1(a.pts) + "</span></div>"; }).join("");
+  var rows = list.slice(0, 5).map(function (d, i) { var a = M.ans[d.pid]; return '<div class="srow' + (i === 0 ? " first" : "") + '" style="' + dl(1.0 + i * 0.12) + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + esc(devName(d)) + '</span><span style="font-size:22px;color:#C9D3EA">เหลือ ' + MMX.f1(a.left) + ' วิ</span><span class="bd"><span style="' + dl(1.3 + i * 0.12) + '">+' + MMX.f1(a.pts) + "</span></span></div>"; }).join("");
   var dim = null;
   if (L.crowd) { dim = {}; var exs = {}; (M.q.ex || []).forEach(function (c) { exs[c] = 1; }); for (var i = 0; i < 9; i++) if (!exs[i]) dim[i] = 1; }
   var rk = compRank(E.map(function (d) { return d.pid; }), mmCmp), lead = E.filter(function (d) { return rk[d.pid] === 1; });
-  return mmHd(mmTitle() + " เฉลย", (L.crowd ? "ได้คะแนน " : "ตอบถูก ") + L.right + " / " + E.length, "") +
-    '<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:center">' + mmGrid(true, { ex: L.crowd ? [] : M.q.ex, cnt: L.crowd ? MMX.cellCounts(L.picks) : null, dim: dim }) +
-    '<div style="width:820px;display:flex;flex-direction:column;gap:14px"><div class="mmrule" style="font-size:42px">' + (L.crowd ? "🧠 " : "") + esc(M.q.text) + '</div><div class="sub">' + (L.crowd ? "ตัวเลขมุมช่อง = จำนวนคนที่เลือก ช่องสว่าง = ช่องของคนที่ได้คะแนน" : "กรอบเหลือง = ตัวอย่างคำตอบที่ถูก") + "</div>" +
-    (L.info ? '<div class="pf" style="font-size:32px;font-weight:700">' + esc(L.info) + "</div>" : "") + '<div class="sub">คะแนน = (วินาทีที่เหลือ + โบนัส ' + MMX.f1(L.bonus) + ") × " + L.m + "</div>" +
-    (rows || '<div class="pf" style="font-size:40px;color:#FF8A80;font-weight:700">ข้อนี้ไม่มีใครได้คะแนน</div>') + (list.length > 6 ? '<div class="sub">และอีก ' + (list.length - 6) + " คน</div>" : "") + "</div></div>" +
+  var viz = L.crowd ? mmCrowdViz(M, L) : "";
+  return '<div class="hd"><div class="l" style="width:1100px">' + hdTags() + '<h1 class="h1">' + mmTitle() + ' เฉลย</h1><div class="sub">' + (L.crowd ? "ได้คะแนน " : "ตอบถูก ") + L.right + " / " + E.length + " คน</div></div>" + mmTop('<div class="kpi-l">' + (L.crowd ? "ได้คะแนน" : "ตอบถูก") + '</div><div class="kpi">' + L.right + "<small> / " + E.length + " คน</small></div>") + "</div>" +
+    '<div style="flex:1;min-height:0;display:flex;gap:56px;align-items:center;justify-content:center"><div class="mmrv">' + mmGrid(true, { ex: L.crowd ? [] : M.q.ex, cnt: L.crowd ? MMX.cellCounts(L.picks) : null, dim: dim }) + "</div>" +
+    '<div style="width:900px;display:flex;flex-direction:column;gap:12px"><div class="mmrule" style="font-size:40px">' + (L.crowd ? "🧠 " : "") + esc(M.q.text) + "</div>" + viz +
+    (L.info ? '<div class="pf" style="font-size:30px;font-weight:700;color:#FFD84D">' + esc(L.info) + "</div>" : '<div class="sub">กรอบเหลือง = ตัวอย่างคำตอบที่ถูก</div>') + '<div class="sub">คะแนน = (วินาทีที่เหลือ + โบนัส ' + MMX.f1(L.bonus) + ") × " + L.m + "</div>" +
+    (rows || '<div class="pf" style="font-size:40px;color:#FF8A80;font-weight:700">ข้อนี้ไม่มีใครได้คะแนน</div>') + (list.length > 5 ? '<div class="sub">และอีก ' + (list.length - 5) + " คน</div>" : "") + "</div></div>" +
     '<div class="ft"><div class="l"><span>อันดับ 1 ตอนนี้: ' + esc(lead.map(devName).join(", ") || "-") + " " + (lead[0] ? MMX.f1(mmRaw(lead[0].pid)) : "") + '</span></div><div class="r"><button class="hb p" data-a="mmnext">' + (last ? "ไปข้อพิเศษ ▶" : "ข้อถัดไป ▶") + "</button></div></div>";
 }
 function twBoardHtml(px) {
@@ -2226,10 +2307,12 @@ function twHostPick() {
 }
 function twHostDone() {
   var E = eligDevs(4), T = H.mm.tw, auto = E.filter(function (d) { return T.auto[d.pid]; }).length;
-  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">หมดเวลา!</h1><div class="sub">ดูกฎส่วนตัวบนมือถือ เก็บเป็นความลับไว้ใช้ในมินิเกม 5</div></div></div>' +
-    '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:center;justify-content:center"><div class="card" style="width:520px;align-items:center"><div class="kpi">' + (E.length - auto) + '</div><div class="ct">คนเลือกเอง</div></div><div class="card" style="width:520px;align-items:center"><div class="kpi">' + auto + '</div><div class="ct">คนที่ระบบสุ่มให้</div></div></div>' +
-    '<div class="card"><div class="ct">ความคืบหน้า</div>' + progHtml() + "</div>" +
-    '<div class="ft"><div class="l"><span>ต่อไป: Logic over Luck</span></div><div class="r"><button class="hb p" data-a="mmsum">สรุปคะแนน Mathmory ▶</button></div></div>';
+  var pills = [1, 2, 3, 4, 5].map(function (k) { var R = H.res[k]; return '<span class="twp' + (k === 4 ? " now" : k === 5 ? " nx" : "") + '">' + (R && !R.skipped ? "✓ " : "") + (k === 5 ? "ต่อไป: " : "") + esc(MG_T[k]) + "</span>"; }).join("");
+  return '<div class="hd" style="height:auto">' + '<div class="l">' + hdTags() + "</div></div>" +
+    '<div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center"><div class="pf apop" style="font-weight:800;font-size:64px;color:#FFD84D;' + dl(0.1) + '">หมดเวลา!</div><div class="pf ain" style="font-weight:800;font-size:110px;line-height:1.1;' + dl(0.4) + '">ดูกฎส่วนตัวบนมือถือ</div><div class="ain" style="font-size:40px;' + dl(0.7) + '">เก็บเป็นความลับไว้ใช้ในมินิเกม 5</div>' +
+    '<div style="display:flex;gap:32px;margin-top:20px"><div class="card ain" style="width:360px;align-items:center;' + dl(1.0) + '"><div class="kpi">' + (E.length - auto) + '</div><div class="ct">คนเลือกเอง</div></div><div class="card ain" style="width:360px;align-items:center;' + dl(1.2) + '"><div class="kpi">' + auto + '</div><div class="ct">คนที่ระบบสุ่มให้</div></div></div></div>' +
+    '<div style="display:flex;gap:16px;justify-content:center">' + pills + "</div>" +
+    '<div class="ft"><div class="l"></div><div class="r"><button class="hb p" data-a="mmsum">สรุปคะแนน Mathmory ▶</button></div></div>';
 }
 
 /* ---------- มือถือ ---------- */
@@ -3445,6 +3528,8 @@ function renderPlayer() {
   if (!P.joined) { document.body.classList.remove("md-play"); app.innerHTML = viewJoin(); return; }
   var st = P.st, m = me(), h;
   document.body.classList.toggle("md-play", !!(m && st.phase === "md_q" && m.play && st.md));
+  var hk = !!(m && st.mg === 2 && /^cp_/.test(st.phase) && (m.play || st.phase === "cp_rev"));
+  document.body.classList.toggle("hk2", hk); document.documentElement.classList.toggle("hk2", hk);   /* ไขรหัสลับ: ธีมแบบสัปดาห์ 2 (ผู้ใช้เลือก) */
   if ((st.v || 0) > SIG_V) h = '<div id="pw"><div class="box"><h2>มีเวอร์ชันใหม่ของเกม</h2><div class="muted">กดรีเฟรชเพื่อเล่นต่อ (ชื่อและคะแนนยังอยู่)</div><button class="go" data-a="reload">รีเฟรชหน้า</button></div></div>';
   else if (!m) h = '<div id="pw"><div class="box"><h2>ไม่พบชื่อของคุณในห้องนี้</h2><button class="go" data-a="leave">กลับไปหน้าเข้าห้อง</button></div></div>';
   else if (m.tok !== P.tok) h = '<div id="pw"><div class="box"><h2>มีเครื่องอื่นเข้ามาแทนแล้ว</h2><div class="muted">เลขประจำตัวนี้กำลังเล่นอยู่บนเครื่องอื่น ถ้าจะเล่นต่อบนเครื่องนี้ กดปุ่มด้านล่าง</div><button class="go" data-a="rejoin">เล่นต่อบนเครื่องนี้</button></div></div>';

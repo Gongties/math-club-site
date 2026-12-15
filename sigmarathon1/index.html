@@ -144,6 +144,55 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
 .ky.send{grid-column:span 3;background:#FFD84D;color:#14213D}
 @media (max-height:600px){.ky{min-height:40px;font-size:19px}.kb{gap:5px}}
 .cpimg{border-radius:12px;overflow:hidden}.cpimg svg,.cpimg img{width:100%;height:auto;display:block}
+/* Calcu เหรอ (ปรับจากหน้า Calcu ให้เข้ากับสีของเกมนี้) */
+.c3nt{height:120px;border-radius:20px;background:#1D2C50;border:3px solid #3A4A72;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:72px}
+.c3hr{display:flex;gap:12px;justify-content:center}
+.c3hc{width:172px;height:112px;border-radius:18px;background:#1D2C50;border:3px solid #3A4A72;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:Prompt,sans-serif;line-height:1.15}
+.c3hc b{font-size:48px;font-weight:800}
+.c3hc span{font-size:22px;color:#C9D3EA}
+.c3hc.rv{width:204px;height:120px;padding:0 6px}
+.c3hc .c3eq{font-family:Sarabun,sans-serif;font-size:19px;color:#F4F6FB;text-align:center;line-height:1.2}
+.c3hc.dc{border-color:#FF5C5C;background:#3A1E2A}
+.c3hc.dc b{color:#8C98B5}
+.c3hc .c3lb{color:#FF8A80;font-weight:700}
+.c3hc.dc span{font-size:19px}
+.c3ck{position:absolute;left:18%;top:2px;width:64%;height:52px;pointer-events:none}
+.c3ck path{stroke-dasharray:400;animation:c3draw .5s ease both}
+@keyframes c3draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.c3nts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.c3nts div{height:48px;border-radius:12px;background:#1D2C50;border:2px solid #3A4A72;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:26px}
+.c3pr{display:flex;gap:6px;justify-content:center}
+.c3c{flex:1 1 0;max-width:96px;height:64px;border-radius:10px;border:2px solid #3A4A72;background:#14213D;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.15}
+.c3c b{font-size:22px;font-weight:800}
+.c3c small{font-size:12px;color:#B4BEDA;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Sarabun,sans-serif}
+button.c3c:disabled{opacity:1}
+.c3c.ok{background:#1F5A3A;border-color:#1F5A3A}.c3c.ok small{color:#D8F5E0}
+.c3c.dr{background:transparent;border-style:dashed;color:#8C98B5}
+.c3c.dc{border-color:#FFD84D;border-style:dashed}.c3c.dc small{color:#FFD84D}
+.c3c.bad{background:#5C2430;border-color:#5C2430}.c3c.bad small{color:#FFC9C2}
+.c3c.dun{border-color:#FF5C5C;border-style:dashed}.c3c.dun small{color:#FF8A80}
+#pw.c3w{gap:8px}
+.c3tg{display:flex;align-items:center;gap:14px;background:#1D2C50;border-radius:14px;padding:6px 14px}
+.c3tg b{font-family:Prompt,sans-serif;font-weight:800;font-size:44px;line-height:1.1}
+.c3tg span{font-size:14px;line-height:1.35;color:#B4BEDA}
+.c3pv{height:50px;background:#14213D;border:2px solid #3A4A72;border-radius:12px;padding:0 14px;display:flex;align-items:center;font-family:Prompt,sans-serif;font-weight:600;font-size:24px;overflow:hidden;white-space:nowrap}
+.c3pv.long{font-size:18px}
+.c3pv .muted{font-size:16px}
+.c3slot{min-height:22px;font-size:14px;line-height:1.35;color:#B4BEDA}
+.c3slot.err{color:#FFB3AD;font-weight:700}
+.c3items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:128px;align-content:start}
+.c3it{height:60px;border-radius:12px;border:2px solid #3A4A72;background:#24345C;font-family:Prompt,sans-serif;font-weight:700;font-size:28px;padding:0 4px;overflow:hidden;touch-action:manipulation}
+.c3it.long{font-size:18px}.c3it.ph{border-style:dashed;background:transparent}
+.c3it.on{background:#FFD84D;border-color:#FFD84D;color:#14213D}
+.c3ops{display:flex;gap:8px}
+.c3op{flex:1;height:52px;border-radius:10px;border:2px solid #3A4A72;background:#24345C;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.c3op.on{background:#FFD84D;border-color:#FFD84D;color:#14213D}
+.c3op svg{width:28px;height:28px;display:block;pointer-events:none}
+.c3gh{flex:1;height:42px;border-radius:10px;border:2px solid #3A4A72;background:transparent;font-size:16px}
+.c3dc,.c3dr{flex:1;min-height:48px;border-radius:12px;font-size:16px;font-weight:700;padding:4px 8px}
+.c3dc{border:0;background:#FF8FC2;color:#14213D}
+.c3dr{border:2px solid #F4F6FB;background:transparent}
+.c3dc.arm,.c3dr.arm{background:#E5483B;border-color:#E5483B;color:#fff}
 </style>
 </head>
 <body>
@@ -157,10 +206,10 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121505;
+var SIG_V = 2026121506;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
-var MG_READY = [null, true, true, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
+var MG_READY = [null, true, true, true, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -546,6 +595,7 @@ function onHostMsg(m) {
   if (m.type === "md") return mdGuess(d, m);
   if (m.type === "cp") return cpGuess(d, m);
   if (m.type === "cph") return cpHint(d, m);
+  if (/^cc(pick|sub|decoy|drop)$/.test(m.type)) return ccMsg(d, m);
 }
 
 /* ---------- ลำดับเกม ---------- */
@@ -557,6 +607,7 @@ function mgBegin() {
   H.devs.forEach(function (d) { if (d.from <= H.mg) H.roster[H.mg][d.pid] = d.mems.filter(function (k) { return H.mem[k] && H.mem[k].from <= H.mg; }); });
   if (H.mg === 1) mdStart();
   else if (H.mg === 2) cpStart();
+  else if (H.mg === 3) ccStart();
   changed();
 }
 function eligDevs(k) { return (H.elig[k] || []).map(devBy).filter(Boolean); }
@@ -567,7 +618,7 @@ function mgResult(k, rawOf, cmp) {
   var units = eligDevs(k).map(function (d) { return d.pid; });
   var place = compRank(units, cmp), R = { raw: {}, place: {}, pts: {}, units: units, names: {}, late: [] };
   units.forEach(function (pid) {
-    R.raw[pid] = rawOf(pid); R.place[pid] = place[pid]; R.pts[pid] = R.raw[pid] === 0 ? 1 : clubPts(place[pid]);   /* เล่นแต่คะแนนดิบ 0 ได้ 1 (แผนหัวข้อ 2, ผู้ใช้ยืนยัน 2026-12-15) */ R.names[pid] = devName(devBy(pid));
+    R.raw[pid] = rawOf(pid); R.place[pid] = place[pid]; R.pts[pid] = R.raw[pid] <= 0 ? 1 : clubPts(place[pid]);   /* เล่นแต่คะแนนดิบ 0 หรือติดลบ ได้ 1 (แผนหัวข้อ 2, ผู้ใช้ยืนยัน 2026-12-15) */ R.names[pid] = devName(devBy(pid));
     var ro = (H.roster && H.roster[k] && H.roster[k][pid]) || [];
     ro.concat(devBy(pid).mems).forEach(function (key) { var M = H.mem[key]; if (M && (ro.indexOf(key) >= 0 || M.from <= k) && M.pts[k] == null) { M.pts[k] = R.pts[pid]; M.raw[k] = R.raw[pid]; M.place[k] = R.place[pid]; } });
   });
@@ -583,6 +634,7 @@ function memRanks() { var ms = memList(); var pl = compRank(ms.map(function (M) 
 function hostTick() {
   if (H.phase === "md_q") mdTick();
   if (H.phase === "cp_play") cpTick();
+  if (H.phase === "cc_play") ccTick();
   var ck = document.getElementById("clk");
   if (ck) { var l = leftMs(); ck.querySelector("b").textContent = secs(l); ck.classList.toggle("warn", !H.paused && l <= 10000 && l > 0); ck.classList.toggle("paused", !!H.paused); }
   if (HV.pop && Date.now() > HV.popUntil) { HV.pop = ""; renderHost(); }
@@ -590,7 +642,8 @@ function hostTick() {
 function changed() { saveHost(); renderHost(); sendState(); }
 function sendState() {
   if (HV.sendT) return;
-  var wait = Math.max(0, 200 - (Date.now() - HV.lastSend));
+  var gap = H.phase === "cc_play" ? Math.max(200, Math.min(1000, H.devs.length * 25)) : 200;   /* Calcu เหรอ ส่งบ่อย: เว้นตามจำนวนเครื่องแบบ Calcu (ไม่เกินวินาทีละครั้ง) */
+  var wait = Math.max(0, gap - (Date.now() - HV.lastSend));
   HV.sendT = setTimeout(function () { HV.sendT = null; HV.lastSend = Date.now(); Net.send(pubState()); }, wait);
 }
 
@@ -609,6 +662,7 @@ function pubState() {
   }
   if (H.mg === 1 && H.md && /^md_/.test(H.phase)) mdPub(st);
   if (H.mg === 2 && H.cp && /^cp_/.test(H.phase)) cpPub(st);
+  if (H.mg === 3 && H.cc && /^cc_/.test(H.phase)) ccPub(st);
   return st;
 }
 
@@ -626,6 +680,8 @@ function hostClick(e) {
   else if (a === "mdnext") mdNext();
   else if (a === "cpend") cpEnd();
   else if (a === "cpnext") cpNext();
+  else if (a === "ccend") ccEnd();
+  else if (a === "ccnext") ccNext();
   else if (a === "nextmg") nextMg();
   else if (a === "subOpen") subOpen();
   else if (a === "copy") copyRanks();
@@ -666,6 +722,7 @@ function renderHost() {
   else if (H.phase === "final") h = hFinal();
   else if (/^md_/.test(H.phase)) h = mdHost();
   else if (/^cp_/.test(H.phase)) h = cpHost();
+  else if (/^cc_/.test(H.phase)) h = ccHost();
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
 }
@@ -681,11 +738,12 @@ function hLobby() {
     '<div class="sub" style="margin-top:auto">แต่ละมินิเกม อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … ลงไปได้ 1 รวมเต็ม 50</div></div></div>' +
     '<div class="ft"><div class="l"><span>ใส่เลขประจำตัวได้เมื่อครูเปิดเช็กชื่อในหน้าแอดมิน (สัปดาห์ประเภท "เกม")</span></div><div class="r"><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="start"' + (H.devs.length ? "" : " disabled") + ">เริ่มเกม ▶</button></div></div>";
 }
-var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "", "", ""];
+var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "รวมคนที่คะแนนเป็น 0 หรือติดลบ", "", ""];
 var MG_RULES = [null,
   ["3 ข้อ ข้อละ 75 วินาที ทายได้ข้อละ 6 ครั้ง", "ดูแถวใบ้บนมือถือ แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "พิมพ์สมการที่เป็นจริงแล้วกดส่ง: เขียว = ถูกตัวถูกช่อง, เหลือง = มีตัวนี้แต่ผิดช่อง, เทา = ไม่มีตัวนี้", "สมการที่ไม่เป็นจริงหรือไม่ครบช่อง ไม่เสียสิทธิ์", "คะแนนแต่ละข้อ = ไขได้ครั้งที่ 1 ได้ 60, 2 ได้ 50, … 6 ได้ 10 บวกวินาทีที่เหลือ"],
   ["รูปปริศนา 3 รูปต่อเนื่องบนมือถือ ไขรูปนี้ได้ถึงเห็นรูปถัดไป เวลารวม 3 นาที", "พิมพ์รหัสลับแล้วกดเจาะรหัส ตอบผิดรอ 5 วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ติดตรงไหนกดขอใบ้ได้ รูปที่ขอใบ้หัก 40 คะแนน", "คะแนน = ไขได้รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด"],
-  [], [], []];
+  ["ทุกคนได้กระดานปิรามิดเดียวกันบนมือถือ เวลา 180 วินาที ใช้เลขตั้งต้นตัวละครั้ง อย่างน้อย 2 ตัว", "แตะเลือกช่อง แล้วต้องอยู่กับช่องนั้นจนไขได้ ได้แต้มของช่อง", "คิดว่าทำไม่ได้แน่ ๆ กด \"ช่องหลอก!\" ถูกได้แต้มช่อง (อย่างน้อย 6) ผิดเสียเท่ากัน บอกผลตอนจบ", "ไขไม่ได้แต่ไม่แน่ใจ กด \"ทิ้งช่อง\" เสีย 2 แล้วไปเลือกช่องอื่น", "คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ ถ้ายังเท่ากัน ใครไขช่องสุดท้ายได้ก่อนชนะ"],
+  [], []];
 function hIntro() {
   var k = H.mg, nE = H.devs.filter(function (d) { return d.from <= k; }).length;
   var rules = MG_READY[k] ? MG_RULES[k].map(function (r) { return '<li style="margin:8px 0">' + esc(r) + "</li>"; }).join("") : "";
@@ -1032,6 +1090,552 @@ function cpHintTap() {
   if (CPP.hintArm > Date.now()) { CPP.hintArm = 0; Net.send({ type: "cph", pid: P.pid, tok: P.tok, k: m.cp.n }); return; }
   CPP.hintArm = Date.now() + 3000; renderPlayer(); setTimeout(function () { if (CPP.hintArm && CPP.hintArm <= Date.now()) { CPP.hintArm = 0; renderPlayer(); } }, 3100);
 }
+/* ---------- exact rational arithmetic (BigInt) ---------- */
+function bgcd(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { var t = a % b; a = b; b = t; } return a; }
+function frac(n, d) {
+  if (d === undefined) d = 1n;
+  if (d === 0n) throw { msg: "หารด้วยศูนย์" };
+  if (d < 0n) { n = -n; d = -d; }
+  var g = bgcd(n, d); if (g === 0n) g = 1n;
+  return { n: n / g, d: d / g };
+}
+/* every intermediate value (numerator and denominator, reduced) must stay within one million, same rule as the solver below */
+var LIMIT = 1000000n;
+function guard(v) { var a = v.n < 0n ? -v.n : v.n; if (a > LIMIT || v.d > LIMIT) throw { msg: "ค่าระหว่างทางมากเกินไป (เกินหนึ่งล้าน)" }; return v; }
+function fadd(a, b) { return guard(frac(a.n * b.d + b.n * a.d, a.d * b.d)); }
+function fsub(a, b) { return guard(frac(a.n * b.d - b.n * a.d, a.d * b.d)); }
+function fmul(a, b) { return guard(frac(a.n * b.n, a.d * b.d)); }
+function fdiv(a, b) { if (b.n === 0n) throw { msg: "หารด้วยศูนย์" }; return guard(frac(a.n * b.d, a.d * b.n)); }
+function fpow(a, e) {
+  if (e.d !== 1n) throw { msg: "เลขชี้กำลังต้องเป็นจำนวนเต็ม" };
+  if (e.n < 0n) throw { msg: "เลขชี้กำลังต้องไม่ติดลบ" };
+  if (e.n > 40n) throw { msg: "เลขชี้กำลังมากเกินไป (เกิน 40)" };
+  if (a.n === 0n && e.n === 0n) throw { msg: "0 ยกกำลัง 0 ไม่นิยาม" };
+  var abs = a.n < 0n ? -a.n : a.n;
+  if (abs > 1n && abs.toString(2).length * Number(e.n) > 4000) throw { msg: "ค่ามากเกินไป" };
+  return guard(frac(a.n ** e.n, a.d ** e.n));
+}
+function fstr(v) { return v.d === 1n ? v.n.toString() : v.n.toString() + "/" + v.d.toString(); }
+
+/* tokens: {k:"n", i:<index of starting number>, v:<value>} | {k:"o", v:"+"|"−"|"×"|"÷"|"^"|"("|")"} */
+function evaluate(tokens) {
+  var pos = 0;
+  function peek() { return tokens[pos]; }
+  function isOp(t, vals) { return t && t.k === "o" && vals.indexOf(t.v) >= 0; }
+  function expr() {
+    var v = term();
+    while (isOp(peek(), ["+", "−"])) { var o = tokens[pos++].v; var r = term(); v = o === "+" ? fadd(v, r) : fsub(v, r); }
+    return v;
+  }
+  function term() {
+    var v = power();
+    while (isOp(peek(), ["×", "÷"])) { var o = tokens[pos++].v; var r = power(); v = o === "×" ? fmul(v, r) : fdiv(v, r); }
+    return v;
+  }
+  function power() {
+    var b = atom();
+    if (isOp(peek(), ["^"])) { pos++; var e = power(); return fpow(b, e); }
+    return b;
+  }
+  function atom() {
+    var t = peek();
+    if (!t) throw { msg: "สมการไม่สมบูรณ์" };
+    if (t.k === "n") { pos++; return frac(BigInt(t.v)); }
+    if (isOp(t, ["("])) {
+      pos++; var v = expr();
+      if (!isOp(peek(), [")"])) throw { msg: "วงเล็บไม่ครบคู่" };
+      pos++; return v;
+    }
+    throw { msg: "รูปแบบสมการไม่ถูกต้อง" };
+  }
+  var v = expr();
+  if (pos < tokens.length) throw { msg: "รูปแบบสมการไม่ถูกต้อง" };
+  return v;
+}
+
+/* Check one submitted equation: uses starting numbers at most once each, at least 2 of them, result must equal target */
+function checkEquation(tokens, nums, target) {
+  if (!tokens || !tokens.length) return { pass: false, reason: "ไขไม่ทันเวลา" };
+  var seen = {}, count = 0, i;
+  for (i = 0; i < tokens.length; i++) {
+    var t = tokens[i];
+    if (t.k === "n") {
+      if (seen[t.i] || nums[t.i] !== t.v) return { pass: false, reason: "ใช้เลขตั้งต้นไม่ถูกต้อง" };
+      seen[t.i] = true; count++;
+    }
+  }
+  if (count < 2) return { pass: false, reason: "ต้องใช้เลขตั้งต้นอย่างน้อย 2 ตัว" };
+  var v;
+  try { v = evaluate(tokens); }
+  catch (e) { if (e && e.msg) return { pass: false, reason: e.msg }; throw e; }
+  var pass = v.d === 1n && v.n === BigInt(target);
+  return { pass: pass, value: fstr(v), reason: pass ? "" : "ผลลัพธ์ไม่เท่ากับค่าช่อง" };
+}
+
+/* ---------- board generation ---------- */
+/* Difficulty of a result = how often it can be built from 4 random starting numbers.
+   DEFAULT_COUNTS[t-1] = number of draws (out of 5,400 possible draws with the default ranges 1-5, 1-10, 1-12, 1-15)
+   from which result t (1..400) can be built with + − × ÷ ^ and parentheses, each number at most once, at least 2 numbers used,
+   every intermediate value within one million, exponent 0..40.
+   Results 1..M are ranked from hardest to easiest and cut into 5 tiers with fixed shares (16% / 26.5% / 21% / 19% / 17.5%);
+   for M = 200 this reproduces the earlier fixed table exactly. Tier 1 = apex (hardest) … tier 5 = base (easiest). */
+var DEFAULT_RANGES = [[1, 5], [1, 10], [1, 12], [1, 15]];
+var DEFAULT_COUNTS = "5400,5400,5398,5395,5390,5397,5398,5396,5394,5393,5378,5373,5375,5385,5352,5374,5317,5307,5256,5319,5226,5129,5039,5326,5156,4987,4949,5101,4729,4987,4542,5082,4756,4417,4853,5254,4110,4222,4488,5084,4028,4663,3885,4612,4794,3909,3578,4924,4638,4403,3869,4063,3572,4622,4297,4469,3691,3519,3533,4918,3197,3321,4483,5193,3869,3987,3095,3432,3483,4388,3124,4692,2958,3173,3859,3441,3635,3604,2645,4497,4805,2799,2295,4176,2993,2656,2551,3616,2374,4154,3038,2566,2356,2089,2413,4096,1783,2593,3157,4074,1801,2297,1808,2897,2904,1755,1566,3811,1680,2917,1659,3283,1709,2422,2004,2144,2853,1948,2174,4124,3446,1733,1862,2145,4091,3452,1831,4124,2011,2529,1685,2963,1916,1695,2671,2089,1383,1801,1294,2861,1284,1003,1945,4104,1306,900,1587,1106,880,2375,809,1489,1454,1887,949,1890,632,681,813,2457,981,2198,636,836,1759,697,557,2562,2272,1382,1120,852,597,931,1184,1689,629,506,529,2950,554,1238,504,966,623,702,889,677,1219,1078,521,2580,500,351,1260,2454,467,1394,512,1958,644,501,611,1265,656,661,927,1368,884,1876,660,730,500,644,790,3835,794,674,479,1632,1003,658,520,1858,2607,711,467,1212,613,1011,1095,896,660,1260,789,764,667,789,697,2185,769,1120,3710,985,1334,845,1115,753,962,1963,995,2295,1144,697,1288,4412,815,711,773,1259,855,544,495,1300,645,801,446,511,269,1442,289,460,454,181,650,602,132,154,401,1291,141,291,189,263,543,487,234,1837,1148,482,203,304,194,750,293,366,588,146,260,1544,203,78,162,379,182,426,183,686,185,367,196,881,192,180,897,275,181,288,379,1861,254,282,275,2321,490,139,278,427,366,1018,326,380,568,401,449,1099,369,552,497,534,521,712,2862,579,592,197,451,718,348,815,658,965,388,384,416,309,369,237,179,1881,991,191,503,549,271,202,146,298,242,345,183,359,103,183,687,206,118,652,108,396,125,70,136,1673,477,85,265,174,129,662,167,761,196,145,239,931,179,94,283,1809".split(",").map(Number);
+var TIER_CUM = [0.16, 0.425, 0.635, 0.825, 1];
+var TIER_SCORE = { 1: [10, 12], 2: [8, 9], 3: [6, 7], 4: [4, 5], 5: [2, 3] };
+function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rint(0, i); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---- solver: finds, for every result 1..maxV, an expression with the fewest operations (or none) ---- */
+var NLIM = 1000000;
+function ngcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function nfr(n, d) { if (d < 0) { n = -n; d = -d; } var g = ngcd(n, d) || 1; return [n / g, d / g]; }
+function nok(v) { return Math.abs(v[0]) <= NLIM && v[1] <= NLIM; }
+function npowInt(b, e) { var r = 1; for (var i = 0; i < e; i++) { r *= b; if (Math.abs(r) > NLIM) return null; } return r; }
+function npow(x, y) {
+  if (y[1] !== 1 || y[0] < 0 || y[0] > 40) return null;
+  var e = y[0];
+  if (x[0] === 0 && e === 0) return null;
+  if (e === 0) return [1, 1];
+  var n = npowInt(x[0], e), d = npowInt(x[1], e);
+  if (n === null || d === null) return null;
+  return nfr(n, d);
+}
+function solveAll(nums, maxV) {
+  var vals = new Array(16);
+  for (var m = 1; m < 16; m++) {
+    var mp = new Map();
+    var put = function (r, node) { var k = r[0] + "/" + r[1]; var cur = mp.get(k); if (!cur || node.ops < cur.node.ops) mp.set(k, { v: r, node: node }); };
+    var bits = [0, 1, 2, 3].filter(function (i) { return (m >> i) & 1; });
+    if (bits.length === 1) { put([nums[bits[0]], 1], { leaf: true, i: bits[0], v: nums[bits[0]], ops: 0 }); vals[m] = mp; continue; }
+    for (var a = (m - 1) & m; a > 0; a = (a - 1) & m) {
+      var b = m ^ a;
+      vals[a].forEach(function (X) { vals[b].forEach(function (Y) {
+        var x = X.v, y = Y.v, r, ops = X.node.ops + Y.node.ops + 1;
+        var nd = function (op) { return { op: op, l: X.node, r: Y.node, ops: ops }; };
+        if (a < b) {
+          r = nfr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]); if (nok(r)) put(r, nd("+"));
+          r = nfr(x[0] * y[0], x[1] * y[1]); if (nok(r)) put(r, nd("×"));
+        }
+        r = nfr(x[0] * y[1] - y[0] * x[1], x[1] * y[1]); if (nok(r)) put(r, nd("−"));
+        if (y[0] !== 0) { r = nfr(x[0] * y[1], x[1] * y[0]); if (nok(r)) put(r, nd("÷")); }
+        r = npow(x, y); if (r && nok(r)) put(r, nd("^"));
+      }); });
+    }
+    vals[m] = mp;
+  }
+  var best = {};
+  for (var m2 = 1; m2 < 16; m2++) {
+    if ((m2 & (m2 - 1)) === 0) continue;
+    vals[m2].forEach(function (e) {
+      if (e.v[1] === 1 && e.v[0] >= 1 && e.v[0] <= maxV) { var t = e.v[0]; if (!best[t] || e.node.ops < best[t].ops) best[t] = e.node; }
+    });
+  }
+  return best;
+}
+
+/* ---- expression trees → tokens (for the checker) and HTML (superscript exponents) ---- */
+var PREC = { "+": 1, "−": 1, "×": 2, "÷": 2, "^": 3 };
+function needParen(t, pp, side, pop, html) {
+  if (t.leaf || pp === undefined) return false;
+  if (pop === "^") return side === "l" ? true : (html ? false : t.op !== "^");
+  var p = PREC[t.op];
+  return p < pp || (p === pp && side === "r" && (pop === "−" || pop === "÷"));
+}
+function treeTokens(t, pp, side, pop) {
+  if (t.leaf) return [{ k: "n", i: t.i, v: t.v }];
+  var inner = treeTokens(t.l, PREC[t.op], "l", t.op).concat([{ k: "o", v: t.op }], treeTokens(t.r, PREC[t.op], "r", t.op));
+  return needParen(t, pp, side, pop, false) ? [{ k: "o", v: "(" }].concat(inner, [{ k: "o", v: ")" }]) : inner;
+}
+function treeHtml(t, pp, side, pop) {
+  if (t.leaf) return String(t.v);
+  var inner = t.op === "^"
+    ? treeHtml(t.l, 3, "l", "^") + "<sup>" + treeHtml(t.r, 3, "r", "^") + "</sup>"
+    : treeHtml(t.l, PREC[t.op], "l", t.op) + " " + t.op + " " + treeHtml(t.r, PREC[t.op], "r", t.op);
+  return needParen(t, pp, side, pop, true) ? "(" + inner + ")" : inner;
+}
+
+/* ---- tiers ---- */
+function poolsFromReach(reach, M) {
+  var vals = []; for (var t = 1; t <= M; t++) vals.push(t);
+  vals.sort(function (x, y) { return (reach(x) - reach(y)) || (y - x); });   // hardest first; on a tie the larger value counts as harder
+  var pools = { 1: [], 2: [], 3: [], 4: [], 5: [] }, lo = 0;
+  for (var k = 1; k <= 5; k++) { var hi = Math.round(TIER_CUM[k - 1] * M); pools[k] = vals.slice(lo, hi); lo = hi; }
+  return pools;
+}
+function sameRanges(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+function estimateReach(ranges, M) {
+  var N = 240, cnt = new Array(M + 1).fill(0);
+  for (var s = 0; s < N; s++) { var best = solveAll(genNums(ranges), M); for (var t = 1; t <= M; t++) if (best[t]) cnt[t]++; }
+  return function (t) { return cnt[t]; };
+}
+function buildPools(ranges, M) {
+  if (sameRanges(ranges, DEFAULT_RANGES)) return poolsFromReach(function (t) { return DEFAULT_COUNTS[t - 1]; }, M);
+  return poolsFromReach(estimateReach(ranges, M), M);
+}
+var DEFAULT_POOLS = buildPools(DEFAULT_RANGES, 200);
+/* reach = result of solveAll for this round's starting numbers. With it, every cell value is one that can really be built from those numbers:
+   each tier draws from its own difficulty pool first; if the pool has too few buildable values it borrows the nearest tier's. Without reach (or if fewer than 15 buildable values exist) the old pure-pool draw is used. */
+function genBoard(pools, reach) {
+  pools = pools || DEFAULT_POOLS;
+  var cells = [], id = 0, used = {};
+  for (var tier = 1; tier <= 5; tier++) {
+    var vals;
+    if (reach) {
+      vals = [];
+      for (var d = 0; d <= 4 && vals.length < tier; d++) {
+        [tier - d, tier + d].filter(function (k, i, a) { return k >= 1 && k <= 5 && a.indexOf(k) === i; }).forEach(function (k) {
+          if (vals.length >= tier) return;
+          var cand = shuffle(pools[k].filter(function (v) { return reach[v] && !used[v]; }));
+          while (cand.length && vals.length < tier) { var v = cand.pop(); used[v] = 1; vals.push(v); }
+        });
+      }
+      if (vals.length < tier) {   /* not enough buildable values anywhere: top up from the plain pool */
+        var rest = shuffle(pools[tier].filter(function (v) { return !used[v]; }));
+        while (rest.length && vals.length < tier) { var w = rest.pop(); used[w] = 1; vals.push(w); }
+      }
+      vals.sort(function (x, y) { return x - y; });
+    } else vals = shuffle(pools[tier]).slice(0, tier).sort(function (x, y) { return x - y; });
+    for (var k = 0; k < vals.length; k++) {
+      cells.push({ id: id++, tier: tier, col: k, value: vals[k], score: rint(TIER_SCORE[tier][0], TIER_SCORE[tier][1]) });
+    }
+  }
+  return cells;
+}
+/* decoys: some cells get a value that this round's numbers CANNOT build, so a challenge on them can really succeed.
+   Each board picks one pattern [chance %, decoys among the 9 cells of the two bottom rows, decoys among the 6 cells of the three top rows]
+   (the chances add up to 100; the bottom rows always get at least 1). Which cells become decoys is random inside each group,
+   so at least 11 of the 15 cells stay buildable. A decoy value is drawn from its own tier's pool first and from the nearest tier otherwise;
+   values inside a row are re-sorted afterwards, scores stay in place. */
+var DECOY_PATTERNS = [[20, 3, 1], [25, 3, 0], [10, 2, 2], [10, 2, 1], [15, 2, 0], [10, 1, 1], [10, 1, 0]];
+function pickDecoyPattern() {
+  var r = Math.random() * 100, acc = 0;
+  for (var i = 0; i < DECOY_PATTERNS.length; i++) { acc += DECOY_PATTERNS[i][0]; if (r < acc) return DECOY_PATTERNS[i]; }
+  return DECOY_PATTERNS[DECOY_PATTERNS.length - 1];
+}
+function addDecoys(cells, pools, reach, pat) {
+  if (!reach) return cells;
+  pat = pat || pickDecoyPattern();
+  var taken = {};
+  cells.forEach(function (c) { taken[c.value] = 1; });
+  function turn(c) {
+    var v = null;
+    for (var d = 0; d <= 4 && v === null; d++) {
+      [c.tier - d, c.tier + d].forEach(function (k, i, a) {
+        if (v !== null || k < 1 || k > 5 || a.indexOf(k) !== i) return;
+        var cand = shuffle(pools[k].filter(function (x) { return !reach[x] && !taken[x]; }));
+        if (cand.length) v = cand[0];
+      });
+    }
+    if (v === null) return;
+    delete taken[c.value]; taken[v] = 1; c.value = v;
+  }
+  shuffle(cells.filter(function (c) { return c.tier >= 4; })).slice(0, pat[1]).forEach(turn);
+  shuffle(cells.filter(function (c) { return c.tier <= 3; })).slice(0, pat[2]).forEach(turn);
+  for (var tier = 1; tier <= 5; tier++) {
+    var row = cells.filter(function (c) { return c.tier === tier; }), vals = row.map(function (c) { return c.value; }).sort(function (x, y) { return x - y; });
+    row.forEach(function (c, i) { c.value = vals[i]; });
+  }
+  return cells;
+}
+/* ranges: [[lo,hi] x 4] — number i is drawn from ranges[i]; the 4 numbers are all different */
+function rangesFeasible(ranges) {
+  var ok = ranges.every(function (r) { return Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] >= 1 && r[0] <= r[1]; });
+  if (!ok) return false;
+  var used = {};
+  var order = ranges.slice().sort(function (a, b) { return a[1] - b[1]; });
+  for (var i = 0; i < order.length; i++) {
+    var v = order[i][0];
+    while (used[v]) v++;
+    if (v > order[i][1]) return false;
+    used[v] = true;
+  }
+  return true;
+}
+function genNums(ranges) {
+  for (var t = 0; t < 2000; t++) {
+    var n = ranges.map(function (r) { return rint(r[0], r[1]); });
+    if (new Set(n).size === n.length) return n;
+  }
+  /* fallback for very tight ranges: fill the tightest slots first */
+  var idx = ranges.map(function (_, i) { return i; }).sort(function (a, b) { return ranges[a][1] - ranges[b][1]; });
+  var out = [], used = {};
+  idx.forEach(function (i) { var v = ranges[i][0]; while (used[v]) v++; used[v] = true; out[i] = v; });
+  return out;
+}
+
+/* ---------- scoring ---------- */
+/* res: {playerId: cellId}; chal: {targetId: [challengerIds]}; pass: {targetId: bool} */
+function scoreBreakdown(res, chal, pass, cells, cfg) {
+  var own = {}, challenge = {};
+  function addOwn(p, v) { own[p] = (own[p] || 0) + v; }
+  function addCh(p, v) { challenge[p] = (challenge[p] || 0) + v; }
+  Object.keys(res).forEach(function (tid) {
+    var c = cells[res[tid]];
+    var chs = chal[tid] || [];
+    if (!chs.length) { addOwn(tid, c.score); return; }
+    if (pass[tid]) {
+      addOwn(tid, Math.min(chs.length, cfg.maxMult) * c.score);
+      chs.forEach(function (x) { addCh(x, -c.score); });
+    } else {
+      addOwn(tid, -(cfg.penalty === "count" ? chs.length : 1) * c.score);
+      chs.forEach(function (x) { addCh(x, c.score); });
+    }
+  });
+  return { own: own, challenge: challenge };
+}
+function scoreRound(res, chal, pass, cells, cfg) {
+  var b = scoreBreakdown(res, chal, pass, cells, cfg), delta = {};
+  [b.own, b.challenge].forEach(function (m) { Object.keys(m).forEach(function (p) { delta[p] = (delta[p] || 0) + m[p]; }); });
+  return delta;
+}
+function clampScore(v, floor) { return floor === null || floor === undefined ? v : Math.max(floor, v); }
+/* ---------- step-by-step input (method C) ---------- */
+function opApply(op, a, b) {
+  return op === "+" ? fadd(a, b) : op === "−" ? fsub(a, b) : op === "×" ? fmul(a, b) : op === "÷" ? fdiv(a, b) : fpow(a, b);
+}
+function leafItems(nums) {
+  return nums.map(function (v, i) { return { id: "s" + i, f: frac(BigInt(v)), node: { leaf: true, i: i, v: v }, used: 1 }; });
+}
+function newWork(nums) { return { items: leafItems(nums), hist: [], a: null, op: null, err: "", last: "", n: 0 }; }
+/* combine items a and b with op → returns {work changes applied, solved:bool} ; throws {msg} when the step is not allowed */
+function workCombine(w, idB, target) {
+  var A = w.items.filter(function (x) { return x.id === w.a; })[0], B = w.items.filter(function (x) { return x.id === idB; })[0];
+  var f = opApply(w.op, A.f, B.f);
+  var it = { id: "m" + (++w.n), f: f, node: { op: w.op, l: A.node, r: B.node }, used: A.used + B.used };
+  w.hist.push(w.items.slice());
+  w.items = w.items.filter(function (x) { return x.id !== A.id && x.id !== B.id; }).concat([it]);
+  w.last = treeHtml(it.node) + " = " + fstr(f);
+  w.a = null; w.op = null; w.err = "";
+  return it.used >= 2 && f.d === 1n && f.n === BigInt(target) ? it : null;
+}
+/* =====================================================================
+   มินิเกม 3: Calcu เหรอ (แผนหัวข้อ 6) กระดานส่วนตัว โจทย์เดียวกันทั้งห้อง แบบ Sudden Death
+   180 วินาที, สุ่มกระดานใหม่ทุกครั้งด้วยตัวสร้างของ Calcu (ส่วน LOGIC ที่คัดมาไว้ใน i_calc.js)
+   แตะช่องแล้วต้องจบช่องนั้น: ไขได้ +แต้มช่อง, "ช่องหลอก!" ถูก +max(แต้ม, 6) ผิด −max(แต้ม, 6) (บอกผลตอนจบ), "ทิ้งช่อง" −2
+   ช่องหลอกรู้เฉพาะจอใหญ่ จอใหญ่ตรวจสมการ ไทเบรก: ไขได้หลายช่องกว่า → ไขช่องสุดท้ายได้ก่อน → อันดับร่วม
+   ===================================================================== */
+var CC = { T: 180, DROP: 2, MIN: 6, MAXV: 200 };
+var CC_POOLS = null;
+function ccPools() { return CC_POOLS || (CC_POOLS = buildPools(DEFAULT_RANGES, CC.MAXV)); }
+function ccD(c) { return Math.max(c.score, CC.MIN); }
+
+/* ---------- จอใหญ่ ---------- */
+function ccStart() {
+  var nums = genNums(DEFAULT_RANGES), best = solveAll(nums, CC.MAXV), pools = ccPools();
+  var cells = addDecoys(genBoard(pools, best), pools, best), dec = {}, eq = {};
+  cells.forEach(function (c) { if (best[c.value]) eq[c.id] = treeHtml(best[c.value]); else dec[c.id] = 1; });
+  H.cc = { seq: Date.now(), nums: nums, cells: cells.map(function (c) { return { id: c.id, tier: c.tier, value: c.value, score: c.score }; }), dec: dec, eq: eq, P: {}, rv: 0 };
+  setPhase("cc_play", CC.T);
+}
+function ccRow(pid) { return H.cc.P[pid] || (H.cc.P[pid] = { cur: null, u: {}, n: 0, at: 0 }); }
+function ccUsed(r) { return Object.keys(r.u).length; }
+function ccLive(pid) { var r = ccRow(pid), s = 0; for (var id in r.u) { if (r.u[id] === "done") s += H.cc.cells[id].score; else if (r.u[id] === "drop") s -= CC.DROP; } return s; }
+function ccDecPts(pid) { var r = ccRow(pid), s = 0; for (var id in r.u) if (r.u[id] === "decoy") s += H.cc.dec[id] ? ccD(H.cc.cells[id]) : -ccD(H.cc.cells[id]); return s; }
+function ccRaw(pid) { return ccLive(pid) + ccDecPts(pid); }
+/* คะแนนเท่ากัน → ไขสมการได้หลายช่องกว่า → ไขช่องสุดท้ายได้ก่อน (แผนหัวข้อ 6) */
+function ccCmp(scoreOf) {
+  return function (a, b) {
+    var ra = ccRow(a), rb = ccRow(b);
+    return (scoreOf(b) - scoreOf(a)) || (rb.n - ra.n) || (ra.n && rb.n ? ra.at - rb.at : 0);
+  };
+}
+function ccOk(d) { return H.phase === "cc_play" && !H.paused && (H.elig[3] || []).indexOf(d.pid) >= 0; }
+function ccMsg(d, m) {
+  if (!ccOk(d)) return;
+  var r = ccRow(d.pid), id = Number(m.cell), c = H.cc.cells[id]; if (!c) return;
+  if (m.type === "ccpick") { if (r.cur !== null || r.u[id]) return; r.cur = id; }
+  else if (r.cur !== id) return;   /* คำสั่งของช่องที่ไม่ได้เลือกอยู่ */
+  else if (m.type === "ccsub") {
+    var tk, res;
+    try { tk = treeTokens(m.node); res = checkEquation(tk, H.cc.nums, c.value); } catch (e) { return; }
+    if (!res.pass) return;
+    r.u[id] = "done"; r.n++; r.at = Date.now(); r.cur = null;
+  } else if (m.type === "ccdecoy") { r.u[id] = "decoy"; r.cur = null; }
+  else if (m.type === "ccdrop") { r.u[id] = "drop"; r.cur = null; }
+  else return;
+  if (eligDevs(3).every(function (x) { return ccUsed(ccRow(x.pid)) >= H.cc.cells.length; }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1500);
+  changed();
+}
+function ccTick() { if (H.phase === "cc_play" && !H.paused && H.deadline && Date.now() >= H.deadline) ccEnd(); }
+function ccEnd() { if (H.phase !== "cc_play") return; eligDevs(3).forEach(function (d) { ccRow(d.pid).cur = null; }); H.cc.rv = 0; setPhase("cc_rev", 0); changed(); }   /* ช่องที่ทำค้างไม่เสียคะแนน */
+function ccNext() {
+  if (H.phase !== "cc_rev") return;
+  if (H.cc.rv < 1) { H.cc.rv++; changed(); return; }
+  mgResult(3, ccRaw, ccCmp(ccRaw));
+  changed();
+}
+function ccPub(st) {
+  var rev = H.phase === "cc_rev";
+  st.cc = { seq: H.cc.seq, nums: H.cc.nums, cells: H.cc.cells };
+  if (rev) { st.cc.rv = H.cc.rv; st.cc.dec = Object.keys(H.cc.dec).map(Number); }
+  var ids = eligDevs(3).map(function (d) { return d.pid; }), rk = rev ? compRank(ids, ccCmp(ccRaw)) : null;
+  H.devs.forEach(function (d) {
+    if (!st.me[d.pid] || !st.me[d.pid].play) return;
+    var r = ccRow(d.pid), o = { cur: r.cur, u: r.u, n: r.n, live: ccLive(d.pid) };
+    if (rev) { o.dp = ccDecPts(d.pid); o.raw = ccRaw(d.pid); o.rank = rk[d.pid]; o.of = ids.length; }
+    st.me[d.pid].cc = o;
+  });
+}
+
+function ccHost() { return H.phase === "cc_rev" ? (H.cc.rv ? ccHostScore() : ccHostRev()) : ccHostPlay(); }
+function ccNums(w) { return '<div style="width:' + w + 'px;flex:none;display:flex;flex-direction:column;gap:14px"><div class="ct">เลขตั้งต้น ใช้ได้ตัวละครั้ง<br>ต้องใช้อย่างน้อย 2 ตัว</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">' +
+  H.cc.nums.map(function (n) { return '<div class="c3nt">' + n + "</div>"; }).join("") + "</div></div>"; }
+function ccPyr(cellHtml) {
+  var rows = "";
+  for (var t = 1; t <= 5; t++) rows += '<div class="c3hr">' + H.cc.cells.filter(function (c) { return c.tier === t; }).map(cellHtml).join("") + "</div>";
+  return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center">' + rows + "</div>";
+}
+function ccHostPlay() {
+  var E = eligDevs(3), ids = E.map(function (d) { return d.pid; }), cmp = ccCmp(ccLive), rk = compRank(ids, cmp);
+  var top = ids.slice().sort(function (a, b) { return rk[a] - rk[b]; }).slice(0, 8);
+  var done = E.filter(function (d) { return ccUsed(ccRow(d.pid)) >= H.cc.cells.length; }).length;
+  var rows = top.map(function (pid) { var r = ccRow(pid); return '<div class="lrow' + (rk[pid] === 1 ? " top" : "") + '"><span class="n">' + rk[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:22px;color:#C9D3EA;white-space:nowrap">ไข ' + r.n + ' ช่อง</span><span class="sc" style="width:80px">' + ccLive(pid) + "</span></div>"; }).join("");
+  return '<div class="hd"><div class="l">' + hdTags() + '<h1 class="h1">Calcu เหรอ</h1><div class="sub">เลือกช่องแล้วต้องไขให้ได้ หรือกดช่องหลอก/ทิ้งช่อง</div></div>' + clockHtml() +
+    '<div class="r"><div class="kpi-l">ใช้ครบ 15 ช่อง</div><div class="kpi">' + done + "<small> / " + E.length + ' คน</small></div><div class="bar"><i style="width:' + (E.length ? Math.round(done / E.length * 100) : 0) + '%"></i></div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:stretch">' + ccNums(330) +
+    ccPyr(function (c) { return '<div class="c3hc"><b>' + c.value + '</b><span>' + c.score + " แต้ม</span></div>"; }) +
+    '<div class="card" style="width:560px;flex:none;gap:8px"><div class="ct">อันดับสด (ยังไม่รวมช่องหลอก)</div>' + (rows || '<div class="sub">ไม่มีผู้เล่น</div>') + "</div></div>" +
+    '<div class="ft"><div class="l">' + (joinPill() || "<span>ช่องหลอก: ถูก +แต้มช่อง (อย่างน้อย 6) ผิด −เท่ากัน, ทิ้งช่อง −2</span>") + '</div><div class="r"><button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb p" data-a="ccend">จบเวลา ▶</button></div></div>';
+}
+var CC_CRACK = '<svg class="c3ck" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 6 L30 24 L22 34 L46 40 L40 52 L70 58" fill="none" stroke="#FF5C5C" stroke-width="2.2"/><path style="animation-delay:.25s" d="M92 4 L72 20 L80 30 L58 36" fill="none" stroke="#FF5C5C" stroke-width="2"/></svg>';
+function ccHostRev() {
+  var E = eligDevs(3), nd = Object.keys(H.cc.dec).length;
+  function caught(id) { return E.filter(function (d) { return ccRow(d.pid).u[id] === "decoy"; }).length; }
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">เฉลยช่องหลอก</h1><div class="sub">กระดานนี้มีช่องหลอก ' + nd + " ช่อง ทำจากเลขตั้งต้นไม่ได้ ช่องอื่นมีสมการตัวอย่าง</div></div></div>" +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px;align-items:stretch">' + ccNums(330) +
+    ccPyr(function (c) {
+      if (H.cc.dec[c.id]) return '<div class="c3hc rv dc"><b>' + c.value + '</b><span class="c3lb">ช่องหลอก</span><span>จับได้ ' + caught(c.id) + " คน</span>" + CC_CRACK + "</div>";
+      return '<div class="c3hc rv"><b>' + c.value + '</b><span class="c3eq">' + H.cc.eq[c.id] + "</span></div>";
+    }) + "</div>" +
+    '<div class="ft"><div class="l"><span>มือถือของแต่ละคนบอกว่าเดาช่องหลอกถูกหรือผิด</span></div><div class="r"><button class="hb p" data-a="ccnext">ดูคะแนน ▶</button></div></div>';
+}
+function ccBreak(pid) {
+  var r = ccRow(pid), a = 0, x = 0;
+  for (var id in r.u) { if (r.u[id] === "done") a += H.cc.cells[id].score; else if (r.u[id] === "drop") x += CC.DROP; }
+  var dp = ccDecPts(pid), parts = ["ไข " + r.n + " ช่อง +" + a];
+  if (Object.keys(r.u).some(function (id) { return r.u[id] === "decoy"; })) parts.push("ช่องหลอก " + (dp >= 0 ? "+" : "−") + Math.abs(dp));
+  if (x) parts.push("ทิ้ง −" + x);
+  return parts.join(", ");
+}
+function ccHostScore() {
+  var E = eligDevs(3), ids = E.map(function (d) { return d.pid; }), rk = compRank(ids, ccCmp(ccRaw));
+  var top = ids.slice().sort(function (a, b) { return rk[a] - rk[b]; }).slice(0, 5);
+  var rows = top.map(function (pid) { return '<div class="lrow' + (rk[pid] === 1 ? " top" : "") + '"><span class="n">' + rk[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;color:#C9D3EA;width:640px;text-align:right">' + ccBreak(pid) + '</span><span class="sc" style="width:110px">' + ccRaw(pid) + "</span></div>"; }).join("");
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">คะแนน Calcu เหรอ</h1><div class="sub">คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ ถ้ายังเท่ากัน ใครไขช่องสุดท้ายได้ก่อนชนะ</div></div></div>' +
+    '<div class="card" style="flex:1">' + (rows || '<div class="sub">ไม่มีผู้เล่น</div>') + "</div>" +
+    '<div class="ft"><div class="l"><span>มือถือของทุกคนแสดงคะแนนและอันดับของตัวเอง</span></div><div class="r"><button class="hb p" data-a="ccnext">สรุปมินิเกม Calcu เหรอ ▶</button></div></div>';
+}
+
+/* ---------- มือถือ ---------- */
+var CCP = { seq: 0, pend: null, loc: {}, arm: null, sent: null, work: null, wkey: "" };
+function ccMine(st, m) {   /* สถานะของเครื่องนี้ รวมคำสั่งที่ส่งไปแล้วแต่จอใหญ่ยังไม่ตอบ (ไม่เกิน 3 วินาที) */
+  var c = m.cc || { cur: null, u: {}, n: 0, live: 0 }, now = Date.now(), u = {}, k;
+  if (CCP.seq !== st.cc.seq) { CCP.seq = st.cc.seq; CCP.pend = null; CCP.loc = {}; CCP.arm = null; CCP.sent = null; CCP.wkey = ""; }
+  for (k in c.u) u[k] = c.u[k];
+  for (k in CCP.loc) { if (u[k] || now - CCP.loc[k].at > 3000) delete CCP.loc[k]; else u[k] = CCP.loc[k].s; }
+  var cur = c.cur;
+  if (cur !== null && u[cur]) cur = null;
+  if (cur === null && CCP.pend && now - CCP.pend.at < 3000 && !u[CCP.pend.cell]) cur = CCP.pend.cell;
+  if (CCP.pend && (c.cur === CCP.pend.cell || now - CCP.pend.at >= 3000)) CCP.pend = null;
+  if (CCP.sent && (u[CCP.sent.cell] === "done" || now - CCP.sent.at > 4000)) { if (u[CCP.sent.cell] !== "done") CCP.lost = true; CCP.sent = null; }
+  return { c: c, u: u, cur: cur };
+}
+function ccWork(st, cell) {
+  var key = st.cc.seq + "|" + cell;
+  if (CCP.wkey !== key) { CCP.wkey = key; CCP.work = newWork(st.cc.nums); CCP.work.slots = CCP.work.items.map(function (x) { return x.id; }); CCP.work.shist = []; CCP.sent = null; CCP.lost = false; }
+  return CCP.work;
+}
+function ccOpSvg(o) {
+  var d = { "+": '<path d="M12 4v16M4 12h16"/>', "−": '<path d="M4 12h16"/>', "×": '<path d="M6 6l12 12M18 6L6 18"/>', "÷": '<path d="M4 12h16"/><circle cx="12" cy="5.5" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor" stroke="none"/>' }[o];
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">' + d + "</svg>";
+}
+function ccPad(w, off) {   /* แป้นสร้างสมการทีละขั้นของ Calcu */
+  var A = w.a ? w.items.filter(function (x) { return x.id === w.a; })[0] : null;
+  var pv = !A ? '<span class="muted">แตะตัวเลขตัวแรก</span>' : fstr(A.f) + (w.op ? (w.op === "^" ? "<sup>?</sup>" : " " + w.op + " ?") : ' <span class="muted">แล้วเลือกเครื่องหมาย</span>');
+  var byId = {}; w.items.forEach(function (x) { byId[x.id] = x; });
+  var items = w.slots.map(function (sid) { if (sid === null || !byId[sid]) return '<div class="c3it ph" aria-hidden="true"></div>'; var it = byId[sid], lab = fstr(it.f); return '<button class="c3it' + (w.a === it.id ? " on" : "") + (lab.length > 6 ? " long" : "") + '" data-a="ccitem" data-id="' + it.id + '"' + (off ? " disabled" : "") + ">" + esc(lab) + "</button>"; }).join("");
+  var ops = ["+", "−", "×", "÷", "^"].map(function (o) { return '<button class="c3op' + (w.op === o ? " on" : "") + '" data-a="ccop" data-o="' + o + '"' + (A && !off ? "" : " disabled") + ' aria-label="' + ({ "+": "บวก", "−": "ลบ", "×": "คูณ", "÷": "หาร", "^": "ยกกำลัง" })[o] + '">' + (o === "^" ? '<span class="pf" style="font-size:24px">x<sup>n</sup></span>' : ccOpSvg(o)) + "</button>"; }).join("");
+  var slot = CCP.sent ? '<div class="c3slot">กำลังตรวจสมการ…</div>' : CCP.lost ? '<div class="c3slot err">ยังไม่ได้รับผล กด "ย้อนหนึ่งขั้น" แล้วรวมใหม่เพื่อส่งอีกครั้ง</div>' : w.err ? '<div class="c3slot err">' + esc(w.err) + "</div>" : w.last ? '<div class="c3slot">ขั้นล่าสุด: ' + w.last + "</div>" : '<div class="c3slot">แตะเลข แตะเครื่องหมาย แล้วแตะเลขตัวที่สอง</div>';
+  return '<div class="c3pv' + (pv.replace(/<[^>]*>/g, "").length > 12 ? " long" : "") + '" aria-live="polite"><span>' + pv + "</span></div>" + slot +
+    '<div class="c3items">' + items + '</div><div class="c3ops">' + ops + '</div><div style="display:flex;gap:8px"><button class="c3gh" data-a="ccundo"' + (w.hist.length && !CCP.sent && !off ? "" : " disabled") + '>ย้อนหนึ่งขั้น</button><button class="c3gh" data-a="ccreset"' + (w.hist.length && !CCP.sent && !off ? "" : " disabled") + ">เริ่มใหม่</button></div>";
+}
+function ccCellP(c, s, opt) {   /* ช่องบนมือถือ */
+  var lab = c.score + " แต้ม", cls = "c3c";
+  if (s === "done") { cls += " ok"; lab = "✓ +" + c.score; }
+  else if (s === "drop") { cls += " dr"; lab = "ทิ้ง −" + CC.DROP; }
+  else if (s === "decoy") { cls += " dc"; lab = "รอเฉลย"; }
+  else if (s === "dok") { cls += " ok"; lab = "หลอกจริง +" + ccD(c); }
+  else if (s === "dno") { cls += " bad"; lab = "ไม่หลอก −" + ccD(c); }
+  else if (s === "dun") { cls += " dun"; lab = "ช่องหลอก"; }
+  var tap = opt.tap && !s;
+  return '<button class="' + cls + '"' + (tap ? ' data-a="ccpick" data-id="' + c.id + '"' : " disabled") + ' aria-label="ผลลัพธ์ ' + c.value + " " + lab + '"><b' + (s === "drop" ? ' style="text-decoration:line-through"' : "") + ">" + c.value + "</b><small>" + lab + "</small></button>";
+}
+function ccPyrP(st, stateOf, opt) {
+  var rows = "";
+  for (var t = 1; t <= 5; t++) rows += '<div class="c3pr">' + st.cc.cells.filter(function (c) { return c.tier === t; }).map(function (c) { return ccCellP(c, stateOf(c), opt); }).join("") + "</div>";
+  return '<div class="box" style="padding:10px;gap:6px">' + rows + "</div>";
+}
+function ccNumsP(st) { return '<div class="c3nts">' + st.cc.nums.map(function (n) { return "<div>" + n + "</div>"; }).join("") + "</div>"; }
+function ccPhone(st, m, head) {
+  var X = ccMine(st, m), c = X.c, nUsed = Object.keys(X.u).length, nCells = st.cc.cells.length;
+  var ndec = Object.keys(X.u).filter(function (k) { return X.u[k] === "decoy"; }).length;
+  if (st.phase === "cc_rev") {
+    var dec = {}; (st.cc.dec || []).forEach(function (id) { dec[id] = 1; });
+    var stOf = function (cl) { var s = c.u[cl.id]; return s === "decoy" ? (dec[cl.id] ? "dok" : "dno") : s ? s : dec[cl.id] ? "dun" : ""; };
+    if (!st.cc.rv) return '<div id="pw">' + head + '<div class="box"><h2>เฉลยช่องหลอก</h2><div class="muted">ช่องหลอกบนกระดานนี้ ' + (st.cc.dec || []).length + " ช่อง ดูผลของคุณด้านล่าง</div></div>" + ccPyrP(st, stOf, {}) + "</div>";
+    return '<div id="pw">' + head + '<div class="box"><h2>คะแนน Calcu เหรอ</h2><div class="big">' + c.raw + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">ไขได้ ' + c.n + " ช่อง, ช่องหลอก " + (c.dp >= 0 ? "+" : "−") + Math.abs(c.dp) + '</div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (c.rank || "-") + " จาก " + (c.of || "-") + "</div></div>" + ccPyrP(st, stOf, {}) + "</div>";
+  }
+  var bar = '<div class="mdbar"><span class="c">ไขได้ ' + c.n + " ช่อง " + c.live + " คะแนน</span>" + tmHtml() + "</div>";
+  if (X.cur !== null) {
+    var cell = st.cc.cells[X.cur], w = ccWork(st, X.cur), off = st.paused || !!CCP.sent, arm = CCP.arm && CCP.arm.cell === X.cur && CCP.arm.until > Date.now() ? CCP.arm.k : "";
+    return '<div id="pw" class="c3w">' + bar + '<div class="c3tg"><b>' + cell.value + "</b><span>ทำให้ได้ผลลัพธ์นี้ ไขได้ +" + cell.score + "<br>เลขตั้งต้น " + st.cc.nums.join(", ") + "</span></div>" + ccPad(w, off) +
+      '<div style="display:flex;gap:8px"><button class="c3dc' + (arm === "decoy" ? " arm" : "") + '" data-a="ccdecoy"' + (off ? " disabled" : "") + ">" + (arm === "decoy" ? "แตะอีกครั้ง: ช่องหลอก!" : "ช่องหลอก! (±" + ccD(cell) + ")") + '</button><button class="c3dr' + (arm === "drop" ? " arm" : "") + '" data-a="ccdrop"' + (off ? " disabled" : "") + ">" + (arm === "drop" ? "แตะอีกครั้ง: ทิ้งช่อง" : "ทิ้งช่อง (−" + CC.DROP + ")") + "</button></div>" +
+      (st.paused ? '<div class="err">ครูหยุดเวลาอยู่</div>' : "") + "</div>";
+  }
+  if (nUsed >= nCells) return '<div id="pw">' + bar + '<div class="box"><h2>ใช้ครบ 15 ช่องแล้ว</h2><div class="muted">' + (ndec ? "ช่องหลอกรอเฉลย " + ndec + " ช่อง " : "") + "รอจบเวลาบนจอใหญ่</div></div>" + ccPyrP(st, function (cl) { return X.u[cl.id] || ""; }, {}) + "</div>";
+  return '<div id="pw">' + bar + ccNumsP(st) + ccPyrP(st, function (cl) { return X.u[cl.id] || ""; }, { tap: !st.paused }) +
+    '<div class="muted">' + (st.paused ? '<span class="err">ครูหยุดเวลาอยู่</span>' : "แตะช่องที่จะไข เลือกแล้วต้องไขให้ได้ หรือกดช่องหลอก/ทิ้งช่อง") + (ndec ? "<br>ช่องหลอกรอเฉลย " + ndec + " ช่อง" : "") + "</div></div>";
+}
+function ccAct(a, b) {
+  var st = P.st, m = me(); if (!st || st.phase !== "cc_play" || !m || !m.cc || st.paused) return;
+  var X = ccMine(st, m);
+  if (a === "ccpick") {
+    var id = Number(b.dataset.id); if (X.cur !== null || X.u[id]) return;
+    CCP.pend = { cell: id, at: Date.now() }; Net.send({ type: "ccpick", pid: P.pid, tok: P.tok, cell: id }); renderPlayer(); return;
+  }
+  if (X.cur === null) return;
+  var cell = st.cc.cells[X.cur], w = ccWork(st, X.cur);
+  if (a === "ccdecoy" || a === "ccdrop") {
+    if (CCP.sent) return;
+    var k = a === "ccdecoy" ? "decoy" : "drop";
+    if (!(CCP.arm && CCP.arm.k === k && CCP.arm.cell === X.cur && CCP.arm.until > Date.now())) { CCP.arm = { k: k, cell: X.cur, until: Date.now() + 3000 }; renderPlayer(); return; }
+    CCP.arm = null; CCP.loc[X.cur] = { s: k, at: Date.now() }; CCP.pend = null;
+    Net.send({ type: a, pid: P.pid, tok: P.tok, cell: X.cur }); renderPlayer(); return;
+  }
+  if (CCP.sent) return;
+  if (a === "ccitem") {
+    var iid = b.dataset.id; w.err = ""; CCP.lost = false;
+    if (w.a === null) w.a = iid;
+    else if (w.a === iid) { w.a = null; w.op = null; }
+    else if (w.op === null) w.a = iid;
+    else {
+      var hit, aId = w.a;
+      try { hit = workCombine(w, iid, cell.value); } catch (e) { if (e && e.msg) { w.err = e.msg; w.a = null; w.op = null; renderPlayer(); return; } throw e; }
+      w.shist.push(w.slots.slice()); var ia = w.slots.indexOf(aId), ib = w.slots.indexOf(iid); w.slots[ia] = w.items[w.items.length - 1].id; w.slots[ib] = null;
+      if (hit) { CCP.sent = { cell: X.cur, at: Date.now() }; Net.send({ type: "ccsub", pid: P.pid, tok: P.tok, cell: X.cur, node: hit.node }); }
+    }
+  } else if (a === "ccop") { if (!w.a) return; w.err = ""; w.op = w.op === b.dataset.o ? null : b.dataset.o; }
+  else if (a === "ccundo") { if (!w.hist.length) return; w.items = w.hist.pop(); if (w.shist.length) w.slots = w.shist.pop(); w.a = null; w.op = null; w.err = ""; w.last = ""; CCP.lost = false; }
+  else if (a === "ccreset") { CCP.wkey = ""; ccWork(st, X.cur); }
+  renderPlayer();
+}
+function ccPhoneTick() {   /* ปุ่มยืนยันหมดเวลา 3 วินาที / คำสั่งที่จอใหญ่ยังไม่ตอบ */
+  if (!P.st || P.st.phase !== "cc_play") return;
+  var now = Date.now(), due = (CCP.arm && CCP.arm.until <= now) || (CCP.pend && now - CCP.pend.at >= 3000) || (CCP.sent && now - CCP.sent.at > 4000) || Object.keys(CCP.loc).some(function (k) { return now - CCP.loc[k].at > 3000; });
+  if (CCP.arm && CCP.arm.until <= now) CCP.arm = null;
+  if (due) renderPlayer();
+}
 /* =====================================================================
    มือถือ: เข้าห้องด้วยชื่อเล่น (+ เลขประจำตัวเมื่อครูเปิดเช็กชื่อ) เล่นคู่ได้ 2 คนต่อเครื่อง
    ===================================================================== */
@@ -1184,6 +1788,7 @@ function viewPhase(st, m) {
   }
   if (st.mg === 1 && st.md) return mdPhone(st, m, head);
   if (st.mg === 2 && st.cp) return cpPhone(st, m, head);
+  if (st.mg === 3 && st.cc) return ccPhone(st, m, head);
   return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
 }
 
@@ -1260,6 +1865,7 @@ function playerTick() {
   var t = document.getElementById("tm"), l = pLeft();
   if (t && P.st && l !== null) { t.textContent = P.st.paused ? "หยุด" : Math.ceil(l / 1000); t.classList.toggle("warn", !P.st.paused && l <= 10000); }
   var PM = P.md;
+  ccPhoneTick();
   if (P.st && P.st.phase === "cp_play" && me()) {
     if (CPP.sent && Date.now() - CPP.sent.at > 4000) CPP.sent = null;   /* ไม่ได้รับผลใน 4 วินาที: ส่งใหม่ได้ */
     cpPatch(P.st, me());
@@ -1282,6 +1888,7 @@ function playerClick(e) {
   else if (a === "addsend") addSend();
   else if (a === "cpsend") cpSend();
   else if (a === "cphint") cpHintTap();
+  else if (/^cc/.test(a)) ccAct(a, b);
 }
 function playerBoot() {
   var hm = location.hash.match(/join=(\d{4})/); P.code = hm ? hm[1] : ss("sig1-code") || "";

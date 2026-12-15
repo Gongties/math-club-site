@@ -119,7 +119,7 @@ input{width:100%;min-height:48px;border-radius:12px;border:2px solid #3A4A72;bac
 /* Mathdle บนมือถือ (ปรับจากหน้าทดลองเล่น) */
 body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
 .mdbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:Prompt,sans-serif;font-weight:700}
-.mdbar .c{padding:3px 12px;border-radius:99px;border:2px solid #3A4A72;font-size:15px;background:#1D2C50}
+.mdbar .c{padding:3px 12px;border-radius:99px;border:2px solid #3A4A72;font-size:15px;background:#1D2C50;white-space:nowrap}
 .stagep{position:relative;flex:1;min-height:0}
 .board{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:5px;padding:8px;border-radius:12px;background:#1D2C50}
 .lab{font-size:12px;line-height:1.3;color:#B4BEDA;font-family:Prompt,sans-serif;font-weight:600;margin:2px 2px -2px}
@@ -239,6 +239,56 @@ button.mmpc:disabled{opacity:1}
 .lodie span{font-family:Sarabun,sans-serif;font-size:14px;color:#B4BEDA}
 .lofaces{display:flex;flex-wrap:wrap;gap:8px}
 .loface{width:64px;height:64px;border-radius:14px;border:2px solid #3A4A72;background:#14213D;font-family:Prompt,sans-serif;font-weight:800;font-size:30px}
+/* ---------- หน้าสรุปมินิเกม / ผลสุดท้าย (ตามแบบที่อนุมัติ) ---------- */
+.srow{display:flex;align-items:center;gap:16px;padding:5px 16px;border-radius:14px;background:#24345C;animation:sIn .4s ease both}
+.srow.first{background:#2B3D6B;border:3px solid #FFD84D}
+.srow .n{width:44px;font-family:Prompt,sans-serif;font-weight:800;font-size:28px;color:#C9D3EA}
+.srow.first .n{color:#FFD84D}
+.srow .nm{flex:1;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .rw{width:220px;text-align:right;font-size:26px}
+.srow .bd{width:130px;text-align:right}
+.srow .bd span{display:inline-block;padding:2px 16px;border-radius:99px;background:#F4F6FB;color:#14213D;font-family:Prompt,sans-serif;font-weight:800;font-size:28px;animation:sPop .45s cubic-bezier(.3,1.6,.5,1) both}
+.srow.first .bd span{background:#FFD84D}
+.shd{display:flex;align-items:baseline;gap:16px;padding:0 16px;font-size:20px;color:#C9D3EA}
+@keyframes sIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes sPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center}
+.pgrid div{padding:10px 4px;border-radius:12px;background:#26365E;color:#C9D3EA;font-family:Prompt,sans-serif;font-weight:700;font-size:18px;line-height:1.25}
+.pgrid div.done{background:#6AAA64;color:#fff}.pgrid div.next{background:transparent;border:2px solid #FFD84D;color:#F4F6FB}.pgrid div.skip{text-decoration:line-through;opacity:.6}
+.cb2{display:flex;flex-direction:column;gap:4px;animation:cbMove 1s cubic-bezier(.4,0,.2,1) both}
+.cb2 .cbt{display:flex;justify-content:space-between;align-items:baseline;font-family:Prompt,sans-serif;font-weight:700;font-size:24px}
+.cb2 .cbt .g{font-size:20px;color:#6AD58F;margin-right:8px}
+.cb2 .cbr{height:16px;border-radius:99px;background:#26365E;overflow:hidden}
+.cb2 .cbr i{display:block;height:100%;border-radius:99px;background:#F4F6FB;animation:cbGrow 1.2s cubic-bezier(.4,0,.2,1) both}
+.cb2.first .cbr i{background:#FFD84D}
+@keyframes cbGrow{from{width:var(--w0)}to{width:var(--w)}}
+@keyframes cbMove{from{transform:translateY(var(--dy));opacity:var(--o0,1)}to{transform:none;opacity:1}}
+/* ผลสุดท้าย */
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:18px;height:100%}
+.pcol{width:250px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pnames{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;animation:sIn .5s ease both}
+.pnames b{font-family:Prompt,sans-serif;font-weight:800;font-size:34px;line-height:1.15;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnames span{font-size:22px;color:#C9D3EA}
+.pblk{width:100%;border-radius:20px 20px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;font-family:Prompt,sans-serif;font-weight:800;color:#14213D;transform-origin:bottom;animation:pRise .7s cubic-bezier(.3,1.3,.5,1) both}
+.pblk b{font-size:72px;line-height:1}.pblk small{font-size:26px}
+@keyframes pRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ftab{width:100%;border-collapse:separate;border-spacing:0 6px;font-family:Prompt,sans-serif}
+.ftab th{font-weight:700;font-size:20px;color:#C9D3EA;text-align:center;padding:0 6px}
+.ftab td{background:#24345C;font-weight:700;font-size:26px;text-align:center;padding:4px 6px}
+.ftab td:first-child{border-radius:12px 0 0 12px;width:56px;color:#C9D3EA;font-weight:800}
+.ftab td:last-child{border-radius:0 12px 12px 0;color:#FFD84D;font-weight:800;width:90px}
+.ftab td.nm{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:330px}
+.ftab td.z{color:#5E6B8C}
+.ftab tr.first td{background:#2B3D6B}.ftab tr.first td:first-child{color:#FFD84D}
+.ftab{table-layout:fixed}
+#cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#cf i{position:absolute;top:-30px;width:16px;height:26px;border-radius:3px;animation:cfFall linear both}
+@keyframes cfFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(1200px) rotate(720deg)}}
+/* มือถือ: ผลมินิเกม */
+.rcirc{width:84px;height:84px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:44px;animation:sPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.mgt{width:100%;border-collapse:collapse;font-size:16px}
+.mgt td{padding:6px 4px;border-top:1px solid #3A4A72}
+.mgt td:last-child{text-align:right;font-family:Prompt,sans-serif;font-weight:700}
 </style>
 </head>
 <body>
@@ -252,7 +302,7 @@ button.mmpc:disabled{opacity:1}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121509;
+var SIG_V = 2026121510;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -703,10 +753,14 @@ function sendState() {
 /* ---------- สถานะที่ส่งให้มือถือ (me = ข้อมูลของแต่ละเครื่อง) ---------- */
 function pubState() {
   var st = { type: "state", v: SIG_V, code: H.code, phase: H.phase, mg: H.mg, left: H.deadline ? Math.max(0, H.deadline - Date.now()) : H.paused ? H.paused : null, paused: !!H.paused, me: {} };
-  var rk = memRanks();
+  var rk = memRanks(), prk = null;
+  if (H.phase === "sum") {   /* อันดับรวมก่อนมินิเกมนี้ (ให้มือถือแสดง ▲▼) */
+    var ms = memList(), bf = function (M) { return memTotal(M) - (M.pts[H.mg] || 0); };
+    prk = compRank(ms.map(function (M) { return M.key; }), function (a, b) { return bf(H.mem[b]) - bf(H.mem[a]); });
+  }
   H.devs.forEach(function (d) {
     st.me[d.pid] = { name: devName(d), tok: d.tok, from: d.from, play: (H.elig[H.mg] || []).indexOf(d.pid) >= 0,
-      mems: d.mems.map(function (k) { var M = H.mem[k]; return { nick: M.nick, sid: !!M.sid, total: memTotal(M), rank: rk.pl[k], from: M.from }; }) };
+      mems: d.mems.map(function (k) { var M = H.mem[k]; return { nick: M.nick, sid: !!M.sid, total: memTotal(M), rank: rk.pl[k], from: M.from, pts: [1, 2, 3, 4, 5].map(function (i) { return M.pts[i] == null ? null : M.pts[i]; }), prk: prk ? prk[k] : null }; }) };
   });
   st.nMem = rk.list.length;
   if (H.phase === "sum") {
@@ -775,6 +829,7 @@ function cumBars(n) {
   return top.map(function (M) { var t = memTotal(M); return '<div class="cbar"><span class="nm">' + esc(M.nick) + '</span><span class="tr"><i style="width:' + Math.round(t / (MG_N * 10) * 100) + '%"></i></span><span class="v">' + t + "</span></div>"; }).join("");
 }
 
+function fitH1(el) { Array.prototype.forEach.call(el.querySelectorAll("h1.fit"), function (t) { var px = parseFloat(t.style.fontSize) || 72; while (t.scrollWidth > t.clientWidth + 1 && px > 36) { px -= 2; t.style.fontSize = px + "px"; } }); }   /* หัวข้อยาว: ย่อจนพอดีบรรทัด */
 function renderHost() {
   var el = document.getElementById("stage"); if (!el) return;
   var h = "";
@@ -789,6 +844,7 @@ function renderHost() {
   else if (/^lo_/.test(H.phase)) h = loHost();
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
+  fitH1(el);
 }
 function hLobby() {
   var url = location.origin + location.pathname + "#join=" + H.code;
@@ -817,30 +873,65 @@ function hIntro() {
     '<div class="card" style="flex:1;font-size:36px;line-height:1.45">' + (MG_READY[k] ? '<ul style="margin:0;padding-left:40px">' + rules + "</ul>" : '<div style="margin:auto;text-align:center;color:#C9D3EA">กำลังพัฒนา ครูกด "ข้ามมินิเกมนี้" ได้ (ทุกคนได้ 0 ในมินิเกมนี้)</div>') + "</div>" +
     '<div class="ft"><div class="l">' + progHtml() + '</div><div class="r">' + (MG_READY[k] ? '<button class="hb p" data-a="mgbegin">เริ่มมินิเกม ' + k + " ▶</button>" : '<button class="hb p" data-a="skip">ข้ามมินิเกมนี้ ▶</button>') + "</div></div>";
 }
+function elS() { return (Date.now() - H.phaseAt) / 1000; }
+function dl(base) { return "animation-delay:" + (base - elS()).toFixed(2) + "s"; }   /* วาดใหม่กลางทาง: เล่นต่อจากเดิม ไม่เริ่มใหม่ */
+function progGrid(k) {
+  var h = "";
+  for (var i = 1; i <= MG_N; i++) {
+    var R = H.res[i], c = R && R.skipped ? "skip" : R ? "done" : i === k + 1 ? "next" : "";
+    h += '<div class="' + c + '">' + i + " " + esc(MG_T[i]) + (R && !R.skipped ? " ✓" : "") + "</div>";
+  }
+  return '<div class="pgrid">' + h + "</div>";
+}
+/* คะแนนสะสม 5 คนแรก: แถบวิ่งจากคะแนนก่อนมินิเกม k แล้วชื่อเลื่อนจากอันดับเดิม */
+function cumBars2(k, n) {
+  var ms = memList(), tot = function (M) { return memTotal(M); }, before = function (M) { return memTotal(M) - (M.pts[k] || 0); };
+  var now = ms.slice().sort(function (a, b) { return tot(b) - tot(a) || (a.nick < b.nick ? -1 : 1); }), old = ms.slice().sort(function (a, b) { return before(b) - before(a) || (a.nick < b.nick ? -1 : 1); });
+  var top = now.slice(0, n); if (!top.length) return '<div class="sub">ยังไม่มีคะแนน</div>';
+  var ROW = 58;
+  return top.map(function (M, i) {
+    var oi = old.indexOf(M), dy = (Math.min(oi, n) - i) * ROW, w = tot(M) / (MG_N * 10) * 100, w0 = before(M) / (MG_N * 10) * 100, g = M.pts[k] || 0;
+    return '<div class="cb2' + (i === 0 ? " first" : "") + '" style="--dy:' + dy + "px;" + (oi >= n ? "--o0:0;" : "") + dl(1.4) + '"><div class="cbt"><span>' + esc(M.nick) + "</span><span>" + (g ? '<span class="g">+' + g + "</span>" : "") + tot(M) + '</span></div><div class="cbr"><i style="--w0:' + w0 + "%;--w:" + w + "%;width:" + w + "%;" + dl(0.4) + '"></i></div></div>';
+  }).join("");
+}
 function hSum() {
   var k = H.mg, R = H.res[k] || { units: [], raw: {}, place: {}, pts: {}, names: {}, late: [] };
   var order = R.units.slice().sort(function (a, b) { return R.place[a] - R.place[b]; });
   var shown = order.filter(function (pid) { return R.pts[pid] >= 2; }), rest = order.length - shown.length;
-  var rows = shown.slice(0, 9).map(function (pid) { return "<tr><td class=\"num\" style=\"text-align:left;width:90px\">" + R.place[pid] + "</td><td class=\"pf\" style=\"font-weight:700\">" + esc(R.names[pid]) + '</td><td class="num">' + R.raw[pid] + '</td><td class="num"><span class="badge">+' + R.pts[pid] + "</span></td></tr>"; }).join("");
+  var rows = shown.slice(0, 9).map(function (pid, i) { var p = R.place[pid]; return '<div class="srow' + (p === 1 ? " first" : "") + '" style="' + dl(0.1 + i * 0.12) + '"><span class="n">' + p + '</span><span class="nm">' + esc(R.names[pid]) + '</span><span class="rw">' + R.raw[pid] + '</span><span class="bd"><span style="' + dl(0.35 + i * 0.12) + '">+' + R.pts[pid] + "</span></span></div>"; }).join("");
   if (shown.length > 9) rest += shown.length - 9;
   var nextT = k < MG_N ? "ไปมินิเกม " + (k + 1) + ": " + MG_T[k + 1] + " ▶" : "ดูผลรวม 5 มินิเกม ▶";
-  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">จบมินิเกม ' + esc(MG_T[k]) + "</h1>" +
-    '<div class="sub">อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … อันดับ 9 ลงไปได้ 1 คนที่ไม่ได้เล่นได้ 0</div></div></div>' +
-    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div class="card" style="flex:1"><table class="tbl"><tr><th>อันดับ</th><th>ชื่อ</th><th style="text-align:right">คะแนน ' + esc(MG_T[k]) + '</th><th style="text-align:right">ได้คะแนน</th></tr>' + rows + "</table>" +
-    (rest > 0 ? '<div class="sub" style="margin-top:6px">อีก ' + rest + " คน ได้คนละ +1" + (MG_REST[k] ? " (" + MG_REST[k] + ")" : "") + " ดูอันดับของตัวเองบนมือถือ</div>" : "") + "</div>" +
-    '<div style="width:640px;display:flex;flex-direction:column;gap:24px"><div class="card"><div class="ct">ความคืบหน้า</div>' + progHtml() + "</div>" +
-    '<div class="card" style="flex:1"><div class="ct">คะแนนสะสม เต็ม 50 คะแนน</div>' + cumBars(5) +
-    (R.late.length ? '<div class="sub" style="margin-top:auto">' + esc(R.late.join(", ")) + " เข้าห้องระหว่างมินิเกมนี้ ได้ 0 เริ่มนับตั้งแต่มินิเกม " + (k + 1) + "</div>" : "") + "</div></div></div>" +
+  var rawT = { 1: "คะแนน Mathdle 3 ข้อ", 2: "คะแนนไขรหัสลับ", 3: "คะแนน Calcu เหรอ", 4: "คะแนน Mathmory", 5: "คะแนนสะสมหลังรอบ 9" }[k];
+  return '<div class="hd" style="height:auto;align-items:flex-end"><div class="l" style="width:1200px;gap:8px">' + hdTags() + '<h1 class="h1">จบมินิเกม ' + esc(MG_T[k]) + "</h1></div>" +
+    '<div class="sub" style="text-align:right;font-size:24px">อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 …<br>อันดับ 9 ลงไปได้ 1 คนที่ไม่ได้เล่นได้ 0</div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div class="card" style="flex:1;gap:9px"><div class="shd"><span style="width:44px">อันดับ</span><span style="flex:1">ชื่อ</span><span style="width:220px;text-align:right">' + rawT + '</span><span style="width:130px;text-align:right">ได้คะแนน</span></div>' + rows +
+    (rest > 0 ? '<div class="sub" style="padding:4px 16px 0;font-size:22px">อีก ' + rest + " คน ได้คนละ +1" + (MG_REST[k] ? " (" + MG_REST[k] + ")" : "") + " ดูอันดับของตัวเองบนมือถือ</div>" : "") + "</div>" +
+    '<div style="width:620px;display:flex;flex-direction:column;gap:24px"><div class="card" style="gap:14px"><div class="ct" style="color:#F4F6FB">ความคืบหน้า</div>' + progGrid(k) + "</div>" +
+    '<div class="card" style="flex:1;min-height:0;gap:14px;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="ct" style="color:#F4F6FB">คะแนนสะสม</div><div class="sub" style="font-size:20px">เต็ม 50 คะแนน</div></div>' + cumBars2(k, 5) +
+    (R.late.length ? '<div class="sub" style="margin-top:auto;font-size:20px">' + esc(R.late.join(", ")) + " เข้าห้องระหว่างมินิเกมนี้ ได้ 0 เริ่มนับตั้งแต่มินิเกม " + (k + 1) + "</div>" : "") + "</div></div></div>" +
     '<div class="ft"><div class="l"><span>ส่งผลเข้าระบบคะแนนชมรมครั้งเดียวตอนจบครบ 5 มินิเกม</span></div><div class="r"><button class="hb p" data-a="nextmg">' + esc(nextT) + "</button></div></div>";
 }
+function confetti(n, t0) {
+  var C = ["#FFD84D", "#FF8FC2", "#5CC98A", "#7FB2FF", "#F4F6FB", "#FFC21A"], h = "";
+  for (var i = 0; i < n; i++) { var r = (i * 7919 % 1000) / 1000, r2 = (i * 104729 % 997) / 997; h += '<i style="left:' + (r * 100).toFixed(1) + "%;background:" + C[i % C.length] + ";animation-duration:" + (3 + r2 * 3).toFixed(2) + "s;animation-delay:" + (t0 + r2 * 2.5 - elS()).toFixed(2) + 's"></i>'; }
+  return '<div id="cf" aria-hidden="true">' + h + "</div>";
+}
 function hFinal() {
-  var rk = memRanks(), top = rk.list.slice(0, 12);
+  var rk = memRanks(), list = rk.list;
   var played = 0; for (var k = 1; k <= MG_N; k++) if (H.res[k] && !H.res[k].skipped) played++;
-  var rows = top.map(function (M) { var p = rk.pl[M.key], t = memTotal(M); return '<div class="lrow' + (p === 1 ? " top" : "") + '"><span class="n">' + p + '</span><span class="nm">' + esc(M.nick) + '</span><span class="sc" style="width:300px">' + [1, 2, 3, 4, 5].map(function (k) { return M.pts[k] == null ? "–" : M.pts[k]; }).join(" ") + '</span><span class="sc" style="width:120px">' + t + "</span></div>"; }).join("");
+  /* โพเดียม: กลุ่มอันดับ 3 กลุ่มแรก (คะแนนเท่ากันอยู่แท่งเดียวกัน) */
+  var groups = []; list.forEach(function (M) { var p = rk.pl[M.key], g = groups[groups.length - 1]; if (g && g.p === p) g.ms.push(M); else if (groups.length < 3) groups.push({ p: p, ms: [M] }); });
+  var HT = [380, 280, 210], COL = ["#FFD84D", "#C9D3EA", "#E8A86B"], DLY = [2.0, 1.2, 0.5], ORD = groups.length >= 3 ? [1, 0, 2] : groups.length === 2 ? [1, 0] : [0];
+  var pod = ORD.map(function (gi) { var g = groups[gi], nm = g.ms.slice(0, 3).map(function (M) { return "<b>" + esc(M.nick) + "</b>"; }).join("") + (g.ms.length > 3 ? "<span>และอีก " + (g.ms.length - 3) + " คน</span>" : "");
+    return '<div class="pcol"><div class="pnames" style="' + dl(DLY[gi] + 0.5) + '">' + nm + "<span>" + memTotal(g.ms[0]) + ' คะแนน</span></div><div class="pblk" style="height:' + HT[gi] + "px;background:" + COL[gi] + ";" + dl(DLY[gi]) + '"><b>' + g.p + "</b><small>อันดับ</small></div></div>"; }).join("");
+  var top = list.slice(0, 11);
+  var rows = top.map(function (M) { var p = rk.pl[M.key]; return '<tr class="' + (p === 1 ? "first" : "") + '"><td>' + p + '</td><td class="nm">' + esc(M.nick) + "</td>" + [1, 2, 3, 4, 5].map(function (k) { return M.pts[k] == null ? '<td class="z">–</td>' : "<td>" + M.pts[k] + "</td>"; }).join("") + "<td>" + memTotal(M) + "</td></tr>"; }).join("");
   var nSub = 0; for (k in H.subOk) nSub++;
-  return '<div class="hd"><div class="l" style="width:1400px"><div class="tagrow"><span class="mgtag">จบครบ ' + played + " มินิเกม</span></div>" + '<h1 class="h1">ผลศึกซิกมาราธอนครั้งที่ 1</h1><div class="sub">คะแนนเต็ม 50 (มินิเกมละ 10) คะแนนเท่ากันได้อันดับร่วม</div></div></div>' +
-    '<div class="card" style="flex:1;overflow:hidden"><div class="lrow" style="background:transparent"><span class="n"></span><span class="nm" style="font-size:22px;color:#C9D3EA">ชื่อ</span><span class="sc" style="width:300px;color:#C9D3EA;font-size:22px">มินิเกม 1 2 3 4 5</span><span class="sc" style="width:120px;color:#C9D3EA;font-size:22px">รวม</span></div>' + rows + (rk.list.length > top.length ? '<div class="sub">และอีก ' + (rk.list.length - top.length) + " คน ดูอันดับของตัวเองบนมือถือ</div>" : "") + "</div>" +
-    '<div class="ft"><div class="l">' + (nSub ? '<span class="okc">ส่งผลแล้ว ✓</span>' : "<span>ครูกดส่งผลเข้าระบบคะแนนชมรม (พิมพ์รหัสแอดมินเอง)</span>") + '</div><div class="r"><button class="hb" data-a="copy">คัดลอกอันดับ</button><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="subOpen">' + (nSub ? "ส่งผลอีกครั้ง" : "ส่งผลเข้าระบบคะแนนชมรม") + "</button></div></div>";
+  return '<div class="hd" style="height:auto"><div class="l" style="width:1400px;gap:8px"><div class="tagrow"><span class="mgtag">จบครบ ' + played + ' มินิเกม</span></div><h1 class="h1">ผลศึกซิกมาราธอนครั้งที่ 1</h1><div class="sub">คะแนนเต็ม 50 (มินิเกมละ 10) คะแนนเท่ากันได้อันดับร่วม</div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div style="width:820px;padding-bottom:4px">' + (groups.length ? '<div class="pod">' + pod + "</div>" : "") + "</div>" +
+    '<div class="card" style="flex:1;overflow:hidden;padding:18px 24px"><table class="ftab"><colgroup><col style="width:56px"><col><col style="width:84px"><col style="width:84px"><col style="width:84px"><col style="width:84px"><col style="width:84px"><col style="width:84px"></colgroup><tr><th></th><th style="text-align:left">ชื่อ</th>' + [1, 2, 3, 4, 5].map(function (k) { return "<th>" + k + "<br><span style=\"font-size:15px\">" + esc(MG_T[k].split(" ")[0]) + "</span></th>"; }).join("") + "<th>รวม</th></tr>" + rows + "</table>" +
+    (list.length > top.length ? '<div class="sub" style="font-size:22px">และอีก ' + (list.length - top.length) + " คน ดูคะแนนของตัวเองบนมือถือ</div>" : "") + "</div></div>" +
+    '<div class="ft"><div class="l">' + (nSub ? '<span class="okc">ส่งผลแล้ว ✓</span>' : "<span>ครูกดส่งผลเข้าระบบคะแนนชมรม (พิมพ์รหัสแอดมินเอง)</span>") + '</div><div class="r"><button class="hb" data-a="copy">คัดลอกอันดับ</button><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="subOpen">' + (nSub ? "ส่งผลอีกครั้ง" : "ส่งผลเข้าระบบคะแนนชมรม") + "</button></div></div>" + confetti(90, 2.6);
 }
 /* ---------- Mathdle บนจอใหญ่ ----------
    H.md = { qi, R: [ {pid: {g:[], f:[], ok, tries, base, left, pts}} ×3 ], order: [pid ตามลำดับที่ไขได้], popped: {} } */
@@ -3026,7 +3117,12 @@ function loBoardHtml(n) {
   var ps = loList(), rk = compRank(H.lo.order, loCmp), s = ps.slice().sort(function (a, b) { return rk[a.pid] - rk[b.pid]; });
   return '<div class="card" style="gap:6px;width:560px;flex:none"><div class="ct">อันดับ</div>' + s.slice(0, n).map(function (p) { return '<div class="lrow' + (rk[p.pid] === 1 ? " top" : "") + '" style="padding:4px 14px"><span class="n">' + rk[p.pid] + '</span><span class="nm" style="font-size:26px">' + (p.lord ? "👑 " : "") + esc(loName(p)) + '</span><span class="sc">' + p.acc + "</span></div>"; }).join("") + (s.length > n ? '<div class="sub">และอีก ' + (s.length - n) + " เครื่อง</div>" : "") + "</div>";
 }
-function loHd(title, sub, timer) { return '<div class="hd"><div class="l" style="width:1100px">' + hdTags() + '<h1 class="h1">' + title + '</h1><div class="sub">' + sub + "</div></div>" + (timer ? clockHtml() : "") + '<div class="r"></div></div>'; }
+function h1Fit(title, w) {   /* หัวข้อยาว: ลดขนาดตัวอักษรให้อยู่บรรทัดเดียว */
+  var n = String(title).replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, "x").replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length, px = 72, k = (w || 1100) / 0.62;
+  if (n * px > k) px = Math.max(40, Math.floor(k / n));
+  return '<h1 class="h1 fit" style="font-size:' + px + 'px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + title + "</h1>";
+}
+function loHd(title, sub, timer) { return '<div class="hd"><div class="l" style="width:' + (timer ? 1100 : 1700) + 'px">' + hdTags() + h1Fit(title, timer ? 1100 : 1700) + '<div class="sub">' + sub + "</div></div>" + (timer ? clockHtml() : "") + '<div class="r"></div></div>'; }
 function loFt(btn, extra) { return '<div class="ft"><div class="l">' + (joinPill() || "<span>" + (extra || "") + "</span>") + '</div><div class="r">' + (H.deadline || H.paused ? '<button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb" data-a="loskip">ข้ามเวลา ▶</button>' : "") + (btn || "") + "</div></div>"; }
 function loCnt(f) { var ps = loList(); return ps.filter(f).length + " / " + ps.length; }
 function loHost() {
@@ -3104,7 +3200,7 @@ function loRuleBox(q, title) {
 }
 function loStatus(st, q) {
   var lo = st.lo;
-  return '<div class="mdbar"><span class="c">รอบ ' + lo.round + "/" + LO.ROUNDS + "</span>" + (st.left != null ? tmHtml() : "") + '<span class="c">' + (q.lord ? "👑 " : "") + q.acc + " คะแนน อันดับ " + q.rank + "/" + q.of + "</span></div>" +
+  return '<div class="mdbar"><span class="c">รอบ ' + lo.round + "/" + LO.ROUNDS + "</span>" + (st.left != null ? tmHtml() : "") + '<span class="c" style="font-size:14px;padding:3px 10px">' + (q.lord ? "👑 " : "") + q.acc + " คะแนน อันดับ " + q.rank + "/" + q.of + "</span></div>" +
     '<div class="muted" style="font-size:13px">ทอยใหม่เหลือ ' + q.rrLeft + " ครั้ง" + (q.aura ? " มีโล่จนจบเกม" : "") + (q.god === 1 ? " GOD MODE เหลือ " + q.godLeft + " ครั้ง" : "") + "</div>";
 }
 function loCommonP(st) {
@@ -3331,16 +3427,24 @@ function addSend() {
   }
   if (sid && !(P.sidInfo[sid] && P.sidInfo[sid].state === "ok")) sidLookup(sid, go); else go();
 }
+function phoneProg(st) {
+  var h = ""; for (var k = 1; k <= MG_N; k++) h += '<span style="flex:1;text-align:center;padding:6px 2px;border-radius:8px;font-size:12px;font-family:Prompt,sans-serif;font-weight:700;' + (k <= st.mg ? "background:#6AAA64;color:#fff" : k === st.mg + 1 ? "border:2px solid #FFD84D" : "background:#26365E;color:#B4BEDA") + '">' + k + " " + esc(MG_T[k].split(" ")[0]) + "</span>";
+  return '<div style="display:flex;gap:4px">' + h + "</div>";
+}
 function viewPhase(st, m) {
   var head = topBar("ศึกซิกมาราธอน ห้อง " + esc(st.code), st.mg ? "มินิเกม " + st.mg + "/" + MG_N + " " + esc(MG_T[st.mg]) : "รอเริ่มเกม");
   if (st.phase === "lobby") return '<div id="pw">' + head + namesBox(m) + '<div class="box"><h2>เข้าห้องแล้ว</h2><div class="muted">ชื่อของคุณขึ้นบนจอใหญ่แล้ว รอครูกดเริ่มเกม</div></div>' + addBox(m) + "</div>";
-  if (st.phase === "final") return '<div id="pw">' + head + '<div class="box"><h2>จบศึกซิกมาราธอนครั้งที่ 1</h2><div class="muted">คะแนนเต็ม 50 (มินิเกมละ 10)</div></div>' + namesBox(m) + "</div>";
+  if (st.phase === "final") return '<div id="pw">' + head + '<div class="box" style="text-align:center"><h2>จบศึกซิกมาราธอนครั้งที่ 1</h2><div class="muted">คะแนนเต็ม 50 (มินิเกมละ 10)</div></div>' + m.mems.map(function (x) {
+    return '<div class="box" style="gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pf" style="font-weight:800;font-size:24px">' + esc(x.nick) + '</span>' + (x.sid ? '<span class="okc" style="font-size:14px">✓ นับคะแนนชมรม</span>' : "") + '</div><div style="text-align:center"><div class="rcirc" style="background:' + (x.rank === 1 && x.total ? "#FFD84D;color:#14213D" : "#26365E;color:#F4F6FB") + '">' + (x.total ? x.rank : "-") + '</div><div class="muted">อันดับรวม จาก ' + (st.nMem || "-") + ' คน</div><div class="big">' + x.total + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div></div>' +
+      '<table class="mgt">' + [1, 2, 3, 4, 5].map(function (k) { var v = x.pts ? x.pts[k - 1] : null; return "<tr><td>" + k + " " + esc(MG_T[k]) + "</td><td>" + (v == null ? '<span class="muted">ไม่ได้เล่น</span>' : "+" + v) + "</td></tr>"; }).join("") + "</table></div>";
+  }).join("") + "</div>";
   if (!m.play && st.phase !== "intro" && st.phase !== "sum") return '<div id="pw">' + head + '<div class="box"><h2>รอมินิเกมถัดไป</h2><div class="muted">คุณเข้าห้องหลังมินิเกมนี้เริ่มแล้ว จะได้เล่นตั้งแต่มินิเกม ' + m.from + " ดูบนจอใหญ่ไปก่อน</div></div>" + namesBox(m) + addBox(m) + "</div>";
   if (st.phase === "intro") return '<div id="pw">' + head + '<div class="box"><h2>มินิเกม ' + st.mg + ": " + esc(MG_T[st.mg]) + '</h2><div class="muted">' + (m.from <= st.mg ? "ดูวิธีเล่นบนจอใหญ่ รอครูกดเริ่ม" : "คุณจะได้เล่นตั้งแต่มินิเกม " + m.from) + "</div></div>" + namesBox(m) + addBox(m) + "</div>";
   if (st.phase === "sum") {
-    var s = m.sum;
-    return '<div id="pw">' + head + '<div class="box"><h2>จบมินิเกม ' + esc(MG_T[st.mg]) + "</h2>" +
-      (s ? '<div class="big">อันดับ ' + s.place + ' <span style="font-size:22px;color:#B4BEDA">จาก ' + s.of + '</span></div><div class="pf" style="font-weight:700;font-size:22px">ได้ <span style="color:#FFD84D">+' + s.pts + "</span> คะแนน (คะแนนในมินิเกม " + s.raw + ")</div>" : '<div class="muted">คุณไม่ได้เล่นมินิเกมนี้ ได้ 0</div>') + "</div>" + namesBox(m) + "</div>";
+    var s = m.sum, mv = function (x) { if (st.mg === 1) return ""; if (!x.prk || !x.total || x.prk === x.rank) return x.total ? '<span class="same">คงที่</span>' : ""; return x.prk > x.rank ? '<span class="up">▲ ' + (x.prk - x.rank) + "</span>" : '<span class="down">▼ ' + (x.rank - x.prk) + "</span>"; };
+    return '<div id="pw">' + head + '<div class="box" style="text-align:center;gap:6px"><h2>จบมินิเกม ' + esc(MG_T[st.mg]) + "</h2>" +
+      (s ? '<div class="rcirc" style="background:' + (s.place === 1 ? "#FFD84D;color:#14213D" : "#26365E;color:#F4F6FB") + '">' + s.place + '</div><div class="muted">อันดับในมินิเกมนี้ จาก ' + s.of + '</div><div class="big" style="color:#FFD84D">+' + s.pts + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="muted">คะแนนในมินิเกม ' + s.raw + "</div>" : '<div class="muted">คุณไม่ได้เล่นมินิเกมนี้ ได้ 0</div>') + "</div>" +
+      '<div class="box"><div class="muted">คะแนนสะสม เต็ม 50</div>' + m.mems.map(function (x) { return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="pf" style="font-weight:700;font-size:22px">' + esc(x.nick) + '</span><span class="pf" style="font-weight:700">' + x.total + " คะแนน" + (x.total ? " อันดับ " + x.rank + " " + mv(x) : "") + "</span></div>"; }).join("") + "</div>" + phoneProg(st, m) + "</div>";
   }
   if (st.mg === 1 && st.md) return mdPhone(st, m, head);
   if (st.mg === 2 && st.cp) return cpPhone(st, m, head);

@@ -223,6 +223,22 @@ button.mmpc:disabled{opacity:1}
 .twph{display:flex;gap:14px;align-items:flex-start}
 .twpc{position:relative;width:84px;height:84px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif;font-weight:800;font-size:48px}
 .twpc .sy{position:absolute;top:6px;left:6px;line-height:0}
+/* Logic over Luck ฉบับย่อ (หน้าตาชั่วคราว ปรับพร้อม UX/UI) */
+.lorc{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:2px solid #26365E}
+.lorc b{font-family:Prompt,sans-serif;font-size:28px}
+.lorc span{font-size:22px;color:#C9D3EA;line-height:1.3}
+.lotag{font-size:18px;padding:2px 10px;border-radius:99px;background:#FFD84D;color:#14213D;vertical-align:middle}
+.lobg{display:flex;flex-direction:column;gap:6px}
+.lob{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;border-radius:12px;border:2px solid #3A4A72;background:#14213D;padding:6px 10px;font-family:Sarabun,sans-serif;font-size:15px;line-height:1.3}
+.lob b{font-family:Prompt,sans-serif;font-size:20px}
+.lob small{margin-left:auto;color:#FFD84D;white-space:nowrap}
+.lob.on,.lodie.on,.loface.on{border-color:#FFD84D;background:#3A3420}
+.lodot{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid #14213D}
+.lodie{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:12px;border:2px solid #3A4A72;background:#14213D;padding:10px 12px}
+.lodie b{font-family:Prompt,sans-serif;font-size:18px}
+.lodie span{font-family:Sarabun,sans-serif;font-size:14px;color:#B4BEDA}
+.lofaces{display:flex;flex-wrap:wrap;gap:8px}
+.loface{width:64px;height:64px;border-radius:14px;border:2px solid #3A4A72;background:#14213D;font-family:Prompt,sans-serif;font-weight:800;font-size:30px}
 </style>
 </head>
 <body>
@@ -236,10 +252,10 @@ button.mmpc:disabled{opacity:1}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121507;
+var SIG_V = 2026121508;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
-var MG_READY = [null, true, true, true, true, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
+var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -628,6 +644,7 @@ function onHostMsg(m) {
   if (/^cc(pick|sub|decoy|drop)$/.test(m.type)) return ccMsg(d, m);
   if (m.type === "mmans") return mmAns(d, m);
   if (m.type === "twpick") return mmTwPick(d, m);
+  if (m.type === "lo") return loMsg(d, m);
 }
 
 /* ---------- ลำดับเกม ---------- */
@@ -641,6 +658,7 @@ function mgBegin() {
   else if (H.mg === 2) cpStart();
   else if (H.mg === 3) ccStart();
   else if (H.mg === 4) mmStart();
+  else if (H.mg === 5) loStart();
   changed();
 }
 function eligDevs(k) { return (H.elig[k] || []).map(devBy).filter(Boolean); }
@@ -669,6 +687,7 @@ function hostTick() {
   if (H.phase === "cp_play") cpTick();
   if (H.phase === "cc_play") ccTick();
   if (/^mm_/.test(H.phase)) mmTick();
+  if (/^lo_/.test(H.phase)) loTick();
   var ck = document.getElementById("clk");
   if (ck) { var l = leftMs(); ck.querySelector("b").textContent = secs(l); ck.classList.toggle("warn", !H.paused && l <= 10000 && l > 0); ck.classList.toggle("paused", !!H.paused); }
   if (HV.pop && Date.now() > HV.popUntil) { HV.pop = ""; renderHost(); }
@@ -676,7 +695,7 @@ function hostTick() {
 function changed() { saveHost(); renderHost(); sendState(); }
 function sendState() {
   if (HV.sendT) return;
-  var gap = H.phase === "cc_play" ? Math.max(200, Math.min(1000, H.devs.length * 25)) : 200;   /* Calcu เหรอ ส่งบ่อย: เว้นตามจำนวนเครื่องแบบ Calcu (ไม่เกินวินาทีละครั้ง) */
+  var gap = H.phase === "cc_play" ? Math.max(200, Math.min(1000, H.devs.length * 25)) : /^lo_/.test(H.phase) ? Math.max(200, (H.devs.length + 1) * 33) : 200;   /* Logic over Luck: แบบหน้า logic-over-luck */   /* Calcu เหรอ ส่งบ่อย: เว้นตามจำนวนเครื่องแบบ Calcu (ไม่เกินวินาทีละครั้ง) */
   var wait = Math.max(0, gap - (Date.now() - HV.lastSend));
   HV.sendT = setTimeout(function () { HV.sendT = null; HV.lastSend = Date.now(); Net.send(pubState()); }, wait);
 }
@@ -698,6 +717,7 @@ function pubState() {
   if (H.mg === 2 && H.cp && /^cp_/.test(H.phase)) cpPub(st);
   if (H.mg === 3 && H.cc && /^cc_/.test(H.phase)) ccPub(st);
   if (H.mg === 4 && H.mm && /^mm_/.test(H.phase)) mmPub(st);
+  if (H.mg === 5 && H.lo && /^lo_/.test(H.phase)) loPub(st);
   return st;
 }
 
@@ -720,6 +740,10 @@ function hostClick(e) {
   else if (a === "mmskip") mmSkip();
   else if (a === "mmnext") mmNext();
   else if (a === "mmsum") mmSum();
+  else if (a === "mmtwgo") mmTwGo();
+  else if (a === "lonext") loNext();
+  else if (a === "loskip") { loSkip(); changed(); }
+  else if (a === "lofinish") loFinish();
   else if (a === "nextmg") nextMg();
   else if (a === "subOpen") subOpen();
   else if (a === "copy") copyRanks();
@@ -762,6 +786,7 @@ function renderHost() {
   else if (/^cp_/.test(H.phase)) h = cpHost();
   else if (/^cc_/.test(H.phase)) h = ccHost();
   else if (/^mm_/.test(H.phase)) h = mmHost();
+  else if (/^lo_/.test(H.phase)) h = loHost();
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
 }
@@ -777,13 +802,13 @@ function hLobby() {
     '<div class="sub" style="margin-top:auto">แต่ละมินิเกม อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … ลงไปได้ 1 รวมเต็ม 50</div></div></div>' +
     '<div class="ft"><div class="l"><span>ใส่เลขประจำตัวได้เมื่อครูเปิดเช็กชื่อในหน้าแอดมิน (สัปดาห์ประเภท "เกม")</span></div><div class="r"><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="start"' + (H.devs.length ? "" : " disabled") + ">เริ่มเกม ▶</button></div></div>";
 }
-var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "รวมคนที่คะแนนเป็น 0 หรือติดลบ", "รวมคนที่ไม่ได้คะแนนเลย", ""];
+var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "รวมคนที่คะแนนเป็น 0 หรือติดลบ", "รวมคนที่ไม่ได้คะแนนเลย", "รวมคนที่คะแนนเป็น 0 หรือติดลบ"];
 var MG_RULES = [null,
   ["3 ข้อ ข้อละ 75 วินาที ทายได้ข้อละ 6 ครั้ง", "ดูแถวใบ้บนมือถือ แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "พิมพ์สมการที่เป็นจริงแล้วกดส่ง: เขียว = ถูกตัวถูกช่อง, เหลือง = มีตัวนี้แต่ผิดช่อง, เทา = ไม่มีตัวนี้", "สมการที่ไม่เป็นจริงหรือไม่ครบช่อง ไม่เสียสิทธิ์", "คะแนนแต่ละข้อ = ไขได้ครั้งที่ 1 ได้ 60, 2 ได้ 50, … 6 ได้ 10 บวกวินาทีที่เหลือ"],
   ["รูปปริศนา 3 รูปต่อเนื่องบนมือถือ ไขรูปนี้ได้ถึงเห็นรูปถัดไป เวลารวม 3 นาที", "พิมพ์รหัสลับแล้วกดเจาะรหัส ตอบผิดรอ 5 วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ติดตรงไหนกดขอใบ้ได้ รูปที่ขอใบ้หัก 40 คะแนน", "คะแนน = ไขได้รูปละ 300 − รูปที่ขอใบ้ 40 + วินาทีที่เหลือตอนไขรูปล่าสุด"],
   ["ทุกคนได้กระดานปิรามิดเดียวกันบนมือถือ เวลา 180 วินาที ใช้เลขตั้งต้นตัวละครั้ง อย่างน้อย 2 ตัว", "แตะเลือกช่อง แล้วต้องอยู่กับช่องนั้นจนไขได้ ได้แต้มของช่อง", "คิดว่าทำไม่ได้แน่ ๆ กด \"ช่องหลอก!\" ถูกได้แต้มช่อง (อย่างน้อย 6) ผิดเสียเท่ากัน บอกผลตอนจบ", "ไขไม่ได้แต่ไม่แน่ใจ กด \"ทิ้งช่อง\" เสีย 2 แล้วไปเลือกช่องอื่น", "คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ ถ้ายังเท่ากัน ใครไขช่องสุดท้ายได้ก่อนชนะ"],
   ["10 ข้อ จำกระดาน 3×3 บนจอใหญ่ 10 วินาที แล้วตอบบนมือถือ 15 วินาที", "เลือกช่องตามกฎในลำดับที่แตะ แล้วกด \"ส่งคำตอบ\" ส่งได้ครั้งเดียว", "คะแนน = (วินาทีที่เหลือ + 10 ÷ จำนวนคนที่ถูก) × ตัวคูณของข้อ ข้อสุดท้าย ×4", "ข้อกฎเดาใจ 🧠 ไม่มีคำตอบตายตัว ขึ้นกับว่าทุกคนเลือกอะไร", "คะแนนเท่ากัน ใครตอบถูกมากข้อกว่าชนะ"],
-  []];
+  ["9 รอบ เริ่มที่ 30 คะแนน กฎส่วนตัวมาจากช่องที่เลือกในข้อพิเศษของ Mathmory", "ทุกรอบเลือกลูกเต๋า 15 วินาที ทอยใหม่ได้ทั้งเกม 1 ครั้ง รอบ 9 คะแนนรอบ ×2", "กฎส่วนรวมทำงานพร้อมกัน 2 ข้อ: รอบ 1 สุ่ม รอบ 3 และ 7 ครึ่งล่างโหวต รอบ 5 อันดับ 1 เลือก รอบ 9 เพิ่มข้อที่ 3", "พักครึ่งหลังรอบ 4: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง งบไม่เกิน 6 เหรียญ", "ได้ 67 พอดี = Sigma Lord เกิด The 67 Event; คะแนนเท่ากัน ดูคะแนนรอบสุดท้าย"]];
 function hIntro() {
   var k = H.mg, nE = H.devs.filter(function (d) { return d.from <= k; }).length;
   var rules = MG_READY[k] ? MG_RULES[k].map(function (r) { return '<li style="margin:8px 0">' + esc(r) + "</li>"; }).join("") : "";
@@ -1951,7 +1976,8 @@ function mmRaw(pid) { return H.mm.sc[pid] || 0; }
 function mmCmp(a, b) { return (mmRaw(b) - mmRaw(a)) || ((H.mm.nc[b] || 0) - (H.mm.nc[a] || 0)); }   /* ไทเบรก: ตอบถูกหลายข้อกว่า */
 function mmNext() { if (H.phase === "mm_rev") { mmNextQ(); changed(); } }
 /* ข้อพิเศษ */
-function mmTwStart() { H.mm.tw = { board: twBoard(), pick: {}, auto: {} }; setPhase("mm_tmem", MM.TMEM); }
+function mmTwStart() { H.mm.tw = { board: twBoard(), pick: {}, auto: {} }; setPhase("mm_tann", 0); }   /* หน้าประกาศก่อนกระดาน (ผู้ใช้สั่ง 2026-12-15) ครูกดเริ่มเอง */
+function mmTwGo() { if (H.phase === "mm_tann") { setPhase("mm_tmem", MM.TMEM); changed(); } }
 function mmTwPick(d, m) {
   var c = Number(m.cell);
   if (H.phase !== "mm_tpick" || !mmOk(d) || !(c >= 0 && c < 25 && c === (c | 0))) return;
@@ -1987,6 +2013,7 @@ function mmHost() {
   if (ph === "mm_pre") return mmHostPre();
   if (ph === "mm_mem" || ph === "mm_ask") return mmHostQ();
   if (ph === "mm_rev") return mmHostRev();
+  if (ph === "mm_tann") return twHostAnn();
   if (ph === "mm_tmem") return twHostMem();
   if (ph === "mm_tpick") return twHostPick();
   return twHostDone();
@@ -2034,6 +2061,11 @@ function mmHostRev() {
 }
 function twBoardHtml(px) {
   return '<div style="display:grid;grid-template-columns:repeat(5,' + px + "px);grid-auto-rows:" + px + 'px;gap:12px">' + H.mm.tw.board.map(function (x) { var C = TW_C[x.c]; return '<div class="twc" style="background:' + C.bg + ";color:" + C.fg + ";font-size:" + Math.round(px * .6) + 'px"><span class="sy">' + twSym(x.c, 30) + "</span>" + x.d + "</div>"; }).join("") + "</div>";
+}
+var TW_ANN = "ตัวเลขและสีของแต่ละช่องในกระดานต่อไปนี้ จะถูกนำไปสร้างกฎในมินิเกมสุดท้าย";
+function twHostAnn() {
+  return mmHd("ข้อพิเศษ", "ไม่มีคะแนน Mathmory", "") + '<div class="card" style="flex:1;align-items:center;justify-content:center;gap:28px;text-align:center"><div class="pf" style="font-size:64px;font-weight:800;color:#FFD84D;line-height:1.3;max-width:1500px">' + TW_ANN + '</div><div class="sub" style="font-size:40px">กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่องให้ดี</div></div>' +
+    '<div class="ft"><div class="l">' + (joinPill() || "") + '</div><div class="r"><button class="hb p" data-a="mmtwgo">เริ่มข้อพิเศษ ▶</button></div></div>';
 }
 function twHostMem() {
   return mmHd("ข้อพิเศษ", "กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่อง", clockHtml() + '<div class="r"><div class="kpi-l">ผู้เล่น</div><div class="kpi">' + eligDevs(4).length + "<small> เครื่อง</small></div></div>") +
@@ -2096,6 +2128,7 @@ function mmPhone(st, m, head) {
       '<div class="mmrp" style="font-size:17px">' + (L.crowd ? "🧠 " : "") + esc(M.text) + "</div>" + (L.info ? '<div class="box" style="font-weight:700">' + esc(L.info) + "</div>" : "") + mmRevGrid(st, o) +
       '<div class="muted" style="font-size:13px;text-align:center">ตัวอักษรเหลือง = ช่องที่คุณกด กรอบม่วง = ' + (L.crowd ? "ช่องของคนที่ได้คะแนน ตัวเลขมุมช่อง = จำนวนคนที่เลือก" : "ตัวอย่างคำตอบที่ถูก") + "</div></div>";
   }
+  if (ph === "mm_tann") return '<div id="pw">' + head + '<div class="box"><h2 style="color:#FFD84D">ข้อพิเศษ</h2><div class="pf" style="font-size:20px;font-weight:700;line-height:1.45">' + TW_ANN + '</div><div class="muted">มองจอใหญ่ กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่อง ข้อนี้ไม่มีคะแนน Mathmory</div></div></div>';
   if (ph === "mm_tmem") return '<div id="pw">' + bar() + '<div class="box" style="text-align:center"><div class="pf" style="font-size:30px;font-weight:800;color:#FFD84D">ดูจอใหญ่!</div><div class="muted">ข้อพิเศษ กระดาน 5×5 จำทั้งตัวเลขและสีของแต่ละช่อง</div></div>' + mmPadGrid([], false, 5) + "</div>";
   if (ph === "mm_tpick") return '<div id="pw">' + bar() + '<div class="mmrp" style="color:#FFD84D">หักมุม!<small>แตะ 1 ช่องจากความจำ ช่องนั้นจะเป็นกฎส่วนตัวของคุณในมินิเกม 5 (แตะช่องใหม่ได้จนหมดเวลา) ดูความหมายของเลขและสีบนจอใหญ่</small></div>' +
     mmPadGrid([], !st.paused, 5, o.tp) + '<div class="muted">' + (o.tp === null || o.tp === undefined ? "ยังไม่ได้เลือก ไม่แตะ ระบบสุ่มช่องให้" : "เลือกแล้ว ✓ ช่องที่ " + (o.tp + 1)) + "</div></div>";
@@ -2122,6 +2155,977 @@ function mmAct(a, b) {
     Net.send({ type: "mmans", pid: P.pid, tok: P.tok, qi: qi, sel: sel });
     setTimeout(function () { if (P.st && P.st.phase === "mm_ask" && P.st.mm.qi === qi && me() && !(me().mm && me().mm.sent)) { MMP.sent[key] = 0; renderPlayer(); } }, 3000);   /* จอใหญ่ยังไม่ได้รับใน 3 วินาที: ส่งใหม่ได้ (จอใหญ่ไม่นับซ้ำ) */
   }
+  renderPlayer();
+}
+/* มินิเกม 5: คัดจาก logic-over-luck/engine.js (commit ปัจจุบัน) เพิ่มผล 3 แบบของชุด Mathmory (แผนหัวข้อ 7): fr (เขียว +3 ต่อคนอื่นที่ทอยเลขเดียวกัน สูงสุด +15), dx3 (ฟ้า หน้าเต๋า ×3), avg (ทอง มากกว่าค่าเฉลี่ยห้อง +10 ไม่เช่นนั้น +4)
+   สีขาว = "+5" (ได้ +7), สีชมพู = spoiler โดยตั้ง spoilGain 6
+   Logic over Luck: scoring engine (rules: Rules Race Math Club Edition v5 + the decisions in
+   claude/logic-over-luck-decisions.md). Pure functions, no DOM, no network: the Host page calls them,
+   and the tests run them in Node against the Python simulator.
+
+   Codes (same as the simulator):
+   dice       std con risk prime
+   conditions notrep even odd f6 gtmean samedie otherrr div3 sq ge6 up adj mode deja uniq sameroll ends7 sum7 trav piggyc
+   effects    +2 shield flip +3 crowd interest steal2 echo random +5 x2 spoiler next6 +7 x3 rr streak piggy gamble bump
+   (user 3 Dec 2026: the codes stay, the points changed: "+2" gives +4, "+3" +5, "+5" +7, "+7" +10, x3 is x4, see EFFV)
+   rules      ban curse prime median outlier minority norepeat underdog bust robin crowded bubble lucky
+
+   Where the web version differs from the simulator on purpose (see the decisions file):
+   - Robin Hood: exactly the 3 lowest receive (the leader gives at most 3); ties at the line are broken like the winner's
+     order reversed (round points of this round, the round before, ...), then at random; a leader inside the 3 gives to the other 2.
+     Each player's earlier round points go in players[i].hist and a random tie-break number in players[i].tie.
+   - Outlier Bonus: when every roll is the same, nobody gets it.
+   - Underdog Boost: only voting-group players whose personal-rule condition is met get +2 (user's rule, 28 Nov).
+   - Delulu (new version): wrong guess -6 from the running total, first in step 8; not simulated. */
+(function (root) {
+  "use strict";
+
+  var DICE = { std: [1, 2, 3, 4, 5, 6], con: [2, 3, 3, 4, 4, 5], risk: [0, 1, 2, 5, 6, 7], prime: [1, 2, 2, 3, 5, 5] };
+  var DIE_IDS = ["std", "con", "risk", "prime"];
+  /* user 3 Dec 2026 (card sheet): Fibonacci removed; 2 quests added (trav, piggyc); 5 effects added (rr, streak, piggy, gamble, bump) */
+  var COND = { notrep: 4, even: 3, odd: 3, f6: 3, gtmean: 3, samedie: 3, otherrr: 3, div3: 2, sq: 2, ge6: 2,
+    up: 2, adj: 2, mode: 2, deja: 1, uniq: 1, sameroll: 1, ends7: 1, sum7: 1, trav: 1, piggyc: 1 };
+  var EFF = { "+2": 1, shield: 1, flip: 1, "+3": 2, crowd: 2, interest: 2, steal2: 2, echo: 2, random: 2,
+    "+5": 3, x2: 3, spoiler: 3, next6: 3, "+7": 4, x3: 4, rr: 1, streak: 1, piggy: 1, gamble: 1, bump: 1, fr: 4, dx3: 3, avg: 3 };
+  /* the numbers of the effects and the common rules (user 3 Dec 2026) */
+  var EFFV = { "+2": 4, "+3": 5, "+5": 7, "+7": 10, shield: 3, echo: 2, crowdMax: 7, x2: 2, x3: 4, next6: 8, rr: 2, streak0: 2, piggy: 3, gamble: 6, bumpMax: 3 };
+  var CROWD_LOSS = 3;   /* crowded: points lost per envelope (user 3 Dec 2026, was 1) */
+  var RULEV = { prime: 4, primeLoss: 2, median: 6, outlier: 5, minority: 5, bubble: 5, underdog: 4, lucky: 6 };
+  var QUEST = { trav: 3, piggyc: 10 };   /* change die 3 rounds running; rolls since the last pass add up to 10 */
+  var RULES = ["ban", "curse", "prime", "median", "outlier", "minority", "norepeat", "underdog", "bust", "robin", "crowded", "bubble", "lucky"];
+  var RANDOM_POOL = Object.keys(EFF).filter(function (e) { return e !== "random" && e !== "fr" && e !== "dx3" && e !== "avg"; });   /* Random draws from every other effect, equal chance (19) */
+  var DEFAULTS = { cap: 3, crowdX: null, voteFrac: 0.5, voteCount: null, underdogNeedsCond: true,
+    stealGain: 4, stealLoss: 2, spoilGain: 5, spoilLoss: 3, deluluLoss: 6, fanumPts: 2, fanumTie: "order", start: 0, stealTarget: "above" };   /* start: starting score (rules 28 Nov: 15 on the web; Compound Interest does not count it) */
+
+  function cfgOf(c) { var o = {}, k; for (k in DEFAULTS) o[k] = DEFAULTS[k]; if (c) for (k in c) if (c[k] !== undefined) o[k] = c[k]; return o; }
+  function has(arr, v) { return arr.indexOf(v) >= 0; }
+  function countOf(arr) { var m = {}; arr.forEach(function (v) { m[v] = (m[v] || 0) + 1; }); return m; }
+
+  /* ---------- room statistics ---------- */
+  /* mode: every value with the highest count; none when every value rolled appears equally often */
+  function modeOf(xs) {
+    var c = countOf(xs), keys = Object.keys(c), mx = 0, same = true, first = c[keys[0]];
+    keys.forEach(function (k) { if (c[k] > mx) mx = c[k]; if (c[k] !== first) same = false; });
+    if (same) return [];
+    return keys.filter(function (k) { return c[k] === mx; }).map(Number);
+  }
+  /* values that count as the median (a .5 median makes both neighbours count) */
+  function medianHits(xs) {
+    var s = xs.slice().sort(function (a, b) { return a - b; }), n = s.length;
+    var m = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+    return m === Math.floor(m) ? [m] : [Math.floor(m), Math.ceil(m)];
+  }
+  /* voting group (and Underdog Boost): the lowest-ranked ceil(N x frac) players, or a set number, ties at the line all in */
+  function votingGroup(acc, c) {
+    c = cfgOf(c);
+    var n = acc.length, k = c.voteCount != null ? Math.min(n, c.voteCount) : Math.ceil(n * c.voteFrac);
+    if (k < 1 || n === 0) return [];
+    var thr = acc.slice().sort(function (a, b) { return a - b; })[k - 1], out = [];
+    for (var i = 0; i < n; i++) if (acc[i] <= thr) out.push(i);
+    return out;
+  }
+  /* Banned Dice: the die (dice) picked by the most players last round; all 4 tied = nothing banned */
+  function bannedDice(prevDice) {
+    if (!prevDice || !prevDice.length) return [];
+    var c = countOf(prevDice), mx = 0;
+    DIE_IDS.forEach(function (d) { if ((c[d] || 0) > mx) mx = c[d]; });
+    var b = DIE_IDS.filter(function (d) { return (c[d] || 0) === mx; });
+    return b.length === 4 ? [] : b;
+  }
+  /* "the leader" for player i: the highest running total at the start of the round among everyone else (ties: all of them) */
+  function leadersFor(i, acc) {
+    var m = null, j;
+    for (j = 0; j < acc.length; j++) if (j !== i && (m === null || acc[j] > m)) m = acc[j];
+    var out = [];
+    if (m === null) return out;
+    for (j = 0; j < acc.length; j++) if (j !== i && acc[j] === m) out.push(j);
+    return out;
+  }
+
+  /* ---------- personal rules ---------- */
+  function buildCost(cond, eff) { return (COND[cond] || 0) + (EFF[eff] || 0); }
+  /* when: "start" (before the game), "break" (mid-game break), "locked" (Locked In), "aura" (Aura Farming draw) */
+  function buildOk(cond, eff, o) {
+    o = o || {};
+    if (!(cond in COND) || !(eff in EFF)) return false;
+    var budget = o.budget != null ? o.budget : 5;
+    if (o.when !== "aura" && buildCost(cond, eff) > budget) return false;
+    if (o.when === "aura") { var c = buildCost(cond, eff); if (c < 6 || c > 7 || eff === "shield") return false; }
+    if (eff === "interest" && o.when && o.when !== "start") return false;   /* Compound Interest only before the game */
+    if (o.when === "locked" && o.old && (cond === o.old.cond || eff === o.old.eff)) return false;   /* both must change */
+    return true;
+  }
+  function condMet(cond, i, R) {
+    var x = R.X[i], p = R.prev[i];
+    switch (cond) {
+      case "notrep": return p != null && x !== p;
+      case "even": return x % 2 === 0;
+      case "odd": return x % 2 === 1;
+      case "f6": return x === 1 || x === 2 || x === 3 || x === 6;
+      case "gtmean": return x > R.mean;
+      case "samedie": return R.lead[i].some(function (j) { return R.dice[j] === R.dice[i]; });
+      case "otherrr": return R.rr.some(function (r, j) { return r && j !== i; });
+      case "div3": return x === 3 || x === 6;
+      case "sq": return x === 1 || x === 4;
+      case "ge6": return x >= 6;
+      case "up": return p != null && x > p;
+      case "adj": return p != null && Math.abs(x - p) === 1;
+      case "mode": return has(R.mode, x);
+      case "deja": return p != null && x === p;
+      case "uniq": return R.cnt[x] === 1;
+      case "sameroll": return R.lead[i].some(function (j) { return R.X[j] === x; });
+      case "ends7": return Math.abs(R.acc0[i] + x) % 10 === 7;
+      case "sum7": return x + (p == null ? 0 : p) === 7;
+      case "trav": return R.trav[i] >= QUEST.trav;
+      case "piggyc": return R.psum[i] >= QUEST.piggyc;
+    }
+    throw new Error("unknown condition " + cond);
+  }
+
+  /* ---------- one round, steps 1–8 ----------
+     inp = {
+       round: 1..12, final: true in round 12 (round points x2),
+       players: [{ die, x (final roll), rerolled, cond, eff (the effect this round: Random already resolved),
+                   prevDie (null in round 1), trav (rounds running the die changed, before this round), psum (rolls added up since the
+                   last pass), stk (passes in a row before this round), bank (piggy bank so far), coin (true = Gamble pays; the caller draws it),
+                   acc (running total at the start of the round), prevX (null in round 1), next6 (bonus earned last round),
+                   hist (round points of rounds 1..t-1, for Robin Hood's tie-break), tie (random number, Robin Hood's last tie-break),
+                   aura (Shield until the end of the game), lord (Sigma Lord), guess (Delulu guess; null = none) }],
+       rules: [{ id, scope: null | [player indexes] }]   active common rules; a Let Him Cook rule carries its scope,
+              and a rule listed twice (voted + cooked) applies to everyone,
+       banned: [dice], lucky: 1..7 | null, pset: [3 numbers 0..7] | null (the prime rule), delulu: true in the Delulu round, cfg: {...} }
+     per player it also returns travNext, psumNext, stkNext (keep them for the next round; the caller resets them to 0 when the
+     player's condition changes), bankNext, rrGain (re-rolls to add), and in round 12 piggyPaid (the bank, added after step 8, not doubled)
+     returns { players: [...per player detail...], acc: [running totals after step 8], room: {...} } */
+  function scoreRound(inp) {
+    var c = cfgOf(inp.cfg), P = inp.players, n = P.length, rules = inp.rules || [], banned = inp.banned || [];
+    function on(id, i) { return rules.some(function (r) { return r.id === id && (!r.scope || has(r.scope, i)); }); }
+    function any(id) { return rules.some(function (r) { return r.id === id; }); }
+    var X = P.map(function (p) { return p.x; }), dice = P.map(function (p) { return p.die; }), acc0 = P.map(function (p) { return p.acc; });
+    var R = { X: X, dice: dice, acc0: acc0, prev: P.map(function (p) { return p.prevX == null ? null : p.prevX; }),
+      rr: P.map(function (p) { return !!p.rerolled; }), cnt: countOf(X), mode: modeOf(X), mh: medianHits(X),
+      mean: X.reduce(function (a, b) { return a + b; }, 0) / n };
+    /* quests: the die changed from last round (round 1: no last round), rolls added up since the last pass */
+    R.trav = P.map(function (p) { return p.prevDie != null && p.die !== p.prevDie ? (p.trav || 0) + 1 : 0; });
+    R.psum = P.map(function (p) { return (p.psum || 0) + p.x; });
+    R.lead = P.map(function (_, i) { return leadersFor(i, acc0); });
+    var dev = X.map(function (x) { return Math.abs(x - R.mean); }), md = Math.max.apply(null, dev);
+    var dc = countOf(dice), allowed = DIE_IDS.filter(function (d) { return !has(banned, d); });
+    var mn = Math.min.apply(null, allowed.map(function (d) { return dc[d] || 0; }));
+    var hi = Math.max.apply(null, allowed.map(function (d) { return dc[d] || 0; }));
+    var under = any("underdog") ? votingGroup(acc0, c) : [];
+
+    var out = P.map(function (p, i) {
+      var eff = p.eff;
+      if (eff === "random") throw new Error("player " + i + ": resolve Random before scoring");
+      var fired = condMet(p.cond, i, R);
+      return { fired: fired, eff: eff, shield: (fired && eff === "shield") || !!p.aura, steps: [] };
+    });
+
+    var rp = out.map(function (o, i) {
+      var p = P[i], x = X[i], face = x, s = o.steps;
+      var cursed = on("curse", i) && has(R.mode, x) && !o.shield;
+      if (cursed) face = 0;
+      s.push({ k: "face", v: face, cursed: cursed });
+      var g = face;
+      if (o.fired) {
+        switch (o.eff) {
+          case "+2": case "+3": case "+5": case "+7": g = face + EFFV[o.eff]; break;
+          case "x2": case "x3": g = face * EFFV[o.eff]; break;
+          case "crowd": g = face + Math.min(EFFV.crowdMax, R.cnt[x] - 1); break;   /* user 3 Dec: the others only (0..7) */
+          case "shield": g = face + EFFV.shield; break;
+          case "flip": g = cursed ? 0 : 6; break;   /* user 29 Nov: the roll counts 7 (was 9 - X; 9 tested too strong); user 3 Dec: 6 */
+          case "echo": g = face + (R.prev[i] == null ? 0 : R.prev[i]) + EFFV.echo; break;
+          case "rr": g = face + EFFV.rr; o.rrGain = 1; break;   /* +2 and one more re-roll, no cap (user 3 Dec) */
+          case "streak": g = face + EFFV.streak0 + (p.stk || 0); break;   /* passes in a row: +2, +3, +4, ... no cap */
+          case "piggy": o.bankAdd = EFFV.piggy; break;   /* 3 into the bank, paid after round 12 */
+          case "gamble": g = face + (p.coin ? EFFV.gamble : 0); o.coin = !!p.coin; break;
+          case "fr": g = face + Math.min(15, 3 * (R.cnt[x] - 1)); break;   /* เขียว: +3 ต่อคนอื่นที่ทอยได้เลขเดียวกัน สูงสุด +15 */
+          case "dx3": g = face * 3; break;   /* ฟ้า: แต้มหน้าลูกเต๋า ×3 */
+          case "avg": g = face + (x > R.mean ? 10 : 4); break;   /* ทอง: มากกว่าค่าเฉลี่ยห้อง +10 ไม่เช่นนั้น +4 */
+          case "interest": g = face + Math.floor(Math.max(0, acc0[i] - (c.start || 0)) / 8); break;   /* points earned in the game only */
+          default: g = face;   /* steal2, spoiler, bump (step 5), next6 (next round) */
+        }
+      }
+      s.push({ k: "personal", fired: o.fired, eff: o.eff, d: g - face });
+      if (p.next6) { g += EFFV.next6; s.push({ k: "next6", d: EFFV.next6 }); }
+      var com = [];
+      /* the prime rule (user 3 Dec): 3 different numbers 0..7 drawn each round, rolled one of them +4, else -2 (Shield blocks) */
+      if (on("prime", i) && inp.pset) com.push(["prime", has(inp.pset, x) ? RULEV.prime : (o.shield ? 0 : -RULEV.primeLoss)]);
+      if (on("median", i) && has(R.mh, x)) com.push(["median", RULEV.median]);
+      if (on("outlier", i) && md > 0 && dev[i] === md) com.push(["outlier", RULEV.outlier]);
+      if (on("minority", i) && mn > 0 && (dc[dice[i]] || 0) === mn) com.push(["minority", RULEV.minority]);
+      if (on("norepeat", i) && R.prev[i] != null && x === R.prev[i] && !o.shield) com.push(["norepeat", -2]);
+      if (on("bubble", i) && hi <= n / 2 && (dc[dice[i]] || 0) === hi) com.push(["bubble", RULEV.bubble]);
+      if (on("underdog", i) && has(under, i) && (!c.underdogNeedsCond || o.fired)) com.push(["underdog", RULEV.underdog]);
+      if (inp.lucky != null && on("lucky", i) && x === inp.lucky) com.push(["lucky", RULEV.lucky]);
+      com.forEach(function (e) { if (e[1]) { g += e[1]; s.push({ k: "common", id: e[0], d: e[1] }); } });
+      if (g < 0) { s.push({ k: "floor", d: -g }); g = 0; }
+      if (on("bust", i) && g > 10) { s.push({ k: "bust", d: -g }); g = 0; }
+      o.afterStep4 = g;
+      return g;
+    });
+
+    /* step 5: Steal 2, Spoiler and Bump, targets fixed once, all at the same time, loss cap per target */
+    var base = rp.map(function (v, i) { return acc0[i] + v; }), topB = Math.max.apply(null, base), topR = Math.max.apply(null, rp);
+    var leaders = [], spikes = [], lost = P.map(function () { return 0; }), gain = P.map(function () { return 0; });
+    for (var i = 0; i < n; i++) { if (base[i] === topB) leaders.push(i); if (rp[i] === topR) spikes.push(i); }
+    function take(v, k) { var room = c.cap == null ? k : Math.max(0, Math.min(k, c.cap - lost[v])); lost[v] += room; return room; }
+    out.forEach(function (o, p) {
+      if (!o.fired) return;
+      if (o.eff === "steal2") {
+        /* user (28 Nov 12:35): the target is the player(s) one rank above you, ranked by running total + round points after
+           step 4 (the next higher value; everyone tied there loses). Nobody above you (you are 1st): user 3 Dec 2026, you still
+           get +4 and nobody loses. cfg.stealTarget "leader" = the old rule (1st place). */
+        var tg;
+        if (c.stealTarget === "leader") { if (has(leaders, p)) { o.stealSelf = true; return; } tg = leaders; }
+        else {
+          var up = base.filter(function (v) { return v > base[p]; });
+          if (!up.length) { o.stealSelf = true; gain[p] = c.stealGain; o.targets = []; o.blocked = []; return; }
+          var nx = Math.min.apply(null, up); tg = [];
+          for (var q = 0; q < n; q++) if (base[q] === nx) tg.push(q);
+        }
+        var vs = tg.filter(function (v) { return !out[v].shield; });
+        vs.forEach(function (v) { take(v, c.stealLoss); });
+        gain[p] = vs.length ? c.stealGain : 0; o.targets = vs; o.blocked = tg.filter(function (v) { return out[v].shield; });   /* blocked: for the big screen (shield bounce) */
+      } else if (o.eff === "spoiler") {   /* v5: the user can be a target too */
+        var ws = spikes.filter(function (v) { return !out[v].shield; });
+        ws.forEach(function (v) { take(v, c.spoilLoss); });
+        gain[p] = ws.length ? c.spoilGain : 0; o.targets = ws; o.blocked = spikes.filter(function (v) { return out[v].shield; });
+      } else if (o.eff === "bump") {   /* user 3 Dec: everyone else who rolled your number loses 1 (Shield blocks); you get +1 for each, up to 3 */
+        var same = [];
+        for (var b = 0; b < n; b++) if (b !== p && X[b] === X[p]) same.push(b);
+        var hit = 0, hv = [];
+        same.forEach(function (v) { if (!out[v].shield && take(v, 1)) { hit++; hv.push(v); } });
+        gain[p] = Math.min(EFFV.bumpMax, hit); o.targets = hv; o.blocked = same.filter(function (v) { return out[v].shield; });
+      }
+    });
+
+    var acc = acc0.slice(), roundPts = [];
+    out.forEach(function (o, i) {
+      var r = rp[i] + gain[i];
+      if (gain[i]) o.steps.push({ k: "gain", d: gain[i] });
+      if (inp.final) { o.steps.push({ k: "double", d: r }); r *= 2; }
+      o.gain = gain[i]; o.stolen = lost[i]; o.roundPts = r; roundPts.push(r);
+      acc[i] = acc0[i] - lost[i] + r;   /* step 7 (the stolen points come off the running total) */
+    });
+
+    /* step 8: Delulu, then Crowded Dice, then Robin Hood */
+    if (inp.delulu) out.forEach(function (o, i) {
+      if (P[i].lord) return;
+      var ok = P[i].guess != null && P[i].guess === X[i];
+      o.deluluOk = ok;
+      if (!ok && !o.shield) { acc[i] -= c.deluluLoss; o.delulu = -c.deluluLoss; }
+    });
+    if (any("crowded")) {
+      var cx = c.crowdX || Math.ceil(n / 5);
+      out.forEach(function (o, i) {
+        if (o.shield || !on("crowded", i)) return;
+        var k = Math.floor((dc[dice[i]] || 0) / cx);
+        if (k) { acc[i] -= k * CROWD_LOSS; o.crowded = -k * CROWD_LOSS; }   /* user 3 Dec: 3 per envelope */
+      });
+    }
+    if (any("robin")) {
+      /* user's rule (28 Nov): exactly the 3 lowest-ranked receive, so a leader gives at most 3.
+         Lowest = the winner's order reversed: lowest running total, then lower round points this round, then the round
+         before, ... round 1; still tied in every round = random (players[i].tie, a random number the caller draws). */
+      var top = Math.max.apply(null, acc), givers = [], order = [];
+      for (var j = 0; j < n; j++) { order.push(j); if (acc[j] === top && !out[j].shield && on("robin", j)) givers.push(j); }
+      var rpH = P.map(function (p, k) { return (p.hist || []).concat([roundPts[k]]); });
+      order.sort(function (a, b) {
+        if (acc[a] !== acc[b]) return acc[a] - acc[b];
+        for (var t = Math.max(rpH[a].length, rpH[b].length) - 1; t >= 0; t--) { var d = (rpH[a][t] || 0) - (rpH[b][t] || 0); if (d) return d; }
+        return (P[a].tie || 0) - (P[b].tie || 0) || a - b;
+      });
+      var bottom = order.slice(0, Math.min(3, n));
+      givers.forEach(function (l) {
+        bottom.forEach(function (b) {
+          if (b === l || !on("robin", b)) return;
+          acc[l] -= 1; acc[b] += 1;
+          out[l].robin = (out[l].robin || 0) - 1; out[b].robin = (out[b].robin || 0) + 1;
+        });
+      });
+    }
+    out.forEach(function (o, i) {
+      var p = P[i];
+      o.next6Next = o.fired && o.eff === "next6";
+      o.travNext = p.cond === "trav" && o.fired ? 0 : R.trav[i];
+      o.psumNext = p.cond === "piggyc" && o.fired ? 0 : R.psum[i];
+      o.stkNext = o.fired ? (p.stk || 0) + 1 : 0;
+      o.bankNext = (p.bank || 0) + (o.fired && o.bankAdd ? o.bankAdd : 0);
+      o.rrGain = o.fired && o.rrGain ? o.rrGain : 0;
+      if (inp.final && o.bankNext) { o.piggyPaid = o.bankNext; acc[i] += o.bankNext; o.bankNext = 0; }   /* the piggy bank after round 12, not doubled */
+      o.acc = acc[i];
+    });
+    return { players: out, acc: acc, roundPts: roundPts,
+      room: { mode: R.mode, median: R.mh, mean: R.mean, diceCount: dc, someoneRerolled: R.rr.some(Boolean) } };
+  }
+
+  /* ---------- after step 8 ---------- */
+  /* the Sigma Lords: players whose running total is exactly 67 (the caller checks "once per game" and "not after round 12") */
+  function sigmaLords(acc) { var o = []; acc.forEach(function (v, i) { if (v === 67) o.push(i); }); return o; }
+  /* ranking with the end-of-game tie-break: higher running total, then more round points in the latest round, the round
+     before, ... round 1, then tie[i] (a random number the caller draws; lower first), then seat.
+     hist[i] = round points of the rounds played so far. Returns the player indexes, highest first. */
+  function rankOrder(acc, hist, tie, only) {
+    var idx = [];
+    for (var i = 0; i < acc.length; i++) if (!only || has(only, i)) idx.push(i);
+    hist = hist || []; tie = tie || [];
+    idx.sort(function (a, b) {
+      if (acc[a] !== acc[b]) return acc[b] - acc[a];
+      var ha = hist[a] || [], hb = hist[b] || [];
+      for (var t = Math.max(ha.length, hb.length) - 1; t >= 0; t--) { var d = (hb[t] || 0) - (ha[t] || 0); if (d) return d; }
+      return (tie[a] || 0) - (tie[b] || 0) || a - b;
+    });
+    return idx;
+  }
+  /* Fanum Tax: for each Sigma Lord, players ranked 1–5 among those over 67 (no active Shield this round) give pts.
+     tie "order" (user, 28 Nov): exactly 5 pay, picked by rankOrder (hist, tie needed); "all": everyone tied with the 5th pays;
+     "index": the first 5 by seat (the simulator's way). Sequential per lord, like the simulator. */
+  function applyFanum(acc, lords, shield, c, hist, tie) {
+    c = cfgOf(c); acc = acc.slice();
+    var paid = acc.map(function () { return 0; });
+    lords.forEach(function (h) {
+      var above = [];
+      acc.forEach(function (v, i) { if (v > 67 && !shield[i]) above.push(i); });
+      if (c.fanumTie === "order") above = rankOrder(acc, hist, tie, above);
+      else above.sort(function (a, b) { return acc[b] - acc[a] || a - b; });
+      var pay = above.slice(0, 5);
+      if (c.fanumTie === "all" && above.length > 5) { var v5 = acc[above[4]]; pay = above.filter(function (i) { return acc[i] >= v5; }); }
+      pay.forEach(function (v) { acc[v] -= c.fanumPts; acc[h] += c.fanumPts; paid[v] -= c.fanumPts; paid[h] += c.fanumPts; });
+    });
+    return { acc: acc, delta: paid };
+  }
+  /* final places, shared places like 1, 2, 2, 4: running total, then round points in round 12, 11, ... 1 */
+  function finalPlaces(acc, roundPts) {
+    var n = acc.length, idx = [];
+    for (var i = 0; i < n; i++) idx.push(i);
+    function cmp(a, b) {
+      if (acc[a] !== acc[b]) return acc[b] - acc[a];
+      for (var t = (roundPts[a] || []).length - 1; t >= 0; t--) { var d = (roundPts[b][t] || 0) - (roundPts[a][t] || 0); if (d) return d; }
+      return 0;
+    }
+    idx.sort(function (a, b) { return cmp(a, b) || a - b; });
+    var place = [];
+    idx.forEach(function (p, k) { place[p] = k && cmp(idx[k - 1], p) === 0 ? place[idx[k - 1]] : k + 1; });
+    return place;
+  }
+  /* ---------- common-rule vote (before rounds 4, 7, 10) ----------
+     options: 3 rules drawn from those not excluded (the rule active now and the final-round special rule) */
+  function voteOptions(exclude, rnd) {
+    rnd = rnd || Math.random;
+    var pool = RULES.filter(function (r) { return !has(exclude || [], r); }), out = [];
+    while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    return out;
+  }
+  /* votes: [{ opt, t }] (t = when the vote arrived). Most votes wins; tied options: the one that got a vote earliest;
+     nobody voted: random. Returns { win, tally: {opt: count}, how: "votes" | "tie" | "random" } */
+  function voteWinner(opts, votes, rnd) {
+    var tally = {}, first = {};
+    opts.forEach(function (o) { tally[o] = 0; first[o] = Infinity; });
+    (votes || []).forEach(function (v) { if (!(v.opt in tally)) return; tally[v.opt]++; if (v.t < first[v.opt]) first[v.opt] = v.t; });
+    var mx = Math.max.apply(null, opts.map(function (o) { return tally[o]; }));
+    if (!mx) return { win: opts[Math.floor((rnd || Math.random)() * opts.length)], tally: tally, how: "random" };
+    var tied = opts.filter(function (o) { return tally[o] === mx; });
+    tied.sort(function (a, b) { return first[a] - first[b]; });
+    return { win: tied[0], tally: tally, how: tied.length > 1 ? "tie" : "votes" };
+  }
+  function drawRandomEffect(rnd) { return RANDOM_POOL[Math.floor((rnd || Math.random)() * RANDOM_POOL.length)]; }
+  function drawLucky(rnd) { return 1 + Math.floor((rnd || Math.random)() * 7); }
+  /* the prime rule (user 3 Dec 2026): 3 different numbers from 0..7, smallest first */
+  function drawPset(rnd) {
+    rnd = rnd || Math.random;
+    var pool = [0, 1, 2, 3, 4, 5, 6, 7], o = [];
+    while (o.length < 3) o.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    return o.sort(function (a, b) { return a - b; });
+  }
+  /* Brainrot (user 3 Dec 2026): a random new rule for 4 coins (no Compound Interest) */
+  function brainrotBuild(rnd) {
+    var pool = allBuilds({ when: "brainrot", budget: 4 }).filter(function (b) { return buildCost(b[0], b[1]) === 4; });
+    return pool[Math.floor((rnd || Math.random)() * pool.length)];
+  }
+
+  /* ---------- The 67 Event ---------- */
+  var EV_SELF = ["fanum", "aura", "cook", "god"], EV_ROOM = ["locked", "delulu", "brainrot", "npc"];
+  /* 1 event from each pile; Let Him Cook is not drawn when there are several Sigma Lords */
+  /* used (Ultimate 67, user 10 Dec 2026): events that already happened never come again. One from each group while both
+     have some left; otherwise 2 different ones from what is left, then 1, then none ([]). Without used: as before. */
+  function eventDraw(several, rnd, used) {
+    rnd = rnd || Math.random; used = used || [];
+    var left = function (e) { return used.indexOf(e) < 0; };
+    var self = EV_SELF.filter(function (e) { return !(several && e === "cook") && left(e); }), room = EV_ROOM.filter(left);
+    if (self.length && room.length) return [self[Math.floor(rnd() * self.length)], room[Math.floor(rnd() * room.length)]];
+    var all = self.concat(room), out = [];
+    while (all.length && out.length < 2) out.push(all.splice(Math.floor(rnd() * all.length), 1)[0]);
+    return out;
+  }
+  /* every legal rule for a situation (see buildOk) as [cond, eff] pairs */
+  function allBuilds(o) {
+    var out = [];
+    Object.keys(COND).forEach(function (c) { Object.keys(EFF).forEach(function (e) { if (buildOk(c, e, o)) out.push([c, e]); }); });
+    return out;
+  }
+  /* Aura Farming: 2 different rules costing 6–7 coins (no Compound Interest, no Shield) */
+  function auraOptions(rnd) {
+    rnd = rnd || Math.random;
+    var pool = allBuilds({ when: "aura" }), a = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
+    return [a, pool[Math.floor(rnd() * pool.length)]];
+  }
+  /* Brainrot: a shuffle of 0..k-1 where nobody keeps their own place (k >= 2); k < 2 gives no change */
+  function derange(k, rnd) {
+    rnd = rnd || Math.random;
+    var p = [];
+    for (var i = 0; i < k; i++) p.push(i);
+    if (k < 2) return p;
+    for (;;) {
+      for (var j = k - 1; j > 0; j--) { var r = Math.floor(rnd() * (j + 1)), t = p[j]; p[j] = p[r]; p[r] = t; }
+      if (p.every(function (v, q) { return v !== q; })) return p;
+    }
+  }
+
+  var api = { DICE: DICE, DIE_IDS: DIE_IDS, COND: COND, EFF: EFF, RULES: RULES, RANDOM_POOL: RANDOM_POOL, DEFAULTS: DEFAULTS,
+    modeOf: modeOf, medianHits: medianHits, votingGroup: votingGroup, bannedDice: bannedDice, leadersFor: leadersFor,
+    buildCost: buildCost, buildOk: buildOk, scoreRound: scoreRound, sigmaLords: sigmaLords, applyFanum: applyFanum,
+    finalPlaces: finalPlaces, voteOptions: voteOptions, voteWinner: voteWinner, drawRandomEffect: drawRandomEffect, drawLucky: drawLucky,
+    drawPset: drawPset, brainrotBuild: brainrotBuild, EFFV: EFFV, RULEV: RULEV, QUEST: QUEST, CROWD_LOSS: CROWD_LOSS,
+    rankOrder: rankOrder, EV_SELF: EV_SELF, EV_ROOM: EV_ROOM, eventDraw: eventDraw, allBuilds: allBuilds, auraOptions: auraOptions, derange: derange };
+  root.LOL = api;
+})(window);
+/* =====================================================================
+   มินิเกม 5: Logic over Luck ฉบับย่อ (แผนหัวข้อ 8) ใช้ตัวคิดคะแนนของเกมเต็ม (n_engine.js) และลำดับเกมแบบหน้า logic-over-luck
+   9 รอบ, เริ่ม 30, ทอยใหม่ได้ทั้งเกม 1 ครั้ง, เลือกเต๋า 15 วินาที, ตัดสินใจทอยใหม่ 10 วินาที, รอบ 9 คะแนนรอบ ×2
+   กฎส่วนรวม (ทำงานพร้อมกันได้ 2 ข้อ ข้อเก่าสุดหลุด): รอบ 1 สุ่ม, รอบ 3 ครึ่งล่างโหวต, รอบ 5 อันดับ 1 เลือก 1 จาก 3, รอบ 7 ครึ่งล่างโหวต,
+   รอบ 9 สุ่มเพิ่มเป็นข้อที่ 3 (เปิดตอนพักครึ่ง); พักครึ่งหลังรอบ 4 นาน 1 นาที เปลี่ยนกฎส่วนตัวจากชุด Mathmory งบไม่เกิน 6
+   The 67 Event โหมด Ultimate 67 ปรับ: ไม่เกิดหลังรอบ 9, Aura จากชุด Mathmory 6–7 เหรียญ, Locked In คนอื่น ≤5 Sigma Lord ≤7,
+   Brainrot สุ่มจากคู่ 5 เหรียญ; ผู้เล่น = เครื่อง (คู่ใช้กฎเดียวกัน)
+   ===================================================================== */
+var LO = { ROUNDS: 9, START: 30, T_PICK: 15, T_RR: 10, T_VOTE: 20, T_BREAK: 60, T_EV: 15, T_AURA: 20, T_COOK: 30, T_GOD: 10, T_GUESS: 10, T_NPC: 10, T_LOCK: 30, T_VOTED: 6, T_EVD: 8,
+  BRK_BUDGET: 6, LOCK_BUDGET: 5, LOCK_LORD: 7 };
+var LO_CONDS = ["even", "odd", "f6", "sq", "div3"], LO_EFFS = ["+5", "fr", "spoiler", "dx3", "avg"];   /* เลข 1–5 และสี ขาว เขียว ชมพู ฟ้า ทอง ของข้อพิเศษ */
+var LO_DIE_T = { std: "ลูกเต๋ามาตรฐาน", con: "ลูกเต๋าเซฟๆ", risk: "ลูกเต๋าวัดใจ", prime: "ลูกเต๋าจำนวนเฉพาะ" };
+var LO_RULE_T = { ban: "รอเติมสต๊อก", curse: "พากันลงเหว", prime: "เลขเฉพาะกิจ", median: "ชายกลาง", outlier: "หนีสังคม", minority: "เกาะติดเทรนด์ใหม่",
+  norepeat: "อย่าให้มีครั้งที่สอง", underdog: "Never Gonna Give You Up", bust: "อย่าบินสูงในฝูงไก่", robin: "โรบินฮู้ด", crowded: "ภาษีสังคม", bubble: "ฟองสบู่", lucky: "เลขนำโชค" };
+var LO_RULE_D = {
+  ban: "ลูกเต๋าที่มีผู้เลือกมากที่สุดในรอบก่อนหน้าจะถูกห้ามใช้ในรอบนี้",
+  curse: "หากทอยได้เลขที่เป็นฐานนิยม จะได้คะแนนหน้าลูกเต๋าเป็น 0",
+  prime: "ถ้าทอยได้เลข 1 จาก 3 ตัวที่สุ่มมานี้ แล้วจะได้คะแนนเพิ่ม 4 คะแนน ถ้าทำไม่ได้ เสีย 2 คะแนน",
+  median: "หากทอยได้เลขที่เป็นมัธยฐานของห้อง ได้ 6 คะแนน",
+  outlier: "ผู้ที่ทอยได้เลขห่างจากค่าเฉลี่ยที่สุด ได้ 5 คะแนน",
+  minority: "ผู้ที่ใช้ลูกเต๋าที่มีคนเลือกน้อยที่สุด รับเพิ่ม 5 คะแนน",
+  norepeat: "ผู้ที่ทอยได้เลขซ้ำกับรอบก่อน หัก 2 คะแนน",
+  underdog: "ผู้เล่นในอันดับครึ่งล่างที่ทำตามกฎส่วนตัวได้ ได้ 4 คะแนน",
+  bust: "หากได้คะแนนประจำรอบเกิน 10 คะแนน คะแนนรอบนั้นจะกลายเป็น 0",
+  robin: "ผู้เล่นอันดับหนึ่งหักคะแนนสะสม 3 คะแนน เพื่อแบ่งให้ผู้เล่น 3 คนสุดท้าย",
+  crowded: "ถูกหักคะแนนสะสม 3 คะแนน ต่อทุก ๆ x คนที่ใช้ลูกเต๋าลูกเดียวกับคุณ (รวมตัวเองด้วย)",
+  bubble: "หากใช้ลูกเต๋าที่คนเลือกมากที่สุดและไม่เกินครึ่งห้อง จะได้ 5 คะแนน",
+  lucky: "ต้นรอบสุ่มเลข 1–7 ใครทอยได้เลขนั้น +6" };
+var LO_EV_T = {
+  fanum: ["Fanum Tax", "5 อันดับแรกที่ได้คะแนนเกิน 67 คะแนน โดนหัก 2 คะแนนเพื่อมอบให้ Sigma Lord"],
+  aura: ["Aura Farming", "Sigma Lord ได้รับโล่จบเกม และได้สิทธิ์เลือก 1 จาก 2 กฎส่วนตัวใหม่ในราคา 6–7 เหรียญ"],
+  cook: ["Let Him Cook", "เพิ่มกฎส่วนรวม 1 ข้อ จนจบเกม และเลือกได้ว่ากฎจะมีผลต่อทุกคน คนอื่น หรือแค่ Sigma Lord เอง"],
+  god: ["GOD MODE", "Sigma Lord ควบคุมแต้มจากการทอยลูกเต๋าของตัวเองได้ 2 ครั้ง"],
+  locked: ["Locked In", "ทุกคนต้องเปลี่ยนกฎส่วนตัวทั้งเงื่อนไขและผลลัพธ์ภายใน 30 วินาที งบไม่เกิน 5 เหรียญ ส่วน Sigma Lord งบไม่เกิน 7 เหรียญ"],
+  delulu: ["Delulu", "รอบหน้าผู้เล่นคนอื่นจะต้องทายว่าตัวเองจะทอยลูกเต๋าได้เลขอะไร ทายถูกรอด ทายผิดหัก 6 คะแนน"],
+  brainrot: ["Brainrot, No Cap", "ทุกคนยกเว้น Sigma Lord จะถูกสุ่มกฎส่วนตัวใหม่ ราคา 5 เหรียญ และ 3 อันดับแรกต้องเปิดเผยกฎ"],
+  npc: ["NPC Mode", "Sigma Lord จะเลือกลูกเต๋าที่คนอื่นต้องใช้เป็นเวลา 2 รอบ"] };
+var LO_SCOPE_T = { all: "ทุกคน", others: "ทุกคนยกเว้น Sigma Lord", me: "เฉพาะ Sigma Lord" };
+function loPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function loCost(c, e) { return LOL.buildCost(c, e); }
+function loBuilds(f) { var o = []; LO_CONDS.forEach(function (c) { LO_EFFS.forEach(function (e) { if (f(c, e, loCost(c, e))) o.push([c, e]); }); }); return o; }
+function loRuleTxt(c, e) { var d = TW_D[LO_CONDS.indexOf(c) + 1], C = TW_C[LO_EFFS.indexOf(e)]; return { d: LO_CONDS.indexOf(c) + 1, c: LO_EFFS.indexOf(e), cond: d.t + " (" + d.s + ")", eff: C.t, cost: loCost(c, e) }; }
+
+/* ---------- จอใหญ่ ---------- */
+function loP(pid) { return H.lo.P[pid]; }
+function loList() { return H.lo.order.map(loP); }
+function loName(p) { var d = devBy(p.pid); return d ? devName(d) : p.name; }
+function loEng() { return { cap: 3, voteFrac: 0.5, start: LO.START, spoilGain: 6, spoilLoss: 3 }; }
+function loStart() {
+  var tw = H.mm && H.mm.tw ? H.mm.tw.board : null;
+  H.lo = { order: [], P: {}, round: 0, rules: [], special: null, specialShown: false, curRules: [], banned: [], lucky: null, pset: null, vote: null, ev: null, evUsed: [], cookNow: null, npcDie: null, delulu: false, room: null, rvAt: 0 };
+  eligDevs(5).forEach(function (d) {
+    var r = H.rule && H.rule[d.pid], cond, eff, how = "twist";
+    if (r) { cond = LO_CONDS[r.d - 1]; eff = LO_EFFS[r.c]; }
+    else { var x = tw ? loPick(tw) : { d: 1 + Math.floor(Math.random() * 5), c: Math.floor(Math.random() * 5) }; cond = LO_CONDS[x.d - 1]; eff = LO_EFFS[x.c]; how = "late"; }   /* เข้าหลังข้อพิเศษ: สุ่มช่องจากกระดานข้อพิเศษ */
+    H.lo.order.push(d.pid);
+    H.lo.P[d.pid] = { pid: d.pid, name: devName(d), cond: cond, eff: eff, how: how, acc: LO.START, hist: [], prevX: null, prevDie: null, next6: false, rrLeft: 1, die: null, x: null,
+      rerolled: false, rrDone: false, trav: 0, psum: 0, stk: 0, bank: 0, lord: false, aura: false, god: 0, godLeft: 0, guess: null, revealed: false, swapped: 0, shLast: false };
+  });
+  loRound(1);
+}
+function loActive(t) { var r = H.lo.rules.slice(); if (t === LO.ROUNDS && H.lo.special) r.push(H.lo.special); return r; }
+function loRuleOn(id, p) { var L = H.lo; return L.curRules.indexOf(id) >= 0 || !!(L.cookNow && L.cookNow.id === id && (!L.cookNow.scope || L.cookNow.scope.indexOf(p.pid) >= 0)); }
+function loBanned(p) { return loRuleOn("ban", p) ? H.lo.banned : []; }
+function loRound(t) {
+  var L = H.lo; L.round = t;
+  if (t === 1 && !L.rules.length) L.rules = [loPick(LOL.RULES.filter(function (r) { return r !== "robin" && r !== "underdog"; }))];   /* แบบเกมเต็ม: รอบ 1 ไม่สุ่มโรบินฮู้ดกับ Never Gonna Give You Up */
+  L.curRules = loActive(t);
+  var C = L.ev && L.ev.cook;
+  L.cookNow = C && C.id && t >= C.from && t <= C.to ? { id: C.id, scope: C.scope === "all" ? null : C.scope === "me" ? C.lords.slice() : loList().filter(function (p) { return !p.lord; }).map(function (p) { return p.pid; }) } : null;
+  var anyOn = function (id) { return L.curRules.indexOf(id) >= 0 || !!(L.cookNow && L.cookNow.id === id); };
+  L.banned = anyOn("ban") ? LOL.bannedDice(loList().map(function (p) { return p.prevDie; })) : [];
+  L.lucky = anyOn("lucky") ? 1 + Math.floor(Math.random() * 7) : null;
+  L.pset = anyOn("prime") ? LOL.drawPset() : null;
+  L.delulu = !!(L.ev && L.ev.delulu === t);
+  L.npcDie = null;
+  loList().forEach(function (p) { p.die = null; p.x = null; p.rerolled = false; p.rrDone = false; p.det = null; p.godNow = false; p.godX = null; p.rrBlock = false; p.guess = null; p.npcForced = false; p.autoDie = false; });
+  if (L.ev && L.ev.npc && L.ev.npc.rounds.indexOf(t) >= 0) { L.ev.npcVotes = {}; setPhase("lo_npc", LO.T_NPC); }
+  else loBeginPick();
+}
+function loBeginPick() {
+  var L = H.lo;
+  if (L.npcDie) loList().forEach(function (p) { if (!p.lord) { p.die = L.npcDie; p.npcForced = true; } });
+  setPhase("lo_pick", LO.T_PICK);
+}
+function loEndPick() {
+  loList().forEach(function (p) {
+    var ban = loBanned(p), al = LOL.DIE_IDS.filter(function (d) { return ban.indexOf(d) < 0; });
+    if (!p.die) { p.die = p.prevDie && al.indexOf(p.prevDie) >= 0 ? p.prevDie : loPick(al); p.autoDie = true; }   /* ไม่เลือก: ใช้เต๋ารอบก่อน */
+  });
+  if (H.lo.delulu && loList().some(function (p) { return !p.lord; })) { setPhase("lo_guess", LO.T_GUESS); return; }
+  loRollAll();
+}
+function loRollAll() {
+  loList().forEach(function (p) { p.x = p.godNow ? null : loPick(LOL.DICE[p.die]); });
+  if (loList().some(function (p) { return p.godNow; })) { setPhase("lo_god", LO.T_GOD); return; }
+  loToReroll();
+}
+function loEndGod() {
+  loList().forEach(function (p) {
+    if (!p.godNow) return;
+    if (p.godX != null) { p.x = p.godX; p.godLeft = Math.max(0, (p.godLeft || 1) - 1); p.god = p.godLeft ? 1 : 2; p.rrBlock = true; p.godRound = H.lo.round; }
+    else { p.x = loPick(LOL.DICE[p.die]); p.godNow = false; }
+  });
+  loToReroll();
+}
+function loRrDone() { return loList().every(function (q) { return !q.rrLeft || q.rrDone || q.rerolled || q.rrBlock; }); }
+function loToReroll() { if (loRrDone()) return loScore(); setPhase("lo_reroll", LO.T_RR); }
+function loRulesFor() {
+  var L = H.lo, r = L.curRules.map(function (id) { return { id: id, scope: null }; });
+  if (L.cookNow) r.push({ id: L.cookNow.id, scope: L.cookNow.scope ? L.cookNow.scope.map(function (pid) { return L.order.indexOf(pid); }) : null });
+  return r;
+}
+function loRankOf(accs) { var r = []; accs.forEach(function (a, i) { r[i] = 1 + accs.filter(function (b) { return b > a; }).length; }); return r; }
+function loScore() {
+  var L = H.lo, t = L.round, ps = loList();
+  var inp = { round: t, final: t === LO.ROUNDS, rules: loRulesFor(), banned: L.banned, lucky: L.lucky, pset: L.pset, cfg: loEng(), delulu: L.delulu,
+    players: ps.map(function (p) {
+      if (p.qCond !== p.cond) { p.trav = 0; p.psum = 0; p.stk = 0; p.qCond = p.cond; }
+      return { die: p.die, x: p.x, rerolled: p.rerolled, cond: p.cond, eff: p.eff, acc: p.acc, prevX: p.prevX, prevDie: p.prevDie, trav: p.trav, psum: p.psum, stk: p.stk, bank: p.bank,
+        coin: Math.random() < .5, next6: p.next6, aura: !!p.aura, lord: !!p.lord, guess: p.guess, hist: p.hist.slice(), tie: (p.tie = Math.random()) };
+    }) };
+  var res = LOL.scoreRound(inp), before = loRankOf(ps.map(function (p) { return p.acc; }));
+  ps.forEach(function (p, i) {
+    var o = res.players[i];
+    p.acc0 = p.acc; p.acc = res.acc[i]; p.rp = res.roundPts[i]; p.hist.push(res.roundPts[i]); p.rkBefore = before[i];
+    p.trav = o.travNext; p.psum = o.psumNext; p.stk = o.stkNext; p.bank = o.bankNext; p.next6 = o.next6Next; p.prevX = p.x; p.prevDie = p.die;
+    p.det = { steps: o.steps, fired: o.fired, eff: o.eff, stolen: o.stolen || 0, crowded: o.crowded || 0, robin: o.robin || 0, delulu: o.delulu || 0, gain: o.gain || 0, rp: o.roundPts, acc0: p.acc0, acc: p.acc, sh: !!o.shield };
+    if (L.delulu && !p.lord) { p.det.guess = p.guess; p.det.gOk = !!o.deluluOk; }
+    if (p.godRound === t) p.det.god = true;
+    p.shLast = !!o.shield;
+  });
+  L.room = { mean: res.room.mean, mode: res.room.mode, median: res.room.median };
+  /* Ultimate 67: ไม่เกิดหลังรอบ 9 */
+  if (t < LO.ROUNDS) {
+    var lords = ps.filter(function (p, i) { return res.acc[i] === 67 && p.acc0 !== 67 && !p.lord; });
+    var opts = lords.length ? LOL.eventDraw(lords.length > 1, Math.random, L.evUsed) : [];
+    if (opts.length) {
+      lords.forEach(function (p) { p.lord = true; });
+      var old = L.ev;
+      L.ev = { round: t, lords: lords.map(function (p) { return p.pid; }), opts: opts, votes: {}, stage: "pending" };
+      if (old) ["cook", "delulu", "npc", "brain"].forEach(function (k) { if (old[k]) L.ev[k] = old[k]; });
+    }
+  }
+  setPhase("lo_rev", 0);
+}
+function loLords() { return H.lo.ev ? H.lo.ev.lords.map(loP).filter(Boolean) : []; }
+function loCtl() { var E = H.lo.ev; if (!E) return []; if (H.phase === "lo_npc" && E.npc) return E.npc.lords; if (H.phase === "lo_cook" && E.cook) return E.cook.lords; return E.lords; }
+function loNpcAllowed() { var q = loList().filter(function (p) { return !p.lord; })[0], ban = q ? loBanned(q) : []; return LOL.DIE_IDS.filter(function (d) { return ban.indexOf(d) < 0; }); }
+function loNext() {   /* ปุ่มครูหลังเฉลย */
+  var L = H.lo;
+  if (H.phase === "lo_rev") { if (L.ev && L.ev.stage === "pending") loEvStart(); else loContinue(); }
+  else if (H.phase === "lo_voted") loRound(L.vote.round);
+  else if (H.phase === "lo_evd") loEvdNext();
+  else return;
+  changed();
+}
+function loContinue() {
+  var t = H.lo.round;
+  if (t >= LO.ROUNDS) { setPhase("lo_end", 0); return; }
+  if (t === 4) return loBreak();
+  if (t === 2 || t === 6) return loVote(t + 1);
+  loRound(t + 1);
+}
+function loVote(t) {
+  var L = H.lo, ps = loList(), top = t === 5, grp;
+  if (top) { var mx = Math.max.apply(null, ps.map(function (p) { return p.acc; })); grp = ps.filter(function (p) { return p.acc === mx; }); }
+  else grp = LOL.votingGroup(ps.map(function (p) { return p.acc; }), loEng()).map(function (i) { return ps[i]; });
+  L.vote = { round: t, kind: top ? "top1" : "lower", opts: LOL.voteOptions(L.rules.concat(L.specialShown ? [L.special] : []).filter(Boolean)), voters: grp.map(function (p) { return p.pid; }), votes: {}, res: null };
+  setPhase("lo_vote", LO.T_VOTE);
+}
+function loEndVote() {
+  var L = H.lo, V = L.vote, list = Object.keys(V.votes).map(function (pid) { return { opt: V.votes[pid][0], t: V.votes[pid][1] }; });
+  V.res = LOL.voteWinner(V.opts, list);
+  V.drop = L.rules.length >= 2 ? L.rules[0] : null;
+  L.rules.push(V.res.win); if (L.rules.length > 2) L.rules.shift();
+  setPhase("lo_voted", LO.T_VOTED);
+}
+function loBreak() {
+  var L = H.lo;
+  L.special = loPick(LOL.RULES.filter(function (r) { return L.rules.indexOf(r) < 0; })); L.specialShown = true;   /* กฎรอบ 9 เปิดตอนพักครึ่ง ไม่ซ้ำกับกฎที่ทำงานอยู่ */
+  loList().forEach(function (p) { p.brkDone = false; p.brkChanged = false; });
+  setPhase("lo_break", LO.T_BREAK);
+}
+/* The 67 Event */
+function loEvStart() {
+  var E = H.lo.ev;
+  if (E.opts.length === 1) { E.pick = E.opts[0]; E.how = "only"; E.tally = {}; return loApplyEv(); }
+  E.stage = "choose"; setPhase("lo_ev", LO.T_EV);
+}
+function loEndEv() {
+  var E = H.lo.ev, cnt = {};
+  E.opts.forEach(function (o) { cnt[o] = 0; });
+  Object.keys(E.votes).forEach(function (pid) { cnt[E.votes[pid][0]]++; });
+  var mx = Math.max(cnt[E.opts[0]], cnt[E.opts[1]]), tied = E.opts.filter(function (o) { return cnt[o] === mx; });
+  E.pick = mx && tied.length === 1 ? tied[0] : loPick(tied);
+  E.how = !mx ? "random" : tied.length > 1 ? "tie" : "pick"; E.tally = cnt;
+  loApplyEv();
+}
+function loApplyEv() {
+  var L = H.lo, E = L.ev, ev = E.pick, lords = loLords(), ps = loList();
+  E.stage = "apply"; L.evUsed.push(ev);
+  if (ev === "fanum") {
+    var r = LOL.applyFanum(ps.map(function (p) { return p.acc; }), lords.map(function (p) { return L.order.indexOf(p.pid); }), ps.map(function (p) { return !!p.shLast; }), { fanumTie: "order" },
+      ps.map(function (p) { return p.hist; }), ps.map(function () { return Math.random(); }));
+    E.fanum = {};
+    ps.forEach(function (p, i) { if (r.delta[i]) { E.fanum[p.pid] = r.delta[i]; p.acc = r.acc[i]; } });
+  } else if (ev === "aura") {   /* ชุด Mathmory ราคา 6–7 เหรียญ (17 คู่) */
+    var pool = loBuilds(function (c, e, k) { return k >= 6 && k <= 7; });
+    lords.forEach(function (p) { p.aura = true; var a = pool.slice(), o1 = a.splice(Math.floor(Math.random() * a.length), 1)[0]; p.auraOpts = [o1, loPick(a)]; p.auraPick = null; });
+    E.next = "aura";
+  } else if (ev === "cook") {
+    E.cook = { opts: LOL.voteOptions(L.rules.concat([L.specialShown ? L.special : null], L.curRules).filter(Boolean)), id: null, scope: null, lords: lords.map(function (p) { return p.pid; }), from: E.round + 1, to: LO.ROUNDS };
+    setPhase("lo_cook", LO.T_COOK); return;
+  } else if (ev === "god") lords.forEach(function (p) { p.god = 1; p.godLeft = 2; });
+  else if (ev === "locked") E.next = "locked";
+  else if (ev === "delulu") E.delulu = E.round + 1;
+  else if (ev === "brainrot") {   /* คู่ราคา 5 เหรียญของชุด Mathmory (8 คู่) */
+    var p5 = loBuilds(function (c, e, k) { return k === 5; }), others = ps.filter(function (p) { return !p.lord; });
+    others.forEach(function (p) { var b = loPick(p5); p.cond = b[0]; p.eff = b[1]; p.swapped = E.round; });
+    var top = LOL.rankOrder(ps.map(function (p) { return p.acc; }), ps.map(function (p) { return p.hist; }), ps.map(function () { return Math.random(); }), others.map(function (p) { return L.order.indexOf(p.pid); })).slice(0, 3);
+    top.forEach(function (i) { ps[i].revealed = true; });
+    E.brain = { round: E.round, shown: top.map(function (i) { var p = ps[i]; return { pid: p.pid, c: p.cond, e: p.eff }; }) };
+  } else if (ev === "npc") E.npc = { rounds: [E.round + 1, E.round + 2].filter(function (r) { return r <= LO.ROUNDS; }), die: {}, lords: E.lords.slice() };
+  setPhase("lo_evd", LO.T_EVD);
+}
+function loEvdNext() {
+  var L = H.lo, E = L.ev, nx = E.next; E.next = null;
+  if (nx === "aura") setPhase("lo_aura", LO.T_AURA);
+  else if (nx === "locked") { loList().forEach(function (p) { p.lockOld = { cond: p.cond, eff: p.eff }; p.lockDone = false; }); setPhase("lo_locked", LO.T_LOCK); }
+  else { E.stage = "done"; loContinue(); }
+}
+function loLockOk(p, c, e) { var o = p.lockOld; return LO_CONDS.indexOf(c) >= 0 && LO_EFFS.indexOf(e) >= 0 && c !== o.cond && e !== o.eff && loCost(c, e) <= (p.lord ? LO.LOCK_LORD : LO.LOCK_BUDGET); }
+function loEndAura() { loLords().forEach(function (p) { if (p.auraPick == null) { p.auraPick = Math.random() < .5 ? 0 : 1; p.auraAuto = true; } var b = p.auraOpts[p.auraPick]; p.cond = b[0]; p.eff = b[1]; }); H.lo.ev.stage = "done"; loContinue(); }
+function loEndCook() { var C = H.lo.ev.cook; if (!C.id) { C.id = loPick(C.opts); C.scope = "all"; C.auto = true; } setPhase("lo_evd", LO.T_EVD); }
+function loEndLocked() {
+  loList().forEach(function (p) { if (p.lockDone) return; var b = loPick(loBuilds(function (c, e) { return loLockOk(p, c, e); })); p.cond = b[0]; p.eff = b[1]; p.lockDone = true; p.lockAuto = true; });
+  H.lo.ev.stage = "done"; loContinue();
+}
+function loEndNpc() {
+  var L = H.lo, NV = L.ev.npcVotes, cnt = {}, al = loNpcAllowed(), mx = 0;
+  Object.keys(NV).forEach(function (pid) { cnt[NV[pid][0]] = (cnt[NV[pid][0]] || 0) + 1; });
+  Object.keys(cnt).forEach(function (d) { if (cnt[d] > mx) mx = cnt[d]; });
+  var top = al.filter(function (d) { return mx && cnt[d] === mx; });
+  L.npcDie = top.length ? loPick(top) : loPick(al); L.ev.npc.die[L.round] = L.npcDie;
+  loBeginPick();
+}
+function loEndBreak() { loList().forEach(function (p) { p.brkDone = true; }); loVote(5); }
+function loTick() {
+  if (H.paused || !H.deadline || Date.now() < H.deadline) return;
+  var ph = H.phase;
+  if (ph === "lo_pick") loEndPick();
+  else if (ph === "lo_guess") loRollAll();
+  else if (ph === "lo_god") loEndGod();
+  else if (ph === "lo_reroll") loScore();
+  else if (ph === "lo_vote") loEndVote();
+  else if (ph === "lo_voted") loRound(H.lo.vote.round);
+  else if (ph === "lo_break") loEndBreak();
+  else if (ph === "lo_ev") loEndEv();
+  else if (ph === "lo_evd") loEvdNext();
+  else if (ph === "lo_aura") loEndAura();
+  else if (ph === "lo_cook") loEndCook();
+  else if (ph === "lo_locked") loEndLocked();
+  else if (ph === "lo_npc") loEndNpc();
+  else return;
+  changed();
+}
+function loSkip() { if (H.deadline || H.paused) { H.paused = 0; H.deadline = Date.now() - 1; loTick(); } }
+function loSoon(ms) { if (H.deadline) H.deadline = Math.min(H.deadline, Date.now() + ms); }
+function loMsg(d, m) {
+  var L = H.lo, p = L && loP(d.pid), ph = H.phase; if (!p || H.paused) return;
+  var a = m.a;
+  if (a === "pick" && ph === "lo_pick") {
+    if (!LOL.DICE[m.die] || loBanned(p).indexOf(m.die) >= 0 || p.npcForced) return;
+    p.die = m.die; p.godNow = !!m.god && p.lord && p.god === 1;
+    if (loList().every(function (q) { return q.die; })) loSoon(800);
+  } else if (a === "guess" && ph === "lo_guess") {
+    if (p.lord || LOL.DICE[p.die].indexOf(m.x) < 0) return;
+    p.guess = m.x; if (loList().every(function (q) { return q.lord || q.guess != null; })) loSoon(1200);
+  } else if (a === "face" && ph === "lo_god") {
+    if (!p.godNow || p.godX != null || LOL.DICE[p.die].indexOf(m.x) < 0) return;
+    p.godX = m.x; if (loList().every(function (q) { return !q.godNow || q.godX != null; })) loSoon(800);
+  } else if (a === "rr" && ph === "lo_reroll") {
+    if (!p.rrLeft || p.rrDone || p.rrBlock) return;
+    p.rrDone = true;
+    if (m.use) { p.x = loPick(LOL.DICE[p.die]); p.rerolled = true; p.rrLeft = Math.max(0, p.rrLeft - 1); }
+    if (loRrDone()) loSoon(1200);
+  } else if (a === "vote" && ph === "lo_vote") {
+    var V = L.vote; if (V.voters.indexOf(p.pid) < 0 || V.votes[p.pid] || V.opts.indexOf(m.opt) < 0) return;
+    V.votes[p.pid] = [m.opt, Date.now()]; if (V.voters.every(function (q) { return V.votes[q]; })) loSoon(1200);
+  } else if (a === "brk" && ph === "lo_break") {
+    if (p.brkDone) return;
+    if (!m.keep) { if (LO_CONDS.indexOf(m.cond) < 0 || LO_EFFS.indexOf(m.eff) < 0 || loCost(m.cond, m.eff) > LO.BRK_BUDGET) return; p.cond = m.cond; p.eff = m.eff; }
+    p.brkDone = true; p.brkChanged = !m.keep; if (loList().every(function (q) { return q.brkDone; })) loSoon(1500);
+  } else if (a === "ev" && ph === "lo_ev") {
+    var E = L.ev; if (loCtl().indexOf(p.pid) < 0 || E.votes[p.pid] || E.opts.indexOf(m.ev) < 0) return;
+    E.votes[p.pid] = [m.ev, Date.now()]; if (loLords().every(function (q) { return E.votes[q.pid]; })) loSoon(800);
+  } else if (a === "aura" && ph === "lo_aura") {
+    if (loCtl().indexOf(p.pid) < 0 || !p.auraOpts || p.auraPick != null || (m.i !== 0 && m.i !== 1)) return;
+    p.auraPick = m.i; if (loLords().every(function (q) { return q.auraPick != null; })) loSoon(800);
+  } else if (a === "cook" && ph === "lo_cook") {
+    var C = L.ev.cook; if (loCtl().indexOf(p.pid) < 0 || C.id || C.opts.indexOf(m.id) < 0 || !LO_SCOPE_T[m.scope]) return;
+    C.id = m.id; C.scope = m.scope; loSoon(800);
+  } else if (a === "lock" && ph === "lo_locked") {
+    if (p.lockDone || !loLockOk(p, m.cond, m.eff)) return;
+    p.cond = m.cond; p.eff = m.eff; p.lockDone = true; if (loList().every(function (q) { return q.lockDone; })) loSoon(1500);
+  } else if (a === "npc" && ph === "lo_npc") {
+    var NV = L.ev.npcVotes; if (loCtl().indexOf(p.pid) < 0 || NV[p.pid] || loNpcAllowed().indexOf(m.die) < 0) return;
+    NV[p.pid] = [m.die, Date.now()]; if (loCtl().every(function (pid) { return NV[pid]; })) loSoon(800);
+  } else return;
+  changed();
+}
+/* จบมินิเกม: คะแนนดิบ = คะแนนสะสมหลังรอบ 9; ไทเบรก = คะแนนรอบ 9 มากกว่า → รอบ 8, 7, ... → อันดับร่วม */
+function loRaw(pid) { return loP(pid) ? loP(pid).acc : 0; }
+function loCmp(a, b) {
+  var A = loP(a), B = loP(b); if (B.acc !== A.acc) return B.acc - A.acc;
+  for (var t = Math.max(A.hist.length, B.hist.length) - 1; t >= 0; t--) { var d = (B.hist[t] || 0) - (A.hist[t] || 0); if (d) return d; }
+  return 0;
+}
+function loFinish() { if (H.phase === "lo_end") { mgResult(5, loRaw, loCmp); changed(); } }
+
+/* สถานะสำหรับมือถือ (ข้อมูลส่วนตัวของแต่ละเครื่องอยู่ใน me[pid].lo แบบมินิเกมอื่น) */
+function loPub(st) {
+  var L = H.lo, ph = H.phase, ps = loList(), rk = compRank(L.order, loCmp);
+  var o = { round: L.round, rules: L.curRules, special: L.specialShown ? L.special : null, banned: L.banned, lucky: L.lucky, cx: Math.ceil(ps.length / 5),
+    pset: L.pset ? (ph === "lo_rev" ? L.pset : [L.pset[0], null, L.pset[2]]) : null, cook: L.cookNow ? { id: L.cookNow.id, all: !L.cookNow.scope } : null, npcDie: L.npcDie, delulu: L.delulu,
+    lords: ps.filter(function (p) { return p.lord; }).map(function (p) { return p.pid; }), cl: loCtl(), n: ps.length,
+    board: ps.slice().sort(function (a, b) { return rk[a.pid] - rk[b.pid]; }).slice(0, 10).map(function (p) { return { n: loName(p), acc: p.acc, r: rk[p.pid], lord: p.lord }; }) };
+  if (ph === "lo_vote" || ph === "lo_voted") { var V = L.vote; o.vote = { round: V.round, kind: V.kind, opts: V.opts, voters: V.voters, nv: Object.keys(V.votes).length, res: ph === "lo_voted" ? V.res : null, drop: ph === "lo_voted" ? V.drop : null }; }
+  if (L.ev && L.ev.stage !== "pending" && /^lo_(ev|evd|aura|cook|locked)$/.test(ph)) {
+    var E = L.ev; o.ev = { opts: E.opts, pick: ph === "lo_ev" ? null : E.pick || null, how: E.how || null, lords: E.lords.map(function (pid) { return loName(loP(pid)); }) };
+    if (E.fanum && E.pick === "fanum") o.ev.fanum = Object.keys(E.fanum).map(function (pid) { return [loName(loP(pid)), E.fanum[pid]]; });
+    if (E.cook && E.pick === "cook") o.ev.cook = { opts: E.cook.opts, id: ph === "lo_cook" ? null : E.cook.id, scope: ph === "lo_cook" ? null : E.cook.scope };
+    if (E.brain && E.pick === "brainrot") o.ev.brain = E.brain.shown.map(function (s) { var t = loRuleTxt(s.c, s.e); return { n: loName(loP(s.pid)), t: t }; });
+  }
+  if (ph === "lo_rev") o.stat = L.room;
+  st.lo = o;
+  ps.forEach(function (p) {
+    var me = st.me[p.pid]; if (!me || !me.play) return;
+    var q = { cond: p.cond, eff: p.eff, acc: p.acc, rank: rk[p.pid], of: ps.length, rrLeft: p.rrLeft, die: p.die, lord: p.lord, aura: p.aura, god: p.god, godLeft: p.godLeft, how: p.how, revealed: p.revealed, swapped: p.swapped };
+    if (ph === "lo_pick") { q.ban = loBanned(p); q.forced = !!p.npcForced; q.godNow = !!p.godNow; }
+    if (ph === "lo_reroll" || ph === "lo_rev" || ph === "lo_god") { q.x = p.x; q.rrDone = p.rrDone; q.rrBlock = !!p.rrBlock; q.rerolled = p.rerolled; q.godNow = !!p.godNow; q.godX = p.godX; }
+    if (ph === "lo_guess" || ph === "lo_reroll" || ph === "lo_god") q.guess = p.guess;
+    if (ph === "lo_rev") { q.det = p.det; q.rkBefore = p.rkBefore; }
+    if (ph === "lo_vote" && L.vote.votes[p.pid]) q.myVote = L.vote.votes[p.pid][0];
+    if (ph === "lo_break") { q.brkDone = !!p.brkDone; q.brkChanged = !!p.brkChanged; }
+    if (ph === "lo_ev" && L.ev.votes[p.pid]) q.myEv = L.ev.votes[p.pid][0];
+    if (ph === "lo_aura" && p.auraOpts) { q.auraOpts = p.auraOpts; q.auraPick = p.auraPick; }
+    if (ph === "lo_cook") q.cookDone = !!L.ev.cook.id;
+    if (ph === "lo_locked") { q.lockOld = p.lockOld; q.lockDone = !!p.lockDone; }
+    if (ph === "lo_npc") { q.npcAl = loNpcAllowed(); if (L.ev.npcVotes[p.pid]) q.myNpc = L.ev.npcVotes[p.pid][0]; }
+    if (ph === "lo_end") q.hist = p.hist;
+    me.lo = q;
+  });
+}
+
+/* ---------- หน้าจอใหญ่ (ใช้งานได้ หน้าตาจะปรับทีหลังพร้อม UX/UI) ---------- */
+var LO_PH_T = { lo_pick: "เลือกลูกเต๋า", lo_guess: "Delulu: ทายเลข", lo_god: "GOD MODE: เลือกแต้ม", lo_reroll: "ทอยใหม่ไหม?", lo_rev: "ผลรอบ", lo_vote: "โหวตกฎส่วนรวม", lo_voted: "ผลโหวต",
+  lo_break: "พักครึ่ง", lo_ev: "The 67 Event", lo_evd: "The 67 Event", lo_aura: "Aura Farming", lo_cook: "Let Him Cook", lo_locked: "Locked In", lo_npc: "NPC Mode", lo_end: "จบ 9 รอบ" };
+function loRuleCard(id, tag) { return '<div class="lorc"><b>' + esc(LO_RULE_T[id]) + (tag ? ' <span class="lotag">' + tag + "</span>" : "") + "</b><span>" + esc(LO_RULE_D[id].replace("x คน", Math.ceil(H.lo.order.length / 5) + " คน")) + "</span></div>"; }
+function loRulesPanel() {
+  var L = H.lo, h = L.curRules.map(function (id, i) { return loRuleCard(id, L.round === LO.ROUNDS && id === L.special && i === L.curRules.length - 1 ? "กฎรอบสุดท้าย" : ""); }).join("");
+  if (L.cookNow) h += loRuleCard(L.cookNow.id, "Let Him Cook: " + (L.cookNow.scope ? (L.ev.cook.scope === "me" ? "เฉพาะ Sigma Lord" : "ยกเว้น Sigma Lord") : "ทุกคน"));
+  var extra = [];
+  if (L.banned.length) extra.push("ห้ามใช้: " + L.banned.map(function (d) { return LO_DIE_T[d]; }).join(", "));
+  if (L.lucky != null) extra.push("เลขนำโชครอบนี้: " + L.lucky);
+  if (L.pset) extra.push("เลขเฉพาะกิจ: " + (H.phase === "lo_rev" ? L.pset.join(", ") : L.pset[0] + ", ?, " + L.pset[2]));
+  if (L.npcDie) extra.push("NPC Mode: ทุกคนยกเว้น Sigma Lord ใช้" + LO_DIE_T[L.npcDie]);
+  if (L.delulu) extra.push("Delulu: รอบนี้ต้องทายเลขก่อนทอย");
+  if (L.specialShown && L.round < LO.ROUNDS) extra.push("กฎรอบ 9 (เพิ่มเป็นข้อที่ 3): " + LO_RULE_T[L.special]);
+  return '<div class="card" style="gap:10px"><div class="ct">กฎส่วนรวมรอบนี้</div>' + h + (extra.length ? '<div class="sub" style="font-size:24px">' + extra.map(esc).join("<br>") + "</div>" : "") + "</div>";
+}
+function loBoardHtml(n) {
+  var ps = loList(), rk = compRank(H.lo.order, loCmp), s = ps.slice().sort(function (a, b) { return rk[a.pid] - rk[b.pid]; });
+  return '<div class="card" style="gap:6px;width:560px;flex:none"><div class="ct">อันดับ</div>' + s.slice(0, n).map(function (p) { return '<div class="lrow' + (rk[p.pid] === 1 ? " top" : "") + '" style="padding:4px 14px"><span class="n">' + rk[p.pid] + '</span><span class="nm" style="font-size:26px">' + (p.lord ? "👑 " : "") + esc(loName(p)) + '</span><span class="sc">' + p.acc + "</span></div>"; }).join("") + (s.length > n ? '<div class="sub">และอีก ' + (s.length - n) + " เครื่อง</div>" : "") + "</div>";
+}
+function loHd(title, sub, timer) { return '<div class="hd"><div class="l" style="width:1100px">' + hdTags() + '<h1 class="h1">' + title + '</h1><div class="sub">' + sub + "</div></div>" + (timer ? clockHtml() : "") + '<div class="r"></div></div>'; }
+function loFt(btn, extra) { return '<div class="ft"><div class="l">' + (joinPill() || "<span>" + (extra || "") + "</span>") + '</div><div class="r">' + (H.deadline || H.paused ? '<button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb" data-a="loskip">ข้ามเวลา ▶</button>' : "") + (btn || "") + "</div></div>"; }
+function loCnt(f) { var ps = loList(); return ps.filter(f).length + " / " + ps.length; }
+function loHost() {
+  var L = H.lo, ph = H.phase, rd = "รอบ " + L.round + "/" + LO.ROUNDS + (L.round === LO.ROUNDS ? " (คะแนนรอบ ×2)" : ""), mid = "";
+  if (ph === "lo_pick") mid = '<div class="pf" style="font-size:44px;font-weight:700">เลือกลูกเต๋าบนมือถือ</div><div class="sub">เลือกแล้ว ' + loCnt(function (p) { return p.die; }) + "</div>" + loDiceHtml();
+  else if (ph === "lo_guess") mid = '<div class="pf" style="font-size:44px;font-weight:700">Delulu! ทายว่าตัวเองจะทอยได้เลขอะไร</div><div class="sub">ทายผิดหรือไม่ทาย เสียคะแนนสะสม 6 (Sigma Lord ไม่ต้องทาย) ทายแล้ว ' + loCnt(function (p) { return p.lord || p.guess != null; }) + "</div>";
+  else if (ph === "lo_god") mid = '<div class="pf" style="font-size:44px;font-weight:700">GOD MODE: Sigma Lord กำลังเลือกแต้มลูกเต๋าของตัวเอง</div>';
+  else if (ph === "lo_reroll") mid = '<div class="pf" style="font-size:44px;font-weight:700">ทอยแล้ว ดูเลขของตัวเองบนมือถือ</div><div class="sub">คนที่ยังมีสิทธิ์ทอยใหม่ (ทั้งเกม 1 ครั้ง) ตัดสินใจ ' + loCnt(function (p) { return !p.rrLeft || p.rrDone || p.rrBlock; }) + "</div>";
+  else if (ph === "lo_rev") return loHostRev();
+  else if (ph === "lo_vote" || ph === "lo_voted") return loHostVote();
+  else if (ph === "lo_break") mid = '<div class="pf" style="font-size:44px;font-weight:700">เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ (งบไม่เกิน 6 เหรียญ หรือใช้กฎเดิม)</div><div class="sub">เสร็จแล้ว ' + loCnt(function (p) { return p.brkDone; }) + '</div><div class="pf" style="font-size:36px;font-weight:700;color:#FFD84D;margin-top:20px">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div>' + loRuleCard(L.special);
+  else if (/^lo_(ev|evd|aura|cook|locked|npc)$/.test(ph)) return loHostEv();
+  else if (ph === "lo_end") return loHd("จบ 9 รอบ", "คะแนนสะสมหลังรอบ 9 คือคะแนนของมินิเกมนี้", false) + '<div style="flex:1;min-height:0;display:flex;gap:24px;justify-content:center">' + loBoardHtml(12) + "</div>" +
+    '<div class="ft"><div class="l"><span>คะแนนเท่ากัน ใครได้คะแนนรอบสุดท้ายมากกว่าชนะ ถ้ายังเท่ากัน ดูรอบก่อนหน้า</span></div><div class="r"><button class="hb p" data-a="lofinish">สรุปมินิเกม Logic over Luck ▶</button></div></div>';
+  return loHd(LO_PH_T[ph] || "", rd, true) + '<div style="flex:1;min-height:0;display:flex;gap:24px"><div style="flex:1;display:flex;flex-direction:column;gap:16px">' + mid + "</div>" + '<div style="width:640px;display:flex;flex-direction:column;gap:16px">' + loRulesPanel() + "</div>" + loBoardHtml(8) + "</div>" + loFt("", "");
+}
+function loDiceHtml() { return '<div style="display:flex;gap:14px;flex-wrap:wrap">' + LOL.DIE_IDS.map(function (d) { var ban = H.lo.banned.indexOf(d) >= 0; return '<div class="card" style="padding:14px 20px;gap:4px;' + (ban ? "opacity:.4" : "") + '"><b class="pf" style="font-size:26px">' + LO_DIE_T[d] + (ban ? " (ห้ามใช้)" : "") + '</b><span style="font-size:24px;color:#C9D3EA">' + LOL.DICE[d].join(" ") + "</span></div>"; }).join("") + "</div>"; }
+function loStepTxt(s) {
+  if (s.k === "face") return "หน้าเต๋า " + s.v + (s.cursed ? " (พากันลงเหว เป็น 0)" : "");
+  if (s.k === "personal") return s.fired ? "กฎส่วนตัวผ่าน " + (s.d >= 0 ? "+" : "") + s.d : "กฎส่วนตัวไม่ผ่าน";
+  if (s.k === "next6") return "+" + s.d + " จากรอบก่อน";
+  if (s.k === "common") return LO_RULE_T[s.id] + " " + (s.d > 0 ? "+" : "") + s.d;
+  if (s.k === "floor") return "ติดลบปัดเป็น 0";
+  if (s.k === "bust") return "อย่าบินสูงในฝูงไก่: เกิน 10 เป็น 0";
+  if (s.k === "gain") return "ป่วน +" + s.d;
+  if (s.k === "double") return "รอบสุดท้าย ×2";
+  return "";
+}
+function loHostRev() {
+  var L = H.lo, ps = loList(), rk = compRank(L.order, loCmp), s = ps.slice().sort(function (a, b) { return rk[a.pid] - rk[b.pid]; });
+  var rows = s.slice(0, 12).map(function (p) {
+    var d = p.det || {}, mv = p.rkBefore - rk[p.pid], extra = [];
+    if (d.stolen) extra.push("โดนป่วน −" + d.stolen); if (d.crowded) extra.push("ภาษีสังคม " + d.crowded); if (d.robin) extra.push("โรบินฮู้ด " + (d.robin > 0 ? "+" : "") + d.robin); if (d.delulu) extra.push("Delulu " + d.delulu);
+    return '<tr><td class="num" style="text-align:left">' + rk[p.pid] + ' <span class="' + (mv > 0 ? "up" : mv < 0 ? "down" : "same") + '" style="font-size:20px">' + (mv > 0 ? "▲" + mv : mv < 0 ? "▼" + (-mv) : "–") + '</span></td><td class="pf" style="font-weight:700">' + (p.lord ? "👑 " : "") + esc(loName(p)) + "</td><td>" + LO_DIE_T[p.prevDie].replace("ลูกเต๋า", "") + '</td><td class="num">' + p.prevX + (p.rerolled ? " ↻" : "") + "</td><td>" + (d.fired ? '<span class="okc">ผ่าน</span>' : '<span class="same">ไม่ผ่าน</span>') + '</td><td style="font-size:20px;color:#C9D3EA">' + esc(extra.join(", ")) + '</td><td class="num">+' + p.rp + '</td><td class="num"><span class="badge">' + p.acc + "</span></td></tr>";
+  }).join("");
+  var st = L.room ? "ค่าเฉลี่ย " + (Math.round(L.room.mean * 100) / 100) + " ฐานนิยม " + (L.room.mode.length ? L.room.mode.join(", ") : "ไม่มี") + " มัธยฐาน " + L.room.median.join(" หรือ ") : "";
+  var evNote = L.ev && L.ev.stage === "pending" ? '<span class="pill" style="background:#FFD84D;color:#14213D">👑 ' + esc(L.ev.lords.map(function (pid) { return loName(loP(pid)); }).join(", ")) + " ได้ 67 พอดี! The 67 Event</span>" : "<span>" + esc(st) + "</span>";
+  var nx = L.ev && L.ev.stage === "pending" ? "The 67 Event ▶" : L.round >= LO.ROUNDS ? "ดูผลรวม ▶" : L.round === 4 ? "พักครึ่ง ▶" : L.round === 2 || L.round === 6 ? "โหวตกฎ ▶" : "รอบถัดไป ▶";
+  return loHd("ผลรอบ " + L.round, "ดูรายละเอียดของตัวเองบนมือถือ", false) + '<div style="flex:1;min-height:0;display:flex;gap:24px"><div class="card" style="flex:1;overflow:hidden"><table class="tbl"><tr><th>อันดับ</th><th>ชื่อ</th><th>เต๋า</th><th style="text-align:right">ทอยได้</th><th>กฎส่วนตัว</th><th></th><th style="text-align:right">คะแนนรอบ</th><th style="text-align:right">สะสม</th></tr>' + rows + "</table>" + (s.length > 12 ? '<div class="sub">และอีก ' + (s.length - 12) + " เครื่อง</div>" : "") + "</div>" +
+    '<div style="width:560px;display:flex;flex-direction:column;gap:16px">' + loRulesPanel() + "</div></div>" + '<div class="ft"><div class="l">' + evNote + '</div><div class="r"><button class="hb p" data-a="lonext">' + nx + "</button></div></div>";
+}
+function loHostVote() {
+  var L = H.lo, V = L.vote, done = H.phase === "lo_voted";
+  var who = V.kind === "top1" ? "อันดับ 1 (" + V.voters.map(function (pid) { return loName(loP(pid)); }).join(", ") + ") เลือก 1 จาก 3" : "ครึ่งล่าง " + V.voters.length + " เครื่องโหวต";
+  var opts = V.opts.map(function (id) { var win = done && V.res.win === id; return '<div class="card" style="flex:1;' + (win ? "border:4px solid #FFD84D" : done ? "opacity:.5" : "") + '"><div class="pf" style="font-size:34px;font-weight:800">' + esc(LO_RULE_T[id]) + (done ? ' <span class="badge">' + (V.res.tally[id] || 0) + " เสียง</span>" : "") + '</div><div style="font-size:26px;color:#C9D3EA">' + esc(LO_RULE_D[id].replace("x คน", Math.ceil(L.order.length / 5) + " คน")) + "</div></div>"; }).join("");
+  return loHd(done ? "กฎใหม่: " + esc(LO_RULE_T[V.res.win]) : "กฎส่วนรวมสำหรับรอบ " + V.round, who + (done && V.drop ? " กฎที่หลุด: " + esc(LO_RULE_T[V.drop]) : "") + (done && V.res.how === "random" ? " (ไม่มีใครเลือก ระบบสุ่ม)" : done && V.res.how === "tie" ? " (เสียงเท่ากัน ใช้ข้อที่มีคนเลือกก่อน)" : ""), !done) +
+    '<div style="flex:1;min-height:0;display:flex;gap:24px;align-items:stretch">' + opts + "</div>" + (done ? "" : '<div class="sub">โหวตแล้ว ' + Object.keys(V.votes).length + " / " + V.voters.length + "</div>") +
+    '<div class="ft"><div class="l"><span>กฎส่วนรวมทำงานพร้อมกันได้ 2 ข้อ ข้อเก่าสุดหลุด</span></div><div class="r">' + (done ? '<button class="hb p" data-a="lonext">เริ่มรอบ ' + V.round + " ▶</button>" : '<button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb" data-a="loskip">ปิดโหวต ▶</button>') + "</div></div>";
+}
+function loHostEv() {
+  var L = H.lo, E = L.ev, ph = H.phase, lords = E.lords.map(function (pid) { return loName(loP(pid)); }).join(", "), body = "";
+  if (ph === "lo_ev") body = '<div class="sub" style="font-size:32px">👑 ' + esc(lords) + " เลือก 1 จาก 2 บนมือถือ</div>" + '<div style="display:flex;gap:24px">' + E.opts.map(function (id) { return '<div class="card" style="flex:1"><div class="pf" style="font-size:44px;font-weight:800;color:#FFD84D">' + LO_EV_T[id][0] + '</div><div style="font-size:30px">' + LO_EV_T[id][1] + "</div></div>"; }).join("") + "</div>";
+  else {
+    var id = E.pick, res = "";
+    if (id === "fanum") res = Object.keys(E.fanum || {}).map(function (pid) { return esc(loName(loP(pid))) + " " + (E.fanum[pid] > 0 ? "+" : "") + E.fanum[pid]; }).join(", ") || "ไม่มีใครเกิน 67 ไม่มีใครต้องจ่าย";
+    else if (id === "cook") res = ph === "lo_cook" ? "Sigma Lord กำลังเลือกกฎ: " + E.cook.opts.map(function (r) { return LO_RULE_T[r]; }).join(", ") : "กฎที่เพิ่ม: " + LO_RULE_T[E.cook.id] + " มีผลต่อ" + LO_SCOPE_T[E.cook.scope] + " รอบ " + E.cook.from + "–" + E.cook.to + (E.cook.auto ? " (หมดเวลา ระบบสุ่มให้)" : "");
+    else if (id === "brainrot") res = "เปิดเผยกฎ 3 อันดับแรก: " + E.brain.shown.map(function (s) { var t = loRuleTxt(s.c, s.e); return loName(loP(s.pid)) + " = " + t.cond + " → " + t.eff; }).join(" | ");
+    else if (id === "npc") res = "Sigma Lord เลือกลูกเต๋าให้คนอื่นในรอบ " + E.npc.rounds.join(" และ ");
+    else if (id === "delulu") res = "รอบ " + E.delulu + " ทุกคนยกเว้น Sigma Lord ต้องทายเลขก่อนทอย";
+    else if (id === "god") res = "Sigma Lord เลือกแต้มลูกเต๋าของตัวเองได้ 2 ครั้ง (ตอนเลือกเต๋า)";
+    else if (id === "aura") res = ph === "lo_aura" ? "Sigma Lord ได้โล่จนจบเกม และกำลังเลือกกฎส่วนตัวใหม่ 1 จาก 2" : "Sigma Lord ได้โล่จนจบเกม";
+    else if (id === "locked") res = ph === "lo_locked" ? "ทุกคนเปลี่ยนกฎส่วนตัวบนมือถือ เสร็จแล้ว " + loCnt(function (p) { return p.lockDone; }) : "";
+    body = '<div class="card"><div class="pf" style="font-size:56px;font-weight:800;color:#FFD84D">' + LO_EV_T[id][0] + '</div><div style="font-size:32px">' + LO_EV_T[id][1] + '</div><div class="pf" style="font-size:32px;font-weight:700;margin-top:10px">' + esc(res) + "</div>" + (E.how === "random" ? '<div class="sub">ไม่มีใครเลือก ระบบสุ่ม</div>' : E.how === "only" ? '<div class="sub">เหลือ Event เดียวที่ยังไม่เคยเกิด</div>' : "") + "</div>";
+  }
+  return loHd("The 67 Event", "👑 Sigma Lord: " + esc(lords) + " (ได้คะแนนสะสม 67 พอดี)", true) + '<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:24px">' + body + "</div>" + loFt(ph === "lo_evd" ? '<button class="hb p" data-a="lonext">ต่อไป ▶</button>' : "", "");
+}
+
+/* ---------- มือถือ ---------- */
+var LOP = { brk: { c: null, e: null }, lock: { c: null, e: null }, cook: { id: null, scope: null }, god: false };
+function loRuleBox(q, title) {
+  var t = loRuleTxt(q.cond, q.eff), C = TW_C[t.c];
+  return '<div class="box"><div class="muted">' + (title || "กฎส่วนตัวของคุณ") + " (" + t.cost + ' เหรียญ)</div><div class="twph"><span class="twpc" style="background:' + C.bg + ";color:" + C.fg + '"><span class="sy">' + twSym(t.c, 18) + "</span>" + t.d + '</span><div><div class="muted">ถ้า</div><b>' + t.cond + '</b><div class="muted" style="margin-top:4px">จะได้</div><b>' + t.eff + "</b></div></div></div>";
+}
+function loStatus(st, q) {
+  var lo = st.lo;
+  return '<div class="mdbar"><span class="c">รอบ ' + lo.round + "/" + LO.ROUNDS + "</span>" + (st.left != null ? tmHtml() : "") + '<span class="c">' + (q.lord ? "👑 " : "") + q.acc + " คะแนน อันดับ " + q.rank + "/" + q.of + "</span></div>" +
+    '<div class="muted" style="font-size:13px">ทอยใหม่เหลือ ' + q.rrLeft + " ครั้ง" + (q.aura ? " มีโล่จนจบเกม" : "") + (q.god === 1 ? " GOD MODE เหลือ " + q.godLeft + " ครั้ง" : "") + "</div>";
+}
+function loCommonP(st) {
+  var lo = st.lo, ids = lo.rules.slice(); if (lo.cook && ids.indexOf(lo.cook.id) < 0) ids.push(lo.cook.id);
+  return '<div class="box" style="gap:4px"><div class="muted">กฎส่วนรวมรอบนี้</div>' + ids.map(function (id) { return '<div><b class="pf">' + esc(LO_RULE_T[id]) + '</b> <span class="muted" style="font-size:13px">' + esc(LO_RULE_D[id].replace("x คน", lo.cx + " คน")) + "</span></div>"; }).join("") +
+    (lo.lucky != null ? '<div class="muted">เลขนำโชค: <b>' + lo.lucky + "</b></div>" : "") + (lo.pset ? '<div class="muted">เลขเฉพาะกิจ: <b>' + lo.pset.map(function (v) { return v == null ? "?" : v; }).join(", ") + "</b></div>" : "") + "</div>";
+}
+function loBuilder(st, sel, okFn, act, note) {
+  var h = '<div class="muted">เลข = เงื่อนไข</div><div class="lobg">' + LO_CONDS.map(function (c, i) { var D = TW_D[i + 1]; return '<button class="lob' + (sel.c === c ? " on" : "") + '" data-a="losel" data-f="c" data-v="' + c + '"><b>' + (i + 1) + "</b> " + D.t + " <small>" + D.p + " เหรียญ</small></button>"; }).join("") + "</div>" +
+    '<div class="muted">สี = ผล</div><div class="lobg">' + LO_EFFS.map(function (e, i) { var C = TW_C[i]; return '<button class="lob' + (sel.e === e ? " on" : "") + '" data-a="losel" data-f="e" data-v="' + e + '"><span class="lodot" style="background:' + C.bg + '"></span>' + C.t + " <small>" + C.p + " เหรียญ</small></button>"; }).join("") + "</div>";
+  var ok = sel.c && sel.e && okFn(sel.c, sel.e);
+  return h + '<div class="muted">' + (sel.c && sel.e ? "ราคา " + loCost(sel.c, sel.e) + " เหรียญ " + (ok ? "" : '<span class="err">ใช้ไม่ได้ (' + note + ")</span>") : "เลือกเลข 1 ข้อ และสี 1 ข้อ") + '</div><button class="go" data-a="' + act + '"' + (ok ? "" : " disabled") + ">ยืนยันกฎใหม่</button>";
+}
+function loPhone(st, m, head) {
+  var lo = st.lo, q = m.lo, ph = st.phase;
+  if (!q) return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
+  var top = loStatus(st, q), body = "", isCtl = lo.cl.indexOf(P.pid) >= 0;
+  if (ph === "lo_pick") {
+    if (q.forced) body = '<div class="box"><h2>NPC Mode</h2><div class="muted">Sigma Lord เลือกให้คุณใช้' + LO_DIE_T[q.die] + "</div></div>";
+    else body = '<div class="box"><h2>เลือกลูกเต๋า</h2>' + (q.god === 1 && q.lord ? '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:24px;min-height:24px" data-a="logod"' + (LOP.god ? " checked" : "") + "> ใช้ GOD MODE (เลือกแต้มเองหลังเลือกเต๋า เหลือ " + q.godLeft + " ครั้ง)</label>" : "") +
+      LOL.DIE_IDS.map(function (d) { var ban = q.ban.indexOf(d) >= 0; return '<button class="lodie' + (q.die === d ? " on" : "") + '" data-a="lodie" data-v="' + d + '"' + (ban ? " disabled" : "") + "><b>" + LO_DIE_T[d] + (ban ? " (ห้ามใช้)" : "") + "</b><span>" + LOL.DICE[d].join(" ") + "</span></button>"; }).join("") + (q.die ? '<div class="okc">เลือกแล้ว เปลี่ยนได้จนหมดเวลา</div>' : '<div class="muted">ไม่เลือก ใช้เต๋ารอบก่อน</div>') + "</div>";
+  } else if (ph === "lo_guess") {
+    body = q.lord ? '<div class="box"><div class="muted">คุณเป็น Sigma Lord ไม่ต้องทาย</div></div>' : '<div class="box"><h2>Delulu! ทายว่าจะทอยได้เลขอะไร</h2><div class="muted">' + LO_DIE_T[q.die] + " ทายผิดหรือไม่ทาย เสียคะแนนสะสม 6</div>" + '<div class="lofaces">' + LOL.DICE[q.die].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) { return '<button class="loface' + (q.guess === v ? " on" : "") + '" data-a="loguess" data-v="' + v + '">' + v + "</button>"; }).join("") + "</div></div>";
+  } else if (ph === "lo_god") {
+    body = q.godNow ? '<div class="box"><h2>GOD MODE: เลือกแต้ม</h2><div class="lofaces">' + LOL.DICE[q.die].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) { return '<button class="loface' + (q.godX === v ? " on" : "") + '" data-a="loface" data-v="' + v + '"' + (q.godX != null ? " disabled" : "") + ">" + v + "</button>"; }).join("") + "</div></div>" : '<div class="box"><div class="muted">Sigma Lord กำลังเลือกแต้ม</div></div>';
+  } else if (ph === "lo_reroll") {
+    var can = q.rrLeft > 0 && !q.rrDone && !q.rrBlock && !q.rerolled;
+    body = '<div class="box" style="text-align:center"><div class="muted">' + LO_DIE_T[q.die] + ' ทอยได้</div><div class="pf" style="font-size:72px;font-weight:800;line-height:1">' + q.x + "</div>" + (q.rerolled ? '<div class="muted">ทอยใหม่แล้ว</div>' : "") +
+      (can ? '<div style="display:flex;gap:8px"><button class="go ghost" style="flex:1" data-a="lorr" data-v="0">ใช้เลขนี้</button><button class="go" style="flex:1" data-a="lorr" data-v="1">ทอยใหม่ (เหลือ ' + q.rrLeft + " ครั้งทั้งเกม)</button></div>" : '<div class="muted">รอคนอื่นตัดสินใจทอยใหม่</div>') + "</div>";
+  } else if (ph === "lo_rev") {
+    var d = q.det || {};
+    body = '<div class="box"><h2>ผลรอบ ' + lo.round + '</h2><div class="pf" style="font-size:20px">' + LO_DIE_T[q.die] + " ทอยได้ <b>" + q.x + "</b></div>" + (d.steps || []).map(function (s) { var t = loStepTxt(s); return t ? '<div class="muted">' + esc(t) + "</div>" : ""; }).join("") +
+      (d.stolen ? '<div class="badc">โดนป่วน −' + d.stolen + " คะแนนสะสม</div>" : "") + (d.crowded ? '<div class="badc">ภาษีสังคม ' + d.crowded + "</div>" : "") + (d.robin ? '<div class="muted">โรบินฮู้ด ' + (d.robin > 0 ? "+" : "") + d.robin + "</div>" : "") + (d.delulu ? '<div class="badc">Delulu ทายผิด ' + d.delulu + "</div>" : d.guess != null ? '<div class="okc">Delulu ทายถูก</div>' : "") +
+      '<div class="big">+' + d.rp + ' <span style="font-size:18px;color:#B4BEDA">คะแนนรอบนี้</span></div><div class="pf" style="font-weight:700">คะแนนสะสม ' + d.acc0 + " → " + q.acc + " อันดับ " + q.rank + "</div></div>";
+    if (lo.stat) body += '<div class="muted">ค่าเฉลี่ยห้อง ' + (Math.round(lo.stat.mean * 100) / 100) + " ฐานนิยม " + (lo.stat.mode.length ? lo.stat.mode.join(", ") : "ไม่มี") + " มัธยฐาน " + lo.stat.median.join(" หรือ ") + "</div>";
+  } else if (ph === "lo_vote" || ph === "lo_voted") {
+    var V = lo.vote, me1 = V.voters.indexOf(P.pid) >= 0;
+    if (ph === "lo_voted") body = '<div class="box"><h2>กฎใหม่: ' + esc(LO_RULE_T[V.res.win]) + '</h2><div class="muted">' + esc(LO_RULE_D[V.res.win].replace("x คน", lo.cx + " คน")) + "</div>" + (V.drop ? '<div class="muted">กฎที่หลุด: ' + esc(LO_RULE_T[V.drop]) + "</div>" : "") + "</div>";
+    else body = '<div class="box"><h2>' + (V.kind === "top1" ? "อันดับ 1 เลือกกฎสำหรับรอบ " : "โหวตกฎสำหรับรอบ ") + V.round + "</h2>" + (me1 ? V.opts.map(function (id) { return '<button class="lodie' + (q.myVote === id ? " on" : "") + '" data-a="lovote" data-v="' + id + '"' + (q.myVote ? " disabled" : "") + "><b>" + esc(LO_RULE_T[id]) + "</b><span>" + esc(LO_RULE_D[id].replace("x คน", lo.cx + " คน")) + "</span></button>"; }).join("") + (q.myVote ? '<div class="okc">โหวตแล้ว</div>' : "") : '<div class="muted">' + (V.kind === "top1" ? "อันดับ 1 กำลังเลือก" : "ครึ่งล่างกำลังโหวต") + " ดูตัวเลือกบนจอใหญ่</div>") + "</div>";
+  } else if (ph === "lo_break") {
+    if (q.brkDone) body = '<div class="box"><h2>' + (q.brkChanged ? "เปลี่ยนกฎแล้ว" : "ใช้กฎเดิม") + '</h2><div class="muted">รอคนอื่น</div></div>';
+    else body = '<div class="box"><h2>พักครึ่ง: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง</h2><div class="muted">งบไม่เกิน ' + LO.BRK_BUDGET + ' เหรียญ ไม่กดอะไร = ใช้กฎเดิม</div><button class="go ghost" data-a="lokeep">ใช้กฎเดิม</button>' + loBuilder(st, LOP.brk, function (c, e) { return loCost(c, e) <= LO.BRK_BUDGET; }, "lobrk", "เกิน " + LO.BRK_BUDGET + " เหรียญ") + "</div>" +
+      (lo.special ? '<div class="box"><div class="muted">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div><b class="pf">' + esc(LO_RULE_T[lo.special]) + '</b><div class="muted">' + esc(LO_RULE_D[lo.special].replace("x คน", lo.cx + " คน")) + "</div></div>" : "");
+  } else if (ph === "lo_ev") {
+    body = '<div class="box"><h2>The 67 Event</h2>' + (isCtl ? '<div class="muted">คุณเป็น Sigma Lord เลือก 1 จาก 2</div>' + lo.ev.opts.map(function (id) { return '<button class="lodie' + (q.myEv === id ? " on" : "") + '" data-a="loev" data-v="' + id + '"' + (q.myEv ? " disabled" : "") + "><b>" + LO_EV_T[id][0] + "</b><span>" + LO_EV_T[id][1] + "</span></button>"; }).join("") : '<div class="muted">👑 ' + esc(lo.ev.lords.join(", ")) + " กำลังเลือก ดูบนจอใหญ่</div>") + "</div>";
+  } else if (ph === "lo_evd") {
+    var E = lo.ev, extra = "";
+    if (E.fanum) extra = E.fanum.map(function (f) { return esc(f[0]) + " " + (f[1] > 0 ? "+" : "") + f[1]; }).join(", ");
+    if (E.cook && E.cook.id) extra = "กฎที่เพิ่ม: " + LO_RULE_T[E.cook.id] + " มีผลต่อ" + LO_SCOPE_T[E.cook.scope];
+    if (E.brain) extra = E.brain.map(function (b) { return esc(b.n) + ": " + b.t.cond + " → " + b.t.eff; }).join("<br>");
+    body = '<div class="box"><h2>' + LO_EV_T[E.pick][0] + '</h2><div class="muted">' + LO_EV_T[E.pick][1] + "</div>" + (extra ? '<div class="pf" style="font-weight:700">' + extra + "</div>" : "") + (q.swapped === lo.round ? '<div class="badc">กฎส่วนตัวของคุณถูกสุ่มใหม่ ดูด้านล่าง</div>' : "") + "</div>";
+  } else if (ph === "lo_aura") {
+    body = q.auraOpts ? '<div class="box"><h2>Aura Farming: เลือกกฎใหม่</h2>' + q.auraOpts.map(function (b, i) { var t = loRuleTxt(b[0], b[1]); return '<button class="lodie' + (q.auraPick === i ? " on" : "") + '" data-a="loaura" data-v="' + i + '"' + (q.auraPick != null ? " disabled" : "") + "><b>" + t.cond + " → " + t.eff + "</b><span>" + t.cost + " เหรียญ</span></button>"; }).join("") + "</div>" : '<div class="box"><div class="muted">Sigma Lord กำลังเลือกกฎใหม่</div></div>';
+  } else if (ph === "lo_cook") {
+    body = isCtl && !q.cookDone ? '<div class="box"><h2>Let Him Cook</h2><div class="muted">เลือกกฎ 1 ข้อ</div>' + lo.ev.cook.opts.map(function (id) { return '<button class="lodie' + (LOP.cook.id === id ? " on" : "") + '" data-a="locook" data-f="id" data-v="' + id + '"><b>' + esc(LO_RULE_T[id]) + "</b><span>" + esc(LO_RULE_D[id].replace("x คน", lo.cx + " คน")) + "</span></button>"; }).join("") +
+      '<div class="muted">มีผลต่อ</div>' + ["all", "others", "me"].map(function (s) { return '<button class="lob' + (LOP.cook.scope === s ? " on" : "") + '" data-a="locook" data-f="scope" data-v="' + s + '">' + LO_SCOPE_T[s] + "</button>"; }).join("") + '<button class="go" data-a="locookgo"' + (LOP.cook.id && LOP.cook.scope ? "" : " disabled") + ">ยืนยัน</button></div>" : '<div class="box"><div class="muted">Sigma Lord กำลังเลือกกฎ</div></div>';
+  } else if (ph === "lo_locked") {
+    body = q.lockDone ? '<div class="box"><h2>เปลี่ยนกฎแล้ว</h2><div class="muted">รอคนอื่น</div></div>' : '<div class="box"><h2>Locked In: เปลี่ยนทั้งเลขและสี</h2><div class="muted">งบไม่เกิน ' + (q.lord ? LO.LOCK_LORD : LO.LOCK_BUDGET) + " เหรียญ ต้องไม่ใช้เลขเดิมและสีเดิม ไม่ทันเวลา ระบบสุ่มให้</div>" +
+      loBuilder(st, LOP.lock, function (c, e) { return c !== q.lockOld.cond && e !== q.lockOld.eff && loCost(c, e) <= (q.lord ? LO.LOCK_LORD : LO.LOCK_BUDGET); }, "lolock", "ต้องเปลี่ยนทั้งเลขและสี และไม่เกินงบ") + "</div>";
+  } else if (ph === "lo_npc") {
+    body = isCtl ? '<div class="box"><h2>NPC Mode: เลือกเต๋าให้ทุกคน</h2>' + q.npcAl.map(function (d) { return '<button class="lodie' + (q.myNpc === d ? " on" : "") + '" data-a="lonpc" data-v="' + d + '"' + (q.myNpc ? " disabled" : "") + "><b>" + LO_DIE_T[d] + "</b><span>" + LOL.DICE[d].join(" ") + "</span></button>"; }).join("") + "</div>" : '<div class="box"><div class="muted">Sigma Lord กำลังเลือกลูกเต๋าให้คุณ</div></div>';
+  } else if (ph === "lo_end") body = '<div class="box"><h2>จบ 9 รอบ</h2><div class="big">' + q.acc + ' <span style="font-size:20px;color:#B4BEDA">คะแนน</span></div><div class="pf" style="font-weight:700">อันดับ ' + q.rank + " จาก " + q.of + "</div></div>";
+  return '<div id="pw">' + top + body + loRuleBox(q) + (/^lo_(pick|guess|reroll|god)$/.test(ph) ? loCommonP(st) : "") + "</div>";
+}
+function loAct(a, b) {
+  var st = P.st, m = me(); if (!st || !st.lo || !m || !m.lo || st.paused) return;
+  var v = b.dataset.v, send = function (o) { o.type = "lo"; o.pid = P.pid; o.tok = P.tok; Net.send(o); };
+  if (a === "lodie") send({ a: "pick", die: v, god: LOP.god });
+  else if (a === "logod") { LOP.god = !LOP.god; if (m.lo.die) send({ a: "pick", die: m.lo.die, god: LOP.god }); }
+  else if (a === "loguess") send({ a: "guess", x: Number(v) });
+  else if (a === "loface") send({ a: "face", x: Number(v) });
+  else if (a === "lorr") send({ a: "rr", use: v === "1" });
+  else if (a === "lovote") send({ a: "vote", opt: v });
+  else if (a === "loev") send({ a: "ev", ev: v });
+  else if (a === "loaura") send({ a: "aura", i: Number(v) });
+  else if (a === "lonpc") send({ a: "npc", die: v });
+  else if (a === "lokeep") send({ a: "brk", keep: true });
+  else if (a === "losel") { var S = st.phase === "lo_locked" ? LOP.lock : LOP.brk; S[b.dataset.f] = v; }
+  else if (a === "lobrk") send({ a: "brk", cond: LOP.brk.c, eff: LOP.brk.e });
+  else if (a === "lolock") send({ a: "lock", cond: LOP.lock.c, eff: LOP.lock.e });
+  else if (a === "locook") LOP.cook[b.dataset.f] = v;
+  else if (a === "locookgo") send({ a: "cook", id: LOP.cook.id, scope: LOP.cook.scope });
   renderPlayer();
 }
 /* =====================================================================
@@ -2278,6 +3282,7 @@ function viewPhase(st, m) {
   if (st.mg === 2 && st.cp) return cpPhone(st, m, head);
   if (st.mg === 3 && st.cc) return ccPhone(st, m, head);
   if (st.mg === 4 && st.mm) return mmPhone(st, m, head);
+  if (st.mg === 5 && st.lo) return loPhone(st, m, head);
   return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
 }
 
@@ -2380,6 +3385,7 @@ function playerClick(e) {
   else if (a === "cphint") cpHintTap();
   else if (/^cc/.test(a)) ccAct(a, b);
   else if (/^(mm|tw)/.test(a)) mmAct(a, b);
+  else if (/^lo/.test(a)) loAct(a, b);
 }
 function playerBoot() {
   var hm = location.hash.match(/join=(\d{4})/); P.code = hm ? hm[1] : ss("sig1-code") || "";

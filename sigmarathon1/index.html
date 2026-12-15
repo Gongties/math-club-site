@@ -157,7 +157,7 @@ body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121503;
+var SIG_V = 2026121504;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -567,7 +567,7 @@ function mgResult(k, rawOf, cmp) {
   var units = eligDevs(k).map(function (d) { return d.pid; });
   var place = compRank(units, cmp), R = { raw: {}, place: {}, pts: {}, units: units, names: {}, late: [] };
   units.forEach(function (pid) {
-    R.raw[pid] = rawOf(pid); R.place[pid] = place[pid]; R.pts[pid] = clubPts(place[pid]); R.names[pid] = devName(devBy(pid));
+    R.raw[pid] = rawOf(pid); R.place[pid] = place[pid]; R.pts[pid] = R.raw[pid] === 0 ? 1 : clubPts(place[pid]);   /* เล่นแต่คะแนนดิบ 0 ได้ 1 (แผนหัวข้อ 2, ผู้ใช้ยืนยัน 2026-12-15) */ R.names[pid] = devName(devBy(pid));
     var ro = (H.roster && H.roster[k] && H.roster[k][pid]) || [];
     ro.concat(devBy(pid).mems).forEach(function (key) { var M = H.mem[key]; if (M && (ro.indexOf(key) >= 0 || M.from <= k) && M.pts[k] == null) { M.pts[k] = R.pts[pid]; M.raw[k] = R.raw[pid]; M.place[k] = R.place[pid]; } });
   });
@@ -823,7 +823,7 @@ function subRuns() {
   for (var k = 1; k <= MG_N; k++) {
     if (!H.res[k] || H.res[k].skipped) continue;
     var items = [];
-    for (var key in H.mem) { var M = H.mem[key]; if (M.sid && M.pts[k] != null) items.push({ student_id: M.sid, nick: M.nick, score: Math.round(M.raw[k] * 10) / 10, place: M.place[k] }); }
+    for (var key in H.mem) { var M = H.mem[key]; if (M.sid && M.pts[k] != null) items.push({ student_id: M.sid, nick: M.nick, score: Math.round(M.raw[k] * 10) / 10, place: M.pts[k] === 1 ? Math.max(M.place[k], 9) : M.place[k] });   /* ระบบคะแนนชมรมคิดจาก place (อันดับ 9 ลงไป = 1) คนที่ได้ 1 จึงส่ง place อย่างน้อย 9 */ }
     if (items.length) runs.push({ k: k, run: H.runBase + "-m" + k, items: items });
   }
   return runs;

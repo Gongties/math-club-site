@@ -252,7 +252,7 @@ button.mmpc:disabled{opacity:1}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121508;
+var SIG_V = 2026121509;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -2621,18 +2621,70 @@ var LO_RULE_D = {
   lucky: "ต้นรอบสุ่มเลข 1–7 ใครทอยได้เลขนั้น +6" };
 var LO_EV_T = {
   fanum: ["Fanum Tax", "5 อันดับแรกที่ได้คะแนนเกิน 67 คะแนน โดนหัก 2 คะแนนเพื่อมอบให้ Sigma Lord"],
-  aura: ["Aura Farming", "Sigma Lord ได้รับโล่จบเกม และได้สิทธิ์เลือก 1 จาก 2 กฎส่วนตัวใหม่ในราคา 6–7 เหรียญ"],
+  aura: ["Aura Farming", "Sigma Lord ได้รับโล่จบเกม และได้สิทธิ์เลือก 1 จาก 2 กฎส่วนตัวใหม่ในราคา 7–8 เหรียญ"],
   cook: ["Let Him Cook", "เพิ่มกฎส่วนรวม 1 ข้อ จนจบเกม และเลือกได้ว่ากฎจะมีผลต่อทุกคน คนอื่น หรือแค่ Sigma Lord เอง"],
   god: ["GOD MODE", "Sigma Lord ควบคุมแต้มจากการทอยลูกเต๋าของตัวเองได้ 2 ครั้ง"],
   locked: ["Locked In", "ทุกคนต้องเปลี่ยนกฎส่วนตัวทั้งเงื่อนไขและผลลัพธ์ภายใน 30 วินาที งบไม่เกิน 5 เหรียญ ส่วน Sigma Lord งบไม่เกิน 7 เหรียญ"],
   delulu: ["Delulu", "รอบหน้าผู้เล่นคนอื่นจะต้องทายว่าตัวเองจะทอยลูกเต๋าได้เลขอะไร ทายถูกรอด ทายผิดหัก 6 คะแนน"],
-  brainrot: ["Brainrot, No Cap", "ทุกคนยกเว้น Sigma Lord จะถูกสุ่มกฎส่วนตัวใหม่ ราคา 5 เหรียญ และ 3 อันดับแรกต้องเปิดเผยกฎ"],
+  brainrot: ["Brainrot, No Cap", "ทุกคนยกเว้น Sigma Lord จะถูกสุ่มกฎส่วนตัวใหม่ ราคา 4 เหรียญ และ 3 อันดับแรกต้องเปิดเผยกฎ"],
   npc: ["NPC Mode", "Sigma Lord จะเลือกลูกเต๋าที่คนอื่นต้องใช้เป็นเวลา 2 รอบ"] };
+/* ข้อความเงื่อนไข/ผลของเกมเต็ม (คัดจาก logic-over-luck/index.html) ใช้ตอนพักครึ่ง Locked In Aura Brainrot (ผู้ใช้สั่ง 2026-12-15 21:45) */
+var LO_COND_T = {
+  notrep: ["ทอยได้เลขไม่เหมือนกับรอบที่แล้ว", "เลขไม่เท่ากับรอบก่อน (รอบ 1 ไม่ผ่าน)"],
+  even: ["ทอยได้เลขคู่", "ทอยได้ 0, 2, 4, 6"],
+  odd: ["ทอยได้เลขคี่", "ทอยได้ 1, 3, 5, 7"],
+  f6: ["ทอยได้เลขที่เป็นตัวประกอบของ 6", "ทอยได้ 1, 2, 3, 6"],
+  gtmean: ["ทอยได้เลขที่มากกว่าค่าเฉลี่ยห้อง", "มากกว่าค่าเฉลี่ยของห้องรอบนี้"],
+  samedie: ["เลือกลูกเต๋าแบบเดียวกับผู้นำ", "ใช้เต๋าลูกเดียวกับผู้นำของคุณ"],
+  otherrr: ["มีคนอื่นทอยใหม่ในรอบนี้", "รอบนี้มีคนอื่นใช้สิทธิ์ทอยใหม่"],
+  div3: ["ทอยได้ 3 หรือ 6", "ทอยได้ 3 หรือ 6"],
+  sq: ["ทอยได้กำลังสองสมบูรณ์", "ทอยได้ 1 หรือ 4"],
+  ge6: ["ทอยได้ตั้งแต่ 6 ขึ้นไป", "ทอยได้ 6 หรือ 7"],
+  up: ["ทอยได้เลขที่สูงกว่ารอบก่อน", "มากกว่าเลขรอบก่อน (รอบ 1 ไม่ผ่าน)"],
+  adj: ["ทอยได้เลขที่ติดกับรอบก่อน", "ทอยได้แต้มต่างจากรอบก่อนหน้า 1 แต้ม"],
+  mode: ["ทอยได้เลขที่เป็นฐานนิยมของห้อง", "ทอยได้ฐานนิยมของห้อง"],
+  deja: ["ทอยได้เลขเดิมกับรอบที่แล้ว", "เลขเท่ากับรอบก่อน"],
+  uniq: ["ทอยได้เลขที่ไม่ซ้ำใครเลย", "ไม่มีใครในห้องทอยได้เลขเดียวกับคุณ"],
+  sameroll: ["ทอยได้เลขเดียวกับอันดับสูงสุดที่ไม่ใช่คุณ", "ทอยได้เลขเดียวกับผู้นำของคุณ"],
+  ends7: ["ผลรวมของคะแนนสะสมกับการทอยครั้งนี้ลงท้ายด้วย 7", "คะแนนสะสมต้นรอบ + เลขที่ทอย ลงท้ายด้วย 7"],
+  sum7: ["ผลรวมการทอยครั้งนี้กับครั้งที่แล้วเท่ากับ 7", "เลขรอบนี้ + เลขรอบก่อน = 7 (รอบ 1 นับรอบก่อนเป็น 0)"],
+  trav: ["เปลี่ยนลูกเต๋าทุกรอบ ครบ 3 รอบติด", "ใช้ลูกเต๋าไม่ซ้ำกับรอบก่อน 3 รอบติดกัน ผ่านแล้วเริ่มนับใหม่"],
+  piggyc: ["สะสมเลขที่ทอยให้ครบ 10", "รวมเลขที่ทอยได้ตั้งแต่ผ่านครั้งล่าสุด ถึง 10 ขึ้นไป ผ่านแล้วเริ่มนับใหม่"]
+};
+var LO_EFF_T = {
+  "+2": ["ได้รับ 4 คะแนน", "ได้ +4"],
+  shield: ["ได้รับ 3 คะแนนและโล่", "ได้ +3 และกันผลร้ายรอบนี้ (ไม่กันเกิน 10 แตก)"],
+  flip: ["คะแนนจากการทอยจะเปลี่ยนเป็น 6 คะแนน", "คะแนนจากการทอยเป็น 6"],
+  "+3": ["ได้รับ 5 คะแนน", "ได้ +5"],
+  crowd: ["ได้แต้มเท่าจำนวนคนอื่นที่ทอยเลขเดียวกับคุณ (สูงสุด 7)", "ได้คะแนนเพิ่มเท่าจำนวนคนอื่นที่ทอยได้เลขนี้ (สูงสุด 7)"],
+  interest: ["ได้ 1 คะแนน ทุก ๆ 8 คะแนนที่ทำได้ในเกมนี้ (ไม่นับคะแนนเริ่มต้น)", "ได้ 1 แต้มทุก 8 คะแนนที่ทำได้ระหว่างเกมจนถึงต้นรอบนี้ ไม่นับคะแนนเริ่มต้น (เลือกได้ก่อนเกมเท่านั้น)"],
+  steal2: ["ได้ 4 คะแนน และคนที่อยู่สูงกว่าคุณหนึ่งอันดับเสียคะแนนสะสม 2 คะแนน", "อันดับที่อยู่ก่อนหน้าจะเสีย 2 คะแนน และคุณจะได้คะแนน 4 คะแนน"],
+  echo: ["ได้คะแนนเท่ากับเลขลูกเต๋าในรอบที่แล้ว บวก 2", "ได้คะแนนเพิ่มเท่ากับแต้มที่ทอยรอบก่อน +2"],
+  random: ["สุ่มผลลัพธ์ 1 ข้อจากข้ออื่นในทุกราคา", "ทุกรอบสุ่มผล 1 ข้อจากผลอื่นทั้งหมด"],
+  "+5": ["ได้รับ 7 คะแนน", "ได้คะแนนเพิ่ม 7 คะแนน"],
+  x2: ["แต้มหน้าลูกเต๋าคูณ 2", "แต้มหน้าเต๋า × 2"],
+  spoiler: ["ได้รับ 5 คะแนน และคนที่ได้คะแนนในรอบนี้มากสุดเสียคะแนนสะสม 3 คะแนน", "ได้ 5 คะแนน และคนได้คะแนนรอบนี้สูงสุดเสียคะแนนสะสม 3"],
+  next6: ["คะแนนรอบหน้าเพิ่ม 8 คะแนน", "ได้ +8 ในรอบถัดไป"],
+  "+7": ["ได้รับ 10 คะแนน", "ได้คะแนนเพิ่ม 10 คะแนน"],
+  x3: ["แต้มหน้าลูกเต๋าคูณ 4", "แต้มหน้าเต๋า × 4"],
+  rr: ["ได้รับ 2 คะแนนและสิทธิ์ทอยใหม่", "ได้ +2 และได้สิทธิ์ทอยใหม่เพิ่ม 1 ครั้ง"],
+  streak: ["ยิ่งทำได้ติดกัน ยิ่งได้มาก", "ผ่านติดกันรอบแรกได้ +2 รอบต่อไป +3, +4, ... เพิ่มไปเรื่อย ๆ ไม่ผ่านเริ่มนับใหม่"],
+  piggy: ["หยอดกระปุกครั้งละ 3 คะแนน", "จะได้ 3 คะแนนหยอดใส่กระปุก จะได้คะแนนที่หยอดไว้ตอนจบเกม"],
+  gamble: ["ลุ้น 6 คะแนน", "มีโอกาส 50% ที่จะได้คะแนนเพิ่ม 6 คะแนน"],
+  bump: ["ชนกันเจ็บ", "คนอื่นที่ทอยเลขเดียวกับคุณเสียคะแนนสะสมคนละ 1 (โล่กันได้) คุณได้ 1 คะแนนต่อคนที่เสีย สูงสุด 3 คะแนน"]
+};
 var LO_SCOPE_T = { all: "ทุกคน", others: "ทุกคนยกเว้น Sigma Lord", me: "เฉพาะ Sigma Lord" };
 function loPick(a) { return a[Math.floor(Math.random() * a.length)]; }
 function loCost(c, e) { return LOL.buildCost(c, e); }
-function loBuilds(f) { var o = []; LO_CONDS.forEach(function (c) { LO_EFFS.forEach(function (e) { if (f(c, e, loCost(c, e))) o.push([c, e]); }); }); return o; }
-function loRuleTxt(c, e) { var d = TW_D[LO_CONDS.indexOf(c) + 1], C = TW_C[LO_EFFS.indexOf(e)]; return { d: LO_CONDS.indexOf(c) + 1, c: LO_EFFS.indexOf(e), cond: d.t + " (" + d.s + ")", eff: C.t, cost: loCost(c, e) }; }
+/* ชุดเลือกกฎ = ชุด Mathmory (เลข 1–5, 5 สี) + เงื่อนไข/ผลของเกมเต็ม (ไม่มีดอกเบี้ยทบต้น ซึ่งเกมเต็มให้เลือกได้ก่อนเกมเท่านั้น)
+   สีขาว (+5) และสีชมพู (spoiler) เป็นผลเดียวกับของเกมเต็ม จึงนับเป็นข้อเดียว */
+function loCondIds() { return LO_CONDS.concat(Object.keys(LOL.COND).filter(function (c) { return LO_CONDS.indexOf(c) < 0; })); }
+function loEffIds() { return LO_EFFS.concat(Object.keys(LOL.EFF).filter(function (e) { return LO_EFFS.indexOf(e) < 0 && e !== "interest"; })); }
+function loBuilds(f) { var o = []; loCondIds().forEach(function (c) { loEffIds().forEach(function (e) { if (f(c, e, loCost(c, e))) o.push([c, e]); }); }); return o; }
+function loCondTxt(c) { var i = LO_CONDS.indexOf(c); if (i >= 0) return TW_D[i + 1].t + " (" + TW_D[i + 1].s + ")"; var T = LO_COND_T[c]; return T ? T[0] + " (" + T[1] + ")" : c; }
+function loEffTxt(e) { var i = LO_EFFS.indexOf(e); if (i >= 0) return TW_C[i].t; var T = LO_EFF_T[e]; return T ? T[0] : e; }
+function loRuleTxt(c, e) { var d = LO_CONDS.indexOf(c), k = LO_EFFS.indexOf(e); return { d: d >= 0 ? d + 1 : null, c: k >= 0 ? k : null, cond: loCondTxt(c), eff: loEffTxt(e), cost: loCost(c, e) }; }
+function loValid(c, e) { return loCondIds().indexOf(c) >= 0 && loEffIds().indexOf(e) >= 0; }
 
 /* ---------- จอใหญ่ ---------- */
 function loP(pid) { return H.lo.P[pid]; }
@@ -2667,6 +2719,7 @@ function loRound(t) {
   L.pset = anyOn("prime") ? LOL.drawPset() : null;
   L.delulu = !!(L.ev && L.ev.delulu === t);
   L.npcDie = null;
+  loList().forEach(function (p) { p.reff = p.eff === "random" ? LOL.drawRandomEffect() : null; });   /* ผลสุ่ม: สุ่มผลของรอบนี้ตอนต้นรอบ แบบเกมเต็ม */
   loList().forEach(function (p) { p.die = null; p.x = null; p.rerolled = false; p.rrDone = false; p.det = null; p.godNow = false; p.godX = null; p.rrBlock = false; p.guess = null; p.npcForced = false; p.autoDie = false; });
   if (L.ev && L.ev.npc && L.ev.npc.rounds.indexOf(t) >= 0) { L.ev.npcVotes = {}; setPhase("lo_npc", LO.T_NPC); }
   else loBeginPick();
@@ -2710,13 +2763,15 @@ function loScore() {
   var inp = { round: t, final: t === LO.ROUNDS, rules: loRulesFor(), banned: L.banned, lucky: L.lucky, pset: L.pset, cfg: loEng(), delulu: L.delulu,
     players: ps.map(function (p) {
       if (p.qCond !== p.cond) { p.trav = 0; p.psum = 0; p.stk = 0; p.qCond = p.cond; }
-      return { die: p.die, x: p.x, rerolled: p.rerolled, cond: p.cond, eff: p.eff, acc: p.acc, prevX: p.prevX, prevDie: p.prevDie, trav: p.trav, psum: p.psum, stk: p.stk, bank: p.bank,
+      if (p.eff === "random" && !p.reff) p.reff = LOL.drawRandomEffect();
+      return { die: p.die, x: p.x, rerolled: p.rerolled, cond: p.cond, eff: p.eff === "random" ? p.reff : p.eff, acc: p.acc, prevX: p.prevX, prevDie: p.prevDie, trav: p.trav, psum: p.psum, stk: p.stk, bank: p.bank,
         coin: Math.random() < .5, next6: p.next6, aura: !!p.aura, lord: !!p.lord, guess: p.guess, hist: p.hist.slice(), tie: (p.tie = Math.random()) };
     }) };
   var res = LOL.scoreRound(inp), before = loRankOf(ps.map(function (p) { return p.acc; }));
   ps.forEach(function (p, i) {
     var o = res.players[i];
     p.acc0 = p.acc; p.acc = res.acc[i]; p.rp = res.roundPts[i]; p.hist.push(res.roundPts[i]); p.rkBefore = before[i];
+    if (o.rrGain) p.rrLeft = (Number(p.rrLeft) || 0) + o.rrGain;   /* ผลทอยใหม่: ได้สิทธิ์เพิ่ม */
     p.trav = o.travNext; p.psum = o.psumNext; p.stk = o.stkNext; p.bank = o.bankNext; p.next6 = o.next6Next; p.prevX = p.x; p.prevDie = p.die;
     p.det = { steps: o.steps, fired: o.fired, eff: o.eff, stolen: o.stolen || 0, crowded: o.crowded || 0, robin: o.robin || 0, delulu: o.delulu || 0, gain: o.gain || 0, rp: o.roundPts, acc0: p.acc0, acc: p.acc, sh: !!o.shield };
     if (L.delulu && !p.lord) { p.det.guess = p.guess; p.det.gOk = !!o.deluluOk; }
@@ -2772,7 +2827,10 @@ function loEndVote() {
 function loBreak() {
   var L = H.lo;
   L.special = loPick(LOL.RULES.filter(function (r) { return L.rules.indexOf(r) < 0; })); L.specialShown = true;   /* กฎรอบ 9 เปิดตอนพักครึ่ง ไม่ซ้ำกับกฎที่ทำงานอยู่ */
-  loList().forEach(function (p) { p.brkDone = false; p.brkChanged = false; });
+  loList().forEach(function (p) { p.brkDone = false; p.brkChanged = false; p.rrBonus = false; });
+  /* ครึ่งบนได้ทอยใหม่เพิ่ม 1 ครั้งแบบเกมเต็ม (ผู้ใช้สั่ง 2026-12-15 21:45) */
+  var ps = loList(), accs = ps.map(function (p) { return p.acc; }), k = Math.max(1, Math.min(ps.length, Math.ceil(ps.length * .5))), thr = accs.slice().sort(function (a, b) { return b - a; })[k - 1];
+  ps.forEach(function (p) { if (p.acc >= thr) { p.rrLeft = (Number(p.rrLeft) || 0) + 1; p.rrBonus = true; } });
   setPhase("lo_break", LO.T_BREAK);
 }
 /* The 67 Event */
@@ -2798,8 +2856,8 @@ function loApplyEv() {
       ps.map(function (p) { return p.hist; }), ps.map(function () { return Math.random(); }));
     E.fanum = {};
     ps.forEach(function (p, i) { if (r.delta[i]) { E.fanum[p.pid] = r.delta[i]; p.acc = r.acc[i]; } });
-  } else if (ev === "aura") {   /* ชุด Mathmory ราคา 6–7 เหรียญ (17 คู่) */
-    var pool = loBuilds(function (c, e, k) { return k >= 6 && k <= 7; });
+  } else if (ev === "aura") {   /* ชุด Mathmory + เกมเต็ม ราคา 7–8 เหรียญ ไม่มีโล่ (ผู้ใช้สั่ง 2026-12-15 21:45) */
+    var pool = loBuilds(function (c, e, k) { return k >= 7 && k <= 8 && e !== "shield"; });
     lords.forEach(function (p) { p.aura = true; var a = pool.slice(), o1 = a.splice(Math.floor(Math.random() * a.length), 1)[0]; p.auraOpts = [o1, loPick(a)]; p.auraPick = null; });
     E.next = "aura";
   } else if (ev === "cook") {
@@ -2808,8 +2866,8 @@ function loApplyEv() {
   } else if (ev === "god") lords.forEach(function (p) { p.god = 1; p.godLeft = 2; });
   else if (ev === "locked") E.next = "locked";
   else if (ev === "delulu") E.delulu = E.round + 1;
-  else if (ev === "brainrot") {   /* คู่ราคา 5 เหรียญของชุด Mathmory (8 คู่) */
-    var p5 = loBuilds(function (c, e, k) { return k === 5; }), others = ps.filter(function (p) { return !p.lord; });
+  else if (ev === "brainrot") {   /* กฎราคา 4 เหรียญ จากชุด Mathmory + เกมเต็ม (ผู้ใช้สั่ง 2026-12-15 21:45) */
+    var p5 = loBuilds(function (c, e, k) { return k === 4; }), others = ps.filter(function (p) { return !p.lord; });
     others.forEach(function (p) { var b = loPick(p5); p.cond = b[0]; p.eff = b[1]; p.swapped = E.round; });
     var top = LOL.rankOrder(ps.map(function (p) { return p.acc; }), ps.map(function (p) { return p.hist; }), ps.map(function () { return Math.random(); }), others.map(function (p) { return L.order.indexOf(p.pid); })).slice(0, 3);
     top.forEach(function (i) { ps[i].revealed = true; });
@@ -2823,7 +2881,7 @@ function loEvdNext() {
   else if (nx === "locked") { loList().forEach(function (p) { p.lockOld = { cond: p.cond, eff: p.eff }; p.lockDone = false; }); setPhase("lo_locked", LO.T_LOCK); }
   else { E.stage = "done"; loContinue(); }
 }
-function loLockOk(p, c, e) { var o = p.lockOld; return LO_CONDS.indexOf(c) >= 0 && LO_EFFS.indexOf(e) >= 0 && c !== o.cond && e !== o.eff && loCost(c, e) <= (p.lord ? LO.LOCK_LORD : LO.LOCK_BUDGET); }
+function loLockOk(p, c, e) { var o = p.lockOld; return loValid(c, e) && c !== o.cond && e !== o.eff && loCost(c, e) <= (p.lord ? LO.LOCK_LORD : LO.LOCK_BUDGET); }
 function loEndAura() { loLords().forEach(function (p) { if (p.auraPick == null) { p.auraPick = Math.random() < .5 ? 0 : 1; p.auraAuto = true; } var b = p.auraOpts[p.auraPick]; p.cond = b[0]; p.eff = b[1]; }); H.lo.ev.stage = "done"; loContinue(); }
 function loEndCook() { var C = H.lo.ev.cook; if (!C.id) { C.id = loPick(C.opts); C.scope = "all"; C.auto = true; } setPhase("lo_evd", LO.T_EVD); }
 function loEndLocked() {
@@ -2883,7 +2941,7 @@ function loMsg(d, m) {
     V.votes[p.pid] = [m.opt, Date.now()]; if (V.voters.every(function (q) { return V.votes[q]; })) loSoon(1200);
   } else if (a === "brk" && ph === "lo_break") {
     if (p.brkDone) return;
-    if (!m.keep) { if (LO_CONDS.indexOf(m.cond) < 0 || LO_EFFS.indexOf(m.eff) < 0 || loCost(m.cond, m.eff) > LO.BRK_BUDGET) return; p.cond = m.cond; p.eff = m.eff; }
+    if (!m.keep) { if (!loValid(m.cond, m.eff) || loCost(m.cond, m.eff) > LO.BRK_BUDGET) return; p.cond = m.cond; p.eff = m.eff; }
     p.brkDone = true; p.brkChanged = !m.keep; if (loList().every(function (q) { return q.brkDone; })) loSoon(1500);
   } else if (a === "ev" && ph === "lo_ev") {
     var E = L.ev; if (loCtl().indexOf(p.pid) < 0 || E.votes[p.pid] || E.opts.indexOf(m.ev) < 0) return;
@@ -2930,13 +2988,14 @@ function loPub(st) {
   st.lo = o;
   ps.forEach(function (p) {
     var me = st.me[p.pid]; if (!me || !me.play) return;
-    var q = { cond: p.cond, eff: p.eff, acc: p.acc, rank: rk[p.pid], of: ps.length, rrLeft: p.rrLeft, die: p.die, lord: p.lord, aura: p.aura, god: p.god, godLeft: p.godLeft, how: p.how, revealed: p.revealed, swapped: p.swapped };
+    var q = { cond: p.cond, eff: p.eff, reff: p.reff, acc: p.acc, rank: rk[p.pid], of: ps.length, rrLeft: p.rrLeft, die: p.die, lord: p.lord, aura: p.aura, god: p.god, godLeft: p.godLeft, how: p.how, revealed: p.revealed, swapped: p.swapped };
     if (ph === "lo_pick") { q.ban = loBanned(p); q.forced = !!p.npcForced; q.godNow = !!p.godNow; }
     if (ph === "lo_reroll" || ph === "lo_rev" || ph === "lo_god") { q.x = p.x; q.rrDone = p.rrDone; q.rrBlock = !!p.rrBlock; q.rerolled = p.rerolled; q.godNow = !!p.godNow; q.godX = p.godX; }
     if (ph === "lo_guess" || ph === "lo_reroll" || ph === "lo_god") q.guess = p.guess;
     if (ph === "lo_rev") { q.det = p.det; q.rkBefore = p.rkBefore; }
     if (ph === "lo_vote" && L.vote.votes[p.pid]) q.myVote = L.vote.votes[p.pid][0];
-    if (ph === "lo_break") { q.brkDone = !!p.brkDone; q.brkChanged = !!p.brkChanged; }
+    if (ph === "lo_break") { q.brkDone = !!p.brkDone; q.brkChanged = !!p.brkChanged; q.rrBonus = !!p.rrBonus; }
+    if (p.cond === "samedie" || p.cond === "sameroll") q.leaders = LOL.leadersFor(L.order.indexOf(p.pid), ps.map(function (x) { return x.acc; })).map(function (j) { return loName(ps[j]); });
     if (ph === "lo_ev" && L.ev.votes[p.pid]) q.myEv = L.ev.votes[p.pid][0];
     if (ph === "lo_aura" && p.auraOpts) { q.auraOpts = p.auraOpts; q.auraPick = p.auraPick; }
     if (ph === "lo_cook") q.cookDone = !!L.ev.cook.id;
@@ -2978,7 +3037,7 @@ function loHost() {
   else if (ph === "lo_reroll") mid = '<div class="pf" style="font-size:44px;font-weight:700">ทอยแล้ว ดูเลขของตัวเองบนมือถือ</div><div class="sub">คนที่ยังมีสิทธิ์ทอยใหม่ (ทั้งเกม 1 ครั้ง) ตัดสินใจ ' + loCnt(function (p) { return !p.rrLeft || p.rrDone || p.rrBlock; }) + "</div>";
   else if (ph === "lo_rev") return loHostRev();
   else if (ph === "lo_vote" || ph === "lo_voted") return loHostVote();
-  else if (ph === "lo_break") mid = '<div class="pf" style="font-size:44px;font-weight:700">เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ (งบไม่เกิน 6 เหรียญ หรือใช้กฎเดิม)</div><div class="sub">เสร็จแล้ว ' + loCnt(function (p) { return p.brkDone; }) + '</div><div class="pf" style="font-size:36px;font-weight:700;color:#FFD84D;margin-top:20px">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div>' + loRuleCard(L.special);
+  else if (ph === "lo_break") mid = '<div class="pf" style="font-size:44px;font-weight:700">เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ (งบไม่เกิน 6 เหรียญ หรือใช้กฎเดิม) เลือกได้ทั้งเลข/สีของ Mathmory และเงื่อนไข/ผลของเกมเต็ม</div><div class="sub">เสร็จแล้ว ' + loCnt(function (p) { return p.brkDone; }) + '</div><div class="sub">ครึ่งบนได้ทอยใหม่เพิ่ม 1 ครั้ง: ' + esc(loList().filter(function (p) { return p.rrBonus; }).map(loName).join(", ")) + '</div><div class="pf" style="font-size:36px;font-weight:700;color:#FFD84D;margin-top:20px">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div>' + loRuleCard(L.special);
   else if (/^lo_(ev|evd|aura|cook|locked|npc)$/.test(ph)) return loHostEv();
   else if (ph === "lo_end") return loHd("จบ 9 รอบ", "คะแนนสะสมหลังรอบ 9 คือคะแนนของมินิเกมนี้", false) + '<div style="flex:1;min-height:0;display:flex;gap:24px;justify-content:center">' + loBoardHtml(12) + "</div>" +
     '<div class="ft"><div class="l"><span>คะแนนเท่ากัน ใครได้คะแนนรอบสุดท้ายมากกว่าชนะ ถ้ายังเท่ากัน ดูรอบก่อนหน้า</span></div><div class="r"><button class="hb p" data-a="lofinish">สรุปมินิเกม Logic over Luck ▶</button></div></div>';
@@ -3038,8 +3097,10 @@ function loHostEv() {
 /* ---------- มือถือ ---------- */
 var LOP = { brk: { c: null, e: null }, lock: { c: null, e: null }, cook: { id: null, scope: null }, god: false };
 function loRuleBox(q, title) {
-  var t = loRuleTxt(q.cond, q.eff), C = TW_C[t.c];
-  return '<div class="box"><div class="muted">' + (title || "กฎส่วนตัวของคุณ") + " (" + t.cost + ' เหรียญ)</div><div class="twph"><span class="twpc" style="background:' + C.bg + ";color:" + C.fg + '"><span class="sy">' + twSym(t.c, 18) + "</span>" + t.d + '</span><div><div class="muted">ถ้า</div><b>' + t.cond + '</b><div class="muted" style="margin-top:4px">จะได้</div><b>' + t.eff + "</b></div></div></div>";
+  var t = loRuleTxt(q.cond, q.eff), C = t.c != null ? TW_C[t.c] : null;
+  var badge = t.d != null || C ? '<span class="twpc" style="background:' + (C ? C.bg : "#26365E") + ";color:" + (C ? C.fg : "#F4F6FB") + '">' + (C ? '<span class="sy">' + twSym(t.c, 18) + "</span>" : "") + (t.d != null ? t.d : "") + "</span>" : "";
+  return '<div class="box"><div class="muted">' + (title || "กฎส่วนตัวของคุณ") + " (" + t.cost + ' เหรียญ)</div><div class="twph">' + badge + '<div><div class="muted">ถ้า</div><b>' + esc(t.cond) + '</b><div class="muted" style="margin-top:4px">จะได้</div><b>' + esc(t.eff) + "</b>" +
+    (q.eff === "random" && q.reff ? '<div class="muted">รอบนี้สุ่มได้: ' + esc(loEffTxt(q.reff)) + "</div>" : "") + (q.leaders && q.leaders.length ? '<div class="muted">ผู้นำของคุณ: ' + esc(q.leaders.join(", ")) + "</div>" : "") + "</div></div></div>";
 }
 function loStatus(st, q) {
   var lo = st.lo;
@@ -3052,8 +3113,11 @@ function loCommonP(st) {
     (lo.lucky != null ? '<div class="muted">เลขนำโชค: <b>' + lo.lucky + "</b></div>" : "") + (lo.pset ? '<div class="muted">เลขเฉพาะกิจ: <b>' + lo.pset.map(function (v) { return v == null ? "?" : v; }).join(", ") + "</b></div>" : "") + "</div>";
 }
 function loBuilder(st, sel, okFn, act, note) {
-  var h = '<div class="muted">เลข = เงื่อนไข</div><div class="lobg">' + LO_CONDS.map(function (c, i) { var D = TW_D[i + 1]; return '<button class="lob' + (sel.c === c ? " on" : "") + '" data-a="losel" data-f="c" data-v="' + c + '"><b>' + (i + 1) + "</b> " + D.t + " <small>" + D.p + " เหรียญ</small></button>"; }).join("") + "</div>" +
-    '<div class="muted">สี = ผล</div><div class="lobg">' + LO_EFFS.map(function (e, i) { var C = TW_C[i]; return '<button class="lob' + (sel.e === e ? " on" : "") + '" data-a="losel" data-f="e" data-v="' + e + '"><span class="lodot" style="background:' + C.bg + '"></span>' + C.t + " <small>" + C.p + " เหรียญ</small></button>"; }).join("") + "</div>";
+  var cb = function (c) { var i = LO_CONDS.indexOf(c); return '<button class="lob' + (sel.c === c ? " on" : "") + '" data-a="losel" data-f="c" data-v="' + c + '">' + (i >= 0 ? "<b>" + (i + 1) + "</b> " : "") + esc(loCondTxt(c)) + " <small>" + LOL.COND[c] + " เหรียญ</small></button>"; };
+  var eb = function (e) { var i = LO_EFFS.indexOf(e); return '<button class="lob' + (sel.e === e ? " on" : "") + '" data-a="losel" data-f="e" data-v="' + e + '">' + (i >= 0 ? '<span class="lodot" style="background:' + TW_C[i].bg + '"></span>' : "") + esc(loEffTxt(e)) + " <small>" + LOL.EFF[e] + " เหรียญ</small></button>"; };
+  var cs = loCondIds(), es = loEffIds();
+  var h = '<div class="muted">เงื่อนไข: เลขจาก Mathmory</div><div class="lobg">' + cs.slice(0, 5).map(cb).join("") + '</div><div class="muted">เงื่อนไข: จากเกมเต็ม</div><div class="lobg">' + cs.slice(5).map(cb).join("") + "</div>" +
+    '<div class="muted">ผล: สีจาก Mathmory</div><div class="lobg">' + es.slice(0, 5).map(eb).join("") + '</div><div class="muted">ผล: จากเกมเต็ม</div><div class="lobg">' + es.slice(5).map(eb).join("") + "</div>";
   var ok = sel.c && sel.e && okFn(sel.c, sel.e);
   return h + '<div class="muted">' + (sel.c && sel.e ? "ราคา " + loCost(sel.c, sel.e) + " เหรียญ " + (ok ? "" : '<span class="err">ใช้ไม่ได้ (' + note + ")</span>") : "เลือกเลข 1 ข้อ และสี 1 ข้อ") + '</div><button class="go" data-a="' + act + '"' + (ok ? "" : " disabled") + ">ยืนยันกฎใหม่</button>";
 }
@@ -3084,8 +3148,8 @@ function loPhone(st, m, head) {
     if (ph === "lo_voted") body = '<div class="box"><h2>กฎใหม่: ' + esc(LO_RULE_T[V.res.win]) + '</h2><div class="muted">' + esc(LO_RULE_D[V.res.win].replace("x คน", lo.cx + " คน")) + "</div>" + (V.drop ? '<div class="muted">กฎที่หลุด: ' + esc(LO_RULE_T[V.drop]) + "</div>" : "") + "</div>";
     else body = '<div class="box"><h2>' + (V.kind === "top1" ? "อันดับ 1 เลือกกฎสำหรับรอบ " : "โหวตกฎสำหรับรอบ ") + V.round + "</h2>" + (me1 ? V.opts.map(function (id) { return '<button class="lodie' + (q.myVote === id ? " on" : "") + '" data-a="lovote" data-v="' + id + '"' + (q.myVote ? " disabled" : "") + "><b>" + esc(LO_RULE_T[id]) + "</b><span>" + esc(LO_RULE_D[id].replace("x คน", lo.cx + " คน")) + "</span></button>"; }).join("") + (q.myVote ? '<div class="okc">โหวตแล้ว</div>' : "") : '<div class="muted">' + (V.kind === "top1" ? "อันดับ 1 กำลังเลือก" : "ครึ่งล่างกำลังโหวต") + " ดูตัวเลือกบนจอใหญ่</div>") + "</div>";
   } else if (ph === "lo_break") {
-    if (q.brkDone) body = '<div class="box"><h2>' + (q.brkChanged ? "เปลี่ยนกฎแล้ว" : "ใช้กฎเดิม") + '</h2><div class="muted">รอคนอื่น</div></div>';
-    else body = '<div class="box"><h2>พักครึ่ง: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง</h2><div class="muted">งบไม่เกิน ' + LO.BRK_BUDGET + ' เหรียญ ไม่กดอะไร = ใช้กฎเดิม</div><button class="go ghost" data-a="lokeep">ใช้กฎเดิม</button>' + loBuilder(st, LOP.brk, function (c, e) { return loCost(c, e) <= LO.BRK_BUDGET; }, "lobrk", "เกิน " + LO.BRK_BUDGET + " เหรียญ") + "</div>" +
+    if (q.brkDone) body = '<div class="box"><h2>' + (q.brkChanged ? "เปลี่ยนกฎแล้ว" : "ใช้กฎเดิม") + '</h2><div class="muted">รอคนอื่น</div>' + (q.rrBonus ? '<div class="okc">ได้ทอยใหม่เพิ่ม 1 ครั้ง (ตอนนี้มี ' + q.rrLeft + " ครั้ง)</div>" : "") + "</div>";
+    else body = (q.rrBonus ? '<div class="box okc">คุณอยู่ครึ่งบน ได้ทอยใหม่เพิ่ม 1 ครั้ง (ตอนนี้มี ' + q.rrLeft + " ครั้ง ใช้ได้รอบละครั้ง)</div>" : "") + '<div class="box"><h2>พักครึ่ง: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง</h2><div class="muted">งบไม่เกิน ' + LO.BRK_BUDGET + ' เหรียญ ไม่กดอะไร = ใช้กฎเดิม</div><button class="go ghost" data-a="lokeep">ใช้กฎเดิม</button>' + loBuilder(st, LOP.brk, function (c, e) { return loCost(c, e) <= LO.BRK_BUDGET; }, "lobrk", "เกิน " + LO.BRK_BUDGET + " เหรียญ") + "</div>" +
       (lo.special ? '<div class="box"><div class="muted">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div><b class="pf">' + esc(LO_RULE_T[lo.special]) + '</b><div class="muted">' + esc(LO_RULE_D[lo.special].replace("x คน", lo.cx + " คน")) + "</div></div>" : "");
   } else if (ph === "lo_ev") {
     body = '<div class="box"><h2>The 67 Event</h2>' + (isCtl ? '<div class="muted">คุณเป็น Sigma Lord เลือก 1 จาก 2</div>' + lo.ev.opts.map(function (id) { return '<button class="lodie' + (q.myEv === id ? " on" : "") + '" data-a="loev" data-v="' + id + '"' + (q.myEv ? " disabled" : "") + "><b>" + LO_EV_T[id][0] + "</b><span>" + LO_EV_T[id][1] + "</span></button>"; }).join("") : '<div class="muted">👑 ' + esc(lo.ev.lords.join(", ")) + " กำลังเลือก ดูบนจอใหญ่</div>") + "</div>";

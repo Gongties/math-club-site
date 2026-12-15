@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ศึกซิกมาราธอนครั้งที่ 1 | 67 Math Problems with Sigma Boys</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+/* ศึกซิกมาราธอนครั้งที่ 1: เกมรวม 5 มินิเกม จอใหญ่ (#host) + มือถือ (#join=รหัส)
+   สีชุดเดียวกับหน้าจอ Host ที่ผู้ใช้อนุมัติ: พื้นกรมท่า #14213D การ์ด #1D2C50 เน้นเหลือง #FFD84D */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#14213D;color:#F4F6FB;font-family:Sarabun,'Noto Sans Thai',sans-serif}
+button{font-family:Prompt,'Noto Sans Thai',sans-serif;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid #7FB2FF;outline-offset:2px}
+.pf{font-family:Prompt,'Noto Sans Thai',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- หน้าเลือกบทบาท ---------- */
+#choose{max-width:520px;margin:0 auto;padding:28px 18px;display:flex;flex-direction:column;gap:16px}
+#choose h1{margin:0;font-family:Prompt,sans-serif;font-weight:800;font-size:34px;line-height:1.15}
+.bigbtn{display:block;width:100%;min-height:60px;border-radius:16px;border:0;background:#FFD84D;color:#14213D;font-size:22px;font-weight:700;text-align:center;text-decoration:none;line-height:60px}
+.bigbtn.ghost{background:transparent;color:#F4F6FB;border:3px solid #F4F6FB;line-height:54px}
+
+/* ---------- จอใหญ่ 1920×1080 ย่อขยายให้พอดีจอ ---------- */
+body.host{overflow:hidden;height:100vh}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:40px 56px;display:flex;flex-direction:column;gap:24px;overflow:hidden;background:#14213D;line-height:1.3}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:32px;height:170px;flex:none}
+.hd .l{display:flex;flex-direction:column;gap:10px;width:640px}
+.hd .r{width:640px;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.tagrow{display:flex;gap:12px;align-items:center}
+.mgtag{padding:4px 18px;border-radius:99px;background:#FFD84D;color:#14213D;font-family:Prompt,sans-serif;font-weight:700;font-size:24px}
+.mgname{font-family:Prompt,sans-serif;font-weight:700;font-size:28px;color:#C9D3EA}
+.h1{margin:0;font-family:Prompt,sans-serif;font-weight:800;font-size:72px;line-height:1.1}
+.sub{font-size:26px;color:#C9D3EA}
+.clock{width:220px;height:150px;border-radius:28px;border:5px solid #F4F6FB;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.clock b{font-family:Prompt,sans-serif;font-weight:800;font-size:96px;line-height:1}
+.clock span{font-size:20px;color:#C9D3EA}
+.clock.warn{border-color:#FF5A4E;color:#FF5A4E;animation:pulse 1s infinite}
+.clock.paused{border-color:#FFD84D}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.kpi-l{font-family:Prompt,sans-serif;font-weight:700;font-size:30px;color:#C9D3EA}
+.kpi{font-family:Prompt,sans-serif;font-weight:800;font-size:72px;line-height:1}
+.kpi small{font-size:40px;color:#C9D3EA}
+.bar{width:100%;height:22px;border-radius:99px;background:#26365E;overflow:hidden}
+.bar i{display:block;height:100%;background:#6AAA64;border-radius:99px;transition:width .4s}
+.card{background:#1D2C50;border-radius:24px;padding:24px 32px;display:flex;flex-direction:column;gap:12px}
+.ct{font-family:Prompt,sans-serif;font-weight:700;font-size:28px;color:#C9D3EA}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px;flex:none}
+.ft .l{display:flex;align-items:center;gap:20px;font-size:24px;color:#C9D3EA}
+.ft .r{display:flex;gap:14px}
+.pill{padding:6px 16px;border-radius:99px;background:#26365E;color:#F4F6FB}
+.hb{height:56px;padding:0 26px;border-radius:14px;border:3px solid #F4F6FB;background:transparent;color:#F4F6FB;font-weight:700;font-size:24px}
+.hb.p{border:0;background:#FFD84D;color:#14213D}
+.tl{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wt{display:flex;align-items:center;justify-content:center;border-radius:12px;font-family:Prompt,sans-serif;font-weight:800;color:#fff}
+.wt.g{background:#6AAA64}.wt.y{background:#C9B458}.wt.k{background:#787C7E}.wt.e{background:transparent;border:4px solid #3A4A72;color:#C9D3EA}
+.wt.flip{animation:flip .5s ease both}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0)}}
+.wrow{display:flex;gap:12px}
+.lrow{display:flex;align-items:center;gap:16px;padding:6px 16px;border-radius:14px;background:#24345C}
+.lrow.top{background:#2B3D6B;border:3px solid #FFD84D}
+.lrow .n{width:44px;font-family:Prompt,sans-serif;font-weight:800;font-size:28px;color:#C9D3EA}
+.lrow.top .n{color:#FFD84D}
+.lrow .nm{flex:1;font-family:Prompt,sans-serif;font-weight:700;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .sc{font-family:Prompt,sans-serif;font-weight:700;font-size:26px;color:#FFD84D;text-align:right;white-space:nowrap}
+.pop{position:absolute;top:224px;left:50%;transform:translateX(-50%);padding:14px 34px;border-radius:99px;background:#FFD84D;color:#14213D;font-family:Prompt,sans-serif;font-weight:800;font-size:32px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:popin .5s ease both}
+@keyframes popin{0%{transform:translateX(-50%) scale(.6);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.up{color:#6AD58F}.down{color:#FF8A80}.same{color:#8C98B5}
+.chips{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;background:#24345C;font-family:Prompt,sans-serif;font-weight:600;font-size:26px}
+.chip .ok{color:#6AD58F}
+.chip .kx{border:0;background:transparent;color:#C9D3EA;font-size:22px;padding:0 0 0 4px}
+.chip.kill{background:#5C2430}
+.prog{display:flex;gap:12px;flex-wrap:wrap}
+.prog span{padding:10px 22px;border-radius:99px;font-family:Prompt,sans-serif;font-weight:700;font-size:24px;background:#26365E;color:#C9D3EA}
+.prog span.now{background:#FFD84D;color:#14213D}
+.prog span.next{background:transparent;border:3px dashed #8C98B5;color:#F4F6FB}
+.prog span.skip{text-decoration:line-through;opacity:.6}
+.tbl{width:100%;border-collapse:collapse;font-size:26px}
+.tbl th{font-family:Prompt,sans-serif;font-weight:700;color:#C9D3EA;text-align:left;padding:6px 10px;font-size:22px}
+.tbl td{padding:6px 10px;border-top:2px solid #26365E}
+.tbl td.num{text-align:right;font-family:Prompt,sans-serif;font-weight:700}
+.badge{display:inline-block;min-width:76px;padding:2px 12px;border-radius:99px;background:#FFD84D;color:#14213D;font-family:Prompt,sans-serif;font-weight:800;text-align:center}
+.cbar{display:flex;align-items:center;gap:14px;font-family:Prompt,sans-serif;font-weight:700;font-size:26px}
+.cbar .nm{width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar .tr{flex:1;height:30px;border-radius:99px;background:#26365E;overflow:hidden}
+.cbar .tr i{display:block;height:100%;background:#FFD84D;border-radius:99px}
+.cbar .v{width:60px;text-align:right}
+#netb{position:fixed;left:8px;bottom:6px;font-size:13px;color:#8C98B5;z-index:50;pointer-events:none}
+#netb.ok{display:none}
+#netb.bad{color:#FF8A80}#netb.local{color:#FFD84D}
+body:not(.host) #netb{left:50%;top:2px;bottom:auto;transform:translateX(-50%);padding:1px 10px;border-radius:99px;background:rgba(20,33,61,.85)}
+
+/* ---------- มือถือ ---------- */
+#pw{max-width:560px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.box{background:#1D2C50;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.box h2{margin:0;font-family:Prompt,sans-serif;font-size:24px;line-height:1.25}
+.muted{color:#B4BEDA;font-size:15px;line-height:1.5}
+label{font-family:Prompt,sans-serif;font-weight:600;font-size:15px;margin-top:4px}
+input{width:100%;min-height:48px;border-radius:12px;border:2px solid #3A4A72;background:#14213D;color:#F4F6FB;font:inherit;font-size:20px;padding:6px 12px}
+.go{width:100%;min-height:52px;border-radius:14px;border:0;background:#FFD84D;color:#14213D;font-size:20px;font-weight:700}
+.go.ghost{background:transparent;border:2px solid #F4F6FB;color:#F4F6FB}
+.err{color:#FFB3AD;font-size:15px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top .a{font-family:Prompt,sans-serif;font-weight:700;font-size:15px;color:#C9D3EA}
+.top .b{font-family:Prompt,sans-serif;font-weight:800;font-size:20px}
+.tm{min-width:64px;padding:4px 10px;border-radius:99px;border:2px solid #F4F6FB;text-align:center;font-family:Prompt,sans-serif;font-weight:800;font-size:22px}
+.tm.warn{background:#E5483B;border-color:#E5483B}
+.big{font-family:Prompt,sans-serif;font-weight:800;font-size:40px;line-height:1.1}
+.okc{color:#6AD58F}.badc{color:#FF8A80}
+
+/* Mathdle บนมือถือ (ปรับจากหน้าทดลองเล่น) */
+body.md-play #pw{height:100vh;height:100dvh;padding:8px 10px;gap:6px}
+.mdbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:Prompt,sans-serif;font-weight:700}
+.mdbar .c{padding:3px 12px;border-radius:99px;border:2px solid #3A4A72;font-size:15px;background:#1D2C50}
+.stagep{position:relative;flex:1;min-height:0}
+.board{height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:5px;padding:8px;border-radius:12px;background:#1D2C50}
+.lab{font-size:12px;line-height:1.3;color:#B4BEDA;font-family:Prompt,sans-serif;font-weight:600;margin:2px 2px -2px}
+.row{display:grid;gap:5px;justify-content:center;grid-template-columns:repeat(var(--n),var(--sz,44px))}
+.t{width:var(--sz,44px);height:var(--sz,44px);display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:Prompt,sans-serif;font-weight:800;font-size:calc(var(--sz,44px)*.52);border:2px solid #3A4A72;color:#F4F6FB}
+.t.f{border-color:#C9D3EA}
+.t.g,.t.y,.t.k{color:#fff;border-color:transparent}
+.t.g{background:#6AAA64}.t.y{background:#C9B458}.t.k{background:#787C7E}
+.hint .t{opacity:.75}
+.t.flp{animation:flip .42s ease both;animation-delay:calc(var(--i)*90ms)}
+.row.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.msg{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 16px);overflow:auto;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.msg:empty{display:none}
+.msg.bad{background:#4A2326;color:#FFC9C2}
+.msg.ok{background:#1F3B2A;color:#D8F5E0}
+.msg ul{margin:4px 0 0;padding-left:20px}
+.kb{display:grid;gap:6px}
+.kr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ky{min-height:46px;border-radius:8px;border:0;background:#3A4258;font-size:22px;font-weight:700;touch-action:manipulation}
+.ky.wide{grid-column:span 2;font-size:18px}
+.ky.send{grid-column:span 3;background:#FFD84D;color:#14213D}
+@media (max-height:600px){.ky{min-height:40px;font-size:19px}.kb{gap:5px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="netb"></div>
+<script>
+/* =====================================================================
+   ศึกซิกมาราธอนครั้งที่ 1 (เกมรวม 5 มินิเกม สัปดาห์ก่อนสอบกลางภาค)
+   แผนและสิ่งที่ผู้ใช้ตัดสินแล้ว: claude/review-week-minigames-plan.md ในโปรเจกต์
+   จอใหญ่ = /sigmarathon1/#host  มือถือ = /sigmarathon1/#join=รหัส
+   จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
+   แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
+   ===================================================================== */
+var SIG_V = 2026121501;
+var MG_N = 5;
+var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
+var MG_READY = [null, true, false, false, false, false];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function rnd() { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+function secs(ms) { return Math.max(0, Math.ceil(ms / 1000)); }
+function clubPts(r) { return r === 1 ? 10 : Math.max(1, 10 - r); }
+
+/* อันดับแบบข้ามอันดับ (1, 2, 2, 4) ตามฟังก์ชันเทียบ cmp(a, b) < 0 = a ดีกว่า; เท่ากัน = อันดับร่วม
+   คู่ที่เล่นเครื่องเดียวกันเป็น 1 หน่วยอยู่แล้ว (หน่วย = เครื่อง) คนถัดไปจึงไม่ข้ามอันดับ */
+function compRank(ids, cmp) {
+  var s = ids.slice().sort(function (a, b) { return cmp(a, b) || 0; }), pl = {};
+  s.forEach(function (id, k) { pl[id] = k && cmp(s[k - 1], id) === 0 ? pl[s[k - 1]] : k + 1; });
+  return pl;
+}
+
+/* ---------- การเชื่อมต่อ: Supabase Realtime broadcast (ถ้าใช้ไม่ได้ ใช้ BroadcastChannel = แท็บในเบราว์เซอร์เดียวกัน)
+   แบบเดียวกับ Mathmory: ช่อง "sig1-<รหัส>" จอใหญ่ส่งสถานะลงมือถือ, ช่อง "sig1-<รหัส>-up" มือถือส่งขึ้นจอใหญ่ (จอใหญ่ฟังคนเดียว) */
+var SB = { url: "https://pmiwrnbpoumkpmbbylvw.supabase.co", key: "sb_publishable_XhPC1F8vvNzOt7KoaEaQKw_C_0pJksR" };
+var SBC = null;
+function sbc() { if (!SBC) { try { if (window.supabase && window.supabase.createClient) SBC = window.supabase.createClient(SB.url, SB.key, { auth: { persistSession: false } }); } catch (e) {} } return SBC; }
+var Net = {
+  ch: null, up: null, me: null, mode: "", ready: false, q: [], client: null, timer: null, code: "", onmsg: null,
+  setStatus: function (st) { var b = document.getElementById("netb"); if (!b) return; b.className = st; b.textContent = st === "ok" ? "เชื่อมต่อแล้ว" : st === "local" ? "โหมดทดสอบ: ใช้ได้เฉพาะแท็บในเบราว์เซอร์เดียวกัน" : st === "bad" ? "ขาดการเชื่อมต่อ กำลังลองใหม่" : "กำลังเชื่อมต่อ…"; },
+  open: function (code, me, onmsg) {
+    this.close(); this.me = me; this.code = code; this.onmsg = onmsg; this.q = []; this.ready = false;
+    var self = this;
+    if (window.supabase && window.supabase.createClient) {
+      try {
+        this.mode = "supabase"; this.setStatus("wait");
+        this.client = window.supabase.createClient(SB.url, SB.key, { realtime: { params: { eventsPerSecond: 40 } } });
+        var isHost = me === "host", cfg = { config: { broadcast: { self: false, ack: false } } };
+        var ch = this.client.channel("sig1-" + code, cfg), up = this.client.channel("sig1-" + code + "-up", cfg);
+        this.ch = ch; this.up = up;
+        function recv(p) { try { onmsg(p.payload); } catch (err) { if (window.console) console.error(err); } }
+        if (isHost) up.on("broadcast", { event: "m" }, recv); else ch.on("broadcast", { event: "m" }, recv);
+        this.timer = setTimeout(function () { if (self.ch === ch && !self.ready) self.fallback(); }, 5000);
+        var need = isHost ? 2 : 1, got = 0;
+        function status(s) {
+          if (self.ch !== ch) return;
+          if (s === "SUBSCRIBED") { if (++got === need) { clearTimeout(self.timer); self.ready = true; self.setStatus("ok"); self.flush(); } }
+          else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT" || s === "CLOSED") { if (!self.ready) self.fallback(); else self.setStatus("bad"); }
+        }
+        ch.subscribe(status); if (isHost) up.subscribe(status);
+        return;
+      } catch (err) { if (window.console) console.error(err); this.teardown(); }
+    }
+    this.local();
+  },
+  teardown: function () {
+    clearTimeout(this.timer);
+    try { if (this.client && this.ch) this.client.removeChannel(this.ch); } catch (e) {}
+    try { if (this.client && this.up) this.client.removeChannel(this.up); } catch (e) {}
+    try { if (this.client && this.client.realtime && this.client.realtime.disconnect) this.client.realtime.disconnect(); } catch (e) {}
+    this.client = null; this.ch = null; this.up = null; this.ready = false;
+  },
+  fallback: function () { this.teardown(); this.local(); },
+  local: function () {
+    var onmsg = this.onmsg; this.mode = "local";
+    this.ch = new BroadcastChannel("sig1-" + this.code);
+    this.ch.onmessage = function (e) { try { onmsg(e.data); } catch (err) { if (window.console) console.error(err); } };
+    this.ready = true; this.setStatus("local"); this.flush();
+  },
+  flush: function () { var q = this.q; this.q = []; for (var i = 0; i < q.length; i++) this.post(q[i]); },
+  post: function (m) {
+    if (this.mode !== "supabase") { this.ch.postMessage(m); return; }
+    var c = this.me === "host" ? this.ch : this.up;
+    try { var r = c.send({ type: "broadcast", event: "m", payload: m }); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+  },
+  send: function (m) {
+    if (!this.ch) return;
+    m.from = this.me; m = JSON.parse(JSON.stringify(m));
+    if (!this.ready) { if (m.type === "state") this.q = this.q.filter(function (x) { return x.type !== "state"; }); if (this.q.length < 60) this.q.push(m); return; }
+    this.post(m);
+  },
+  close: function () {
+    if (this.mode === "supabase") this.teardown(); else if (this.ch) { try { this.ch.close(); } catch (e) {} }
+    this.ch = null; this.up = null; this.ready = false; this.q = []; clearTimeout(this.timer);
+    var b = document.getElementById("netb"); if (b) { b.className = ""; b.textContent = ""; }
+  }
+};
+
+/* =====================================================================
+   มินิเกม 1: Mathdle (หัวข้อ 4 ของแผน)
+   คำตอบเข้ารหัส XOR อย่างง่ายแบบหน้าทดลองเล่น/สัปดาห์ 2 (ไม่ให้เห็นเป็นข้อความตรง ๆ ในโค้ด) จอใหญ่เท่านั้นที่ถอดและเทียบสี
+   มือถือรู้แค่แถวใบ้กับสีที่จอใหญ่ส่งมา
+   ===================================================================== */
+var MD = {
+  T: 75, TRIES: 6, PTS: [60, 50, 40, 30, 20, 10],
+  Q: [   /* ตรวจด้วยโปรแกรมแล้ว: แถวใบ้ทั้งหมดให้คำตอบได้แบบเดียว (แผนหัวข้อ 4) */
+    { n: 5, a: "R1RfQlM=", rows: ["2*4=8"] },
+    { n: 6, a: "QENTUFAE", rows: ["9*7=63", "12-7=5", "42/6=7"] },
+    { n: 7, a: "QlpNWVwDBQ==", rows: ["59-54=5", "7+76=83", "5*17=85"] }
+  ]
+};
+function mdDec(s) { var k = "sigma67", b = atob(s), o = ""; for (var i = 0; i < b.length; i++) o += String.fromCharCode(b.charCodeAt(i) ^ k.charCodeAt(i % k.length)); return o; }
+var MD_SHOW = { "*": "×", "/": "÷", "-": "−" };
+function mdSh(c) { return MD_SHOW[c] || c; }
+function mdShs(s) { return String(s).split("").map(mdSh).join(""); }
+/* สีแบบ Wordle (ตัวซ้ำนับตามกฎ Wordle) */
+function mdFb(g, a) {
+  var r = [], rem = {}, i;
+  for (i = 0; i < g.length; i++) { if (g[i] === a[i]) r[i] = "g"; else { r[i] = "k"; rem[a[i]] = (rem[a[i]] || 0) + 1; } }
+  for (i = 0; i < g.length; i++) { if (r[i] === "g") continue; if (rem[g[i]] > 0) { r[i] = "y"; rem[g[i]]--; } }
+  return r.join("");
+}
+/* ตรวจสมการ (กฎเดียวกับตัวตรวจ Python และหน้าทดลองเล่น): คืน "" ถ้าใช้ได้ ไม่งั้นคืนเหตุผล */
+function mdGcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+function mdFr(n, d) { if (d === undefined) d = 1; if (d < 0) { n = -n; d = -d; } var g = mdGcd(n, d); return [n / g, d / g]; }
+var MD_OP = {
+  "+": function (x, y) { return mdFr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]); },
+  "-": function (x, y) { return mdFr(x[0] * y[1] - y[0] * x[1], x[1] * y[1]); },
+  "*": function (x, y) { return mdFr(x[0] * y[0], x[1] * y[1]); },
+  "/": function (x, y) { return mdFr(x[0] * y[1], x[1] * y[0]); }
+};
+function mdFs(x) { return x[1] === 1 ? String(x[0]).replace("-", "−") : (x[0] < 0 ? "−" : "") + Math.abs(x[0]) + "/" + x[1]; }
+function mdSide(s, name) {
+  if (!s) return { err: "ข้าง" + name + "ของ = ว่างอยู่ ต้องมีตัวเลข" };
+  if ("+-*/".indexOf(s[0]) >= 0 || "+-*/".indexOf(s[s.length - 1]) >= 0) return { err: "ข้าง" + name + "ของ = ต้องเริ่มและจบด้วยตัวเลข" };
+  var t = s.match(/\d+|[+\-*\/]/g), i;
+  for (i = 1; i < t.length; i++) if (/[+\-*\/]/.test(t[i]) && /[+\-*\/]/.test(t[i - 1])) return { err: "มีเครื่องหมายติดกัน (" + mdShs(t[i - 1] + t[i]) + ") ต้องมีตัวเลขคั่น" };
+  for (i = 0; i < t.length; i++) if (/^0\d/.test(t[i])) return { err: "ตัวเลขขึ้นต้นด้วย 0 ไม่ได้ (เช่น " + t[i] + ")" };
+  var v = [mdFr(+t[0])], o = [];
+  for (i = 1; i < t.length; i += 2) {
+    var y = mdFr(+t[i + 1]);
+    if (t[i] === "/" && y[0] === 0) return { err: "หารด้วย 0 ไม่ได้" };
+    if (t[i] === "*" || t[i] === "/") v[v.length - 1] = MD_OP[t[i]](v[v.length - 1], y); else { o.push(t[i]); v.push(y); }
+  }
+  var r = v[0]; for (i = 0; i < o.length; i++) r = MD_OP[o[i]](r, v[i + 1]);
+  return { v: r };
+}
+function mdCheck(s, n) {
+  if (!/^[0-9+\-*\/=]*$/.test(s)) return "มีตัวอักษรที่ใช้ไม่ได้";
+  if (s.length < n) return "ยังไม่ครบ " + n + " ช่อง (ตอนนี้ " + s.length + " ช่อง)";
+  if (s.length > n) return "เกิน " + n + " ช่อง";
+  var eq = s.split("=").length - 1;
+  if (eq === 0) return "ต้องมีเครื่องหมาย = 1 ตัว";
+  if (eq > 1) return "มีเครื่องหมาย = ได้ตัวเดียว";
+  var p = s.split("="), l = mdSide(p[0], "ซ้าย"); if (l.err) return l.err;
+  var r = mdSide(p[1], "ขวา"); if (r.err) return r.err;
+  if (l.v[0] !== r.v[0] || l.v[1] !== r.v[1]) return "สมการไม่เป็นจริง: ข้างซ้ายได้ " + mdFs(l.v) + " แต่ข้างขวาได้ " + mdFs(r.v);
+  return "";
+}
+/* เหตุผลที่ทายผิด: ขัดกับแถวที่รู้แล้วตรงไหน (known = [{w, f, lab}]) มือถือคิดเองได้เพราะรู้สีของทุกแถว */
+function mdWhy(g, known) {
+  var out = [];
+  known.forEach(function (k) {
+    var w = k.w, f = k.f, lab = k.lab, i;
+    for (i = 0; i < w.length; i++) {
+      if (f[i] === "g" && g[i] !== w[i]) out.push("ช่องที่ " + (i + 1) + " ต้องเป็น " + mdSh(w[i]) + " (สีเขียวใน" + lab + ")");
+      if (f[i] === "y" && g[i] === w[i]) out.push(mdSh(w[i]) + " อยู่ช่องที่ " + (i + 1) + " ไม่ได้ (สีเหลืองใน" + lab + ")");
+    }
+    var seen = {};
+    w.split("").forEach(function (c) {
+      if (seen[c]) return; seen[c] = 1;
+      var mn = 0, gray = false;
+      for (var j = 0; j < w.length; j++) if (w[j] === c) { if (f[j] === "k") gray = true; else mn++; }
+      var have = g.split("").filter(function (x) { return x === c; }).length;
+      if (have < mn) out.push("ต้องมี " + mdSh(c) + " อย่างน้อย " + mn + " ตัว (จาก" + lab + ")");
+      else if (gray && have > mn) out.push(mn === 0 ? "ไม่มี " + mdSh(c) + " ในคำตอบ (สีเทาใน" + lab + ")" : "มี " + mdSh(c) + " ได้แค่ " + mn + " ตัว (จาก" + lab + ")");
+    });
+  });
+  var s2 = {};
+  return out.filter(function (x) { var k = x.split(" (")[0]; if (s2[k]) return false; s2[k] = 1; return true; });
+}
+/* ---------- QR code (คัดจาก logic-over-luck/index.html) ---------- */
+function qrMatrix(text) {
+  var data = [], u = unescape(encodeURIComponent(text)); for (var i = 0; i < u.length; i++) data.push(u.charCodeAt(i));
+  var TOT = [0, 26, 44, 70, 100, 134, 172], EC = [0, 10, 16, 26, 18, 24, 16], NB = [0, 1, 1, 1, 2, 2, 4], AL = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+  var ver = 1; while (ver <= 6 && 12 + data.length * 8 > (TOT[ver] - EC[ver] * NB[ver]) * 8) ver++;
+  if (ver > 6) return null;
+  var capBits = (TOT[ver] - EC[ver] * NB[ver]) * 8, bits = [];
+  function put(v, n) { for (var i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); }
+  put(4, 4); put(data.length, 8); data.forEach(function (b) { put(b, 8); });
+  put(0, Math.min(4, capBits - bits.length)); while (bits.length % 8) bits.push(0);
+  for (var p = 0xEC; bits.length < capBits; p ^= 0xEC ^ 0x11) put(p, 8);
+  var cw = []; for (i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+  function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+  var deg = EC[ver], div = []; for (i = 0; i < deg - 1; i++) div.push(0); div.push(1);
+  var root = 1; for (i = 0; i < deg; i++) { for (j = 0; j < deg; j++) { div[j] = mul(div[j], root); if (j + 1 < deg) div[j] ^= div[j + 1]; } root = mul(root, 2); }
+  function rem(d) { var r = div.map(function () { return 0; }); d.forEach(function (x) { var f = x ^ r.shift(); r.push(0); div.forEach(function (c, k) { r[k] ^= mul(c, f); }); }); return r; }
+  var nb = NB[ver], bl = cw.length / nb, blocks = [], ecs = [], all = [];
+  for (var k = 0; k < nb; k++) { var d = cw.slice(k * bl, (k + 1) * bl); blocks.push(d); ecs.push(rem(d)); }
+  for (i = 0; i < bl; i++) blocks.forEach(function (x) { all.push(x[i]); });
+  for (i = 0; i < deg; i++) ecs.forEach(function (x) { all.push(x[i]); });
+  var n = ver * 4 + 17, M = [], F = [];
+  for (var y = 0; y < n; y++) { M.push([]); F.push([]); for (var x = 0; x < n; x++) { M[y].push(false); F[y].push(false); } }
+  function set(x, y, v) { M[y][x] = v; F[y][x] = true; }
+  for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = c[0] + dx, yy = c[1] + dy; if (xx < 0 || yy < 0 || xx >= n || yy >= n) continue; var dd = Math.max(Math.abs(dx), Math.abs(dy)); set(xx, yy, dd !== 2 && dd !== 4); } });
+  var al = AL[ver], L = al.length;
+  al.forEach(function (a, ia) { al.forEach(function (c, ic) { if ((ia === 0 && ic === 0) || (ia === 0 && ic === L - 1) || (ia === L - 1 && ic === 0)) return; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(a + dx, c + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }); });
+  function fmt(mask) {
+    var dd = mask, r = dd; for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    var fb = ((dd << 10) | r) ^ 0x5412; function g(i) { return ((fb >>> i) & 1) !== 0; }
+    for (i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+    for (i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (i = 0; i < 8; i++) set(n - 1 - i, 8, g(i));
+    for (i = 8; i < 15; i++) set(8, n - 15 + i, g(i));
+    set(8, n - 8, true);
+  }
+  fmt(0);
+  var bi = 0;
+  for (var right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var v = 0; v < n; v++) for (j = 0; j < 2; j++) {
+      x = right - j; var upw = ((right + 1) & 2) === 0; y = upw ? n - 1 - v : v;
+      if (!F[y][x] && bi < all.length * 8) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; }
+    }
+  }
+  function mf(m, x, y) { switch (m) { case 0: return (x + y) % 2 === 0; case 1: return y % 2 === 0; case 2: return x % 3 === 0; case 3: return (x + y) % 3 === 0; case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; case 5: return x * y % 2 + x * y % 3 === 0; case 6: return (x * y % 2 + x * y % 3) % 2 === 0; default: return ((x + y) % 2 + x * y % 3) % 2 === 0; } }
+  function applyMask(m) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && mf(m, x, y)) M[y][x] = !M[y][x]; }
+  function pen() {
+    var p = 0, y, x, run, c, dark = 0;
+    for (y = 0; y < n; y++) { run = 0; c = null; for (x = 0; x < n; x++) { if (M[y][x] === c) run++; else { if (run >= 5) p += run - 2; c = M[y][x]; run = 1; } if (M[y][x]) dark++; } if (run >= 5) p += run - 2; }
+    for (x = 0; x < n; x++) { run = 0; c = null; for (y = 0; y < n; y++) { if (M[y][x] === c) run++; else { if (run >= 5) p += run - 2; c = M[y][x]; run = 1; } } if (run >= 5) p += run - 2; }
+    for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) { c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    return p + (Math.ceil(Math.abs(dark * 20 - n * n * 10) / (n * n)) - 1) * 10;
+  }
+  var best = 0, bp = Infinity;
+  for (var m = 0; m < 8; m++) { applyMask(m); fmt(m); var pp = pen(); if (pp < bp) { bp = pp; best = m; } applyMask(m); }
+  applyMask(best); fmt(best);
+  return M;
+}
+function qrSvg(text) {
+  var M = qrMatrix(text); if (!M) return "";
+  var n = M.length, d = "";
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += "M" + x + " " + y + "h1v1h-1z";
+  return '<svg viewBox="-4 -4 ' + (n + 8) + " " + (n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="QR code เข้าห้อง"><rect x="-4" y="-4" width="' + (n + 8) + '" height="' + (n + 8) + '" fill="#fff"/><path d="' + d + '" fill="#0E1326"/></svg>';
+}
+
+function sigmaBadNick(nick) {
+  var n = String(nick || "").toLowerCase().replace(/[\s!-\/:-@\[-`{-~]/g, "");
+  if (!n) return false;
+  var exact = ["หี", "ห่า"];
+  var part = ["ควย", "เหี้ย", "เชี่ย", "สัส", "แม่ง", "เย็ด", "ชิบหาย", "ระยำ", "ตอแหล", "อีดอก", "ไอ้สัตว์", "ไอ้ควาย", "ปัญญาอ่อน", "ไอ้โง่", "ไอ้บ้า", "นิโกร", "ไอ้อ้วน", "fuck", "shit", "bitch", "dick", "pussy", "porn", "sex", "เซ็กส์", "admin", "แอดมิน", "ครู", "อาจารย์"];
+  if (exact.indexOf(n) >= 0) return true;
+  for (var i = 0; i < part.length; i++) if (n.indexOf(part[i]) >= 0) return true;
+  return false;
+}
+/* =====================================================================
+   จอใหญ่ (Host) คิดทุกอย่างแล้วส่งสถานะให้มือถือ
+   หน่วยที่ใช้จัดอันดับ = เครื่อง (dev) ใส่ชื่อได้ 1–2 คน (เล่นคู่ = 1 หน่วย ได้คะแนนเท่ากัน)
+   คะแนนชมรมเก็บรายคน (H.mem) เพราะคนย้ายเครื่องได้ และคนที่เข้ากลางมินิเกมเริ่มนับมินิเกมถัดไป
+   ===================================================================== */
+var MODE = /^#host/.test(location.hash) ? "host" : /^#(join|player)/.test(location.hash) ? "player" : "choose";
+var H = null, HV = { kill: null, killT: 0, sendT: null, lastSend: 0, pop: "", popUntil: 0, doneAt: 0 };
+var H_KEY = "sig1-host";
+
+function newCode() { var c; do { c = String(1000 + Math.floor(rnd() * 9000)); } while (H && c === H.code); return c; }
+function newH() {
+  var code = newCode();
+  return { v: SIG_V, code: code, t0: Date.now(), runBase: "sig1-" + code + "-" + Date.now().toString(36), phase: "lobby", mg: 0,
+    deadline: 0, paused: 0, dur: 0, phaseAt: Date.now(), devs: [], nextIdx: 0, mem: {}, elig: {}, res: {}, joinNote: null, md: null, subOk: {} };
+}
+function saveHost() { try { ls(H_KEY, JSON.stringify({ t: Date.now(), H: H })); } catch (e) {} }
+function hostBoot() {
+  document.body.classList.add("host");
+  var s = null; try { s = JSON.parse(ls(H_KEY) || "null"); } catch (e) {}
+  H = s && s.H && s.H.v && Date.now() - s.t < 6 * 3600 * 1000 ? s.H : newH();
+  H.v = SIG_V;
+  document.getElementById("app").innerHTML = '<div id="stage"></div>';
+  addEventListener("resize", fitStage); fitStage();
+  document.getElementById("stage").addEventListener("click", hostClick);
+  Net.open(H.code, "host", onHostMsg);
+  renderHost(); sendState();
+  setInterval(hostTick, 250);
+  setInterval(function () { sendState(); }, 2500);   /* ส่งซ้ำเป็นระยะ: มือถือที่เพิ่งเข้า/หลุดได้สถานะล่าสุด */
+}
+function fitStage() {
+  var el = document.getElementById("stage"); if (!el) return;
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  el.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (innerHeight - 1080 * s) / 2 + "px) scale(" + s + ")";
+}
+function newRoom() { Net.close(); ls(H_KEY, null); H = newH(); Net.open(H.code, "host", onHostMsg); changed(); }
+
+/* ---------- เวลา ---------- */
+function setPhase(ph, sec) { H.phase = ph; H.paused = 0; H.deadline = sec ? Date.now() + sec * 1000 : 0; H.dur = sec ? sec * 1000 : 0; H.phaseAt = Date.now(); }
+function leftMs() { return H.paused ? H.paused : H.deadline ? Math.max(0, H.deadline - Date.now()) : 0; }
+function togglePause() {
+  if (!H.deadline && !H.paused) return;
+  if (H.paused) { H.deadline = Date.now() + H.paused; H.paused = 0; } else { H.paused = Math.max(1, H.deadline - Date.now()); H.deadline = 0; }
+  changed();
+}
+
+/* ---------- ผู้เล่น ---------- */
+function devBy(pid) { for (var i = 0; i < H.devs.length; i++) if (H.devs[i].pid === pid) return H.devs[i]; return null; }
+function devName(d) { return d ? d.mems.map(function (k) { return H.mem[k] ? H.mem[k].nick : "?"; }).join(" + ") : "?"; }
+function devCounted(d) { return d.mems.some(function (k) { return H.mem[k] && H.mem[k].sid; }); }
+/* มินิเกมแรกที่คนที่เข้ามาตอนนี้ได้เล่น: ล็อบบี้ = 1, หน้าแนะนำมินิเกม k (ยังไม่เริ่ม) = k, ระหว่างเล่น/สรุป = k + 1 */
+function fromNow() { return H.phase === "lobby" ? 1 : H.phase === "intro" ? H.mg : H.phase === "final" ? MG_N + 1 : H.mg + 1; }
+function uniqNick(n, key) {
+  var base = n, k = 2, taken = function (x) { for (var q in H.mem) if (q !== key && H.mem[q].nick === x && H.mem[q].dev) return true; return false; };
+  while (taken(n)) n = base + " " + k++;
+  return n;
+}
+function reject(pid, msg) { Net.send({ type: "reject", to: pid, msg: msg }); }
+function hostJoin(m) {
+  var pid = String(m.pid || ""); if (!pid) return;
+  var list = (Array.isArray(m.mems) ? m.mems : []).slice(0, 2).map(function (x) {
+    return { nick: String((x && x.nick) || "").replace(/\s+/g, " ").trim().slice(0, 20), sid: /^\d{5}$/.test(String((x && x.sid) || "")) ? String(x.sid) : "" };
+  }).filter(function (x) { return x.nick; });
+  if (!list.length) return reject(pid, "ใส่ชื่อเล่นก่อนเข้าห้อง");
+  if (list.some(function (x) { return sigmaBadNick(x.nick); })) return reject(pid, "ชื่อเล่นนี้ใช้ไม่ได้ เปลี่ยนชื่อแล้วเข้าใหม่");
+  if (list.length === 2 && list[0].sid && list[0].sid === list[1].sid) return reject(pid, "เลขประจำตัว 2 คนซ้ำกัน");
+  var ex = devBy(pid), sids = list.map(function (x) { return x.sid; }).filter(Boolean);
+  if (!ex && sids.length && sids.length === list.length) {
+    /* เลขประจำตัวชุดเดิมจากเครื่องใหม่ (แบตหมด/เปลี่ยนเครื่อง): เครื่องใหม่แทนเครื่องเก่าและรับช่วงคะแนน */
+    var same = H.devs.filter(function (d) { return d.mems.length === sids.length && d.mems.every(function (k) { return H.mem[k] && sids.indexOf(H.mem[k].sid) >= 0; }); })[0];
+    if (same) { same.tok = String(m.tok || ""); same.v = m.v || 0; Net.send({ type: "adopt", to: pid, pid: same.pid }); changed(); return; }
+  }
+  var fn = fromNow();
+  if (!ex) { ex = { pid: pid, idx: H.nextIdx++, mems: [], from: fn, tok: String(m.tok || ""), v: m.v || 0 }; H.devs.push(ex); if (H.phase !== "lobby") H.joinNote = { pid: pid, at: Date.now() }; }
+  else { ex.tok = String(m.tok || ""); ex.v = m.v || 0; }
+  var keys = [];
+  list.forEach(function (x, i) {
+    var key = x.sid || "p:" + pid + ":" + i;
+    H.devs.forEach(function (d) { if (d !== ex) { var j = d.mems.indexOf(key); if (j >= 0) d.mems.splice(j, 1); } });   /* มีเครื่องของตัวเองแล้ว: ชื่อย้ายออกจากเครื่องคู่ */
+    var M = H.mem[key]; if (!M) M = H.mem[key] = { key: key, sid: x.sid, nick: "", pts: {}, raw: {}, place: {}, from: fn, dev: "" };
+    var was = M.dev === pid && ex.mems.indexOf(key) >= 0;
+    M.nick = uniqNick(x.nick, key); M.dev = pid;
+    if (!was) M.from = Math.max(ex.from, fn);   /* คนที่เพิ่มเข้าคู่กลางเกม เริ่มนับมินิเกมถัดไป */
+    keys.push(key);
+  });
+  ex.mems.forEach(function (k) { if (keys.indexOf(k) < 0 && H.mem[k] && H.mem[k].dev === pid) H.mem[k].dev = ""; });
+  ex.mems = keys;
+  H.devs = H.devs.filter(function (d) { return d.mems.length > 0; });
+  changed();
+}
+function kick(pid) {
+  var d = devBy(pid); if (!d) return;
+  if (HV.kill !== pid || Date.now() - HV.killT > 3000) { HV.kill = pid; HV.killT = Date.now(); renderHost(); setTimeout(function () { if (HV.kill === pid) { HV.kill = null; renderHost(); } }, 3000); return; }
+  HV.kill = null;
+  d.mems.forEach(function (k) { if (H.mem[k]) { H.mem[k].dev = ""; if (H.phase === "lobby") delete H.mem[k]; } });
+  H.devs = H.devs.filter(function (x) { return x !== d; });
+  reject(pid, "ครูลบชื่อนี้ออกจากห้อง เข้าใหม่ได้");
+  changed();
+}
+
+/* ---------- ข้อความจากมือถือ ---------- */
+function onHostMsg(m) {
+  if (!m || m.from === "host") return;
+  if (m.type === "join") return hostJoin(m);
+  if (m.type === "hello") { sendState(); return; }
+  var d = devBy(String(m.pid || "")); if (!d) return;
+  if (m.tok && d.tok && m.tok !== d.tok) return;   /* เครื่องเก่าที่ถูกแทนแล้ว */
+  if (m.type === "md") return mdGuess(d, m);
+}
+
+/* ---------- ลำดับเกม ---------- */
+function startGame() { if (!H.devs.length) return; H.mg = 1; setPhase("intro", 0); changed(); }
+function mgBegin() {
+  H.elig[H.mg] = H.devs.filter(function (d) { return d.from <= H.mg; }).map(function (d) { return d.pid; });
+  /* รายชื่อในแต่ละเครื่องตอนเริ่มมินิเกม: คนที่ย้ายออกจากคู่ระหว่างมินิเกม ยังได้คะแนนมินิเกมนี้ของคู่ */
+  H.roster = H.roster || {}; H.roster[H.mg] = {};
+  H.devs.forEach(function (d) { if (d.from <= H.mg) H.roster[H.mg][d.pid] = d.mems.filter(function (k) { return H.mem[k] && H.mem[k].from <= H.mg; }); });
+  if (H.mg === 1) mdStart();
+  changed();
+}
+function eligDevs(k) { return (H.elig[k] || []).map(devBy).filter(Boolean); }
+function skipMg() { H.res[H.mg] = { skipped: true }; nextMg(); }
+function nextMg() { if (H.mg < MG_N) { H.mg++; setPhase("intro", 0); } else setPhase("final", 0); changed(); }
+/* จบมินิเกม k: จัดอันดับเครื่องที่เล่น แจกคะแนนชมรม แล้วบันทึกให้แต่ละคน */
+function mgResult(k, rawOf, cmp) {
+  var units = eligDevs(k).map(function (d) { return d.pid; });
+  var place = compRank(units, cmp), R = { raw: {}, place: {}, pts: {}, units: units, names: {}, late: [] };
+  units.forEach(function (pid) {
+    R.raw[pid] = rawOf(pid); R.place[pid] = place[pid]; R.pts[pid] = clubPts(place[pid]); R.names[pid] = devName(devBy(pid));
+    var ro = (H.roster && H.roster[k] && H.roster[k][pid]) || [];
+    ro.concat(devBy(pid).mems).forEach(function (key) { var M = H.mem[key]; if (M && (ro.indexOf(key) >= 0 || M.from <= k) && M.pts[k] == null) { M.pts[k] = R.pts[pid]; M.raw[k] = R.raw[pid]; M.place[k] = R.place[pid]; } });
+  });
+  for (var key in H.mem) { var M = H.mem[key]; if (M.dev && M.from === k + 1 && devBy(M.dev)) R.late.push(M.nick); }
+  H.res[k] = R;
+  setPhase("sum", 0);
+}
+function memTotal(M) { var s = 0; for (var k in M.pts) s += M.pts[k]; return s; }
+function memList() { var a = []; for (var k in H.mem) if (H.mem[k].dev || memTotal(H.mem[k]) > 0) a.push(H.mem[k]); return a; }
+function memRanks() { var ms = memList(); var pl = compRank(ms.map(function (M) { return M.key; }), function (a, b) { return memTotal(H.mem[b]) - memTotal(H.mem[a]); }); return { list: ms.sort(function (a, b) { return pl[a.key] - pl[b.key] || (a.nick < b.nick ? -1 : 1); }), pl: pl }; }
+
+/* ---------- ทุก 0.25 วินาที ---------- */
+function hostTick() {
+  if (H.phase === "md_q") mdTick();
+  var ck = document.getElementById("clk");
+  if (ck) { var l = leftMs(); ck.querySelector("b").textContent = secs(l); ck.classList.toggle("warn", !H.paused && l <= 10000 && l > 0); ck.classList.toggle("paused", !!H.paused); }
+  if (HV.pop && Date.now() > HV.popUntil) { HV.pop = ""; renderHost(); }
+}
+function changed() { saveHost(); renderHost(); sendState(); }
+function sendState() {
+  if (HV.sendT) return;
+  var wait = Math.max(0, 200 - (Date.now() - HV.lastSend));
+  HV.sendT = setTimeout(function () { HV.sendT = null; HV.lastSend = Date.now(); Net.send(pubState()); }, wait);
+}
+
+/* ---------- สถานะที่ส่งให้มือถือ (me = ข้อมูลของแต่ละเครื่อง) ---------- */
+function pubState() {
+  var st = { type: "state", v: SIG_V, code: H.code, phase: H.phase, mg: H.mg, left: H.deadline ? Math.max(0, H.deadline - Date.now()) : H.paused ? H.paused : null, paused: !!H.paused, me: {} };
+  var rk = memRanks();
+  H.devs.forEach(function (d) {
+    st.me[d.pid] = { name: devName(d), tok: d.tok, from: d.from, play: (H.elig[H.mg] || []).indexOf(d.pid) >= 0,
+      mems: d.mems.map(function (k) { var M = H.mem[k]; return { nick: M.nick, sid: !!M.sid, total: memTotal(M), rank: rk.pl[k], from: M.from }; }) };
+  });
+  st.nMem = rk.list.length;
+  if (H.phase === "sum") {
+    var R = H.res[H.mg];
+    if (R && R.units) R.units.forEach(function (pid) { if (st.me[pid]) st.me[pid].sum = { place: R.place[pid], pts: R.pts[pid], raw: R.raw[pid], of: R.units.length }; });
+  }
+  if (H.mg === 1 && H.md && /^md_/.test(H.phase)) mdPub(st);
+  return st;
+}
+
+/* ---------- ปุ่มบนจอใหญ่ ---------- */
+function hostClick(e) {
+  var b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
+  var a = b.dataset.a;
+  if (a === "start") startGame();
+  else if (a === "newroom") { if (confirm("เริ่มห้องใหม่? รายชื่อและคะแนนในห้องนี้จะหายทั้งหมด")) newRoom(); }
+  else if (a === "kick") kick(b.dataset.p);
+  else if (a === "mgbegin") mgBegin();
+  else if (a === "skip") skipMg();
+  else if (a === "pause") togglePause();
+  else if (a === "mdend") mdEndQ();
+  else if (a === "mdnext") mdNext();
+  else if (a === "nextmg") nextMg();
+  else if (a === "subOpen") subOpen();
+  else if (a === "copy") copyRanks();
+}
+function copyRanks() {
+  var rk = memRanks(), t = "ศึกซิกมาราธอนครั้งที่ 1 ห้อง " + H.code + "\n" + rk.list.map(function (M) { return rk.pl[M.key] + ". " + M.nick + " " + memTotal(M) + " คะแนน"; }).join("\n");
+  try { navigator.clipboard.writeText(t); } catch (e) {}
+}
+
+/* ---------- ส่วนประกอบหน้าจอ ---------- */
+function hdTags() { return '<div class="tagrow"><span class="mgtag">มินิเกม ' + H.mg + "/" + MG_N + '</span><span class="mgname">' + esc(MG_T[H.mg]) + "</span></div>"; }
+function clockHtml() { var l = leftMs(); return '<div class="clock' + (H.paused ? " paused" : !H.paused && l <= 10000 && l > 0 ? " warn" : "") + '" id="clk"><b>' + secs(l) + "</b><span>" + (H.paused ? "หยุดเวลาอยู่" : "วินาที") + "</span></div>"; }
+function joinPill() {
+  var j = H.joinNote, d = j && devBy(j.pid);
+  if (!d || Date.now() - j.at > 15000 || d.from <= H.mg) return "";
+  return '<span class="pill">+ ' + esc(devName(d)) + " เข้าห้องแล้ว เริ่มเล่นมินิเกมถัดไป</span>";
+}
+function progHtml() {
+  var h = "";
+  for (var k = 1; k <= MG_N; k++) {
+    var cls = H.res[k] && H.res[k].skipped ? "skip" : H.res[k] ? "" : k === H.mg ? "now" : k === H.mg + 1 ? "next" : "";
+    h += '<span class="' + cls + '">' + k + " " + esc(MG_T[k]) + (H.res[k] && !H.res[k].skipped ? " ✓" : "") + "</span>";
+  }
+  return '<div class="prog">' + h + "</div>";
+}
+function cumBars(n) {
+  var rk = memRanks(), top = rk.list.slice(0, n);
+  if (!top.length) return '<div class="sub">ยังไม่มีคะแนน</div>';
+  return top.map(function (M) { var t = memTotal(M); return '<div class="cbar"><span class="nm">' + esc(M.nick) + '</span><span class="tr"><i style="width:' + Math.round(t / (MG_N * 10) * 100) + '%"></i></span><span class="v">' + t + "</span></div>"; }).join("");
+}
+
+function renderHost() {
+  var el = document.getElementById("stage"); if (!el) return;
+  var h = "";
+  if (H.phase === "lobby") h = hLobby();
+  else if (H.phase === "intro") h = hIntro();
+  else if (H.phase === "sum") h = hSum();
+  else if (H.phase === "final") h = hFinal();
+  else if (/^md_/.test(H.phase)) h = mdHost();
+  if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
+  el.innerHTML = h;
+}
+function hLobby() {
+  var url = location.origin + location.pathname + "#join=" + H.code;
+  var chips = H.devs.map(function (d) { var k = HV.kill === d.pid; return '<span class="chip' + (k ? " kill" : "") + '">' + esc(devName(d)) + (devCounted(d) ? ' <span class="ok" title="นับคะแนนชมรม">✓</span>' : "") + ((d.v || 0) < SIG_V ? ' <span class="badc" style="font-size:20px">ต้องรีเฟรช</span>' : "") + '<button class="kx" data-a="kick" data-p="' + esc(d.pid) + '" aria-label="ลบ ' + esc(devName(d)) + '">' + (k ? "ลบ?" : "✕") + "</button></span>"; }).join("");
+  var nm = 0; H.devs.forEach(function (d) { nm += d.mems.length; });
+  return '<div class="hd"><div class="l" style="width:1100px"><div class="tagrow"><span class="mgtag">5 มินิเกม</span><span class="mgname">67 Math Problems with Sigma Boys</span></div><h1 class="h1">ศึกซิกมาราธอนครั้งที่ 1</h1>' +
+    '<div class="sub">เปิด <b style="color:#F4F6FB">' + esc(location.host + location.pathname) + '</b> บนมือถือ แล้วใส่รหัสห้อง หรือสแกน QR</div></div>' +
+    '<div class="r" style="flex-direction:row;align-items:center;gap:28px;width:auto"><div style="text-align:right"><div class="kpi-l">รหัสห้อง</div><div class="pf" style="font-weight:800;font-size:120px;line-height:1;letter-spacing:6px">' + H.code + '</div></div><div style="width:190px;height:190px;border-radius:16px;overflow:hidden">' + qrSvg(url) + "</div></div></div>" +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div class="card" style="flex:1"><div class="ct">เข้าห้องแล้ว ' + H.devs.length + " เครื่อง " + nm + ' คน <span style="font-size:22px">(<span class="okc">✓</span> = นับคะแนนชมรม เครื่องเดียวเล่นคู่ได้ 2 คน)</span></div><div class="chips">' + (chips || '<span class="sub">ยังไม่มีใครเข้าห้อง</span>') + "</div></div>" +
+    '<div class="card" style="width:560px"><div class="ct">ลำดับมินิเกม</div>' + [1, 2, 3, 4, 5].map(function (k) { return '<div class="pf" style="font-size:30px;font-weight:700">' + k + ". " + esc(MG_T[k]) + (MG_READY[k] ? "" : ' <span style="font-size:20px;color:#8C98B5">(ยังไม่พร้อม)</span>') + "</div>"; }).join("") +
+    '<div class="sub" style="margin-top:auto">แต่ละมินิเกม อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … ลงไปได้ 1 รวมเต็ม 50</div></div></div>' +
+    '<div class="ft"><div class="l"><span>ใส่เลขประจำตัวได้เมื่อครูเปิดเช็กชื่อในหน้าแอดมิน (สัปดาห์ประเภท "เกม")</span></div><div class="r"><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="start"' + (H.devs.length ? "" : " disabled") + ">เริ่มเกม ▶</button></div></div>";
+}
+var MG_REST = [null, "รวมคนที่ไขไม่ได้เลย", "รวมคนที่ไขไม่ได้สักรูป", "", "", ""];
+var MG_RULES = [null,
+  ["3 ข้อ ข้อละ 75 วินาที ทายได้ข้อละ 6 ครั้ง", "ดูแถวใบ้บนมือถือ แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "พิมพ์สมการที่เป็นจริงแล้วกดส่ง: เขียว = ถูกตัวถูกช่อง, เหลือง = มีตัวนี้แต่ผิดช่อง, เทา = ไม่มีตัวนี้", "สมการที่ไม่เป็นจริงหรือไม่ครบช่อง ไม่เสียสิทธิ์", "คะแนนแต่ละข้อ = ไขได้ครั้งที่ 1 ได้ 60, 2 ได้ 50, … 6 ได้ 10 บวกวินาทีที่เหลือ"],
+  [], [], [], []];
+function hIntro() {
+  var k = H.mg, nE = H.devs.filter(function (d) { return d.from <= k; }).length;
+  var rules = MG_READY[k] ? MG_RULES[k].map(function (r) { return '<li style="margin:8px 0">' + esc(r) + "</li>"; }).join("") : "";
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">มินิเกม ' + k + ": " + esc(MG_T[k]) + "</h1>" +
+    '<div class="sub">' + (MG_READY[k] ? "ผู้เล่น " + nE + " เครื่อง" : "มินิเกมนี้ยังไม่พร้อมในเวอร์ชันนี้") + "</div></div></div>" +
+    '<div class="card" style="flex:1;font-size:36px;line-height:1.45">' + (MG_READY[k] ? '<ul style="margin:0;padding-left:40px">' + rules + "</ul>" : '<div style="margin:auto;text-align:center;color:#C9D3EA">กำลังพัฒนา ครูกด "ข้ามมินิเกมนี้" ได้ (ทุกคนได้ 0 ในมินิเกมนี้)</div>') + "</div>" +
+    '<div class="ft"><div class="l">' + progHtml() + '</div><div class="r">' + (MG_READY[k] ? '<button class="hb p" data-a="mgbegin">เริ่มมินิเกม ' + k + " ▶</button>" : '<button class="hb p" data-a="skip">ข้ามมินิเกมนี้ ▶</button>') + "</div></div>";
+}
+function hSum() {
+  var k = H.mg, R = H.res[k] || { units: [], raw: {}, place: {}, pts: {}, names: {}, late: [] };
+  var order = R.units.slice().sort(function (a, b) { return R.place[a] - R.place[b]; });
+  var shown = order.filter(function (pid) { return R.pts[pid] >= 2; }), rest = order.length - shown.length;
+  var rows = shown.slice(0, 9).map(function (pid) { return "<tr><td class=\"num\" style=\"text-align:left;width:90px\">" + R.place[pid] + "</td><td class=\"pf\" style=\"font-weight:700\">" + esc(R.names[pid]) + '</td><td class="num">' + R.raw[pid] + '</td><td class="num"><span class="badge">+' + R.pts[pid] + "</span></td></tr>"; }).join("");
+  if (shown.length > 9) rest += shown.length - 9;
+  var nextT = k < MG_N ? "ไปมินิเกม " + (k + 1) + ": " + MG_T[k + 1] + " ▶" : "ดูผลรวม 5 มินิเกม ▶";
+  return '<div class="hd"><div class="l" style="width:1400px">' + hdTags() + '<h1 class="h1">จบมินิเกม ' + esc(MG_T[k]) + "</h1>" +
+    '<div class="sub">อันดับ 1 ได้ 10 อันดับ 2 ได้ 8 อันดับ 3 ได้ 7 … อันดับ 9 ลงไปได้ 1 คนที่ไม่ได้เล่นได้ 0</div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div class="card" style="flex:1"><table class="tbl"><tr><th>อันดับ</th><th>ชื่อ</th><th style="text-align:right">คะแนน ' + esc(MG_T[k]) + '</th><th style="text-align:right">ได้คะแนน</th></tr>' + rows + "</table>" +
+    (rest > 0 ? '<div class="sub" style="margin-top:6px">อีก ' + rest + " คน ได้คนละ +1" + (MG_REST[k] ? " (" + MG_REST[k] + ")" : "") + " ดูอันดับของตัวเองบนมือถือ</div>" : "") + "</div>" +
+    '<div style="width:640px;display:flex;flex-direction:column;gap:24px"><div class="card"><div class="ct">ความคืบหน้า</div>' + progHtml() + "</div>" +
+    '<div class="card" style="flex:1"><div class="ct">คะแนนสะสม เต็ม 50 คะแนน</div>' + cumBars(5) +
+    (R.late.length ? '<div class="sub" style="margin-top:auto">' + esc(R.late.join(", ")) + " เข้าห้องระหว่างมินิเกมนี้ ได้ 0 เริ่มนับตั้งแต่มินิเกม " + (k + 1) + "</div>" : "") + "</div></div></div>" +
+    '<div class="ft"><div class="l"><span>ส่งผลเข้าระบบคะแนนชมรมครั้งเดียวตอนจบครบ 5 มินิเกม</span></div><div class="r"><button class="hb p" data-a="nextmg">' + esc(nextT) + "</button></div></div>";
+}
+function hFinal() {
+  var rk = memRanks(), top = rk.list.slice(0, 12);
+  var played = 0; for (var k = 1; k <= MG_N; k++) if (H.res[k] && !H.res[k].skipped) played++;
+  var rows = top.map(function (M) { var p = rk.pl[M.key], t = memTotal(M); return '<div class="lrow' + (p === 1 ? " top" : "") + '"><span class="n">' + p + '</span><span class="nm">' + esc(M.nick) + '</span><span class="sc" style="width:300px">' + [1, 2, 3, 4, 5].map(function (k) { return M.pts[k] == null ? "–" : M.pts[k]; }).join(" ") + '</span><span class="sc" style="width:120px">' + t + "</span></div>"; }).join("");
+  var nSub = 0; for (k in H.subOk) nSub++;
+  return '<div class="hd"><div class="l" style="width:1400px"><div class="tagrow"><span class="mgtag">จบครบ ' + played + " มินิเกม</span></div>" + '<h1 class="h1">ผลศึกซิกมาราธอนครั้งที่ 1</h1><div class="sub">คะแนนเต็ม 50 (มินิเกมละ 10) คะแนนเท่ากันได้อันดับร่วม</div></div></div>' +
+    '<div class="card" style="flex:1;overflow:hidden"><div class="lrow" style="background:transparent"><span class="n"></span><span class="nm" style="font-size:22px;color:#C9D3EA">ชื่อ</span><span class="sc" style="width:300px;color:#C9D3EA;font-size:22px">มินิเกม 1 2 3 4 5</span><span class="sc" style="width:120px;color:#C9D3EA;font-size:22px">รวม</span></div>' + rows + (rk.list.length > top.length ? '<div class="sub">และอีก ' + (rk.list.length - top.length) + " คน ดูอันดับของตัวเองบนมือถือ</div>" : "") + "</div>" +
+    '<div class="ft"><div class="l">' + (nSub ? '<span class="okc">ส่งผลแล้ว ✓</span>' : "<span>ครูกดส่งผลเข้าระบบคะแนนชมรม (พิมพ์รหัสแอดมินเอง)</span>") + '</div><div class="r"><button class="hb" data-a="copy">คัดลอกอันดับ</button><button class="hb" data-a="newroom">เริ่มห้องใหม่</button><button class="hb p" data-a="subOpen">' + (nSub ? "ส่งผลอีกครั้ง" : "ส่งผลเข้าระบบคะแนนชมรม") + "</button></div></div>";
+}
+/* ---------- Mathdle บนจอใหญ่ ----------
+   H.md = { qi, R: [ {pid: {g:[], f:[], ok, tries, base, left, pts}} ×3 ], order: [pid ตามลำดับที่ไขได้], popped: {} } */
+function mdStart() { H.md = { qi: 0, R: [{}, {}, {}], order: [], popped: {} }; mdBeginQ(); }
+function mdBeginQ() { H.md.order = []; setPhase("md_q", MD.T); }
+function mdRow(pid, qi) { var R = H.md.R[qi]; return R[pid] || (R[pid] = { g: [], f: [], ok: false }); }
+function mdDone(r) { return r.ok || r.g.length >= MD.TRIES; }
+function mdGuess(d, m) {
+  var md = H.md; if (H.phase !== "md_q" || H.paused || !md || m.qi !== md.qi) return;
+  if ((H.elig[1] || []).indexOf(d.pid) < 0) return;
+  var r = mdRow(d.pid, md.qi), q = MD.Q[md.qi], g = String(m.g || "");
+  if (mdDone(r) || m.k !== r.g.length) return;   /* m.k = จำนวนครั้งที่มือถือทายไปแล้ว กันข้อความซ้ำ */
+  if (mdCheck(g, q.n)) return;                     /* มือถือตรวจก่อนส่งแล้ว ถ้าไม่ผ่านไม่นับ */
+  var ans = mdDec(q.a); r.g.push(g); r.f.push(mdFb(g, ans));
+  if (g === ans) {
+    r.ok = true; r.tries = r.g.length; r.left = Math.floor(leftMs() / 1000); r.base = MD.PTS[r.tries - 1]; r.pts = r.base + r.left; md.order.push(d.pid);
+    if (r.tries === 1 && !md.popped[md.qi]) { md.popped[md.qi] = 1; HV.pop = "มีคนไขได้ในครั้งแรก!"; HV.popUntil = Date.now() + 3500; }
+  }
+  if (eligDevs(1).every(function (x) { return mdDone(mdRow(x.pid, md.qi)); }) && H.deadline) H.deadline = Math.min(H.deadline, Date.now() + 1500);   /* ทุกคนไขได้หรือทายครบแล้ว: จบข้อเอง */
+  changed();
+}
+function mdTick() { if (!H.paused && H.deadline && Date.now() >= H.deadline) mdEndQ(); }
+function mdEndQ() { if (H.phase !== "md_q") return; H.paused = 0; setPhase("md_rev", 0); changed(); }
+function mdNext() {
+  if (H.phase !== "md_rev") return;
+  if (H.md.qi < MD.Q.length - 1) { H.md.qi++; mdBeginQ(); changed(); return; }
+  mgResult(1, mdTotal, function (a, b) { return mdTotal(b) - mdTotal(a); });
+  changed();
+}
+function mdPts(pid, qi) { var r = H.md.R[qi][pid]; return r && r.ok ? r.pts : 0; }
+function mdTotal(pid, upto) { var s = 0, n = upto === undefined ? H.md.qi : upto; for (var q = 0; q <= n; q++) s += mdPts(pid, q); return s; }
+function mdCumRank(upto) { var ids = eligDevs(1).map(function (d) { return d.pid; }); return compRank(ids, function (a, b) { return mdTotal(b, upto) - mdTotal(a, upto); }); }
+function mdHintCols(qi) { var a = mdDec(MD.Q[qi].a); return MD.Q[qi].rows.map(function (w) { return mdFb(w, a); }); }
+
+function mdPub(st) {
+  var md = H.md, q = MD.Q[md.qi], rev = H.phase === "md_rev";
+  st.md = { qi: md.qi, nq: MD.Q.length, n: q.n, rows: q.rows, hcols: mdHintCols(md.qi), tries: MD.TRIES };
+  if (rev) st.md.ans = mdDec(q.a);
+  var cr = rev ? mdCumRank(md.qi) : null, nE = eligDevs(1).length;
+  H.devs.forEach(function (d) {
+    if (!st.me[d.pid] || !st.me[d.pid].play) return;
+    var r = mdRow(d.pid, md.qi);
+    st.me[d.pid].md = { g: r.g, f: r.f, ok: r.ok, tries: r.tries || 0, base: r.base || 0, left: r.left || 0, pts: r.pts || 0 };
+    if (rev) { st.me[d.pid].md.total = mdTotal(d.pid); st.me[d.pid].md.rank = cr[d.pid]; st.me[d.pid].md.of = nE; }
+  });
+}
+
+/* ---------- หน้าจอ (ตามภาพที่ผู้ใช้อนุมัติ: ระหว่างเล่น แบบ ค. / จบแต่ละข้อ) ---------- */
+function mdTiles(w, f, px, fs, flip) {
+  var h = '<div class="wrow" style="gap:' + Math.round(px * 0.13) + 'px">';
+  for (var i = 0; i < w.length; i++) h += '<span class="wt ' + (f ? f[i] : "e") + (flip ? " flip" : "") + '" style="width:' + px + "px;height:" + px + "px;font-size:" + fs + "px" + (flip ? ";animation-delay:" + (i * 0.35) + "s" : "") + '">' + esc(mdSh(w[i])) + "</span>";
+  return h + "</div>";
+}
+function mdHost() { return H.phase === "md_rev" ? mdHostRev() : mdHostPlay(); }
+function mdHostPlay() {
+  var md = H.md, q = MD.Q[md.qi], E = eligDevs(1), nE = E.length, hc = mdHintCols(md.qi);
+  var solved = md.order.filter(function (pid) { return devBy(pid); }), ns = solved.length;
+  var hist = [0, 0, 0, 0, 0, 0], thinking = 0;
+  E.forEach(function (d) { var r = mdRow(d.pid, md.qi); if (r.ok) hist[r.tries - 1]++; else thinking++; });
+  var mx = Math.max(1, Math.max.apply(null, hist.concat([thinking])));
+  var bars = hist.map(function (c, i) { return '<div class="tl" style="gap:6px;justify-content:flex-end"><span class="pf" style="font-weight:800;font-size:30px' + (c ? "" : ";color:#8C98B5") + '">' + c + '</span><div style="width:100%;height:' + (c ? Math.max(8, Math.round(c / mx * 100)) : 4) + "px;background:" + (c ? "#6AAA64" : "#3A4A72") + ';border-radius:10px 10px 0 0"></div><span style="font-size:24px;color:#C9D3EA">' + (i + 1) + "</span></div>"; }).join("") +
+    '<div class="tl" style="gap:6px;justify-content:flex-end"><span class="pf" style="font-weight:800;font-size:30px">' + thinking + '</span><div style="width:100%;height:' + Math.max(4, Math.round(thinking / mx * 100)) + 'px;background:#3A4A72;border-radius:10px 10px 0 0"></div><span style="font-size:24px;color:#C9D3EA">ยังคิดอยู่</span></div>';
+  var tsz = q.n >= 7 ? 92 : 100;
+  var list = solved.slice(0, 10).map(function (pid, i) { var r = mdRow(pid, md.qi); return '<div class="lrow' + (i === 0 ? " top" : "") + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px">ครั้งที่ ' + r.tries + '</span><span class="sc" style="width:160px">' + r.pts + " คะแนน</span></div>"; }).join("");
+  if (solved.length > 10) list += '<div class="sub">และอีก ' + (solved.length - 10) + " คน</div>";
+  return '<div class="hd"><div class="l">' + hdTags() + '<h1 class="h1">ข้อ ' + (md.qi + 1) + "/" + MD.Q.length + '</h1><div class="sub">สมการ ' + q.n + " ช่อง ทายได้ " + MD.TRIES + " ครั้ง</div></div>" + clockHtml() +
+    '<div class="r"><div class="kpi-l">ไขได้แล้ว</div><div class="kpi">' + ns + "<small> / " + nE + ' คน</small></div><div class="bar"><i style="width:' + (nE ? Math.round(ns / nE * 100) : 0) + '%"></i></div></div></div>' +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:28px">' +
+    '<div class="card" style="padding:28px 36px"><div class="ct">แถวใบ้</div><div style="display:flex;flex-direction:column;gap:12px;align-items:center">' + q.rows.map(function (w, i) { return mdTiles(w, hc[i], tsz, 54); }).join("") + "</div></div>" +
+    '<div class="card" style="flex:1;min-height:0"><div class="ct">ไขได้ในครั้งที่</div><div style="flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:end">' + bars + "</div></div></div>" +
+    '<div class="card" style="width:620px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="pf" style="font-weight:700;font-size:32px">ไขได้แล้ว ✓</div><div style="font-size:22px;color:#C9D3EA">เรียงตามลำดับที่ไขได้</div></div>' + (list || '<div class="sub">ยังไม่มีคนไขได้</div>') + "</div></div>" +
+    '<div class="ft"><div class="l">' + joinPill() + '</div><div class="r"><button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb p" data-a="mdend">จบข้อนี้ ▶</button></div></div>';
+}
+function mdHostRev() {
+  var md = H.md, qi = md.qi, q = MD.Q[qi], ans = mdDec(q.a), E = eligDevs(1);
+  var ok = E.filter(function (d) { return mdRow(d.pid, qi).ok; }), bad = E.length - ok.length;
+  var qr = compRank(ok.map(function (d) { return d.pid; }), function (a, b) { return mdPts(b, qi) - mdPts(a, qi); });
+  var top = ok.map(function (d) { return d.pid; }).sort(function (a, b) { return qr[a] - qr[b]; }).slice(0, 5);
+  var qRows = top.map(function (pid) { var r = mdRow(pid, qi); return '<div class="lrow' + (qr[pid] === 1 ? " top" : "") + '"><span class="n">' + qr[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;color:#C9D3EA">' + r.base + " + " + r.left + '</span><span class="sc" style="width:90px">' + r.pts + "</span></div>"; }).join("");
+  var now = mdCumRank(qi), prev = qi ? mdCumRank(qi - 1) : null;
+  var ctop = E.map(function (d) { return d.pid; }).sort(function (a, b) { return now[a] - now[b]; }).slice(0, 5);
+  var cRows = ctop.map(function (pid) {
+    var mv = "";
+    if (prev) { var dlt = prev[pid] - now[pid]; mv = dlt > 0 ? '<span class="up">▲ ' + dlt + "</span>" : dlt < 0 ? '<span class="down">▼ ' + (-dlt) + "</span>" : '<span class="same">คงที่</span>'; }
+    return '<div class="lrow' + (now[pid] === 1 ? " top" : "") + '"><span class="n">' + now[pid] + '</span><span class="nm">' + esc(devName(devBy(pid))) + '</span><span style="font-size:24px;width:110px">' + mv + '</span><span class="sc" style="width:90px">' + mdTotal(pid, qi) + "</span></div>";
+  }).join("");
+  var last = qi >= MD.Q.length - 1, nq = last ? null : MD.Q[qi + 1];
+  return '<div class="hd"><div class="l">' + hdTags() + '<h1 class="h1">จบข้อ ' + (qi + 1) + "/" + MD.Q.length + "</h1></div>" +
+    '<div class="r"><div class="kpi">' + ok.length + '<small> ไขได้</small></div><div class="sub" style="font-size:30px">' + bad + " ไขไม่ได้ ได้ 0</div></div></div>" +
+    '<div class="card" style="align-items:center;padding:24px"><div class="ct" style="align-self:flex-start">เฉลย</div>' + mdTiles(ans, ans.split("").map(function () { return "g"; }).join(""), 100, 56, Date.now() - H.phaseAt < 4000) + "</div>" +
+    '<div style="flex:1;min-height:0;display:flex;gap:32px"><div class="card" style="flex:1"><div class="ct">5 อันดับแรกของข้อนี้ <span style="font-size:22px">ครั้งที่ไขได้ + เวลาที่เหลือ</span></div>' + (qRows || '<div class="sub">ข้อนี้ไม่มีใครไขได้</div>') + "</div>" +
+    '<div class="card" style="flex:1"><div class="ct">คะแนนรวมหลังข้อ ' + (qi + 1) + " 5 อันดับแรก</div>" + cRows + "</div></div>" +
+    '<div class="ft"><div class="l"><span>มือถือของทุกคนแสดงคะแนนและอันดับของตัวเอง</span></div><div class="r">' +
+    (last ? '<button class="hb p" data-a="mdnext">สรุปมินิเกม Mathdle ▶</button>' : '<button class="hb p" data-a="mdnext">ข้อถัดไป ▶ <span style="font-size:20px;font-weight:600">ข้อ ' + (qi + 2) + "/" + MD.Q.length + " สมการ " + nq.n + " ช่อง</span></button>") + "</div></div>";
+}
+/* ---------- ส่งผลเข้าระบบคะแนนชมรม (จอใหญ่ หน้าผลรวม) ----------
+   ส่งครั้งเดียวตอนจบ เป็น 5 รอบ (1 มินิเกม = 1 run) ผ่าน admin_submit_game ทีละรอบ
+   แต่ละคนส่ง คะแนนดิบ (score) และอันดับที่เกมคิดแล้ว (place: คู่เป็นหน่วยเดียว รวมไทเบรก)
+   ต้องรัน supabase-sigmarathon.sql ก่อน (ให้ระบบใช้ place ที่ส่งมาตรง ๆ) ครูพิมพ์รหัสแอดมินเอง ไม่เก็บรหัส */
+var SUB = { open: false, st: "idle", week: null, kind: "", msg: "", res: null };
+function subRuns() {
+  var runs = [];
+  for (var k = 1; k <= MG_N; k++) {
+    if (!H.res[k] || H.res[k].skipped) continue;
+    var items = [];
+    for (var key in H.mem) { var M = H.mem[key]; if (M.sid && M.pts[k] != null) items.push({ student_id: M.sid, nick: M.nick, score: Math.round(M.raw[k] * 10) / 10, place: M.place[k] }); }
+    if (items.length) runs.push({ k: k, run: H.runBase + "-m" + k, items: items });
+  }
+  return runs;
+}
+function subOpen() {
+  if (MODE !== "host" || H.phase !== "final") return;
+  SUB = { open: true, st: "loading", week: null, kind: "", msg: "", res: null }; subDraw();
+  if (!subRuns().length) { SUB.st = "err"; SUB.msg = "ไม่มีผู้เล่นที่ใส่เลขประจำตัว จึงไม่มีผลที่ต้องส่ง"; subDraw(); return; }
+  var c = sbc(); if (!c) { SUB.st = "err"; SUB.msg = "ต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตของจอนี้"; subDraw(); return; }
+  try {
+    c.rpc("get_state").then(function (r) {
+      var d = r && r.data; if (r.error || !d) { SUB.st = "err"; SUB.msg = "อ่านสัปดาห์ปัจจุบันไม่ได้ ลองใหม่อีกครั้ง"; subDraw(); return; }
+      SUB.st = "ready"; SUB.week = d.week; SUB.kind = d.kind; subDraw();
+    }, function () { SUB.st = "err"; SUB.msg = "อ่านสัปดาห์ปัจจุบันไม่ได้ ลองใหม่อีกครั้ง"; subDraw(); });
+  } catch (e) { SUB.st = "err"; SUB.msg = "อ่านสัปดาห์ปัจจุบันไม่ได้ ลองใหม่อีกครั้ง"; subDraw(); }
+}
+function subSend() {
+  var pw = document.getElementById("subpw"), pass = pw ? pw.value : "";
+  if (SUB.st !== "ready" || SUB.kind !== "game" || !pass) return;
+  var runs = subRuns(), c = sbc(); if (!c || !runs.length) return;
+  SUB.st = "sending"; SUB.msg = ""; subDraw();
+  var agg = { saved: 0, unknown: {}, invalid: 0, bad_nick: 0, rounds: 0, runs: 0 };
+  function fail(msg) { SUB.st = "ready"; SUB.msg = msg; subDraw(); }
+  function one(i) {
+    if (i >= runs.length) { SUB.st = "ok"; SUB.res = agg; saveHost(); subDraw(); renderHost(); return; }
+    var R = runs[i];
+    try {
+      c.rpc("admin_submit_game", { p_pass: pass, p_week: SUB.week, p_run: R.run, p_items: R.items }).then(function (r) {
+        var d = r && r.data;
+        if (r.error || !d) return fail("บันทึกไม่สำเร็จที่มินิเกม " + R.k + " (ยังไม่ได้รัน supabase-sigmarathon.sql หรือเน็ตมีปัญหา) กดส่งอีกครั้งได้ รอบที่ส่งแล้วจะไม่นับซ้ำ");
+        if (d.r === "forbidden") return fail("รหัสผ่านไม่ถูกต้อง");
+        if (d.r === "not_game_week") return fail("สัปดาห์ " + SUB.week + " ไม่ได้ตั้งเป็นประเภท \"เกม\" ไปตั้งที่หน้าแอดมินก่อน");
+        if (d.r === "has_manual_ranks") return fail("สัปดาห์นี้มีอันดับที่กรอกเองในหน้าแอดมินแล้ว ระบบไม่เขียนทับ ลบอันดับเดิมในหน้าแอดมินก่อน");
+        if (d.r !== "ok") return fail("ส่งข้อมูลมินิเกม " + R.k + " ไม่ถูกต้อง ลองใหม่อีกครั้ง");
+        H.subOk[R.k] = true; agg.runs++; agg.saved = Math.max(agg.saved, d.saved || 0); agg.rounds = d.rounds || agg.rounds;
+        agg.invalid += d.invalid || 0; agg.bad_nick += d.bad_nick || 0; (d.unknown || []).forEach(function (x) { agg.unknown[x] = 1; });
+        one(i + 1);
+      }, function () { fail("ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่"); });
+    } catch (e) { fail("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+  }
+  one(0);
+}
+function subClose() { SUB.open = false; subDraw(); }
+function subDraw() {
+  var ov = document.getElementById("subov");
+  if (!SUB.open) { if (ov) ov.remove(); return; }
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "subov";
+    ov.style.cssText = "position:fixed;inset:0;z-index:100;background:rgba(5,9,20,.9);display:flex;align-items:center;justify-content:center;color:#F4F6FB";
+    ov.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (!b || b.disabled) return; if (b.dataset.s === "send") subSend(); else if (b.dataset.s === "close") subClose(); });
+    ov.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "subpw") subSend(); });
+    document.body.appendChild(ov);
+  }
+  var old = document.getElementById("subpw"), keep = old ? old.value : "", had = old && document.activeElement === old;
+  var runs = subRuns(), nP = {}; runs.forEach(function (r) { r.items.forEach(function (it) { nP[it.student_id] = 1; }); });
+  var btn = "min-height:60px;padding:0 30px;border-radius:14px;font:inherit;font-size:24px;font-weight:700;cursor:pointer;", h = "";
+  h += '<div style="width:min(900px,92vw);max-height:92vh;overflow:auto;padding:36px 44px;border-radius:24px;background:#1D2C50;display:flex;flex-direction:column;gap:18px;font-size:24px">' +
+    '<div class="pf" style="font-weight:700;font-size:40px">ส่งผลเข้าระบบคะแนนชมรม</div>' +
+    '<div>ส่ง ' + runs.length + " มินิเกม (มินิเกม " + runs.map(function (r) { return r.k; }).join(", ") + ") ของคนที่ใส่เลขประจำตัว " + Object.keys(nP).length + " คน</div>";
+  if (SUB.st === "loading") h += '<div style="color:#C9D3EA">กำลังตรวจสัปดาห์ปัจจุบัน…</div>';
+  else if (SUB.st === "err") h += '<div class="badc" role="alert">' + esc(SUB.msg) + "</div>";
+  else if (SUB.st === "ok") {
+    var r = SUB.res, unk = Object.keys(r.unknown);
+    h += '<div class="okc" style="font-size:30px;font-weight:700">บันทึกแล้ว ✓ ' + r.runs + " มินิเกม สัปดาห์ " + SUB.week + "</div>" +
+      (unk.length ? '<div class="badc">ไม่พบเลขประจำตัว: ' + esc(unk.join(", ")) + "</div>" : "") +
+      (r.bad_nick ? '<div style="color:#FFD84D">ชื่อเล่น ' + r.bad_nick + " ชื่อไม่ผ่านตัวกรอง จึงไม่ได้บันทึกชื่อ (คะแนนยังนับ)</div>" : "") +
+      '<div style="color:#C9D3EA">ดูผลที่หน้าแอดมินหรือหน้าอันดับ</div>';
+  } else {
+    if (SUB.kind && SUB.kind !== "game") h += '<div class="badc">สัปดาห์ปัจจุบัน (' + SUB.week + ') ไม่ใช่ประเภท "เกม" ไปตั้งที่หน้าแอดมินก่อน</div>';
+    else h += "<div>สัปดาห์ปัจจุบัน: <b>" + SUB.week + '</b></div><label for="subpw" style="font-size:24px">รหัสแอดมิน (ครูพิมพ์เอง)</label><input id="subpw" type="password" autocomplete="off" style="font-size:26px">';
+    if (SUB.msg) h += '<div class="badc" role="alert">' + esc(SUB.msg) + "</div>";
+  }
+  h += '<div style="display:flex;gap:14px;justify-content:flex-end">' + (SUB.st === "ready" && SUB.kind === "game" ? '<button data-s="send" style="' + btn + 'border:0;background:#FFD84D;color:#14213D">ส่งผล</button>' : SUB.st === "sending" ? '<button disabled style="' + btn + 'border:0;background:#FFD84D;color:#14213D">กำลังส่ง…</button>' : "") +
+    '<button data-s="close" style="' + btn + 'border:3px solid #F4F6FB;background:transparent;color:#F4F6FB">ปิด</button></div></div>';
+  ov.innerHTML = h;
+  var nw = document.getElementById("subpw"); if (nw) { nw.value = keep; if (had || SUB.st === "ready") nw.focus(); }
+}
+/* =====================================================================
+   มือถือ: เข้าห้องด้วยชื่อเล่น (+ เลขประจำตัวเมื่อครูเปิดเช็กชื่อ) เล่นคู่ได้ 2 คนต่อเครื่อง
+   ===================================================================== */
+var P = { pid: ss("sig1-pid") || rid(), tok: ss("sig1-tok") || rid(), code: "", mems: [], pair: false, joined: false, joining: false, st: null, recvAt: 0, error: "", ckOpen: !!ss("sig1-sidok"), sidInfo: {}, waitT: null, addOpen: false,
+  md: { cur: "", qi: -1, msg: "", cls: "", keep: false, seenK: 0, pend: -1, pendAt: 0, shake: false } };
+ss("sig1-pid", P.pid); ss("sig1-tok", P.tok);
+try { P.mems = JSON.parse(ss("sig1-mems") || "[]") || []; } catch (e) { P.mems = []; }
+P.pair = P.mems.length > 1;
+function me() { return P.st && P.st.me ? P.st.me[P.pid] : null; }
+function pLeft() { if (!P.st || P.st.left === null || P.st.left === undefined) return null; return P.st.paused ? P.st.left : Math.max(0, P.st.left - (Date.now() - P.recvAt)); }
+function topBar(a, b, right) { return '<div class="top"><div><div class="a">' + a + '</div><div class="b">' + b + "</div></div>" + (right || "") + "</div>"; }
+function tmHtml() { var l = pLeft(); return '<div class="tm' + (l !== null && l <= 10000 && !P.st.paused ? " warn" : "") + '" id="tm">' + (l === null ? "–" : P.st.paused ? "หยุด" : Math.ceil(l / 1000)) + "</div>"; }
+
+/* ---------- เลขประจำตัว (แบบ Mathmory: ช่องขึ้นเมื่อครูเปิดเช็กชื่อ ค้นด้วย lookup_student ให้เห็นชื่อ) ---------- */
+function ckPoll() {
+  if (P.joined || MODE !== "player") return;
+  var c = sbc(); if (!c) return;
+  try { c.rpc("get_state").then(function (r) { var d = r && r.data; if (r.error || !d) return; var was = P.ckOpen; P.ckOpen = !!d.open || !!ss("sig1-sidok"); if (was !== P.ckOpen && !P.joined) renderPlayer(); }, function () {}); } catch (e) {}
+}
+function sidMsg(i) {
+  var sid = (P.mems[i] || {}).sid || "", si = P.sidInfo[sid];
+  if (!sid) return '<span class="muted">ใส่เพื่อนับคะแนนชมรม เว้นว่างไว้ก็เล่นได้แต่ไม่นับคะแนน</span>';
+  if (!si || si.state === "loading") return '<span class="muted">' + (si ? "กำลังค้นหา…" : "") + "</span>";
+  if (si.state === "ok") return '<span class="okc">✓ ' + esc(si.text) + '</span> <span class="muted">ถ้าไม่ใช่คุณ ให้แก้เลข</span>';
+  if (si.state === "none") return '<span class="err">ไม่พบเลขประจำตัวนี้ ตรวจเลขอีกครั้ง</span>';
+  return '<span class="err">ค้นหาเลขประจำตัวไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือลบเลขออกเพื่อเล่นโดยไม่นับคะแนน</span>';
+}
+function sidLookup(sid, cb) {
+  P.sidInfo[sid] = { state: "loading" }; sidShow();
+  function set(v) { P.sidInfo[sid] = v; if (v.state === "ok") ss("sig1-sidok", "1"); sidShow(); if (cb) cb(); }
+  var c = sbc(); if (!c) { set({ state: "err" }); return; }
+  try {
+    c.rpc("lookup_student", { p_id: sid }).then(function (r) {
+      var d = r && r.data; if (r.error || !d) return set({ state: "err" });
+      set(d.found ? { state: "ok", text: d.name + (d.grade ? " (ม." + d.grade + "/" + d.room + " เลขที่ " + d.number + ")" : "") } : { state: "none" });
+    }, function () { set({ state: "err" }); });
+  } catch (e) { set({ state: "err" }); }
+}
+function sidShow() { for (var i = 0; i < 2; i++) { var el = document.getElementById("sidmsg" + i); if (el) el.innerHTML = sidMsg(i); } }
+function readForm() {
+  var code = document.getElementById("code"), out = [];
+  if (code) P.code = code.value.replace(/\D/g, "").slice(0, 4);
+  for (var i = 0; i < (P.pair ? 2 : 1); i++) {
+    var n = document.getElementById("nick" + i), s = document.getElementById("sid" + i);
+    out.push({ nick: n ? n.value.replace(/\s+/g, " ").trim().slice(0, 20) : "", sid: s && P.ckOpen ? s.value.replace(/\D/g, "").slice(0, 5) : "" });
+  }
+  P.mems = out;
+}
+function memFields(i) {
+  var m = P.mems[i] || { nick: "", sid: "" };
+  return '<label for="nick' + i + '">' + (P.pair ? "ชื่อเล่นคนที่ " + (i + 1) : "ชื่อเล่นของคุณ") + '</label><input id="nick' + i + '" maxlength="20" autocomplete="off" value="' + esc(m.nick) + '">' +
+    (P.ckOpen ? '<label for="sid' + i + '">เลขประจำตัวนักเรียน 5 หลัก' + (P.pair ? " คนที่ " + (i + 1) : "") + ' (ไม่บังคับ)</label><input id="sid' + i + '" inputmode="numeric" maxlength="5" autocomplete="off" value="' + esc(m.sid) + '"><div id="sidmsg' + i + '" style="font-size:.9rem;line-height:1.5">' + sidMsg(i) + "</div>" : "");
+}
+function viewJoin() {
+  return '<div id="pw"><a href="/" style="font-weight:700;text-decoration:none;color:#FFD84D">← กลับเว็บชมรม</a><div><div class="pf" style="font-weight:800;font-size:30px;line-height:1.15">ศึกซิกมาราธอนครั้งที่ 1</div><div class="muted">เกมรวม 5 มินิเกม เล่นกับจอใหญ่</div></div>' +
+    '<div class="box"><label for="code">รหัสห้อง (บนจอใหญ่)</label><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" value="' + esc(P.code) + '">' +
+    memFields(0) + (P.pair ? '<div style="border-top:2px solid #3A4A72;margin-top:8px"></div>' + memFields(1) : "") +
+    '<button class="go ghost" data-a="pair" style="margin-top:8px;min-height:44px;font-size:17px">' + (P.pair ? "เล่นคนเดียว (ลบคนที่ 2)" : "+ เล่นคู่ 2 คนเครื่องเดียว") + "</button>" +
+    (P.error ? '<div class="err" role="alert">' + esc(P.error) + "</div>" : "") +
+    '<button class="go" data-a="join" style="margin-top:6px"' + (P.joining ? " disabled" : "") + ">" + (P.joining ? "กำลังเข้าห้อง…" : "เข้าร่วม") + "</button></div></div>";
+}
+function pjoin() {
+  readForm();
+  function show(msg) { P.error = msg; P.joining = false; renderPlayer(); }
+  if (!/^\d{4}$/.test(P.code)) return show("รหัสห้องมี 4 หลัก");
+  if (P.mems.some(function (m) { return !m.nick; })) return show("ใส่ชื่อเล่นให้ครบ");
+  if (P.mems.some(function (m) { return sigmaBadNick(m.nick); })) return show("ชื่อเล่นนี้ใช้ไม่ได้ เปลี่ยนชื่อใหม่");
+  if (P.mems.length === 2 && P.mems[0].nick === P.mems[1].nick) return show("ชื่อเล่น 2 คนต้องไม่ซ้ำกัน");
+  for (var i = 0; i < P.mems.length; i++) {
+    var sid = P.mems[i].sid;
+    if (!sid) continue;
+    if (sid.length !== 5) return show("เลขประจำตัวมี 5 หลัก ถ้าไม่ต้องการนับคะแนน ให้ลบเลขออก");
+    var si = P.sidInfo[sid];
+    if (!si || si.state === "err") { P.error = ""; P.joining = true; renderPlayer(); sidLookup(sid, function () { P.joining = false; pjoin(); }); return; }
+    if (si.state === "loading") return;
+    if (si.state === "none") return show("ไม่พบเลขประจำตัว " + sid + " ตรวจเลขอีกครั้ง หรือลบเลขออกเพื่อเล่นโดยไม่นับคะแนน");
+  }
+  if (P.mems.length === 2 && P.mems[0].sid && P.mems[0].sid === P.mems[1].sid) return show("เลขประจำตัว 2 คนซ้ำกัน");
+  P.error = ""; P.joining = true; ss("sig1-mems", JSON.stringify(P.mems)); ss("sig1-code", P.code);
+  renderPlayer();
+  Net.open(P.code, P.pid, onPlayerMsg); sendJoin();
+  clearTimeout(P.waitT); P.waitT = setTimeout(function () { if (!P.joined) { Net.close(); show("ไม่พบห้องนี้ ตรวจรหัสห้องบนจอใหญ่ แล้วลองใหม่"); } }, 9000);
+}
+function sendJoin() { Net.send({ type: "join", pid: P.pid, tok: P.tok, v: SIG_V, mems: P.mems }); }
+function onPlayerMsg(m) {
+  if (!m || m.from !== "host") return;
+  if (m.type === "reject" && m.to === P.pid) { P.joined = false; P.joining = false; P.st = null; Net.close(); ss("sig1-joined", null); P.error = m.msg || "เข้าห้องไม่ได้"; renderPlayer(); return; }
+  if (m.type === "adopt" && m.to === P.pid) { P.pid = m.pid; ss("sig1-pid", P.pid); sendJoin(); return; }
+  if (m.type !== "state") return;
+  var first = !P.joined && m.me && m.me[P.pid];
+  P.st = m; P.recvAt = Date.now();
+  if (first) { P.joined = true; P.joining = false; clearTimeout(P.waitT); ss("sig1-joined", "1"); }
+  if (!P.joined) return;
+  renderPlayer();
+}
+function renderPlayer() {
+  var app = document.getElementById("app");
+  if (!P.joined) { document.body.classList.remove("md-play"); app.innerHTML = viewJoin(); return; }
+  var st = P.st, m = me(), h;
+  document.body.classList.toggle("md-play", !!(m && st.phase === "md_q" && m.play && st.md));
+  if ((st.v || 0) > SIG_V) h = '<div id="pw"><div class="box"><h2>มีเวอร์ชันใหม่ของเกม</h2><div class="muted">กดรีเฟรชเพื่อเล่นต่อ (ชื่อและคะแนนยังอยู่)</div><button class="go" data-a="reload">รีเฟรชหน้า</button></div></div>';
+  else if (!m) h = '<div id="pw"><div class="box"><h2>ไม่พบชื่อของคุณในห้องนี้</h2><button class="go" data-a="leave">กลับไปหน้าเข้าห้อง</button></div></div>';
+  else if (m.tok !== P.tok) h = '<div id="pw"><div class="box"><h2>มีเครื่องอื่นเข้ามาแทนแล้ว</h2><div class="muted">เลขประจำตัวนี้กำลังเล่นอยู่บนเครื่องอื่น ถ้าจะเล่นต่อบนเครื่องนี้ กดปุ่มด้านล่าง</div><button class="go" data-a="rejoin">เล่นต่อบนเครื่องนี้</button></div></div>';
+  else h = viewPhase(st, m);
+  app.innerHTML = h;
+  if (st.phase === "md_q") mdFit();
+}
+function namesBox(m) {
+  return '<div class="box"><div class="muted">' + (m.mems.length > 1 ? "เล่นคู่" : "ผู้เล่น") + '</div>' + m.mems.map(function (x) {
+    return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="pf" style="font-weight:700;font-size:22px">' + esc(x.nick) + (x.sid ? ' <span class="okc" style="font-size:15px">✓ นับคะแนนชมรม</span>' : "") + '</span><span class="pf" style="font-weight:700">' + x.total + " คะแนน" + (x.total ? " (อันดับ " + x.rank + ")" : "") + "</span></div>";
+  }).join("") + "</div>";
+}
+function addBox(m) {
+  if (m.mems.length > 1) return "";
+  if (!P.addOpen) return '<button class="go ghost" data-a="addopen" style="min-height:44px;font-size:17px">+ เพิ่มเพื่อนเล่นคู่บนเครื่องนี้</button>';
+  var stIn = P.st.phase === "lobby" ? "" : '<div class="muted">เพื่อนที่เพิ่มตอนนี้เริ่มนับคะแนนตั้งแต่มินิเกมถัดไป</div>';
+  return '<div class="box"><h2>เพิ่มเพื่อนเล่นคู่</h2>' + stIn + '<label for="anick">ชื่อเล่นเพื่อน</label><input id="anick" maxlength="20" autocomplete="off">' +
+    (P.ckOpen ? '<label for="asid">เลขประจำตัวเพื่อน (ไม่บังคับ)</label><input id="asid" inputmode="numeric" maxlength="5" autocomplete="off">' : "") +
+    (P.error ? '<div class="err">' + esc(P.error) + "</div>" : "") + '<button class="go" data-a="addsend">เพิ่ม</button><button class="go ghost" data-a="addclose">ยกเลิก</button></div>';
+}
+function addSend() {
+  var n = document.getElementById("anick"), s = document.getElementById("asid");
+  var nick = n ? n.value.replace(/\s+/g, " ").trim().slice(0, 20) : "", sid = s ? s.value.replace(/\D/g, "").slice(0, 5) : "";
+  if (!nick) { P.error = "ใส่ชื่อเล่นเพื่อน"; renderPlayer(); return; }
+  if (sigmaBadNick(nick)) { P.error = "ชื่อเล่นนี้ใช้ไม่ได้"; renderPlayer(); return; }
+  if (sid && sid.length !== 5) { P.error = "เลขประจำตัวมี 5 หลัก"; renderPlayer(); return; }
+  function go() {
+    if (sid && (!P.sidInfo[sid] || P.sidInfo[sid].state !== "ok")) { P.error = "ไม่พบเลขประจำตัว " + sid + " (หรือค้นหาไม่ได้)"; renderPlayer(); return; }
+    P.mems = P.mems.slice(0, 1).concat([{ nick: nick, sid: sid }]); P.pair = true; ss("sig1-mems", JSON.stringify(P.mems)); P.addOpen = false; P.error = ""; sendJoin();
+  }
+  if (sid && !(P.sidInfo[sid] && P.sidInfo[sid].state === "ok")) sidLookup(sid, go); else go();
+}
+function viewPhase(st, m) {
+  var head = topBar("ศึกซิกมาราธอน ห้อง " + esc(st.code), st.mg ? "มินิเกม " + st.mg + "/" + MG_N + " " + esc(MG_T[st.mg]) : "รอเริ่มเกม");
+  if (st.phase === "lobby") return '<div id="pw">' + head + namesBox(m) + '<div class="box"><h2>เข้าห้องแล้ว</h2><div class="muted">ชื่อของคุณขึ้นบนจอใหญ่แล้ว รอครูกดเริ่มเกม</div></div>' + addBox(m) + "</div>";
+  if (st.phase === "final") return '<div id="pw">' + head + '<div class="box"><h2>จบศึกซิกมาราธอนครั้งที่ 1</h2><div class="muted">คะแนนเต็ม 50 (มินิเกมละ 10)</div></div>' + namesBox(m) + "</div>";
+  if (!m.play && st.phase !== "intro" && st.phase !== "sum") return '<div id="pw">' + head + '<div class="box"><h2>รอมินิเกมถัดไป</h2><div class="muted">คุณเข้าห้องหลังมินิเกมนี้เริ่มแล้ว จะได้เล่นตั้งแต่มินิเกม ' + m.from + " ดูบนจอใหญ่ไปก่อน</div></div>" + namesBox(m) + addBox(m) + "</div>";
+  if (st.phase === "intro") return '<div id="pw">' + head + '<div class="box"><h2>มินิเกม ' + st.mg + ": " + esc(MG_T[st.mg]) + '</h2><div class="muted">' + (m.from <= st.mg ? "ดูวิธีเล่นบนจอใหญ่ รอครูกดเริ่ม" : "คุณจะได้เล่นตั้งแต่มินิเกม " + m.from) + "</div></div>" + namesBox(m) + addBox(m) + "</div>";
+  if (st.phase === "sum") {
+    var s = m.sum;
+    return '<div id="pw">' + head + '<div class="box"><h2>จบมินิเกม ' + esc(MG_T[st.mg]) + "</h2>" +
+      (s ? '<div class="big">อันดับ ' + s.place + ' <span style="font-size:22px;color:#B4BEDA">จาก ' + s.of + '</span></div><div class="pf" style="font-weight:700;font-size:22px">ได้ <span style="color:#FFD84D">+' + s.pts + "</span> คะแนน (คะแนนในมินิเกม " + s.raw + ")</div>" : '<div class="muted">คุณไม่ได้เล่นมินิเกมนี้ ได้ 0</div>') + "</div>" + namesBox(m) + "</div>";
+  }
+  if (st.mg === 1 && st.md) return mdPhone(st, m, head);
+  return '<div id="pw">' + head + '<div class="box"><div class="muted">ดูบนจอใหญ่</div></div></div>';
+}
+
+/* ---------- Mathdle บนมือถือ ---------- */
+var MD_KEYS = [["1", "2", "3", "4", "5"], ["6", "7", "8", "9", "0"], ["+", "-", "*", "/", "="], ["del", "send"]];
+function mdRowHtml(w, f, n, cls, flip) {
+  var h = '<div class="row' + (cls ? " " + cls : "") + '">';
+  for (var i = 0; i < n; i++) { var c = w[i] || ""; h += '<span class="t' + (f ? " " + f[i] : c ? " f" : "") + (flip ? " flp" : "") + '" style="--i:' + i + '">' + (c ? esc(mdSh(c)) : "") + "</span>"; }
+  return h + "</div>";
+}
+function mdPhone(st, m, head) {
+  var md = st.md, me2 = m.md || { g: [], f: [] }, n = md.n, PM = P.md;
+  if (PM.qi !== md.qi) { PM.qi = md.qi; PM.cur = ""; PM.msg = ""; PM.cls = ""; PM.keep = false; PM.seenK = me2.g.length; PM.pend = -1; }
+  if (st.phase === "md_rev") {
+    var ok = me2.ok;
+    return '<div id="pw">' + head + '<div class="box"><h2>เฉลยข้อ ' + (md.qi + 1) + "/" + md.nq + '</h2><div style="display:flex;justify-content:center;padding:6px 0">' + mdRowHtml(md.ans, md.ans.split("").map(function () { return "g"; }).join(""), n) + "</div>" +
+      (ok ? '<div class="pf okc" style="font-weight:700;font-size:20px">ไขได้ในครั้งที่ ' + me2.tries + " ได้ " + me2.base + " + " + me2.left + " = " + me2.pts + " คะแนน</div>" : '<div class="pf badc" style="font-weight:700;font-size:20px">ข้อนี้ไขไม่ได้ ได้ 0 คะแนน</div>') +
+      '<div class="big" style="margin-top:6px">' + (me2.total || 0) + ' <span style="font-size:20px;color:#B4BEDA">คะแนน Mathdle รวม</span></div><div class="pf" style="font-weight:700;font-size:20px">อันดับ ' + (me2.rank || "-") + " จาก " + (me2.of || "-") + "</div></div></div>";
+  }
+  /* ระหว่างเล่น */
+  var g = me2.g || [], f = me2.f || [], k = g.length, done = me2.ok || k >= md.tries;
+  if (k > PM.seenK) {   /* มีผลใหม่จากจอใหญ่ */
+    var last = g[k - 1];
+    if (me2.ok) { PM.msg = "<b>ถูกต้อง!</b> ไขได้ในครั้งที่ " + me2.tries + " ได้ " + me2.base + " + เวลาที่เหลือ " + me2.left + " = <b>" + me2.pts + " คะแนน</b><br>รอข้อถัดไป"; PM.cls = "ok"; PM.keep = true; }
+    else if (k >= md.tries) { PM.msg = "<b>ทายครบ " + md.tries + " ครั้งแล้ว</b> ข้อนี้ได้ 0 คะแนน รอเฉลยบนจอใหญ่"; PM.cls = "bad"; PM.keep = true; }
+    else {
+      var known = md.rows.map(function (w, i) { return { w: w, f: md.hcols[i], lab: "แถวใบ้ " + (i + 1) }; }).concat(g.slice(0, k - 1).map(function (w, i) { return { w: w, f: f[i], lab: "ครั้งที่ " + (i + 1) }; }));
+      var r = mdWhy(last, known);
+      PM.msg = "<b>ยังไม่ใช่คำตอบ</b> สมการนี้เป็นจริง แต่ขัดกับที่รู้แล้ว:" + (r.length ? "<ul>" + r.slice(0, 3).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : " ดูสีของแต่ละช่องอีกครั้ง"); PM.cls = "bad"; PM.keep = false;
+    }
+    PM.seenK = k; PM.pend = -1; PM.flip = true;
+  }
+  var bh = '<div class="lab">แถวใบ้</div><div class="hint" style="display:flex;flex-direction:column;gap:5px">' + md.rows.map(function (w, i) { return mdRowHtml(w, md.hcols[i], n); }).join("") + '</div><div class="lab">ทายของคุณ</div>';
+  for (var i = 0; i < md.tries; i++) {
+    if (i < k) bh += mdRowHtml(g[i], f[i], n, "", PM.flip && i === k - 1);
+    else if (i === k && !done) bh += mdRowHtml(PM.pend >= 0 ? "" : PM.cur, null, n, PM.shake ? "shake" : "");
+    else bh += mdRowHtml("", null, n);
+  }
+  PM.flip = false; PM.shake = false;
+  var off = done || PM.pend >= 0 || st.paused;
+  var kb = MD_KEYS.map(function (rw) { return '<div class="kr">' + rw.map(function (x) {
+    if (x === "del") return '<button class="ky wide" type="button" data-k="del" aria-label="ลบ"' + (off ? " disabled" : "") + ">⌫ ลบ</button>";
+    if (x === "send") return '<button class="ky send" type="button" data-k="send"' + (off ? " disabled" : "") + ">" + (PM.pend >= 0 ? "กำลังส่ง…" : "ส่ง") + "</button>";
+    return '<button class="ky" type="button" data-k="' + x + '" aria-label="' + mdSh(x) + '"' + (off ? " disabled" : "") + ">" + mdSh(x) + "</button>";
+  }).join("") + "</div>"; }).join("");
+  return '<div id="pw"><div class="mdbar"><span class="c">ข้อ ' + (md.qi + 1) + "/" + md.nq + "</span>" + tmHtml() + '<span class="c">เหลือ ' + Math.max(0, md.tries - k) + " ครั้ง</span></div>" +
+    '<div class="stagep" id="mdst"><div class="board" id="mdb">' + bh + '</div><div class="msg' + (PM.cls ? " " + PM.cls : "") + '" aria-live="polite">' + (st.paused ? "<b>ครูหยุดเวลาอยู่</b>" : PM.msg) + "</div></div>" +
+    '<div class="kb" id="mdkb">' + kb + "</div></div>";
+}
+function mdFit() {
+  var st = P.st; if (!st || !st.md) return;
+  var b = document.getElementById("mdb"), sg = document.getElementById("mdst"); if (!b || !sg || !sg.clientHeight) return;
+  var rows = st.md.rows.length + st.md.tries, n = st.md.n, W = sg.clientWidth - 21, Hh = sg.clientHeight - 21 - 2 * 22 - (rows + 1) * 5;
+  var sz = Math.max(20, Math.floor(Math.min((W - (n - 1) * 5) / n, Hh / rows, 58)));
+  b.style.setProperty("--sz", sz + "px"); b.style.setProperty("--n", n);
+}
+function mdPress(x) {
+  var st = P.st, m = me(); if (!st || st.phase !== "md_q" || !m || !m.md || st.paused) return;
+  var PM = P.md, me2 = m.md, n = st.md.n;
+  if (me2.ok || me2.g.length >= st.md.tries || PM.pend >= 0) return;
+  if (!PM.keep) { PM.msg = ""; PM.cls = ""; }
+  if (x === "del") PM.cur = PM.cur.slice(0, -1);
+  else if (x === "send") {
+    var e = mdCheck(PM.cur, n);
+    if (e) { PM.msg = "<b>ส่งไม่ได้:</b> " + esc(e) + '<br><span style="font-size:14px">ไม่เสียสิทธิ์ แก้แล้วส่งใหม่ได้</span>'; PM.cls = "bad"; PM.shake = true; renderPlayer(); return; }
+    PM.pend = me2.g.length; PM.pendAt = Date.now();
+    Net.send({ type: "md", pid: P.pid, tok: P.tok, qi: st.md.qi, k: me2.g.length, g: PM.cur });
+    PM.cur = "";
+  } else if (PM.cur.length < n) PM.cur += x;
+  renderPlayer();
+}
+function playerTick() {
+  var t = document.getElementById("tm"), l = pLeft();
+  if (t && P.st && l !== null) { t.textContent = P.st.paused ? "หยุด" : Math.ceil(l / 1000); t.classList.toggle("warn", !P.st.paused && l <= 10000); }
+  var PM = P.md;
+  if (PM.pend >= 0 && Date.now() - PM.pendAt > 4000 && P.st && P.st.phase === "md_q") {   /* ไม่ได้รับผลใน 4 วินาที: ปล่อยให้ส่งใหม่ (จอใหญ่ไม่นับซ้ำ) */
+    PM.pend = -1; PM.msg = "<b>ยังไม่ได้รับผล</b> ตรวจอินเทอร์เน็ต แล้วพิมพ์ส่งใหม่ได้ (ไม่เสียสิทธิ์)"; PM.cls = "bad"; renderPlayer();
+  }
+}
+function playerClick(e) {
+  var b = e.target.closest("[data-a],[data-k]"); if (!b || b.disabled) return;
+  if (b.dataset.k) return mdPress(b.dataset.k);
+  var a = b.dataset.a;
+  if (a === "join") pjoin();
+  else if (a === "pair") { readForm(); P.pair = !P.pair; if (!P.pair) P.mems = P.mems.slice(0, 1); renderPlayer(); }
+  else if (a === "reload") location.reload();
+  else if (a === "leave") { Net.close(); P.joined = false; P.st = null; ss("sig1-joined", null); renderPlayer(); }
+  else if (a === "rejoin") { P.tok = rid(); ss("sig1-tok", P.tok); sendJoin(); }
+  else if (a === "addopen") { P.addOpen = true; P.error = ""; renderPlayer(); }
+  else if (a === "addclose") { P.addOpen = false; P.error = ""; renderPlayer(); }
+  else if (a === "addsend") addSend();
+}
+function playerBoot() {
+  var hm = location.hash.match(/join=(\d{4})/); P.code = hm ? hm[1] : ss("sig1-code") || "";
+  var app = document.getElementById("app");
+  app.addEventListener("click", playerClick);
+  app.addEventListener("input", function (e) {
+    var id = e.target.id || "", mm = id.match(/^sid(\d)$/); if (!mm) return;
+    var v = e.target.value.replace(/\D/g, "").slice(0, 5); if (v !== e.target.value) e.target.value = v;
+    readForm(); if (v.length === 5) sidLookup(v); else sidShow();
+  });
+  addEventListener("keydown", function (e) {
+    if (P.st && P.st.phase === "md_q" && document.body.classList.contains("md-play")) {
+      var k = e.key; if (k === "Enter") k = "send"; else if (k === "Backspace") k = "del"; else if (k === "x" || k === "X" || k === "×") k = "*"; else if (k === "÷") k = "/"; else if (k === "−") k = "-";
+      if (k === "send" || k === "del" || /^[0-9+\-*\/=]$/.test(k)) { e.preventDefault(); mdPress(k); }
+    } else if (e.key === "Enter" && !P.joined && e.target && e.target.tagName === "INPUT") pjoin();
+  });
+  addEventListener("resize", mdFit);
+  setInterval(playerTick, 250);
+  ckPoll(); setInterval(ckPoll, 8000);
+  if (ss("sig1-joined") && P.code && P.mems.length) {   /* รีโหลดหน้าระหว่างเกม: เข้าห้องเดิมอัตโนมัติ */
+    P.joining = true; renderPlayer(); Net.open(P.code, P.pid, onPlayerMsg); sendJoin();
+    P.waitT = setTimeout(function () { if (!P.joined) { P.joining = false; Net.close(); P.error = "ต่อห้องเดิมไม่ได้ ตรวจรหัสห้องแล้วเข้าใหม่"; renderPlayer(); } }, 9000);
+  } else renderPlayer();
+}
+
+/* ---------- เริ่มต้น ---------- */
+function chooseBoot() {
+  document.getElementById("app").innerHTML = '<div id="choose"><a href="/" style="font-weight:700;text-decoration:none;color:#FFD84D">← กลับเว็บชมรม</a><h1>ศึกซิกมาราธอนครั้งที่ 1</h1><div class="muted">เกมรวม 5 มินิเกม: Mathdle, ไขรหัสลับ, Calcu เหรอ, Mathmory, Logic over Luck</div>' +
+    '<a class="bigbtn" href="#join">เข้าห้อง (มือถือ)</a><a class="bigbtn ghost" href="#host">เปิดจอใหญ่ (ครู)</a></div>';
+}
+addEventListener("hashchange", function () { location.reload(); });
+if (MODE === "host") hostBoot(); else if (MODE === "player") playerBoot(); else chooseBoot();
+</script>
+</body>
+</html>

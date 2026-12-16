@@ -912,7 +912,7 @@ var MODE = null;   /* "host" | "player" */
 /* page version: RAISE THIS NUMBER EVERY TIME THIS FILE CHANGES (YYYYMMDD + 2 digits).
    The Host/head sends it in every state and players send it when they join: a phone with an older page is told to refresh,
    a phone with a newer page than the Host/head warns that the Host/head should refresh, and the lobby marks players on an old page. */
-var CALCU_V = 2026112502;
+var CALCU_V = 2026121601;
 
 /* ============================================================ HOST ============================================================ */
 var DEF_CFG = { room: "ห้องชมรม", target: 50, start: 0, ranges: [[1, 5], [1, 10], [1, 12], [1, 15]], showScores: true, maxMult: 3, penalty: "value",
@@ -1892,7 +1892,7 @@ function slText(id, cf, phone) {   /* [step label, heading, paragraph html] */
   var chT = cf.ch ? "ท้าได้สูงสุด <b>" + cf.ch + " คน</b> ต่อรอบ" : "ท้าได้ <b>ไม่จำกัด</b>";
   switch (id) {
     case "intro": return ["วิธีเล่น", "Calcuเหรอ?", "สร้างผลลัพธ์จากเลข 4 ตัว<br>จอง → ท้า → พิมพ์สมการ<br>โหมด <b>" + en + "</b><br>" + goal];
-    case "board": return ["กระดาน", "ปิรามิด 15 ช่อง", "ทุกช่องคือ <b>ผลลัพธ์</b> ที่ต้องสร้างจากเลขตั้งต้น 4 ตัว<br>ยิ่งอยู่สูง ยิ่งยาก ยิ่งได้แต้มมาก"];
+    case "board": return ["กระดาน", "พีระมิด 15 ช่อง", "ทุกช่องคือ <b>ผลลัพธ์</b> ที่ต้องสร้างจากเลขตั้งต้น 4 ตัว<br>ยิ่งอยู่สูง ยิ่งยาก ยิ่งได้แต้มมาก"];
     case "pick": return ["ขั้นที่ 1 ให้เวลา " + cf.t1 + " วินาที", "จอง", "แตะผลลัพธ์ที่คิดว่าทำได้ <b>1 ช่อง</b><br>ใครแตะก่อนได้ก่อน จองแล้วเปลี่ยนไม่ได้"];
     case "chal": return ["ขั้นที่ 2 ให้เวลา " + cf.t2 + " วินาที", "ท้า!", "แตะช่องของเพื่อนที่คิดว่า <b>เขาทำไม่ได้</b><br>" + chT + "<br>ไม่ท้าก็ได้ ท้าช่องตัวเองไม่ได้"];
     case "type": return ["ขั้นที่ 3 ให้เวลา " + cf.t3 + " วินาที", "พิมพ์สมการ", "เฉพาะคนที่ <b>ถูกท้า</b> ต้องสร้างผลลัพธ์ของตัวเอง<br>แตะเลข → เครื่องหมาย → เลข ทีละขั้น<br>ใช้ + − × ÷ ยกกำลังได้ เลขละครั้ง อย่างน้อย 2 ตัว"];

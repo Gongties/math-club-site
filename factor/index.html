@@ -124,7 +124,7 @@ body.host { overflow: hidden; background: #0A0E1D; color: #EEF1FA; }
    factored over the integers. Players reserve one equation, challenge others, and a challenged player must type the factored form
    AND both roots on a keypad (or claim "cannot be factored" on a decoy). Order of the factors and of the roots does not matter:
    the typed product is multiplied out and compared with the equation. Not linked from the club site; not counted for the club. */
-var FX_V = 2026112401;   /* page version: RAISE THIS NUMBER EVERY TIME THIS FILE CHANGES (YYYYMMDD + 2 digits) */
+var FX_V = 2026121601;   /* page version: RAISE THIS NUMBER EVERY TIME THIS FILE CHANGES (YYYYMMDD + 2 digits) */
 var ROW_PTS = [10, 8, 6, 4, 2];
 /* decoy patterns, same table as Calcu: [chance %, decoys in the bottom two rows (9 cells), decoys in the top three rows (6 cells)] */
 var DECOY_PATTERNS = [[20, 3, 1], [25, 3, 0], [10, 2, 2], [10, 2, 1], [15, 2, 0], [10, 1, 1], [10, 1, 0]];
@@ -528,7 +528,7 @@ function hLobby() {
     '<div class="field"><span>ชื่อห้อง</span><input class="wide" data-cfg="room" maxlength="30" value="' + esc(c.room) + '"></div>' +
     '<div style="display:flex;gap:26px"><div class="field" style="flex:1"><span>จำนวนรอบ</span><input type="number" data-cfg="rounds" min="1" max="10" value="' + c.rounds + '"></div><div class="field" style="flex:1"><span>ท้าได้ต่อรอบ</span><select data-cfg="maxCh">' + [1, 2, 3].map(function (n) { return '<option value="' + n + '"' + (Number(c.maxCh) === n ? " selected" : "") + ">" + n + " ช่อง</option>"; }).join("") + "</select></div></div>" +
     '<div style="display:flex;gap:26px"><div class="field" style="flex:1"><span>เวลาจอง (วิ)</span><input type="number" data-cfg="t1" min="5" max="120" value="' + c.t1 + '"></div><div class="field" style="flex:1"><span>เวลาท้า (วิ)</span><input type="number" data-cfg="t2" min="5" max="120" value="' + c.t2 + '"></div><div class="field" style="flex:1"><span>เวลาพิสูจน์ (วิ)</span><input type="number" data-cfg="t3" min="10" max="300" value="' + c.t3 + '"></div></div>' +
-    '<label class="field" style="justify-content:flex-start;cursor:pointer"><input type="checkbox" data-cfg="aNot1"' + (c.aNot1 ? " checked" : "") + '><span>ช่องยอดปิรามิดใช้สมการที่ a ≠ 1 เช่น 2x² + 5x − 3 = 0</span></label></div>' +
+    '<label class="field" style="justify-content:flex-start;cursor:pointer"><input type="checkbox" data-cfg="aNot1"' + (c.aNot1 ? " checked" : "") + '><span>ช่องยอดพีระมิดใช้สมการที่ a ≠ 1 เช่น 2x² + 5x − 3 = 0</span></label></div>' +
     '<div style="display:flex;justify-content:flex-end"><button class="pb" data-a="start"' + (H.players.length ? "" : " disabled") + ">เริ่มเกม</button></div></div></div>";
 }
 function hPick() {
@@ -753,7 +753,7 @@ function roleScreen() {
   var app = document.getElementById("app");
   app.innerHTML = '<div class="role"><h1>Calcu แยกตัวประกอบ</h1><p>จองสมการกำลังสอง ท้าเพื่อน แล้วพิสูจน์ด้วยการแยกตัวประกอบ</p>' +
     '<button class="rbtn pri" data-r="player">เข้าห้อง<small>นักเรียน: ใส่รหัสห้องจากจอใหญ่ แล้วเล่นบนมือถือ</small></button>' +
-    '<button class="rbtn" data-r="host">เปิดจอใหญ่ (Host)<small>ครู: ใช้จอนี้ขึ้นโปรเจกเตอร์ แสดงปิรามิดสมการและคะแนน</small></button></div>';
+    '<button class="rbtn" data-r="host">เปิดจอใหญ่ (Host)<small>ครู: ใช้จอนี้ขึ้นโปรเจกเตอร์ แสดงพีระมิดสมการและคะแนน</small></button></div>';
   app.onclick = function (e) { var b = e.target.closest("[data-r]"); if (!b) return; app.onclick = null; ({ host: hostBoot, player: playerBoot })[b.dataset.r](); };
 }
 (function () {

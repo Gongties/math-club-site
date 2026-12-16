@@ -331,6 +331,47 @@ button.mmpc:disabled{opacity:1}
 /* ---------- สไลด์วิธีเล่น ---------- */
 .slwrap{flex:1;min-height:0;display:flex;gap:36px}
 .slvis{flex:1;min-width:0;background:#1D2C50;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;overflow:hidden;padding:24px}
+.slvis.full{justify-content:center;padding:20px 40px}
+.sldt{width:100%;display:flex;flex-direction:column;gap:8px;font-size:28px;line-height:1.3}
+.sldt .h,.sldt .r{display:grid;grid-template-columns:300px 1fr 1.25fr;gap:18px;align-items:center}
+.sldt .h{font-family:Prompt,sans-serif;font-weight:700;font-size:26px;color:#C9D3EA;padding:0 18px}
+.sldt .h .me{color:#FFD84D}
+.sldt .r{background:#24345C;border-radius:16px;padding:8px 18px;min-height:66px}
+.sldt .k{font-family:Prompt,sans-serif;font-weight:700}
+.sldt .n{color:#C9D3EA}
+.sldt .m{position:relative;font-weight:700;padding:8px 14px;border-radius:12px}
+.sldt .r.chg .m,.sldt .r.new .m{background:#3A3520;border:3px solid #FFD84D;padding-right:96px}
+.sldt .r.new .n{color:#5A6785}
+.sldt .r.same{opacity:.6}.sldt .r.same .m{color:#C9D3EA;font-weight:400}
+.sldt .m i{position:absolute;right:10px;top:50%;margin-top:-17px;font-style:normal;font-family:Prompt,sans-serif;font-weight:800;font-size:20px;line-height:34px;padding:0 10px;border-radius:99px;background:#FFD84D;color:#14213D}
+.sldt .r.new .m i{background:#5CC98A}
+.sldb{width:100%;display:flex;flex-direction:column;gap:10px;font-size:31px;line-height:1.35}
+.sldb .it{display:flex;align-items:flex-start;gap:22px;background:#24345C;border-radius:18px;padding:9px 22px}
+.sldb .bg{flex:none;width:118px;text-align:center;font-family:Prompt,sans-serif;font-weight:800;font-size:26px;line-height:44px;border-radius:12px;background:#FFD84D;color:#14213D}
+.sldb .bg.new{background:#5CC98A}
+.sldb b{font-family:Prompt,sans-serif;color:#FFD84D}
+.sldb small{display:block;font-size:24px;color:#C9D3EA}
+.sldb.big{font-size:44px;gap:20px}.sldb.big .it{padding:20px 28px}.sldb.big small{font-size:30px}.sldb.big .bg{width:150px;font-size:32px;line-height:56px}
+.sldb .sm{font-size:26px;color:#C9D3EA;padding:4px 22px}
+.slmini{font-size:14px;color:#B4BEDA;text-align:center}
+.slmsg.bad{background:#3A1E2A;color:#FFC9C2}.slmsg small{font-size:13px}
+@keyframes slColK{to{background:var(--c);border-color:var(--c);color:#fff}}
+@keyframes slShowK{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@keyframes slGoneK{to{opacity:0;visibility:hidden}}
+@keyframes slArmK{to{background:#E5484D;color:#fff;border-color:#E5484D}}
+@keyframes slFinK{0%{opacity:0;transform:translate(14px,18px)}35%{opacity:1;transform:none}60%{transform:scale(.85)}100%{opacity:0}}
+.slscr{position:relative}.sllay{position:absolute;inset:0}.sllay>div{display:flex;flex-direction:column;gap:10px}
+.slpyr{display:flex;flex-direction:column;gap:5px}.slpyr .c3c{position:relative;height:56px}
+.slfin{position:absolute;right:-6px;bottom:-14px;font-style:normal;font-size:26px;opacity:0;pointer-events:none}
+.slpyr .c3c small.sllock{position:absolute;left:2px;right:2px;bottom:4px;font-size:12px;font-weight:700;background:#E5484D;color:#fff;border-radius:6px}
+.slb2{position:relative}.slb2 .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.slbk{background:#26365E;border-radius:24px;padding:30px 40px;text-align:center;font-family:Prompt,sans-serif;font-size:46px;font-weight:700;color:#FFD84D}.slbk b{display:block;font-size:36px;color:#F4F6FB}
+.slcol{display:flex;flex-direction:column;align-items:center;gap:12px}
+.slno{font-family:Prompt,sans-serif;font-weight:800;font-size:34px;padding:6px 26px;border-radius:14px;background:#3A1E2A;color:#FF8A80;text-decoration:line-through}
+.slsteps{display:flex;flex-direction:column;gap:22px;font-size:34px;font-weight:700;max-width:640px}.slsteps div{display:flex;align-items:center;gap:16px}
+.slsteps b{flex:none;width:56px;height:56px;border-radius:50%;background:#FFD84D;color:#14213D;display:flex;align-items:center;justify-content:center;font-family:Prompt,sans-serif}
+.slclk{display:flex;flex-direction:column;align-items:center;border:4px solid #39FF88;border-radius:20px;padding:8px 40px;font-family:'Share Tech Mono',monospace;color:#39FF88}.slclk span{font-size:22px}.slclk b{font-size:64px}
+.slhb{border:2px solid #39FF88;border-radius:8px;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative}.slhb .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FF8A80}
 .sltxt{width:640px;display:flex;flex-direction:column;justify-content:center;gap:26px;font-size:34px;line-height:1.4}
 .sltxt div{padding-left:28px;border-left:6px solid #FFD84D}
 .sldots{display:flex;gap:10px}.sldots span{width:18px;height:18px;border-radius:50%;background:#26365E}.sldots span.on{background:#FFD84D}.sldots span.dn{background:#6AAA64}
@@ -1529,7 +1570,7 @@ body.hk2 .howb{border-color:#39FF88;color:#39FF88}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121516;
+var SIG_V = 2026121517;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -5026,7 +5067,32 @@ var SL_T = 11;   /* วินาทีต่อสไลด์ เมื่อ�
 function slEl() { return H && H.hw ? ((H.hw.paused || Date.now()) - H.hw.at) / 1000 : 99; }
 function sd(t) { return "animation-delay:" + (t - slEl()).toFixed(2) + "s"; }
 function slTile(c, cls, t, extra) { return '<span class="wt ' + cls + (t != null ? " flip" : "") + '" style="width:96px;height:96px;font-size:52px;' + (t != null ? sd(t) : "") + (extra || "") + '">' + esc(mdSh(c)) + "</span>"; }
-function slPhone(inner, w) { return '<div class="slph" style="width:' + (w || 300) + 'px">' + inner + "</div>"; }
+function slPhone(inner, w, z) { return '<div class="slph" style="width:' + (w || 300) + "px" + (z ? ";zoom:" + z : "") + '">' + inner + "</div>"; }
+/* ภาพจำลองที่เปลี่ยนตามเวลาในสไลด์ (ผู้ใช้สั่ง 2026-12-16) */
+function sdA(name, dur, t, fill) { return name + " " + dur + "s ease " + (t - slEl()).toFixed(2) + "s " + (fill || "both"); }
+var MD_C = { g: "#6AAA64", y: "#C9B458", k: "#787C7E" };
+function slHintRow() { return [["9", "k"], ["−", "g"], ["4", "k"], ["=", "g"], ["5", "g"]].map(function (x) { return '<span class="slt" style="background:' + MD_C[x[1]] + ";border-color:" + MD_C[x[1]] + ';color:#fff">' + x[0] + "</span>"; }).join(""); }
+/* ชั้นภาพในจอมือถือจำลอง: โผล่ตอน show วินาที หายตอน gone วินาที (null = ตั้งแต่ต้น / ไม่หาย) */
+function slLayer(h, show, gone) { return '<div class="sllay"' + (show != null ? ' style="animation:' + sdA("slShowK", 0.3, show) + '"' : "") + "><div" + (gone != null ? ' style="animation:' + sdA("slGoneK", 0.3, gone, "forwards") + '"' : "") + ">" + h + "</div></div>"; }
+/* พีระมิดจำลองบนมือถือ (คลาสเดียวกับมือถือจริง) st = {ลำดับช่อง: done|drop|decoy}, taps = {ลำดับช่อง: วินาทีที่แตะ}, lockAt = วินาทีที่แตะช่องที่ใช้แล้วซ้ำ */
+var SL_PYR = [[190], [119, 182], [57, 58, 61], [33, 37, 44, 50], [21, 22, 28, 46, 120]], SL_PTS = [10, 8, 6, 4, 2];
+function slPyr(st, taps, popAt, lockAt) {
+  var n = 0;
+  return '<div class="slpyr"' + (popAt != null ? ' style="animation:' + sdA("sPop", 0.4, popAt) + '"' : "") + ">" + SL_PYR.map(function (r, ri) {
+    return '<div class="c3pr">' + r.map(function (v) {
+      var k = n++, s = st[k], cls = "c3c", lab = SL_PTS[ri] + " แต้ม", t = taps && taps[k], extra = "";
+      if (s === "done") { cls += " ok"; lab = "✓ +" + SL_PTS[ri]; } else if (s === "drop") { cls += " dr"; lab = "ทิ้ง −" + CC.DROP; } else if (s === "decoy") { cls += " dc"; lab = "รอเฉลย"; }
+      if (t != null) extra = lockAt != null ? ' style="position:relative;animation:' + sdA("sh", 0.4, lockAt) + '"' : ' style="animation:' + sdA("slTap", 0.5, t) + '"';
+      var lk = t != null && lockAt != null;
+      return '<div class="' + cls + '"' + extra + "><b" + (s === "drop" ? ' style="text-decoration:line-through"' : "") + ">" + v + "</b>" + (lk ? '<small style="animation:' + sdA("slGoneK", 0.2, lockAt + 0.2, "forwards") + '">' + lab + '</small><small class="sllock" style="animation:' + sdA("slShowK", 0.2, lockAt + 0.2) + '">🔒 ล็อก</small>' : "<small>" + lab + "</small>") + (t != null ? '<i class="slfin" style="animation:' + sdA("slFinK", 0.9, (lockAt != null ? lockAt : t) - 0.4) + '">👆</i>' : "") + "</div>";
+    }).join("") + "</div>";
+  }).join("") + "</div>";
+}
+/* ปุ่มที่ต้องแตะ 2 ครั้ง: แตะครั้งแรกเปลี่ยนข้อความเป็น "แตะอีกครั้ง" */
+function slBtn2(cls, a, b, t1, t2) {
+  if (t1 == null) return '<div class="' + cls + '">' + a + "</div>";
+  return '<div class="' + cls + ' slb2" style="animation:' + sdA("slTap", 0.5, t1) + "," + sdA("slArmK", 0.2, t1) + "," + sdA("slTap", 0.5, t2) + '"><span style="animation:' + sdA("slGoneK", 0.2, t1, "forwards") + '">' + a + '</span><span class="b" style="animation:' + sdA("slShowK", 0.2, t1) + '">' + b + "</span></div>";
+}
 function slKey(x, t, wide) { return '<span class="slk' + (wide ? " w" : "") + '"' + (t != null ? ' style="--tp:1;' + sd(t) + '"' : "") + ">" + x + "</span>"; }
 function slNum(v, cls, t) { return '<b class="' + (cls || "") + '" style="' + sd(t) + '">' + v + "</b>"; }
 function mdSample() { return [["3", "k"], ["+", "g"], ["4", "k"], ["=", "g"], ["7", "g"]]; }
@@ -5038,30 +5104,68 @@ var HOW = {
       v: function () { var P = [10, 8, 7, 6, 5, 4, 3, 2, 1]; return '<div class="slbars">' + P.map(function (p, i) { return '<div><i class="agrow" style="height:' + p * 34 + "px;" + sd(0.3 + i * 0.15) + '"></i><b>' + p + "</b><span>" + (i + 1) + (i === 8 ? "+" : "") + "</span></div>"; }).join("") + '</div><div class="slcap ain" style="' + sd(2) + '">อันดับในมินิเกม → คะแนนชมรม</div>'; } }
   ],
   1: [
-    { t: "Mathdle: ทายสมการจากสี", l: ["ทุกข้อมีแถวใบ้ขึ้นบนมือถือตั้งแต่แรก แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "เขียว = ถูกตัวถูกช่อง เหลือง = มีตัวนี้แต่ผิดช่อง เทา = ไม่มีตัวนี้"],
+    { t: "แถวใบ้และสี (เหมือนเดิม)", l: ["ทุกข้อมีแถวใบ้ขึ้นบนมือถือตั้งแต่แรก แถวใบ้ทั้งหมดบอกคำตอบได้แบบเดียว", "เขียว = ถูกตัวถูกช่อง เหลือง = มีตัวนี้แต่ผิดช่อง เทา = ไม่มีตัวนี้"],
       v: function () { return '<div style="display:flex;flex-direction:column;gap:22px;align-items:center"><div class="slcap">แถวใบ้</div><div class="wrow">' + mdSample().map(function (x, i) { return slTile(x[0], x[1], 0.4 + i * 0.25); }).join("") + '</div><div class="sllg ain" style="' + sd(2.2) + '"><span><i style="background:#6AAA64"></i>ถูกตัวถูกช่อง</span><span><i style="background:#C9B458"></i>มีแต่ผิดช่อง</span><span><i style="background:#787C7E"></i>ไม่มีตัวนี้</span></div></div>'; } },
-    { t: "พิมพ์สมการแล้วกดส่ง", l: ["พิมพ์สมการที่เป็นจริงให้ครบช่อง แล้วกด \"ส่ง\" ทายได้ข้อละ " + MD.TRIES + " ครั้ง", "สมการใช้ไม่ได้ (ไม่เป็นจริง ไม่ครบช่อง) ไม่เสียสิทธิ์ แก้แล้วส่งใหม่", "สมการเป็นจริงแต่ไม่ใช่คำตอบ เสียสิทธิ์ 1 ครั้ง และบอกว่าขัดกับใบ้ตรงไหน"],
-      v: function () { var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "+", "−", "×", "÷", "="], tap = { "2": 0.6, "+": 1.2, "5": 1.8, "=": 2.4, "7": 3.0 };
-        return slPhone('<div class="wrow" style="justify-content:center;gap:6px">' + ["2", "+", "5", "=", "7"].map(function (c, i) { return '<span class="slt ain" style="' + sd(0.8 + i * 0.6) + '">' + c + "</span>"; }).join("") + '</div><div class="slkb">' + keys.map(function (k) { return slKey(k, tap[k]); }).join("") + slKey("⌫ ลบ", null, 1) + '<span class="slk w s" style="--tp:1;' + sd(3.7) + '">ส่ง</span></div><div class="slmsg ok ain" style="' + sd(4.3) + '">สมการเป็นจริง ส่งแล้ว</div>'); } },
-    { t: "คะแนน Mathdle", l: [MD.Q.length + " ข้อ (" + MD.Q.map(function (q) { return q.n; }).join(", ") + " ช่อง) ข้อละ " + MD.T + " วินาที", "ไขได้ในครั้งที่ 1 ได้ " + MD.PTS[0] + " ครั้งที่ 2 ได้ " + MD.PTS[1] + " … ครั้งที่ 6 ได้ " + MD.PTS[5] + " บวกวินาทีที่เหลือ", "ไขไม่ได้หรือหมดเวลา ได้ 0"],
+    { t: "ส่งแล้วได้สีทุกครั้ง (ใหม่)", l: ["พิมพ์สมการที่เป็นจริงให้ครบช่อง แล้วกด \"ส่ง\"", "ทุกครั้งที่ส่ง ได้สีแบบ Wordle ว่าแต่ละตัวถูกไหม (สัปดาห์ 1 บอกแค่ใช่หรือยังไม่ใช่)", "ทายได้ข้อละ " + MD.TRIES + " ครั้ง แป้นพิมพ์ไม่แสดงสี"],
+      v: function () {
+        var G = [["8", "g"], ["−", "g"], ["1", "k"], ["=", "g"], ["7", "k"]], keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "+", "−", "×", "÷", "="], tap = { "8": 0.6, "−": 1.1, "1": 1.6, "=": 2.1, "7": 2.6 };
+        return slPhone('<div class="slmini">แถวใบ้ 1</div><div class="wrow" style="justify-content:center;gap:6px">' + slHintRow() + '</div><div class="slmini">ทายครั้งที่ 1</div><div class="wrow" style="justify-content:center;gap:6px">' +
+          G.map(function (x, i) { return '<span class="slt" style="animation:' + sdA("sIn", 0.4, 0.6 + i * 0.5) + "," + sdA("slColK", 0.45, 3.6 + i * 0.25) + ";--c:" + MD_C[x[1]] + '">' + x[0] + "</span>"; }).join("") +
+          '</div><div class="slkb">' + keys.map(function (k) { return slKey(k, tap[k]); }).join("") + slKey("⌫ ลบ", null, 1) + '<span class="slk w s" style="--tp:1;' + sd(3.1) + '">ส่ง</span></div>' +
+          '<div class="slmsg ok ain" style="' + sd(5.0) + '">ทายแล้ว 1 / ' + MD.TRIES + " ครั้ง</div>", 330);
+      } },
+    { t: "ทายผิดมี 2 แบบ (ใหม่)", l: ["สมการใช้ไม่ได้ (ไม่เป็นจริง ไม่ครบช่อง) ส่งไม่ได้ ไม่เสียสิทธิ์ แก้แล้วส่งใหม่", "สมการเป็นจริงแต่ไม่ใช่คำตอบ เสียสิทธิ์ 1 ครั้ง และบอกว่าขัดกับแถวใบ้ตรงไหน"],
+      v: function () {
+        var row = function (t, t0) { return '<div class="wrow" style="justify-content:center;gap:6px">' + t.split("").map(function (c, i) { return '<span class="slt ain" style="' + sd(t0 + i * 0.3) + '">' + c + "</span>"; }).join("") + "</div>"; };
+        return '<div style="display:flex;gap:56px;align-items:flex-start">' +
+          '<div class="slcol"><div class="slcap okc ain" style="' + sd(0.2) + '">ไม่เสียสิทธิ์</div>' + slPhone('<div class="slmini">แถวใบ้ 1</div><div class="wrow" style="justify-content:center;gap:6px">' + slHintRow() + "</div>" + row("8+1=7", 0.6) +
+            '<div class="slmsg bad ain" style="' + sd(2.4) + '"><b>ส่งไม่ได้:</b> สมการไม่เป็นจริง: ข้างซ้ายได้ 9 แต่ข้างขวาได้ 7<br><small>ไม่เสียสิทธิ์ แก้แล้วส่งใหม่ได้</small></div><div class="slmini ain" style="' + sd(3.0) + '">ทายแล้ว 0 / ' + MD.TRIES + "</div>", 290, 1.6) + "</div>" +
+          '<div class="slcol"><div class="slcap badc ain" style="' + sd(4.0) + '">เสียสิทธิ์ 1 ครั้ง</div>' + slPhone('<div class="slmini">แถวใบ้ 1</div><div class="wrow" style="justify-content:center;gap:6px">' + slHintRow() + "</div>" + row("9−3=6", 4.4) +
+            '<div class="slmsg bad ain" style="' + sd(6.2) + '"><b>ยังไม่ใช่คำตอบ</b> สมการนี้เป็นจริง แต่ขัดกับที่รู้แล้ว: ไม่มี 9 ในคำตอบ (สีเทาในแถวใบ้ 1)</div><div class="slmini ain" style="' + sd(6.8) + '">ทายแล้ว 1 / ' + MD.TRIES + "</div>", 290, 1.6) + "</div></div>";
+      }, d: 14 },
+    { t: "คะแนน Mathdle (ใหม่)", l: [MD.Q.length + " ข้อ (" + MD.Q.map(function (q) { return q.n; }).join(", ") + " ช่อง) ข้อละ " + MD.T + " วินาที", "ไขได้ในครั้งที่ 1 ได้ " + MD.PTS[0] + " ครั้งที่ 2 ได้ " + MD.PTS[1] + " … ครั้งที่ 6 ได้ " + MD.PTS[5] + " บวกวินาทีที่เหลือ", "ไขไม่ได้หรือหมดเวลา ได้ 0"],
       v: function () { return '<div class="sltab">' + MD.PTS.map(function (p, i) { return '<div class="ain" style="' + sd(0.3 + i * 0.2) + '"><span>ครั้งที่ ' + (i + 1) + "</span><b>" + p + "</b></div>"; }).join("") + '</div><div class="slcap ain" style="' + sd(1.8) + ';font-size:40px">ไขได้ครั้งที่ 2 เหลือ 41 วินาที = 50 + 41 = <b style="color:#FFD84D">91</b></div>'; } }
   ],
   2: [
-    { t: "ไขรหัสลับ: 3 รูปต่อเนื่อง", l: ["รูปปริศนาขึ้นบนมือถือของแต่ละคน ไขรูป 1 ได้ถึงเห็นรูป 2 และรูป 3", "ต่างคนต่างไป เวลารวม " + Math.round(CP.T / 60) + " นาที นับพร้อมกันทั้งห้อง"],
-      v: function () { return '<div class="slcp">' + [1, 2, 3].map(function (i) { return '<div class="slcpb"><span class="lk ain" style="' + sd(0.5 + i * 1.1) + '">' + (i === 3 ? "ΣYS.LOCKED" : "UNLOCKED ✓") + "</span><b>รูป " + i + '</b><i class="ashut" style="' + sd(0.5 + i * 1.1) + '"></i></div>'; }).join('<span class="arw">→</span>') + "</div>"; } },
-    { t: "พิมพ์รหัสแล้วกดเจาะรหัส", l: ["ตอบผิด รอ " + CP.WRONG / 1000 + " วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ไม่สนตัวพิมพ์เล็กใหญ่และช่องว่าง"],
+    { t: "รูปขึ้นบนมือถือ นาฬิการวม " + Math.round(CP.T / 60) + " นาที (ใหม่)", l: ["รูปปริศนาขึ้นบนมือถือของแต่ละคน ไขรูป 1 ได้ถึงเห็นรูป 2 และรูป 3 (เหมือนเดิม)", "ใหม่: เวลารวม " + Math.round(CP.T / 60) + " นาที นับพร้อมกันทั้งห้อง ต่างคนต่างไป"],
+      v: function () { return '<div class="slclk apop" style="' + sd(0.2) + '"><span>เวลารวมทั้งห้อง</span><b>3:00</b></div><div class="slcp">' + [1, 2, 3].map(function (i) { return '<div class="slcpb"><span class="lk ain" style="' + sd(0.8 + i * 1.1) + '">' + (i === 3 ? "ΣYS.LOCKED" : "UNLOCKED ✓") + "</span><b>รูป " + i + '</b><i class="ashut" style="' + sd(0.8 + i * 1.1) + '"></i></div>'; }).join('<span class="arw">→</span>') + "</div>"; } },
+    { t: "ตอบผิด รอ " + CP.WRONG / 1000 + " วินาที (ใหม่)", l: ["ตอบผิด รอ " + CP.WRONG / 1000 + " วินาทีแล้วตอบใหม่ได้ ไม่จำกัดครั้ง", "ไม่สนตัวพิมพ์เล็กใหญ่และช่องว่าง"],
       v: function () { return slPhone('<div class="hkbox"><div class="hkt">ΣYS.LOCKED // รูป 1</div><div class="hkin"><span class="ain" style="' + sd(0.6) + '">p</span><span class="ain" style="' + sd(0.9) + '">r</span><span class="ain" style="' + sd(1.2) + '">i</span><span class="ain" style="' + sd(1.5) + '">m</span><span class="ain" style="' + sd(1.8) + '">o</span></div><div class="hkbad ain" style="' + sd(2.4) + '">เจาะไม่ผ่าน: รอ 5 วินาที</div><div class="hkbar"><i class="ashrink" style="' + sd(2.4) + '"></i></div></div>'); } },
-    { t: "ขอใบ้ได้ แต่เสียคะแนน", l: ["กด \"ขอใบ้\" 2 ครั้ง รูปนั้นหัก " + CP.HINT + " คะแนน", "คะแนน = ไขได้รูปละ " + CP.PER + " − รูปที่ขอใบ้ " + CP.HINT + " + วินาทีที่เหลือตอนไขรูปล่าสุด", "ไขได้หลายรูปกว่าชนะเสมอ แม้ขอใบ้ทุกรูป"],
-      v: function () { return '<div class="slcap" style="font-size:44px;line-height:1.7">' + slNum("2 รูป × " + CP.PER, "", 0.3) + "<br>" + slNum("− ใบ้ 1 รูป × " + CP.HINT, "badc", 1.0) + "<br>" + slNum("+ เหลือ 52 วินาที", "okc", 1.7) + '<br><span class="ain" style="' + sd(2.4) + ';color:#FFD84D;font-size:64px;font-family:Prompt;font-weight:800">= ' + (2 * CP.PER - CP.HINT + 52) + "</span></div>"; } }
+    { t: "ขอใบ้ได้ แต่หัก " + CP.HINT + " (ใหม่)", l: ["กด \"ขอใบ้\" แล้วแตะอีกครั้งเพื่อยืนยัน รูปนั้นหัก " + CP.HINT + " คะแนน (สัปดาห์ 2 ดูใบ้ได้ฟรี)", "คะแนน = ไขได้รูปละ " + CP.PER + " − รูปที่ขอใบ้ " + CP.HINT + " + วินาทีที่เหลือตอนไขรูปล่าสุด", "ไขได้หลายรูปกว่าชนะเสมอ แม้ขอใบ้ทุกรูป"],
+      v: function () {
+        return '<div style="display:flex;gap:60px;align-items:center">' + slPhone('<div class="hkbox"><div class="hkt">ΣYS.LOCKED // รูป 2</div><div class="hkin"></div>' +
+          '<div class="slhb" style="animation:' + sdA("slTap", 0.5, 0.8) + "," + sdA("slTap", 0.5, 2.0) + "," + sdA("slGoneK", 0.2, 2.3, "forwards") + '"><span style="animation:' + sdA("slGoneK", 0.2, 1.0, "forwards") + '">ขอใบ้ (−' + CP.HINT + ')</span><span class="b" style="animation:' + sdA("slShowK", 0.2, 1.0) + '">แตะอีกครั้งเพื่อยืนยัน</span></div>' +
+          '<div class="hkhint ain" style="' + sd(2.4) + '">ใบ้: ...</div><div class="hkbad ain" style="' + sd(2.6) + '">รูปนี้หัก ' + CP.HINT + " คะแนน</div></div>", 300, 1.4) +
+          '<div class="slcap" style="font-size:42px;line-height:1.7;text-align:left">' + slNum("2 รูป × " + CP.PER, "", 3.2) + "<br>" + slNum("− ใบ้ 1 รูป × " + CP.HINT, "badc", 3.8) + "<br>" + slNum("+ เหลือ 52 วินาที", "okc", 4.4) + '<br><span class="ain" style="' + sd(5.0) + ';color:#FFD84D;font-size:60px;font-family:Prompt;font-weight:800">= ' + (2 * CP.PER - CP.HINT + 52) + "</span></div></div>";
+      }, d: 13 }
   ],
   3: [
-    { t: "Calcu เหรอ: ปิรามิดเดียวกันทั้งห้อง", l: ["ทุกคนได้กระดาน 15 ช่องเดียวกันบนมือถือ เวลา " + CC.T + " วินาที", "สร้างผลลัพธ์ของช่องจากเลขตั้งต้น 4 ตัว ใช้ตัวละครั้ง อย่างน้อย 2 ตัว", "ช่องบนแต้มมาก ช่องล่างแต้มน้อย"],
-      v: function () { var rows = [[190], [119, 182], [57, 58, 61], [33, 37, 43, 50], [21, 22, 28, 46, 120]], pts = [10, 8, 6, 4, 2], n = 0;
-        return '<div style="display:flex;gap:40px;align-items:center"><div class="c3nts" style="width:220px;grid-template-columns:repeat(2,1fr)">' + [1, 7, 3, 9].map(function (v, i) { return '<div class="apop" style="height:90px;font-size:48px;' + sd(0.2 + i * 0.2) + '">' + v + "</div>"; }).join("") + '</div><div style="display:flex;flex-direction:column;gap:10px;align-items:center">' + rows.map(function (r, ri) { return '<div class="c3hr">' + r.map(function (v) { return '<div class="c3hc apop" style="width:120px;height:84px;' + sd(1.2 + n++ * 0.08) + '"><b style="font-size:36px">' + v + "</b><span>" + pts[ri] + " แต้ม</span></div>"; }).join("") + "</div>"; }).join("") + "</div></div>"; } },
-    { t: "แตะช่อง แล้วต่อเลขทีละขั้น", l: ["แตะเลือกช่องแล้วต้องอยู่กับช่องนั้นจนจบช่อง", "แตะเลข เครื่องหมาย เลข เพื่อรวมทีละคู่ ได้ค่าตรงช่อง ระบบส่งให้เอง ได้แต้มช่อง"],
-      v: function () { return slPhone('<div class="sltg">เป้าหมาย <b>44</b> <span>4 แต้ม</span></div><div class="slit">' + slKey("12", 0.4) + slKey("5") + slKey("8", 2.6) + slKey("3", 1.4) + '</div><div class="slops">' + slKey("+", 2.0) + slKey("−") + slKey("×", 0.9) + slKey("÷") + '</div><div class="slpv"><span class="ain" style="' + sd(1.6) + '">12 × 3 = 36</span><span class="ain" style="' + sd(2.9) + '">36 + 8 = 44</span></div><div class="slmsg ok ain" style="' + sd(3.4) + '">✓ ไขได้ +4 แต้ม</div>', 320); } },
-    { t: "ไขไม่ได้: ช่องหลอก หรือ ทิ้งช่อง", l: ["บางช่องเป็นช่องหลอกที่สร้างไม่ได้จริง กด \"ช่องหลอก!\" ถูกได้ +แต้มช่อง (อย่างน้อย " + CC.MIN + ") ผิดเสียเท่ากัน รู้ผลตอนจบ", "กด \"ทิ้งช่อง\" เสีย " + CC.DROP + " แล้วไปเลือกช่องอื่น ทั้งสองปุ่มต้องแตะ 2 ครั้ง", "คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ"],
-      v: function () { return '<div style="display:flex;gap:30px;align-items:center"><div class="c3hc rv dc apop" style="width:260px;height:180px;' + sd(0.3) + '"><svg class="c3ck" viewBox="0 0 100 40" style="top:16px;height:90px"><path d="M5 20 L30 8 L48 28 L70 6 L95 22" stroke="#FF5C5C" stroke-width="3" fill="none"/></svg><b style="font-size:64px">131</b><span class="c3lb" style="font-size:26px">ช่องหลอก!</span></div><div style="display:flex;flex-direction:column;gap:18px"><div class="slbtn ain" style="background:#FF8FC2;color:#14213D;' + sd(1.2) + '">ช่องหลอก! ถูก +แต้ม ผิด −แต้ม</div><div class="slbtn ain" style="border:3px solid #F4F6FB;' + sd(1.8) + '">ทิ้งช่อง −' + CC.DROP + "</div></div></div>"; } }
+    { t: "Calcu เหรอ: พีระมิดเดียวกัน ของใครของมัน (ใหม่)", l: ["ทุกคนได้พีระมิด 15 ช่องเดียวกันบนมือถือ แต่ไขของใครของมัน ไม่ต้องแย่งกัน", "ไม่มีจอง ไม่มีท้า กระดานเดียว เวลา " + CC.T + " วินาที", "ช่องบนแต้มมาก ช่องล่างแต้มน้อย (เหมือนเดิม)"],
+      v: function () {
+        var st = [{ 0: "done", 7: "done" }, { 3: "done", 12: "drop" }, { 9: "done", 1: "decoy", 13: "done" }];
+        return '<div style="display:flex;gap:28px;align-items:flex-end">' + ["แพรว", "บอส", "มายด์"].map(function (n, k) { return '<div class="slcol ain" style="' + sd(0.3 + k * 0.4) + '"><div class="slcap">' + n + "</div>" + slPhone(slPyr(st[k], {}, 2.0 + k * 0.3), 270, 1.05) + "</div>"; }).join("") + "</div>" +
+          '<div style="display:flex;gap:30px"><span class="slno apop" style="' + sd(3.0) + '">ไม่มีจอง</span><span class="slno apop" style="' + sd(3.4) + '">ไม่มีท้า</span></div>';
+      } },
+    { t: "แตะช่อง ไขได้ แล้วกลับมาที่พีระมิด", l: ["แตะช่องที่จะไข แล้วแตะเลข เครื่องหมาย เลข รวมทีละคู่ ได้ค่าตรงช่อง ระบบส่งให้เอง", "ไขได้แล้วกลับมาที่พีระมิด ช่องนั้นขึ้น ✓ และกดซ้ำไม่ได้ เลือกช่องถัดไปต่อ"],
+      v: function () {
+        var L1 = slPyr({}, { 8: 0.8 }), L3 = slPyr({ 8: "done" }, { 8: 6.0 }, null, 6.2);
+        var L2 = '<div class="sltg">เป้าหมาย <b>44</b> <span>4 แต้ม</span></div><div class="slit">' + slKey("12", 2.0) + slKey("5") + slKey("8", 3.2) + slKey("3", 2.8) + '</div><div class="slops">' + slKey("+", 3.0) + slKey("−") + slKey("×", 2.4) + slKey("÷") + '</div><div class="slpv"><span class="ain" style="' + sd(2.9) + '">12 × 3 = 36</span><span class="ain" style="' + sd(3.5) + '">36 + 8 = 44</span></div><div class="slmsg ok ain" style="' + sd(3.9) + '">✓ ไขได้ +4 แต้ม</div>';
+        return '<div style="display:flex;gap:50px;align-items:center">' + slPhone('<div class="slscr" style="height:430px">' + slLayer(L1, null, 1.4) + slLayer(L2, 1.4, 4.8) + slLayer(L3, 4.8, null) + "</div>", 320, 1.4) +
+          '<div class="slsteps"><div class="ain" style="' + sd(0.4) + '"><b>1</b> แตะช่อง 44</div><div class="ain" style="' + sd(1.6) + '"><b>2</b> ต่อเลขจนได้ 44</div><div class="ain" style="' + sd(5.0) + '"><b>3</b> กลับมาที่พีระมิด ช่อง 44 ขึ้น ✓</div><div class="ain" style="' + sd(6.4) + '"><b>4</b> แตะช่องเดิมซ้ำไม่ได้ 🔒</div></div></div>';
+      }, d: 13 },
+    { t: "กดทิ้งช่อง หรือ ช่องหลอก! แล้วเกิดอะไรขึ้น", l: ["ทั้งสองปุ่มต้องแตะ 2 ครั้ง (แตะครั้งแรกปุ่มเปลี่ยนเป็น \"แตะอีกครั้ง\" ยกเลิกเองใน 3 วินาที)", "ทิ้งช่อง: เสีย " + CC.DROP + " ทันที ช่องนั้นล็อก แล้วไปเลือกช่องอื่น", "ช่องหลอก!: ช่องนั้นล็อกและขึ้น \"รอเฉลย\" รู้ผลตอนจบ ถ้าหลอกจริง +แต้มช่อง (อย่างน้อย " + CC.MIN + ") ถ้าไม่หลอก −เท่ากัน", "คะแนนเท่ากัน ใครไขสมการได้มากช่องกว่าชนะ"],
+      v: function () {
+        var side = function (kind, id, val, pts, t0) {
+          var dec = kind === "decoy", sc = Math.max(pts, CC.MIN);
+          var pad = '<div class="sltg">เป้าหมาย <b>' + val + "</b> <span>" + pts + ' แต้ม</span></div><div class="slmini">ไขไม่ได้?</div><div style="display:flex;gap:8px">' +
+            slBtn2("c3dc", "ช่องหลอก! (±" + sc + ")", "แตะอีกครั้ง: ช่องหลอก!", dec ? t0 + 0.6 : null, dec ? t0 + 1.6 : null) + slBtn2("c3dr", "ทิ้งช่อง (−" + CC.DROP + ")", "แตะอีกครั้ง: ทิ้งช่อง", dec ? null : t0 + 0.6, dec ? null : t0 + 1.6) + "</div>";
+          var st = {}; st[id] = dec ? "decoy" : "drop";
+          var back = slPyr(st, {}, null, null) + '<div class="slmsg ' + (dec ? "" : "bad") + ' ain" style="' + sd(t0 + 2.4) + '">' + (dec ? "ช่องนี้ล็อก รอเฉลยตอนจบ" : "เสีย " + CC.DROP + " ทันที ช่องนี้ล็อก") + "</div>";
+          return '<div class="slcol"><div class="slcap ain" style="' + sd(t0 - 0.2) + '">' + (dec ? "กด ช่องหลอก!" : "กด ทิ้งช่อง") + "</div>" + slPhone('<div class="slscr" style="height:350px">' + slLayer(pad, null, t0 + 2.0) + slLayer(back, t0 + 2.0, null) + "</div>", 300, 1.25) +
+            (dec ? '<div class="slcap ain" style="font-size:26px;' + sd(6.8) + '">จบเกม ช่องหลอกเฉลยว่า</div><div class="c3pr ain" style="zoom:1.5;' + sd(7.2) + '"><div class="c3c ok"><b>' + val + "</b><small>หลอกจริง +" + sc + '</small></div><div class="c3c bad"><b>' + val + "</b><small>ไม่หลอก −" + sc + "</small></div></div>" : "") + "</div>";
+        };
+        return '<div style="display:flex;gap:40px;align-items:flex-start">' + side("drop", 3, 57, 6, 0.4) + side("decoy", 1, 119, 8, 3.6) + "</div>";
+      }, d: 16 }
   ],
   4: [
     { t: "Mathmory: จำกระดานบนจอใหญ่", l: [MM.NQ + " ข้อ กระดาน 3×3 ขึ้นบนจอใหญ่ " + MM.MEM + " วินาที จำทั้งตัวเลข สี และตำแหน่ง", "หมดเวลา ทุกช่องดับเป็นสีดำ แล้วกฎของข้อนั้นจึงขึ้น"],
@@ -5073,20 +5177,75 @@ var HOW = {
       v: function () { var M = [[1, "#C9D3EA"], [2, "#9C8CFF"], [3, "#FF8A80"], [4, "#FFD84D"]]; return '<div style="display:flex;gap:30px">' + M.map(function (m, i) { return '<div class="slmx apop" style="color:' + m[1] + ";" + sd(0.3 + i * 0.4) + '">×' + m[0] + "</div>"; }).join("") + '</div><div class="slcap ain" style="' + sd(2.2) + ';margin-top:30px">คะแนนเท่ากัน ใครตอบถูกมากข้อกว่าชนะ</div>'; } }
   ],
   5: [
-    { t: "Logic over Luck: กฎส่วนตัวของคุณ", l: ["กฎส่วนตัว = ช่องที่คุณแตะในข้อพิเศษของ Mathmory: เลข = เงื่อนไข สี = ผล", "ดูกฎของตัวเองบนมือถือ เก็บเป็นความลับ", "ทำตามเงื่อนไขได้ในรอบไหน ได้ผลของสีในรอบนั้น"],
+    { t: "กฎส่วนตัวมาจากข้อพิเศษของ Mathmory (ใหม่)", l: ["กฎส่วนตัว = ช่องที่คุณแตะในข้อพิเศษของ Mathmory: เลข = เงื่อนไข สี = ผล", "ดูกฎของตัวเองบนมือถือ เก็บเป็นความลับ", "ทำตามเงื่อนไขได้ในรอบไหน ได้ผลของสีในรอบนั้น"],
       v: function () { return '<div style="display:flex;gap:40px;align-items:center"><span class="twc apop" style="width:220px;height:220px;font-size:140px;background:' + TW_C[1].bg + ";color:" + TW_C[1].fg + ";" + sd(0.3) + '"><span class="sy">' + twSym(1, 40) + "</span>4</span>" + '<div style="display:flex;flex-direction:column;gap:20px"><div class="slbtn ain" style="background:#26365E;' + sd(1.0) + '">เลข 4 = ทอยได้กำลังสองสมบูรณ์ (1 หรือ 4)</div><div class="slbtn ain" style="background:#26365E;' + sd(1.6) + '">สีเขียว = +3 ต่อคนอื่นที่ทอยได้เลขเดียวกับคุณ</div></div></div>'; } },
     { t: "ทุกรอบ: เลือกลูกเต๋า แล้วทอย", l: [LO.ROUNDS + " รอบ เริ่มที่ " + LO.START + " คะแนน เลือกลูกเต๋า 1 จาก 4 แบบใน " + LO.T_PICK + " วินาที", "ทอยใหม่ได้ทั้งเกม 1 ครั้ง (ตัดสินใจใน " + LO.T_RR + " วินาที)", "รอบ " + LO.ROUNDS + " คะแนนรอบ ×2"],
       v: function () { return '<div class="sldice">' + LOL.DIE_IDS.map(function (d, i) { return '<div class="apop" style="' + sd(0.3 + i * 0.3) + '"><b>' + LO_DIE_T[d] + "</b><span>" + LOL.DICE[d].join(" ") + "</span></div>"; }).join("") + '</div><div class="sldie aroll" style="' + sd(1.8) + '">6</div>'; } },
-    { t: "กฎส่วนรวม โหวต และพักครึ่ง", l: ["กฎส่วนรวมทำงานพร้อมกัน 2 ข้อ ข้อเก่าสุดหลุด", "ก่อนรอบ 3 และ 7 ครึ่งล่างโหวต ก่อนรอบ 5 อันดับ 1 เลือก", "พักครึ่งหลังรอบ 4: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง (งบ " + LO.BRK_BUDGET + " เหรียญ) ครึ่งบนได้ทอยใหม่เพิ่ม 1 ครั้ง รอบ 9 มีกฎข้อที่ 3"],
-      v: function () { var R = [["1–2", "สุ่ม"], ["3–4", "ครึ่งล่างโหวต"], ["พักครึ่ง", ""], ["5–6", "อันดับ 1 เลือก"], ["7–8", "ครึ่งล่างโหวต"], ["9", "กฎข้อที่ 3 ×2"]]; return '<div class="sltl">' + R.map(function (r, i) { return '<div class="ain' + (r[1] ? "" : " brk") + '" style="' + sd(0.3 + i * 0.35) + '"><b>' + (r[1] ? "รอบ " : "") + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>"; } },
-    { t: "The 67 Event", l: ["ใครมีคะแนนสะสม 67 พอดี เป็น Sigma Lord เลือก Event ที่เขย่าทั้งห้อง", "คะแนนเท่ากันตอนจบ ใครได้คะแนนรอบสุดท้ายมากกว่าชนะ ถ้ายังเท่ากัน ดูรอบก่อนหน้า"],
+    { t: "กฎส่วนรวม: รอบ 3, 5, 7 และ 9 (ใหม่)", l: ["กฎส่วนรวมทำงานพร้อมกัน 2 ข้อ ข้อเก่าสุดหลุด", "ก่อนรอบ 3 และ 7 ครึ่งล่างโหวต ก่อนรอบ 5 อันดับ 1 เลือก", "พักครึ่งหลังรอบ 4: เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง (งบ " + LO.BRK_BUDGET + " เหรียญ) ครึ่งบนได้ทอยใหม่เพิ่ม 1 ครั้ง รอบ 9 มีกฎข้อที่ 3"],
+      v: function () { var R = [["1–2", "สุ่ม"], ["3–4", "ครึ่งล่างโหวต"], ["พักครึ่ง", ""], ["5–6", "อันดับ 1 เลือก"], ["7–8", "ครึ่งล่างโหวต"], ["9", "กฎข้อที่ 3 ×2"]]; return '<div class="sltl" style="zoom:1.15">' + R.map(function (r, i) { return '<div class="ain' + (r[1] ? "" : " brk") + '" style="' + sd(0.3 + i * 0.35) + '"><b>' + (r[1] ? "รอบ " : "") + r[0] + "</b><span>" + r[1] + "</span></div>"; }).join("") + "</div>"; } },
+    { t: "พักครึ่งหลังรอบ 4 (ใหม่)", l: ["เปลี่ยนกฎส่วนตัวได้ 1 ครั้ง งบไม่เกิน " + LO.BRK_BUDGET + " เหรียญ เลือกได้ทั้งเลขและสีของ Mathmory และเงื่อนไขกับผลของเกมเต็ม หรือใช้กฎเดิม", "คนคะแนนสะสมครึ่งบน ได้ทอยใหม่เพิ่ม 1 ครั้ง", "เปิดกฎส่วนรวมข้อที่ 3 ของรอบ " + LO.ROUNDS + " ให้เห็นก่อน"],
+      v: function () { return '<div class="sl67 apop" style="font-size:120px;' + sd(0.2) + '">☕</div><div style="display:flex;gap:24px">' + [["เปลี่ยนกฎ", "งบ ≤ " + LO.BRK_BUDGET + " 🪙"], ["ครึ่งบน", "🎲 +1"], ["กฎรอบ " + LO.ROUNDS, "เปิดให้เห็น"]].map(function (x, i) { return '<div class="slbk apop" style="' + sd(0.8 + i * 0.5) + '"><b>' + x[0] + "</b>" + x[1] + "</div>"; }).join("") + "</div>"; } },
+    { t: "The 67 Event แบบ Ultimate 67 (ใหม่)", l: ["ทุกครั้งที่ใครได้คะแนนสะสม 67 พอดี เป็น Sigma Lord เลือก Event ที่เขย่าทั้งห้อง (Event ไม่ซ้ำกัน)", "ไม่เกิดหลังรอบ " + LO.ROUNDS, "คะแนนเท่ากันตอนจบ ใครได้คะแนนรอบสุดท้ายมากกว่าชนะ ถ้ายังเท่ากัน ดูรอบก่อนหน้า"],
       v: function () { return '<div style="display:flex;flex-direction:column;align-items:center;gap:20px"><div class="sl67 apop" style="' + sd(0.3) + '">67</div><div class="slcap ain" style="' + sd(1.0) + '">👑 Sigma Lord</div></div>'; } }
   ]
 };
-function hwList(k) { return k === 1 ? HOW[0].concat(HOW[1]) : HOW[k] || []; }
+/* ผู้ใช้สั่ง 2026-12-16: สไลด์แรกของทุกมินิเกม = ต่างจากเวอร์ชันปกติอย่างไร  แถว = [หัวข้อ, ปกติ, ศึกซิกมาราธอน, ชนิด]
+   ชนิด: "new" = ไม่มีในแบบปกติ, "chg" = เปลี่ยน, "same" = เหมือนเดิม  (Mathmory ไม่พูดถึงข้อพิเศษ ให้เป็นเรื่องลับจนถึงหน้าประกาศ) */
+var SL_DIFF = "badge";   /* ผู้ใช้เลือกแบบป้าย 2026-12-16 */   /* "table" = ตาราง ปกติ vs ศึกซิกมาราธอน, "badge" = รายการติดป้าย ใหม่!/ต่าง! (ผู้ใช้ขอดูทั้ง 2 แบบ) */
+var HOW_DIFF = {
+  1: { w: "สัปดาห์ 1", rows: [
+    ["วิธีเล่น", "เล่นคนเดียวบนเว็บ ทำเมื่อไรก็ได้", "เล่นพร้อมกันทั้งห้อง แข่งกัน", "chg"],
+    ["โจทย์", "3 ข้อ (6, 7, 8 ช่อง)", MD.Q.length + " ข้อ (" + MD.Q.map(function (q) { return q.n; }).join(", ") + " ช่อง)", "chg"],
+    ["เวลา", "ไม่จำกัด", "ข้อละ " + MD.T + " วินาที", "chg"],
+    ["การทาย", "ไม่จำกัดครั้ง บอกแค่ใช่หรือยังไม่ใช่", "ทายได้ " + MD.TRIES + " ครั้ง ทุกครั้งได้สีแบบ Wordle", "chg"],
+    ["ทายผิด", "–", "สมการใช้ไม่ได้ ไม่เสียสิทธิ์ เป็นจริงแต่ไม่ใช่คำตอบ เสียสิทธิ์ 1 ครั้ง", "new"],
+    ["คะแนน", "–", "ไขได้ครั้งที่ 1 ได้ " + MD.PTS[0] + " … ครั้งที่ " + MD.TRIES + " ได้ " + MD.PTS[MD.TRIES - 1] + " + วินาทีที่เหลือ", "new"],
+    ["แถวใบ้และสี", "เขียว เหลือง เทา แบบ Wordle", "เหมือนเดิม", "same"]] },
+  2: { w: "สัปดาห์ 2", rows: [
+    ["วิธีเล่น", "เล่นคนเดียวบนเว็บ ทำเมื่อไรก็ได้", "เล่นพร้อมกันทั้งห้อง รูปขึ้นบนมือถือของแต่ละคน", "chg"],
+    ["เวลา", "ไม่จำกัด", "รวม " + Math.round(CP.T / 60) + " นาที นับพร้อมกันทั้งห้อง", "chg"],
+    ["ตอบผิด", "ตอบใหม่ได้ทันที", "รอ " + CP.WRONG / 1000 + " วินาทีก่อนตอบใหม่", "chg"],
+    ["คำใบ้", "กดดูได้ฟรี", "ขอได้ แต่หักรูปละ " + CP.HINT + " คะแนน", "chg"],
+    ["คะแนน", "–", "ไขได้รูปละ " + CP.PER + " − ใบ้ + วินาทีที่เหลือ", "new"],
+    ["รูปต่อเนื่อง", "ไขรูป 1 ถึงเห็นรูป 2 และรูป 3", "เหมือนเดิม", "same"]] },
+  3: { w: "สัปดาห์ 3", rows: [
+    ["กระดาน", "กระดานกลางใบเดียว แย่งกันจองช่อง", "ทุกคนได้กระดานเดียวกัน ไขของใครของมัน", "chg"],
+    ["ขั้นตอน", "จอง → ท้า → พิมพ์สมการ", "แตะช่องแล้วไขเลย ไม่มีจอง ไม่มีท้า", "chg"],
+    ["จำนวนช่อง", "รอบละ 1 ช่อง หลายรอบจนมีผู้ชนะ", "ไขได้ทุกช่องทีละช่อง กระดานเดียว " + CC.T + " วินาที", "chg"],
+    ["ช่องหลอก", "จับได้ด้วยการท้า", "กด \"ช่องหลอก!\" ถูก +แต้มช่อง (อย่างน้อย " + CC.MIN + ") ผิด −เท่ากัน", "chg"],
+    ["ไขไม่ได้", "ถูกท้าแล้วพิสูจน์ไม่ได้ เสียคะแนน", "กด \"ทิ้งช่อง\" เสีย " + CC.DROP + " แล้วไปช่องอื่น", "chg"],
+    ["เลขตั้งต้นและแป้น", "เลข 4 ตัว ต่อเลขทีละขั้น", "เหมือนเดิม", "same"]] },
+  4: { w: "สัปดาห์ 4", rows: [
+    ["ข้อเดาใจ 🧠", "สุ่มราว 20% ของข้อ", MM.CROWD + " ข้อจาก " + MM.NQ + " ข้อ (ห้อง 5 เครื่องขึ้นไป)", "chg"],
+    ["คะแนนเท่ากัน", "ชนะร่วม", "ตอบถูกหลายข้อกว่าชนะ", "chg"],
+    ["จำ ตอบ ตัวคูณ", "จำ " + MM.MEM + " วิ ตอบ " + MM.ANS + " วิ ×1 ถึง ×4", "เหมือนเดิม", "same"]] },
+  5: { w: "สัปดาห์ 5", rows: [
+    ["จำนวนรอบ", "12 รอบ (รอบ 12 ×2)", LO.ROUNDS + " รอบ (รอบ " + LO.ROUNDS + " ×2)", "chg"],
+    ["คะแนนเริ่มต้น", "15", String(LO.START), "chg"],
+    ["กฎส่วนตัว", "สร้างเองก่อนเริ่ม งบ 5 เหรียญ", "ได้จากช่องที่แตะในข้อพิเศษของ Mathmory", "chg"],
+    ["กฎส่วนรวมใหม่", "ก่อนรอบ 4, 7, 10", "ก่อนรอบ 3, 5, 7 และรอบ 9 เพิ่มข้อที่ 3", "chg"],
+    ["พักครึ่ง", "หลังรอบ 6 งบ 5 เหรียญ", "หลังรอบ 4 งบ " + LO.BRK_BUDGET + " เหรียญ เลือกเลขและสีของ Mathmory ได้ด้วย", "chg"],
+    ["The 67 Event", "เกิดได้ถึงรอบ 12", "Ultimate 67 ไม่เกิดหลังรอบ " + LO.ROUNDS + " Aura 7–8 เหรียญ", "chg"],
+    ["ลูกเต๋าและทอยใหม่", "4 แบบ ทอยใหม่ 1 ครั้งต่อเกม", "เหมือนเดิม", "same"]] }
+};
+function slDiffLines(k) { return HOW_DIFF[k].rows.filter(function (r) { return r[3] !== "same"; }).map(function (r) { return (r[3] === "new" ? "ใหม่: " : "") + r[0] + " " + r[2] + (r[3] === "chg" ? " (ปกติ: " + r[1] + ")" : ""); }); }
+function slDiff(k) {
+  var D = HOW_DIFF[k], R = D.rows;
+  if (SL_DIFF === "badge") {
+    var ch = R.filter(function (r) { return r[3] !== "same"; }), sm = R.filter(function (r) { return r[3] === "same"; });
+    return '<div class="sldb' + (ch.length <= 3 ? " big" : "") + '">' + ch.map(function (r, i) { return '<div class="it ain" style="' + sd(0.3 + i * 0.5) + '"><span class="bg ' + r[3] + ' apop" style="' + sd(0.5 + i * 0.5) + '">' + (r[3] === "new" ? "ใหม่!" : "ต่าง!") + '</span><div><b>' + esc(r[0]) + "</b> " + esc(r[2]) + (r[3] === "chg" ? '<small>ปกติ: ' + esc(r[1]) + "</small>" : "") + "</div></div>"; }).join("") +
+      (sm.length ? '<div class="sm ain" style="' + sd(0.5 + ch.length * 0.5) + '">เหมือนเดิม: ' + esc(sm.map(function (r) { return r[0]; }).join(", ")) + "</div>" : "") + "</div>";
+  }
+  return '<div class="sldt"><div class="h"><span></span><span>' + esc(D.w) + ' (ปกติ)</span><span class="me">ศึกซิกมาราธอน</span></div>' + R.map(function (r, i) {
+    var t = 0.4 + i * 0.55;
+    return '<div class="r ' + r[3] + ' ain" style="' + sd(t) + '"><span class="k">' + esc(r[0]) + '</span><span class="n">' + esc(r[1]) + '</span><span class="m">' + esc(r[2]) + (r[3] !== "same" ? '<i class="apop" style="' + sd(t + 0.3) + '">' + (r[3] === "new" ? "ใหม่!" : "ต่าง!") + "</i>" : "") + "</span></div>";
+  }).join("") + "</div>";
+}
+function hwList(k) { var L = HOW[k] || []; if (HOW_DIFF[k]) L = [{ t: MG_T[k] + ": ต่างจากปกติอย่างไร", d: 22, full: 1, l: slDiffLines(k), v: function () { return slDiff(k); } }].concat(L); return k === 1 ? HOW[0].concat(L) : L; }
 function hwTick() {
   var w = H.hw; if (!w || w.paused || H.phase !== "intro") return;
-  if (Date.now() - w.at > SL_T * 1000 && w.i < hwList(H.mg).length - 1) { w.i++; w.at = Date.now(); changed(); }
+  var L = hwList(H.mg), S = L[w.i] || {};
+  if (Date.now() - w.at > (S.d || SL_T) * 1000 && w.i < L.length - 1) { w.i++; w.at = Date.now(); changed(); }
 }
 function hwGo(d) { var w = H.hw, n = hwList(H.mg).length; if (!w) return; w.i = Math.max(0, Math.min(n - 1, w.i + d)); w.at = Date.now(); if (w.paused) w.paused = w.at; changed(); }
 function hwPause() { var w = H.hw; if (!w) return; if (w.paused) { w.at += Date.now() - w.paused; w.paused = 0; } else w.paused = Date.now(); changed(); }
@@ -5096,7 +5255,7 @@ function hIntro() {
   var w = H.hw, S = L[w.i] || L[0];
   var dots = L.map(function (x, i) { return '<span class="' + (i === w.i ? "on" : i < w.i ? "dn" : "") + '"></span>'; }).join("");
   return '<div class="hd" style="height:150px"><div class="l" style="width:1300px">' + hdTags() + h1Fit(esc(S.t), 1300) + '<div class="sub">มินิเกม ' + k + ": " + esc(MG_T[k]) + " ผู้เล่น " + nE + " เครื่อง</div></div>" + '<div class="r" style="width:auto"><div class="sldots">' + dots + '</div><div class="sub">สไลด์ ' + (w.i + 1) + "/" + L.length + (w.paused ? " หยุดอยู่" : "") + "</div></div></div>" +
-    '<div class="slwrap" data-s="' + k + "-" + w.i + '"><div class="slvis">' + S.v() + '</div><div class="sltxt">' + S.l.map(function (x, i) { return '<div class="ain" style="' + sd(0.2 + i * 0.5) + '">' + esc(x) + "</div>"; }).join("") + "</div></div>" +
+    '<div class="slwrap" data-s="' + k + "-" + w.i + '"><div class="slvis' + (S.full ? " full" : "") + '">' + S.v() + '</div>' + (S.full ? "" : '<div class="sltxt">' + S.l.map(function (x, i) { return '<div class="ain" style="' + sd(0.2 + i * 0.5) + '">' + esc(x) + "</div>"; }).join("") + "</div>") + "</div>" +
     '<div class="ft"><div class="l">' + (joinPill() || progHtml()) + '</div><div class="r"><button class="hb" data-a="hwprev"' + (w.i ? "" : " disabled") + '>◀</button><button class="hb" data-a="hwpause">' + (w.paused ? "▶ เล่นต่อ" : "⏸ หยุด") + '</button><button class="hb" data-a="hwnext"' + (w.i < L.length - 1 ? "" : " disabled") + '>▶</button><button class="hb p" data-a="mgbegin">เริ่มมินิเกม ' + k + " ▶</button></div></div>";
 }
 /* มือถือ: ปุ่ม "วิธีเล่น" (เปิดหน้าต่างบนสุด แยกจาก #app ไม่ถูกวาดทับเมื่อได้สถานะใหม่) */

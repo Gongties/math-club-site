@@ -430,20 +430,19 @@ body.hk2 .howb{border-color:#39FF88;color:#39FF88}
 .lolx .rbtn small { display: block; font-weight: 400; font-size: .9rem; opacity: .9; }
 .lolx .role a { color: #B4BEDA; }
 .lolx #hostwrap { position: fixed; inset: 0; background: #14213D; overflow: hidden; }
-.lolx #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; padding: 36px 64px 28px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; }
-.lolx #stage .hdr { height: 120px; display: flex; align-items: center; justify-content: space-between; flex: none; }
-.lolx #stage .hl { width: 440px; }
-.lolx #stage .hr { width: 440px; display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
-.lolx #stage .s1 { font-size: 28px; color: #B4BEDA; line-height: 1.3; }
-.lolx #stage .s2 { font-family: Prompt, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.25; }
-.lolx #stage .hc { text-align: center; }
-.lolx #stage .ti { font-family: Prompt, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.2; }
-.lolx #stage .su { font-size: 30px; color: #B4BEDA; line-height: 1.3; }
-.lolx #stage .ring { width: 120px; height: 120px; border-radius: 50%; border: 10px solid #9C8CFF; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-weight: 700; font-size: 58px; }
-.lolx #stage .ring.warn { border-color: #FF5A5F; color: #FF8A80; }
-.lolx #stage .ring.pz { border-color: #FFD65A; font-size: 30px; }
-.lolx #stage .main { flex: 1; min-height: 0; display: flex; gap: 40px; overflow: hidden; }
-.lolx #stage .ftr { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; }
+.lolx .hdr { height: 120px; display: flex; align-items: center; justify-content: space-between; flex: none; }
+.lolx .hl { width: 440px; }
+.lolx .hr { width: 440px; display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.lolx .s1 { font-size: 28px; color: #B4BEDA; line-height: 1.3; }
+.lolx .s2 { font-family: Prompt, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.25; }
+.lolx .hc { text-align: center; }
+.lolx .ti { font-family: Prompt, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.2; }
+.lolx .su { font-size: 30px; color: #B4BEDA; line-height: 1.3; }
+.lolx .ring { width: 120px; height: 120px; border-radius: 50%; border: 10px solid #9C8CFF; display: flex; align-items: center; justify-content: center; font-family: Prompt, sans-serif; font-weight: 700; font-size: 58px; }
+.lolx .ring.warn { border-color: #FF5A5F; color: #FF8A80; }
+.lolx .ring.pz { border-color: #FFD65A; font-size: 30px; }
+.lolx .main { flex: 1; min-height: 0; display: flex; gap: 40px; overflow: hidden; }
+.lolx .ftr { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; }
 .lolx .gb { font-size: 26px; min-height: 56px; padding: 0 26px; border-radius: 14px; border: 2px solid #5A6785; background: transparent; color: #EEF1FA; }
 .lolx .gb.red { border-color: #FF5A5F; color: #FF8A80; }
 .lolx .pb { font-family: Prompt, sans-serif; font-weight: 700; font-size: 38px; min-height: 76px; padding: 0 56px; border-radius: 18px; border: 0; background: #9C8CFF; color: #14213D; }
@@ -587,13 +586,13 @@ body.hk2 .howb{border-color:#39FF88;color:#39FF88}
 @keyframes lx-ain { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .lolx.ani .bump { display: inline-block; animation: lx-bump .45s ease-out; }
 @keyframes lx-bump { 0% { transform: scale(1); } 35% { transform: scale(1.35); color: #FFD84D; } 100% { transform: scale(1); } }
-.lolx #stage .ring { position: relative; border: 0; }
-.lolx #stage .ring.pz { border: 10px solid #FFD65A; }
-.lolx #stage .ring svg, .lolx .tm svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.lolx #stage .ring .tr { fill: none; stroke: #2B3560; stroke-width: 10; }
-.lolx #stage .ring .pr { fill: none; stroke: #9C8CFF; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 326.73px; stroke-dashoffset: calc(326.73px * (1 - var(--p, 1))); transition: stroke-dashoffset .25s linear; }
-.lolx #stage .ring.warn .pr { stroke: #FF5A5F; }
-.lolx #stage .ring span, .lolx .tm span { position: relative; }
+.lolx .ring { position: relative; border: 0; }
+.lolx .ring.pz { border: 10px solid #FFD65A; }
+.lolx .ring svg, .lolx .tm svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.lolx .ring .tr { fill: none; stroke: #2B3560; stroke-width: 10; }
+.lolx .ring .pr { fill: none; stroke: #9C8CFF; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 326.73px; stroke-dashoffset: calc(326.73px * (1 - var(--p, 1))); transition: stroke-dashoffset .25s linear; }
+.lolx .ring.warn .pr { stroke: #FF5A5F; }
+.lolx .ring span, .lolx .tm span { position: relative; }
 .lolx.ani #stage .ring.warn, .lolx.ani .tm.warn { animation: lx-pulse 1s ease-in-out infinite; }
 @keyframes lx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 .lolx .tm { position: relative; border: 0; }
@@ -1467,6 +1466,10 @@ body.hk2 .howb{border-color:#39FF88;color:#39FF88}
 .lolx.ani .a-old { animation-name: lx-oldx; animation-duration: .6s; }
 @keyframes lx-oldx { 0% { opacity: 1; transform: translateY(80px) scale(2.2); color: #14213D; } 60% { opacity: .7; transform: translate(60px, -10px) rotate(25deg) scale(1.1); } 100% { opacity: 1; transform: none; } }
 /*LOLX-CSS-END*/
+/* The 67 Event ในมินิเกม 5: Sigma Lord หลายคนเรียงแนวนอน ถุงเงินอยู่ใต้ ไม่ทับรายการสรุป */
+.lolx .fan .flord { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 320px; right: 20px; }
+.lolx .fan .flord .fbag { width: 100%; text-align: center; }
+.lolx .main > .ecard { flex: none; align-self: center; width: 700px; }
 /* ปรับการ์ดลูกเต๋าของเกมเต็มให้พอดีคอลัมน์ของมินิเกม 5 */
 .lolx .dref{gap:12px}
 .lolx .dref .d{padding:14px 8px;border-radius:16px}
@@ -1487,7 +1490,7 @@ body.hk2 .howb{border-color:#39FF88;color:#39FF88}
    จอใหญ่เป็นคนคิดทุกอย่าง (คำตอบ คะแนน อันดับ) มือถือแสดงตามสถานะที่จอใหญ่ส่งมา
    แก้ไฟล์นี้ทุกครั้งต้องเพิ่มเลข SIG_V (มือถือที่เปิดหน้าเก่าจะขึ้นให้รีเฟรช)
    ===================================================================== */
-var SIG_V = 2026121513;
+var SIG_V = 2026121514;
 var MG_N = 5;
 var MG_T = [null, "Mathdle", "ไขรหัสลับ", "Calcu เหรอ", "Mathmory", "Logic over Luck"];
 var MG_READY = [null, true, true, true, true, true];   /* มินิเกมที่ยังไม่เสร็จ: ครูกดข้ามได้ */
@@ -2058,7 +2061,7 @@ function renderHost() {
   if (HV.pop) h += '<div class="pop">' + esc(HV.pop) + "</div>";
   el.innerHTML = h;
   fitH1(el);
-  var lx = el.querySelector(".lolx"); if (lx) LX.after(lx);
+  var lx = el.querySelector(".lolx"); if (lx) { LX.after(lx); if (lx.classList.contains("lxfit")) lxFit(lx); }
   hostSnd();
 }
 function hLobby() {
@@ -4371,7 +4374,7 @@ function loHost() {
   else if (ph === "lo_reroll") mid = '<div class="pf" style="font-size:44px;font-weight:700">ทอยแล้ว ดูเลขของตัวเองบนมือถือ</div><div class="sub">คนที่ยังมีสิทธิ์ทอยใหม่ตัดสินใจบนมือถือ ' + loCnt(function (p) { return !p.rrLeft || p.rrDone || p.rrBlock; }) + '</div><div class="lolx' + (RM_Q ? "" : " ani") + '">' + LX.dref(ph) + "</div>" + loAvChips(function (p) { return !p.rrLeft || p.rrDone || p.rrBlock; });
   else if (ph === "lo_rev") return loHostRev();
   else if (ph === "lo_vote" || ph === "lo_voted") return loHostVote();
-  else if (ph === "lo_break") mid = '<div class="pf" style="font-size:44px;font-weight:700">เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ (งบไม่เกิน 6 เหรียญ หรือใช้กฎเดิม) เลือกได้ทั้งเลข/สีของ Mathmory และเงื่อนไข/ผลของเกมเต็ม</div><div class="sub">เสร็จแล้ว ' + loCnt(function (p) { return p.brkDone; }) + '</div><div class="sub">ครึ่งบนได้ทอยใหม่เพิ่ม 1 ครั้ง: ' + esc(loList().filter(function (p) { return p.rrBonus; }).map(loName).join(", ")) + '</div><div class="pf" style="font-size:36px;font-weight:700;color:#FFD84D;margin-top:20px">กฎรอบ 9 (เพิ่มเป็นข้อที่ 3)</div>' + loRuleCard(L.special);
+  else if (ph === "lo_break") return loHd("พักครึ่ง", "หลังรอบ 4 เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ", true) + LXwrap(LX.brk()) + loFt("", "");
   else if (/^lo_(ev|evd|aura|cook|locked|npc)$/.test(ph)) return loHostEv();
   else if (ph === "lo_end") return loHd("จบ 9 รอบ", "คะแนนสะสมหลังรอบ 9 คือคะแนนของมินิเกมนี้", false) + '<div style="flex:1;min-height:0;display:flex;gap:24px;justify-content:center">' + loBoardHtml(12) + "</div>" +
     '<div class="ft"><div class="l"><span>คะแนนเท่ากัน ใครได้คะแนนรอบสุดท้ายมากกว่าชนะ ถ้ายังเท่ากัน ดูรอบก่อนหน้า</span></div><div class="r"><button class="hb p" data-a="lofinish">สรุปมินิเกม Logic over Luck ▶</button></div></div>';
@@ -4430,8 +4433,23 @@ function loHostVote() {
     '<div style="flex:1;min-height:0;display:flex;gap:24px;align-items:stretch">' + opts + "</div>" + (done ? "" : '<div class="sub">โหวตแล้ว ' + Object.keys(V.votes).length + " / " + V.voters.length + '</div><div class="chips" style="gap:8px">' + V.voters.map(function (pid) { var p = loP(pid), ok = !!V.votes[pid]; return p ? '<span class="chip" style="font-size:22px;padding:4px 14px 4px 6px' + (ok ? ";background:#FFD84D;color:#14213D" : "") + '">' + LX.avSvg(devAv(pid), 32) + esc(loName(p)) + (ok ? " ✓" : "") + "</span>" : ""; }).join("") + "</div>") +
     '<div class="ft"><div class="l"><span>กฎส่วนรวมทำงานพร้อมกันได้ 2 ข้อ ข้อเก่าสุดหลุด</span></div><div class="r">' + (done ? '<button class="hb p" data-a="lonext">เริ่มรอบ ' + V.round + " ▶</button>" : '<button class="hb" data-a="pause">' + (H.paused ? "▶ เดินเวลาต่อ" : "⏸ หยุดเวลา") + '</button><button class="hb" data-a="loskip">ปิดโหวต ▶</button>') + "</div></div>";
 }
+/* ฉาก The 67 Event ของเกมเต็มในสีของเกมนี้ (ผู้ใช้สั่ง 2026-12-16): เลือก Event (ทางแยก), ผล Event และขั้นต่อจากผล (Aura, Cook, Locked In) */
+var LO_EV_PH = { lo_ev: "ev", lo_evd: "evd", lo_aura: "aura", lo_cook: "cook", lo_locked: "locked" };
+function LXwrap(h) { return '<div class="lolx lxfit' + (RM_Q ? "" : " ani") + '" style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden">' + h + "</div>"; }
+/* ฉากของเกมเต็มออกแบบให้สูงกว่าที่ว่างใต้หัวจอของเกมนี้ ถ้าไม่พอดีให้ย่อทั้งฉาก (วัดความสูงจริงของชิ้นส่วนในฉาก) */
+function lxFit(w) {
+  var m = w.querySelector(".main"); if (!m) return;
+  m.style.transform = ""; m.style.height = ""; m.style.width = ""; m.style.flex = "";
+  var kids = [].filter.call(m.children, function (c) { var cs = getComputedStyle(c); return cs.position !== "absolute" && cs.position !== "fixed" && cs.display !== "none"; });
+  var gap = parseFloat(getComputedStyle(m).rowGap) || 0, tot = kids.reduce(function (a, c) { var cs = getComputedStyle(c); return a + c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); }, 0) + gap * Math.max(0, kids.length - 1);
+  var av = w.clientHeight, aw = w.clientWidth;
+  if (tot <= av || !av) return;
+  var z = Math.max(.6, av / tot);
+  m.style.flex = "none"; m.style.width = aw / z + "px"; m.style.height = av / z + "px"; m.style.transformOrigin = "0 0"; m.style.transform = "scale(" + z.toFixed(4) + ")";
+}
 function loHostEv() {
   var L = H.lo, E = L.ev, ph = H.phase, lords = E.lords.map(function (pid) { return loName(loP(pid)); }).join(", "), body = "";
+  if (LO_EV_PH[ph]) return loHd("The 67 Event", "👑 Sigma Lord: " + esc(lords) + " (ได้คะแนนสะสม 67 พอดี)", ph !== "lo_evd") + LXwrap(LX.ev(LO_EV_PH[ph])) + loFt(ph === "lo_evd" ? '<button class="hb p" data-a="lonext">ต่อไป ▶</button>' : "", "");
   if (ph === "lo_ev") body = '<div class="sub" style="font-size:32px">👑 ' + esc(lords) + " เลือก 1 จาก 2 บนมือถือ</div>" + '<div style="display:flex;gap:24px">' + E.opts.map(function (id) { return '<div class="card" style="flex:1"><div class="pf" style="font-size:44px;font-weight:800;color:#FFD84D">' + LO_EV_T[id][0] + '</div><div style="font-size:30px">' + LO_EV_T[id][1] + "</div></div>"; }).join("") + "</div>";
   else {
     var id = E.pick, res = "";
@@ -4981,6 +4999,14 @@ var LX = (function () {
   function crowdXNow() { return Math.ceil(H.players.length / 5); }
   function engCfg() { return loEng(); }
   function saveHost() {} function renderHost() {}
+  /* ข้อความของมินิเกมนี้ที่ฉาก The 67 Event ของเกมเต็มเรียกใช้ (ชื่อเล่นไทยของ Event คัดจาก EV_T ของเกมเต็ม) */
+  var EV_TAG = { fanum: "แบ่งบ้างสิ", aura: "ฟาร์มออร่า", cook: "ปล่อยพี่โชว์", god: "ร่างทอง", locked: "เบิกเนตร", delulu: "พวกฝันเฟื่อง", brainrot: "สมองไหล ไร้ความลับ", npc: "เกิดใหม่อีกทีเป็น NPC ซะแล้ว" };
+  var EV_T = {}; Object.keys(LO_EV_T).forEach(function (k) { EV_T[k] = [LO_EV_T[k][0], EV_TAG[k] || "", LO_EV_T[k][1]]; });
+  function evDesc(id) { return EV_T[id][2]; }
+  var SCOPE_T = LO_SCOPE_T, EV_SL_MS = 8000, HV = {};
+  function ruleDesc(id, cx) { var d = LO_RULE_D[id] || ""; return id === "crowded" && cx ? d.replace("x คน", cx + " คน") : d; }
+  function condName(c) { return loCondTxt(c); }
+  function effName(e) { return loEffTxt(e); }
 /*LOLX-JS-START*/
 var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var ANI = { skipAt: 0, sndKey: null, bump: {}, seen: {}, pauseAt: 0, sndMin: -Infinity };   /* pauseAt: the teacher paused the reveal picture (user 2 Dec) */
@@ -5852,18 +5878,196 @@ function revealHtml() {
     '<div class="rv" style="flex:none;overflow:hidden;height:' + (rows * (rh + 10) - 10) + 'px;grid-auto-flow:row;grid-template-rows:repeat(' + shown.length + ', auto);grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + rowsH + "</div>" +
     (more > 0 ? '<div class="su" style="text-align:center;font-size:28px">และอีก ' + more + " คน ดูอันดับของตัวเองบนมือถือ</div>" : "") + ov + x2 + "</div>";
 }
+function rcard(id, cls, extra, attrs) {
+  return '<div class="rcard ' + (cls || "") + '"' + (attrs || "") + '><div class="rn">' + esc(RULE_T[id]) + '</div><div class="re">' + esc(id === H.special && H.round >= H.brkRound && cls && cls.indexOf("sp") >= 0 ? "กฎพิเศษรอบสุดท้าย" : "") + '</div><div class="rd">' + esc(ruleDesc(id, crowdXNow())) + "</div>" + (extra || "") + "</div>";
+}
+/* the rules in force this round (and the lucky number) above the dice */
+function rulesStrip() {
+  var cur = H.curRules || [], ck = H.cookNow, R = H.round, t0 = H.roundAt || 0, at = 1900;   /* after the round banner */
+  if (!cur.length && !ck) return '<div class="su" style="text-align:center">ไม่มีกฎส่วนรวม</div>';
+  var nw = R === 1 ? cur[0] : R === 4 || R === 7 || R === 10 ? (H.rules || [])[(H.rules || []).length - 1] : R === 12 ? H.special : null;
+  var card = function (id) {
+    var cls = "sm" + (R === 12 && id === H.special ? " sp" : "");
+    if (id !== nw) return rcard(id, cls);
+    if (R === 1) {   /* 3.1: names spin like a slot machine and stop on the rule of round 1 */
+      var names = LOL.RULES.filter(function (r) { return r !== id; }).slice(0, 9).map(function (r) { return "<b>" + esc(RULE_T[r]) + "</b>"; }).join("");
+      return rcard(id, cls + " rnew", '<div class="rslot a-rslot" data-t0="' + t0 + '" style="--d:' + at + 'ms"><div class="rstrip a-rstrip" data-t0="' + t0 + '" style="--d:' + at + 'ms">' + names + "<b>" + esc(RULE_T[id]) + "</b></div></div>");
+    }
+    return rcard(id, cls + " rnew a-flipin", "", ' data-t0="' + t0 + '" style="--d:' + at + 'ms"');   /* 3.2: the new rule flips in */
+  };
+  var lk = "";
+  if (H.lucky != null) {   /* 3.3: the lucky number spins and stops */
+    var st = ""; for (var r = 0; r < 2; r++) for (var v = 1; v <= 7; v++) st += "<i>" + v + "</i>";
+    lk = '<div class="lucky">เลขนำโชค<span class="lreel"><span class="lstrip a-lucky" data-t0="' + t0 + '" style="--to:' + (-14 * 64) + "px;--d:" + (at + 300) + 'ms">' + st + "<i>" + H.lucky + "</i></span></span><b class=\"lnum\">" + H.lucky + "</b></div>";
+  }
+  if (H.pset) {   /* the prime rule (user 3 Dec): the smallest and largest of the 3 numbers now, the middle one after the roll */
+    var mid = H.phase === "reveal" || H.phase === "end" ? H.pset[1] : "?";
+    lk += '<div class="lucky pset a-pop" data-t0="' + t0 + '" style="--d:' + (at + 300) + 'ms">เลขเฉพาะกิจ<span class="psn"><b>' + H.pset[0] + "</b><b" + (mid === "?" ? ' class="q"' : "") + ">" + mid + "</b><b>" + H.pset[2] + "</b></span></div>";
+  }
+  return '<div class="rcards">' + cur.map(card).join("") +
+    (ck ? rcard(ck.id, "sm sp", '<div class="re" style="color:#FFD84D">🍳 Let Him Cook: ใช้กับ' + cookScopeT() + "</div>") : "") + lk + "</div>";
+}
+function cookScopeT() { var C = H.ev && H.ev.cook; return C ? SCOPE_T[C.scope] + " รอบ " + C.from + (C.to > C.from ? "–" + C.to : "") : ""; }
+function lordNames() { return lordsP().map(function (p) { return p.name; }).join(", "); }
+/* Brainrot: the 3 revealed rules stay on screen (the teacher can hide them) */
+function brainPanel() {
+  var B = H.ev && H.ev.brain; if (!B || HV.brainHide || !B.shown.length) return "";
+  return '<div class="brain"><b>Brainrot, No Cap (กฎที่เปิดเผยหลังรอบ ' + B.round + "):</b><br>" + B.shown.map(function (r) { var p = byPid(r.pid); return "<b>" + esc(p ? p.name : "?") + ":</b> ถ้า " + esc(condName(r.c)) + " → " + esc(effName(r.e)); }).join("<br>") + "</div>";
+}
+function ecard(id, cls, extra, d) {
+  return '<div class="ecard ' + (cls || "") + '"' + (d != null ? ' style="--d:' + d + 'ms"' : "") + '><div class="pile">' + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") + '</div><div class="en">' + esc(EV_T[id][0]) + '</div><div class="et">' + esc(EV_T[id][1]) +
+    '</div><div class="ed">' + esc(evDesc(id, H.cfg.tLocked)) + "</div>" + (extra || "") + "</div>";
+}
+/* ---------- The 67 Event pictures (step 8, batch 4) ----------
+   Times are ms after the screen started (data-t0 on the .main). Everything shown here is public already
+   (who the Sigma Lords are, the 2 events, Fanum payments, the cooked rule, the 3 revealed rules, NPC Mode); secret parts stay off. */
+var VAC_SVG = '<svg viewBox="0 0 360 220" aria-hidden="true"><path d="M20 120 C80 120 90 60 160 70" fill="none" stroke="#5A6785" stroke-width="26" stroke-linecap="round"/><path d="M20 120 C80 120 90 60 160 70" fill="none" stroke="#9AA5C0" stroke-width="16" stroke-linecap="round" stroke-dasharray="6 10"/>' +
+  '<rect x="150" y="30" width="190" height="150" rx="40" fill="#FF6B6B" stroke="#14213D" stroke-width="7"/><rect x="180" y="55" width="120" height="50" rx="16" fill="#C9F0FF" stroke="#14213D" stroke-width="5"/><circle cx="190" cy="185" r="22" fill="#2B3560" stroke="#14213D" stroke-width="6"/><circle cx="300" cy="185" r="22" fill="#2B3560" stroke="#14213D" stroke-width="6"/>' +
+  '<path d="M0 100 L30 92 L30 148 L0 140 Z" fill="#FFD43B" stroke="#14213D" stroke-width="6" stroke-linejoin="round"/></svg>';
+var PAN_SVG = '<svg viewBox="0 0 360 200" aria-hidden="true"><path d="M40 90 Q180 200 320 90 Z" fill="#2B3560" stroke="#05060C" stroke-width="8" stroke-linejoin="round"/><rect x="300" y="78" width="120" height="22" rx="10" fill="#5A6785" stroke="#05060C" stroke-width="6" transform="rotate(-8 300 89)"/>' +
+  '<ellipse cx="180" cy="92" rx="140" ry="14" fill="#3A4570"/></svg>';
+var GIANT_SVG = '<svg viewBox="0 0 260 300" aria-hidden="true"><ellipse cx="130" cy="190" rx="110" ry="105" fill="#B197FC" stroke="#14213D" stroke-width="8"/><path d="M70 100 L60 60 L95 88 Z M190 100 L200 60 L165 88 Z" fill="#FFD43B" stroke="#14213D" stroke-width="6" stroke-linejoin="round"/>' +
+  '<circle cx="95" cy="165" r="24" fill="#fff" stroke="#14213D" stroke-width="6"/><circle cx="165" cy="165" r="24" fill="#fff" stroke="#14213D" stroke-width="6"/><circle cx="100" cy="170" r="11" fill="#14213D"/><circle cx="160" cy="170" r="11" fill="#14213D"/><circle cx="104" cy="165" r="4" fill="#fff"/><circle cx="164" cy="165" r="4" fill="#fff"/>' +
+  '<path d="M95 225 Q130 255 165 225" fill="none" stroke="#14213D" stroke-width="8" stroke-linecap="round"/><ellipse cx="70" cy="215" rx="14" ry="8" fill="#FF8FAB" opacity=".7"/><ellipse cx="190" cy="215" rx="14" ry="8" fill="#FF8FAB" opacity=".7"/></svg>';
+var HAMMER_SVG = '<svg viewBox="0 0 260 260" aria-hidden="true"><rect x="20" y="118" width="190" height="24" rx="10" fill="#C98B4E" stroke="#14213D" stroke-width="6"/><rect x="190" y="60" width="66" height="140" rx="22" fill="#FF6B6B" stroke="#14213D" stroke-width="8"/><rect x="200" y="74" width="16" height="112" rx="8" fill="#FFB3B3"/></svg>';
+var EYES_SVG = '<svg viewBox="0 0 420 140" aria-hidden="true"><path d="M20 70 Q110 0 200 70 Q110 140 20 70 Z" fill="#FFF4C2" stroke="#FFD43B" stroke-width="8"/><circle cx="110" cy="70" r="30" fill="#FFB300"/><circle cx="110" cy="70" r="12" fill="#fff"/>' +
+  '<path d="M220 70 Q310 0 400 70 Q310 140 220 70 Z" fill="#FFF4C2" stroke="#FFD43B" stroke-width="8"/><circle cx="310" cy="70" r="30" fill="#FFB300"/><circle cx="310" cy="70" r="12" fill="#fff"/></svg>';
+function lordAvs(px, anim, d0) { return lordsP().map(function (p, k) { return '<span class="lav" style="--d:' + (d0 + k * 150) + 'ms">' + avSvg(avOfP(p), px, "", "lord", anim) + "</span>"; }).join(""); }
+function evVis(ev) {
+  var E = H.ev, h = "";
+  if (ev === "fanum") {
+    var pay = H.players.filter(function (p) { return E.fanum[p.pid] < 0; }), got = 0;
+    lordsP().forEach(function (p) { got += E.fanum[p.pid] || 0; });
+    h = '<div class="fan"><div class="fpay">' + pay.map(function (p, k) { return '<span class="cx mi a-pop" style="--d:' + (200 + k * 120) + 'ms">' + avP(p, 40, "avc") + esc(p.name) + " <b>" + num(E.fanum[p.pid]) + "</b></span>"; }).join("") + "</div>" +
+      '<div class="fvac a-vac" style="--d:700ms">' + VAC_SVG + "</div>" +
+      '<div class="flord">' + lordAvs(130, "", 0) + '<div class="fbag a-pop" style="--d:' + (1100 + pay.length * 220) + 'ms">💰 +' + got + "</div></div>" +
+      pay.map(function (p, k) { var y = k * 54 + 6; return '<i class="ftok a-suck" style="top:' + y + "px;--dy:" + (120 - y) + "px;--d:" + (900 + k * 220) + 'ms">' + num(E.fanum[p.pid]) + "</i>"; }).join("") + "</div>";
+  } else if (ev === "brainrot") {
+    var n = Math.min(16, H.players.filter(function (p) { return !p.lord; }).length), ring = "";
+    for (var k = 0; k < n; k++) ring += '<i class="rcd" style="transform:rotate(' + Math.round(k * 360 / n) + 'deg) translateY(-108px)">?</i>';
+    h = '<div class="tor"><div class="torc a-wob" style="--d:200ms">🌪️</div><div class="orb a-orb" style="--d:300ms">' + ring + '</div><div class="orb a-orb2" style="--d:2500ms">' + ring + "</div></div>";
+  } else if (ev === "aura") {
+    h = '<div class="aurab">' + lordsP().map(function (p, k) { return '<span class="auraw a-pop" style="--d:' + (200 + k * 150) + 'ms"><i class="auraf"></i>' + avSvg(avOfP(p), 150, "", "lord") + '<i class="dome a-dome" style="--d:' + (1000 + k * 150) + 'ms"></i></span>'; }).join("") + "</div>";
+  } else if (ev === "cook") {
+    var stuff = (E.cook.opts || []).map(function (id) { return '<span class="ckc">' + esc(RULE_T[id]) + "</span>"; }).concat(["🌶️", "🧄", "🧂", "🍳"].map(function (e) { return '<span class="cke">' + e + "</span>"; }));
+    h = '<div class="cook"><div class="ckpan a-tilt" style="--d:2100ms">' + PAN_SVG + '<i class="ckfire"></i></div>' + stuff.map(function (x, k) { var L = 250 + (k % 4) * 190 + (k > 3 ? 90 : 0); return '<i class="ckdrop a-cdrop" style="left:' + L + "px;--tx:" + (600 - L) + "px;--d:" + (200 + k * 220) + 'ms">' + x + "</i>"; }).join("") + "</div>";
+  } else if (ev === "god") {
+    h = '<div class="god"><div class="geyes a-eyes" style="--d:200ms">' + EYES_SVG + '</div><div class="gdie a-desc" style="--d:700ms">?</div></div>';
+  } else if (ev === "locked") {
+    h = '<div class="lockv"><span class="a-pop" style="--d:200ms">⛓️</span><span class="lockp a-slam" style="--d:500ms">🔒</span><span class="a-pop" style="--d:200ms">⛓️</span></div>';
+  } else if (ev === "delulu") {
+    h = '<div class="dluv"><div class="giant a-bob" style="--d:0ms">' + GIANT_SVG + '<i class="ghm a-sway" style="--d:0ms">' + HAMMER_SVG + '</i></div><div class="ball a-float" style="--d:0ms">🔮</div></div>';
+  } else if (ev === "npc") {
+    var pl = H.players, sz = pl.length > 30 ? 52 : pl.length > 18 ? 66 : 84;
+    h = '<div class="npcg">' + pl.map(function (p, k) { return '<span style="--d:' + (400 + k * Math.min(90, 1800 / pl.length)) + 'ms">' + avSvg(avOfP(p), sz, "", p.lord ? "lord" : "npc", p.lord ? "" : "a-mask") + "</span>"; }).join("") + "</div>";
+  }
+  return h;
+}
+
+/* the event screens: choosing, the result, and the steps that follow (Aura Farming, Let Him Cook, Locked In) */
+var SIM_AV = ["1-2-3-1-0", "2-5-1-2-3", "4-7-2-3-1", "0-9-4-0-5", "3-3-0-4-2"];
+var EV_IC = { fanum: "🧹", aura: "🔥", cook: "🍳", god: "👁️", locked: "⛓️", delulu: "🔮", brainrot: "🌀", npc: "🤖" };
+var EV_SIM = {   /* [who: 0-4 a friend, "L" the Sigma Lord, label, from, to (null = no number), tag] */
+  fanum: ["ตัวอย่าง: Sigma Lord มี 67 คะแนน คนที่เกิน 67 (สูงสุด 5 คน) จ่ายคนละ 2", [[0, "อันดับ 1", 82, 80, "−2"], [1, "อันดับ 2", 75, 73, "−2"], [2, "อันดับ 3", 70, 68, "−2"], ["L", "Sigma Lord", 67, 73, "+6 💰"], [3, "อันดับ 5", 60, 60, "ไม่เกิน 67 ไม่ต้องจ่าย"]]],
+  aura: ["ตัวอย่าง: โล่อยู่จนจบเกม และได้กฎส่วนตัวใหม่ราคา 6–7 เหรียญ", [["L", "โดนขโมย 2 คะแนน", 67, 67, "🛡 กันได้"], ["L", "โรบินฮู้ดต้องแบ่งคะแนน", 67, 67, "🛡 กันได้"], ["L", "พากันลงเหว คะแนนจากการทอยเป็น 0", null, null, "🛡 กันได้"], ["L", "กฎใหม่ (เลือก 1 จาก 2)", null, null, "ถ้า ทอยได้เลขคู่ → ได้รับ 7 คะแนน"]]],
+  cook: ["ตัวอย่าง: เลือกกฎ อย่าบินสูงในฝูงไก่ ให้มีผลกับทุกคนยกเว้น Sigma Lord", [[0, "คะแนนรอบนี้", 12, 0, "💥 เกิน 10 แตก"], [1, "คะแนนรอบนี้", 11, 0, "💥 เกิน 10 แตก"], [2, "คะแนนรอบนี้", 8, 8, "ไม่เกิน 10 รอด"], ["L", "คะแนนรอบนี้", 14, 14, "👑 ไม่โดนกฎนี้"]]],
+  god: ["ตัวอย่าง: เลือก 2 รอบที่จะใช้ แล้วเลือกหน้าลูกเต๋าเอง (รอบ 12 ได้ ×2)", [["L", "รอบปกติ เต๋าเสี่ยงสูง ทอยได้", null, null, "0 😭"], ["L", "GOD MODE เต๋าเสี่ยงสูง เลือกหน้า", null, null, "7 🔥"], ["L", "ใช้ในรอบ 12 (×2)", 0, 14, "✨ +14"]]],
+  locked: ["ตัวอย่าง: ทุกคนต้องเปลี่ยนทั้งเงื่อนไขและผลลัพธ์ทันที", [[0, "ถ้า ทอยได้เลขคู่ → ได้รับ 5 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], [1, "ถ้า ทอยได้ตั้งแต่ 6 ขึ้นไป → แต้มหน้าลูกเต๋าคูณ 2", null, null, "🔒 ต้องเปลี่ยนใหม่"], [2, "ถ้า ทอยได้เลขคี่ → ได้รับ 7 คะแนน", null, null, "🔒 ต้องเปลี่ยนใหม่"], ["L", "สร้างกฎใหม่", null, null, "👑 งบ 6 เหรียญ"]]],
+  delulu: ["ตัวอย่าง: รอบหน้าทุกคนยกเว้น Sigma Lord ต้องทายเลขของตัวเอง", [[0, "ทาย 3 ทอยได้ 3", 50, 50, "✓ รอด"], [1, "ทาย 5 ทอยได้ 2", 48, 42, "🔨 −6"], [2, "ไม่ได้ทาย", 45, 39, "🔨 −6"], ["L", "ไม่ต้องทาย", 67, 67, "😎 สบาย"]]],
+  brainrot: ["ตัวอย่าง: ทุกคนได้กฎส่วนตัวใหม่แบบสุ่ม ราคา 4 เหรียญ แล้ว 3 อันดับแรกต้องเปิดกฎใหม่บนจอใหญ่", [[0, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], [1, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], [2, "กฎใหม่แบบสุ่ม", null, null, "🌀 สุ่มแล้ว"], ["L", "กฎของ Sigma Lord", null, null, "👑 ใช้กฎเดิม"]]],
+  npc: ["ตัวอย่าง: 2 รอบถัดไป Sigma Lord เลือกลูกเต๋าให้ทุกคน", [["L", "เลือกให้ทุกคนใช้", null, null, "🎲 เต๋าเสี่ยงสูง"], [0, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], [1, "ต้องใช้", null, null, "🤖 เต๋าเสี่ยงสูง"], ["L", "ตัวเอง", null, null, "เลือกเต๋าได้อิสระ"]]]
+};
+function evSlide(id, k) {
+  var S = k * EV_SL_MS, sim = EV_SIM[id], lp = lordsP()[0];
+  var rows = sim[1].map(function (r, j) {
+    var L = r[0] === "L", av = L ? avSvg(lp ? avOfP(lp) : SIM_AV[4], 54, "", "lord") : avSvg(SIM_AV[r[0]], 54), d = S + 1600 + j * 700, nm = L ? "Sigma Lord" : "เพื่อน " + "ABCDE"[r[0]];
+    var val = r[2] == null ? "" : '<b class="sv"' + seqAttr(H.phaseAt, [[0, r[2]], [d + 600, r[3]]]) + ">" + num(r[3]) + "</b>";
+    return '<div class="srow a-pop' + (L ? " sl" : "") + '" style="--d:' + d + 'ms">' + av + '<span class="sn">' + nm + '</span><span class="sd">' + esc(r[1]) + "</span>" + val + '<span class="st a-pop" style="--d:' + (d + 600) + 'ms">' + esc(r[4]) + "</span></div>";
+  }).join("");
+  return '<div class="evsl a-win" style="--d:' + S + "ms;--dur:" + (EV_SL_MS + (k ? 600 : 0)) + 'ms"><div class="evsh"><div class="evic a-pop" style="--d:' + (S + 100) + 'ms">' + EV_IC[id] + "</div><div>" +
+    '<div class="pile">' + (H.ev.opts.length === 1 ? "Event ที่เหลืออยู่" : "ทางที่ " + (k + 1) + " / " + H.ev.opts.length) + ": " + (LOL.EV_SELF.indexOf(id) >= 0 ? "เพื่อตัวเอง" : "ป่วนทั้งห้อง") + '</div><div class="en">' + esc(EV_T[id][0]) + ' <span class="et">' + esc(EV_T[id][1]) + '</span></div><div class="ed">' + esc(evDesc(id, H.cfg.tLocked)) + "</div></div></div>" +
+    '<div class="sbox"><div class="scap a-pop" style="--d:' + (S + 1000) + 'ms">' + esc(sim[0]) + "</div>" + rows + "</div></div>";
+}
+/* the fork: the 2 events at the ends of a road that splits left and right, the Sigma Lord at the crossing */
+function forkHtml(E) {
+  return '<div class="fork"><svg class="road a-show" style="--d:0ms" viewBox="0 0 1792 700" aria-hidden="true"><path d="M896 700 L896 440 L350 230 M896 440 L1442 230" fill="none" stroke="#2B3560" stroke-width="150" stroke-linejoin="round"/>' +
+    '<path d="M896 700 L896 440 L350 230 M896 440 L1442 230" fill="none" stroke="#FFD84D" stroke-width="8" stroke-dasharray="30 26"/></svg>' +
+    E.opts.map(function (id, k) { return '<div class="fside ' + (k ? "fr" : "fl") + '">' + ecard(id, "a-deal esm", "", 300 + k * 350) + "</div>"; }).join("") +
+    '<div class="fklord"><div class="a-pop" style="--d:900ms">' + lordAvs(110, "", 0) + '<div class="fq">เลือกทางไหนดี?</div></div></div></div>';
+}
+function evHtml(ph) {
+  var E = H.ev, n = H.players.length, nl = E.lords.length, body = "";
+  if (ph === "evs") {
+    body = E.opts.map(function (id, k) { return evSlide(id, k); }).join("");
+  } else if (ph === "ev") {
+    body = forkHtml(E) +
+      '<div class="su" style="text-align:center">' + (nl > 1 ? "Sigma Lord " + nl + " คนโหวตบนมือถือ (โหวตแล้ว " + Object.keys(E.votes).length + " คน) เสมอหรือไม่มีใครโหวต ระบบสุ่ม" : "Sigma Lord เลือก 1 Event บนมือถือ ไม่ทันเวลา ระบบสุ่ม") + "</div>";
+  } else if (ph === "cook") {
+    body = '<div class="lordb">Let Him Cook: Sigma Lord กำลังเลือกกฎส่วนรวม 1 ข้อ และเลือกว่าใครได้รับผล</div><div class="rcards">' + E.cook.opts.map(function (id) { return rcard(id); }).join("") + "</div>" +
+      '<div class="su" style="text-align:center">เพิ่มเข้ามาคู่กับกฎที่ใช้อยู่ รอบ ' + E.cook.from + (E.cook.to > E.cook.from ? "–" + E.cook.to : "") + " ไม่ทันเวลา ระบบสุ่มกฎและให้มีผลกับทุกคน</div>";
+  } else if (ph === "aura") {
+    body = evVis("aura");
+    var ad = lordsP().filter(function (p) { return p.auraPick != null; }).length;
+    body += '<div class="rcards">' + ecard("aura", "win esm") + '</div><div class="su" style="text-align:center">Sigma Lord ได้โล่จนจบเกมแล้ว ตอนนี้กำลังเลือกกฎส่วนตัวใหม่ 1 จาก 2 แบบลับ' + (nl > 1 ? " (เลือกแล้ว " + ad + " / " + nl + " คน)" : "") + "</div>";
+  } else if (ph === "locked") {
+    var dn = H.players.filter(function (p) { return p.lockDone; }).length;
+    body = '<div class="emerg a-fix"></div>' + ecard("locked", "win esm") + '<div class="big2" style="text-align:center">' + bumpN("lock", dn) + " / " + n + '</div><div class="su" style="text-align:center">คนที่เปลี่ยนกฎแล้ว ต้องเปลี่ยนทั้งเงื่อนไขและผล งบไม่เกิน 5 เหรียญ (Sigma Lord ไม่เกิน 7) ไม่ทันเวลา ระบบสุ่มกฎให้</div>' +
+      '<div class="chips" style="justify-content:center;max-width:1600px;margin:0 auto">' + H.players.map(function (p) { return '<span class="chip' + (p.lockDone ? " done" : "") + '" style="padding-right:20px;font-size:24px">' + avP(p, 30) + (p.lockDone ? "🔓 " : "🔒 ") + esc(p.name) + "</span>"; }).join("") + "</div>";
+  } else {   /* evd: what was chosen and what it did */
+    var ev = E.pick, how = E.how === "only" ? "เหลือ Event เดียวที่ยังไม่เคยเกิด" : E.how === "random" ? "ไม่มีใครเลือกทันเวลา ระบบสุ่ม" : E.how === "tie" ? "โหวตเสมอ ระบบสุ่ม" : nl > 1 ? "Sigma Lord โหวตเลือก" : "Sigma Lord เลือก";
+    var more = "";
+    if (ev === "fanum") {
+      var pay = H.players.filter(function (p) { return E.fanum[p.pid] < 0; });
+      /* user 28 Nov: then a summary that shows how the ranks of the Sigma Lord and the leaders changed */
+      more = pay.length ? '<div class="evlist a-show" style="--d:' + (1500 + pay.length * 220) + 'ms">' + lordsP().concat(pay).map(function (p) {
+        var r = (E.fRank || {})[p.pid] || [0, 0], mv = r[0] - r[1];
+        return "<span>" + avP(p, 34, "avc") + esc(p.name) + (p.lord ? " (Sigma Lord) <b>+" + (E.fanum[p.pid] || 0) + "</b>" : " <b>" + num(E.fanum[p.pid]) + "</b>") + " อันดับ " + r[0] + " → " + r[1] +
+          (mv > 0 ? ' <b style="color:#5BD98F">▲' + mv + "</b>" : mv < 0 ? ' <b style="color:#FF8A80">▼' + (-mv) + "</b>" : "") + "</span>"; }).join("") + "</div>"
+        : '<div class="su" style="text-align:center">ไม่มีใครมีคะแนนสะสมเกิน 67 (ที่ไม่มีโล่) จึงไม่มีใครต้องจ่าย</div>';
+    } else if (ev === "aura") more = '<div class="su" style="text-align:center">Sigma Lord ได้โล่จนจบเกม ต่อไปเลือกกฎส่วนตัวใหม่ (ลับ)</div>';
+    else if (ev === "cook") more = '<div class="rcards a-pour" style="--d:2500ms">' + rcard(E.cook.id, "win", '<div class="re" style="color:#FFD84D;margin-top:8px">ใช้กับ' + cookScopeT() + (E.cook.auto ? " (ไม่ทันเวลา ระบบสุ่ม)" : "") + "</div>") + "</div>";
+    else if (ev === "god") more = '<div class="su" style="text-align:center">Sigma Lord เลือกได้ 2 รอบ ว่าจะให้ลูกเต๋าของตัวเองออกเลขอะไร (เลือกตอนเลือกลูกเต๋า) รอบนั้นทอยใหม่ไม่ได้</div>';
+    else if (ev === "locked") more = '<div class="su" style="text-align:center">ต่อไป ทุกคนเปลี่ยนกฎส่วนตัวบนมือถือ ภายใน ' + H.cfg.tLocked + " วินาที</div>";
+    else if (ev === "delulu") more = '<div class="su" style="text-align:center">รอบ ' + E.delulu + " ทุกคนยกเว้น Sigma Lord ทายเลขที่จะทอยได้ หลังเลือกเต๋า ทายผิดหรือไม่ทายเสีย 6 คะแนนสะสม (โล่กันได้)</div>";
+    else if (ev === "npc") more = '<div class="su" style="text-align:center">ก่อนรอบ ' + E.npc.rounds.join(" และ ") + " Sigma Lord เลือกลูกเต๋าที่ทุกคนต้องใช้</div>";
+    else if (ev === "brainrot") {
+      var others = H.players.filter(function (p) { return !p.lord; }).length;
+      more = '<div class="su" style="text-align:center">' + (others >= 1 ? "ทุกคนยกเว้น Sigma Lord ได้กฎส่วนตัวใหม่แบบสุ่ม ราคา 4 เหรียญ (ดูกฎใหม่บนมือถือ)" : "ไม่มีผู้เล่นที่ไม่ใช่ Sigma Lord จึงไม่มีใครได้กฎใหม่") + "</div>" +
+        '<div class="s1 a-show" style="text-align:center;--d:3300ms">กฎของ 3 อันดับแรก (ไม่นับ Sigma Lord)</div><div class="evlist spotl a-show" style="flex-direction:column;align-items:center;--d:3400ms">' +
+        E.brain.shown.map(function (r) { var p = byPid(r.pid); return "<span><b>" + esc(p.name) + ":</b> ถ้า " + esc(condName(r.c)) + " → " + esc(effName(r.e)) + "</span>"; }).join("") + "</div>";
+    }
+    body = '<div class="rcards">' + ecard(ev, "win esm", '<div class="vt" style="font-size:26px">' + how + "</div>") + "</div>" + evVis(ev) + more;
+  }
+  return '<div class="main" data-t0="' + (H.phaseAt || 0) + '" style="flex-direction:column;justify-content:' + (ph === "evd" ? "flex-start" : "center") + ';gap:20px;position:relative">' + body + "</div>";   /* evd: from the top, so the card never gets cut off */
+}
+/* steps inside a round: NPC Mode (before the pick), Delulu guesses, GOD MODE face */
+function evStepHtml(ph) {
+  var card = "", note = "";
+  var vis = "";
+  if (ph === "npc") { vis = evVis("npc"); card = ecard("npc", "win esm"); note = "Sigma Lord กำลังเลือกลูกเต๋าที่ทุกคนต้องใช้รอบนี้ ไม่ทันเวลา ระบบสุ่ม"; }
+  else if (ph === "guess") {
+    var g = H.players.filter(function (p) { return !p.lord && p.guess != null; }).length, ng = H.players.filter(function (p) { return !p.lord; }).length;
+    vis = evVis("delulu"); card = ecard("delulu", "win esm"); note = "ทายแล้ว " + g + " / " + ng + " คน ทายเลขของลูกเต๋าที่เลือกบนมือถือ ไม่ทายถือว่าทายผิด";
+  } else { vis = evVis("god"); card = ecard("god", "win esm"); note = "Sigma Lord ใช้ GOD MODE รอบนี้ กำลังเลือกหน้าเต๋า (ทุกคนทอยแล้ว ยังไม่เปิดผล)"; }
+  return '<div class="main" data-t0="' + (H.phaseAt || 0) + '" style="flex-direction:column;justify-content:center;gap:20px">' + rulesStrip() + '<div class="rcards">' + card + "</div>" + vis + '<div class="su" style="text-align:center">' + note + "</div>" + brainPanel() + "</div>";
+}
 /*LOLX-JS-END*/
   function view() {
     var G = SH(), L = G.lo;
-    return { players: loList().map(function (p, i) { return Object.assign({}, p, { idx: i, av: devAv(p.pid) }); }), curRules: L.curRules || [], cookNow: L.cookNow, room: L.room || {}, round: L.round, lastRound: LO.ROUNDS,
-      lucky: L.lucky, pset: L.pset, banned: L.banned || [], delulu: L.delulu, npcDie: L.npcDie, ev: L.ev, evUsed: L.evUsed || [], evDone: false, cfg: { ult67: 1, anim: 1, sound: sndOn() ? 1 : 0, crowdX: 0, revAuto: 0 },
-      rv: L.rv, rvStep: L.rvStep || 0, rvAt: L.rvAt || 0, phaseAt: G.phaseAt, phase: "reveal" };
+    var ps = loList(), E = L.ev, fr = null;
+    if (E && E.fanum) {   /* อันดับก่อนและหลัง Fanum Tax (ใช้แสดงภาพเท่านั้น) */
+      var a1 = ps.map(function (p) { return p.acc; }), a0 = ps.map(function (p) { return p.acc - (E.fanum[p.pid] || 0); }), r0 = rankOf(a0), r1 = rankOf(a1); fr = {};
+      ps.forEach(function (p, i) { fr[p.pid] = [r0[i], r1[i]]; });
+    }
+    return { players: ps.map(function (p, i) { return Object.assign({}, p, { idx: i, av: devAv(p.pid), name: loName(p) }); }), curRules: L.curRules || [], cookNow: L.cookNow, room: L.room || {}, round: L.round, lastRound: LO.ROUNDS,
+      lucky: L.lucky, pset: L.pset, banned: L.banned || [], delulu: L.delulu, npcDie: L.npcDie, ev: E ? Object.assign({}, E, { fRank: fr }) : E, evUsed: L.evUsed || [], evDone: false, cfg: { ult67: 1, anim: 1, sound: sndOn() ? 1 : 0, crowdX: 0, revAuto: 0, tLocked: LO.T_LOCK },
+      rv: L.rv, rvStep: L.rvStep || 0, rvAt: L.rvAt || 0, phaseAt: G.phaseAt, phase: "reveal", special: L.special, rules: L.rules || [], brkRound: 4 };
   }
   function use() { H = view(); return H; }
   return {
     plan: function (res) { use(); return revealPlan(res); },
     html: function () { use(); return revealHtml(); },
-    after: function (el) { use(); aniSync(el); cntRun(); },
+    after: function (el) { use(); aniSync(el); aniBump(el); cntRun(); },
     mid: function () { use(); return rvMid(); },
     snd: function () { use(); sndClear(); if (H.rv && LXroot("ani")) sndReveal(H.rv, H.rvAt || Date.now()); },
     sndClear: function () { sndClear(); },
@@ -5876,6 +6080,15 @@ function revealHtml() {
       return (ph === "lo_reroll" ? '<div class="tumble">' + [0, 1, 2, 3, 4].map(function (k) { return '<i class="a-tum" data-t0="' + H.phaseAt + '" style="--d:' + k * 90 + 'ms">?</i>'; }).join("") + "</div>" : "") +
         '<div class="dref">' + LOL.DIE_IDS.map(function (d) { var b = H.banned.indexOf(d) >= 0, nf = H.npcDie === d;
           return '<div class="d ' + DIE_CLS[d] + (b && banAll ? " ban" : "") + (nf ? " npc" : "") + '"><div class="n">' + DIE_T[d] + '</div><div class="f">' + facesHtml(d) + "</div>" + (b ? '<div class="bt">' + banNote + "</div>" : "") + (nf ? '<div class="nt">NPC Mode: ทุกคนต้องใช้ ยกเว้น Sigma Lord</div>' : "") + "</div>"; }).join("") + "</div>";
+    },
+    ev: function (ph) { use(); H.phaseAt = SH().phaseAt; return evHtml(ph); },   /* ฉาก The 67 Event ของเกมเต็ม: ev (ทางแยก), evd (ผล), aura, cook, locked */
+    brk: function () {   /* พักครึ่งแบบหน้าพักครึ่งของเกมเต็ม ปรับข้อความตามมินิเกมนี้ */
+      use(); var n = H.players.length, done = H.players.filter(function (p) { return p.brkDone; }).length, bon = H.players.filter(function (p) { return p.rrBonus; });
+      return '<div class="main" data-t0="' + (H.phaseAt || 0) + '" style="flex-direction:column;justify-content:center;align-items:center;gap:24px">' +
+        (H.special ? '<div class="s1 a-pop" style="--d:0ms">กฎส่วนรวมรอบ 9 จะเพิ่มเข้ามาเป็นข้อที่ 3 คู่กับกฎ 2 ข้อที่ใช้อยู่ตอนนั้น</div><div class="rcards" style="width:900px">' + rcard(H.special, "sp a-flipbig", '<div class="re" style="color:#FFD84D;margin-top:6px">กฎรอบ 9</div>', ' style="--d:400ms"') + "</div>" : "") +
+        '<div class="big2">' + bumpN("brk", done) + " / " + n + '</div><div class="su" style="text-align:center">คนที่ตัดสินใจแล้ว เปลี่ยนกฎส่วนตัวได้ 1 ครั้งบนมือถือ งบไม่เกิน 6 เหรียญ หรือใช้กฎเดิม<br>เลือกได้ทั้งเลขและสีของ Mathmory และเงื่อนไขและผลของเกมเต็ม</div>' +
+        (bon.length ? '<div class="su" style="text-align:center">ครึ่งบนหลังรอบ 4 ได้ทอยใหม่เพิ่ม 1 ครั้ง</div><div class="chips" style="justify-content:center;max-width:1650px">' +
+          bon.map(function (p, k) { return '<span class="chip a-pop" style="padding-right:20px;font-size:24px;--d:' + (1300 + Math.min(k, 30) * 60) + 'ms">' + avP(p, 30) + esc(p.name) + ' <b style="color:#5BD98F">🎲+1</b></span>'; }).join("") + "</div>" : "") + "</div>";
     },
     play: function (k) { SND.play(k); }, wake: function () { SND.wake(); },
     avSvg: avSvg, avRandom: avRandom, avParse: avParse, avHash: avHash, AV_N: AV_N, AV_K: AV_K

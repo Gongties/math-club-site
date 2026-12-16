@@ -17,7 +17,23 @@ js = []
 js.append(block(r"^var RM = ", r"^/\* ---------- small helpers"))            # ANI, DIE_CLS, isPrime, avatars, SND
 js.append(block(r"^function sndClear\(\)", r"^/\* the teacher pauses the reveal picture"))   # sndClear, sndAt, sndReveal
 js.append(block(r"^var RV_ORDER = ", r"^/\* ---------- the end of the game"))   # the reveal
+# The 67 Event screens (user 2026-12-16): cards, pictures, the fork, the result; not the how-to slides between them
+js.append(block(r"^function rcard\(", r"^/\* ---------- how-to slides"))       # rcard, ecard, cookScopeT, brainPanel, SVGs, evVis
+js.append(block(r"^var SIM_AV = ", r"^function voteHtml\("))                   # EV_SIM, evSlide, forkHtml, evHtml, evStepHtml
 J = "\n".join(js)
+# texts that differ in the mini-game (its own event rules, 2026-12-15 21:45)
+FIX = [
+    ("id === H.special && H.round >= 6 && cls", "id === H.special && H.round >= H.brkRound && cls"),
+    ("Sigma Lord เลือกได้ 1 รอบ (ถึงรอบ 12) ว่าจะให้ลูกเต๋าออกเลขอะไร รอบนั้นทอยใหม่ไม่ได้",
+     "Sigma Lord เลือกได้ 2 รอบ ว่าจะให้ลูกเต๋าของตัวเองออกเลขอะไร (เลือกตอนเลือกลูกเต๋า) รอบนั้นทอยใหม่ไม่ได้"),
+    ("คนที่เปลี่ยนกฎแล้ว ต้องเปลี่ยนทั้งเงื่อนไขและผล (ห้ามดอกเบี้ยทบต้น) ไม่ทันเวลา ระบบสุ่มกฎให้",
+     "คนที่เปลี่ยนกฎแล้ว ต้องเปลี่ยนทั้งเงื่อนไขและผล งบไม่เกิน 5 เหรียญ (Sigma Lord ไม่เกิน 7) ไม่ทันเวลา ระบบสุ่มกฎให้"),
+    ('(others >= 2 ? "ทุกคนยกเว้น Sigma Lord ได้กฎส่วนตัวของคนอื่นแล้ว (ดูกฎใหม่บนมือถือ)" : "มีผู้เล่นที่ไม่ใช่ Sigma Lord คนเดียว จึงไม่มีการสลับ")',
+     '(others >= 1 ? "ทุกคนยกเว้น Sigma Lord ได้กฎส่วนตัวใหม่แบบสุ่ม ราคา 4 เหรียญ (ดูกฎใหม่บนมือถือ)" : "ไม่มีผู้เล่นที่ไม่ใช่ Sigma Lord จึงไม่มีใครได้กฎใหม่")'),
+]
+for x, y in FIX:
+    if x not in J: sys.exit("text not found (full game changed?): " + x[:60])
+    J = J.replace(x, y)
 # the wrapper element instead of <body> for the animation switches
 J = J.replace('document.body.classList.toggle("ani", !!on && !RM)', 'LXroot("ani", !!on && !RM)')
 J = J.replace('document.body.classList.contains("ani")', 'LXroot("ani")')
@@ -33,6 +49,8 @@ def scope_sel(sel):
         s = s.strip()
         if not s: continue
         s = re.sub(r"^html\s*", "", s)
+        if s == "#stage": continue                     # the full game's 1920x1080 box: this page has its own
+        s = re.sub(r"^#stage\s+", "", s)               # text sizes and .main of the full game's stage (user 2026-12-16)
         if s.startswith("body"):
             rest = s[4:]
             m = re.match(r"^((?:\.[\w-]+)*)(.*)$", rest)

@@ -30,6 +30,18 @@ FIX = [
      "คนที่เปลี่ยนกฎแล้ว ต้องเปลี่ยนทั้งเงื่อนไขและผล งบไม่เกิน 5 เหรียญ (Sigma Lord ไม่เกิน 7) ไม่ทันเวลา ระบบสุ่มกฎให้"),
     ('(others >= 2 ? "ทุกคนยกเว้น Sigma Lord ได้กฎส่วนตัวของคนอื่นแล้ว (ดูกฎใหม่บนมือถือ)" : "มีผู้เล่นที่ไม่ใช่ Sigma Lord คนเดียว จึงไม่มีการสลับ")',
      '(others >= 1 ? "ทุกคนยกเว้น Sigma Lord ได้กฎส่วนตัวใหม่แบบสุ่ม ราคา 4 เหรียญ (ดูกฎใหม่บนมือถือ)" : "ไม่มีผู้เล่นที่ไม่ใช่ Sigma Lord จึงไม่มีใครได้กฎใหม่")'),
+    # the example slides before the fork (user 2026-12-16): the mini-game's prices and its last round 9
+    ("ตัวอย่าง: โล่อยู่จนจบเกม และได้กฎส่วนตัวใหม่ราคา 6–7 เหรียญ", "ตัวอย่าง: โล่อยู่จนจบเกม และได้กฎส่วนตัวใหม่ราคา 7–8 เหรียญ"),
+    ('"ถ้า ทอยได้เลขคู่ → ได้รับ 7 คะแนน"]]]', '"ถ้า ทอยได้เลขคู่ → ได้รับ 10 คะแนน"]]]'),
+    ("(รอบ 12 ได้ ×2)", "(รอบ 9 ได้ ×2)"),
+    ('"ใช้ในรอบ 12 (×2)"', '"ใช้ในรอบ 9 (×2)"'),
+    ('"👑 งบ 6 เหรียญ"', '"👑 งบ 7 เหรียญ"'),
+    # the rules strip on the NPC / Delulu / GOD screens: new common rules at rounds 3, 5, 7 and the special rule in round 9
+    ("R === 4 || R === 7 || R === 10 ? (H.rules || [])[(H.rules || []).length - 1] : R === 12 ? H.special : null",
+     "R === 3 || R === 5 || R === 7 ? (H.rules || [])[(H.rules || []).length - 1] : R === H.lastRound ? H.special : null"),
+    # an example row with no number keeps an empty number cell, so its tag stays in the wide last column
+    ('var val = r[2] == null ? "" :', 'var val = r[2] == null ? "<span></span>" :'),
+    ('var cls = "sm" + (R === 12 && id === H.special ? " sp" : "");', 'var cls = "sm" + (R === H.lastRound && id === H.special ? " sp" : "");'),
 ]
 for x, y in FIX:
     if x not in J: sys.exit("text not found (full game changed?): " + x[:60])
@@ -99,6 +111,10 @@ while i < n:
         if sc: out.append(sc + " " + body)
     i = k + 1
 C = "\n".join(out)
+# class names that this page also uses for its own screens (.srow = the mini-game summary rows): renamed in the copy
+for old, new in [("srow", "lxsrow")]:
+    C = re.sub(r"\." + old + r"(?![\w-])", "." + new, C)
+    J = re.sub(r'(class="[^"]*?)(?<![\w-])' + old + r'(?![\w-])', r"\g<1>" + new, J)
 # keyframe names are prefixed (no clash with this page's own keyframes)
 names = set(re.findall(r"@keyframes lx-([\w-]+)", C))
 def ren(m):
